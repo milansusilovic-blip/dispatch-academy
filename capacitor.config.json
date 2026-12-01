@@ -1,0 +1,13 @@
+{
+  "appId": "com.milansusilovic.dispatchacademy",
+  "appName": "Dispatch Academy",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#1f6fd6"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native"
+    }
+  }
+}

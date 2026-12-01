@@ -1,0 +1,20 @@
+{
+  "name": "dispatch-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dispatch Academy - learn the US truck dispatcher job: load boards, broker calls, rate cons, BOL, POD.",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.0",
+    "@fontsource/archivo": "^5.2.5",
+    "@fontsource/archivo-black": "^5.2.5",
+    "@fontsource/caveat": "^5.2.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0"
+  }
+}

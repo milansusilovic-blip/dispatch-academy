@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dispatch Academy</title>
+<style>
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Caveat;src:url(fonts/caveat-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+</style>
+<style>
+/* VOICE: punchy social-video explainer, turned into a game
+   IDEA: an animated freight map — truck rides an arc with its price tag above it
+   PICTURE: warm orange US map on deep ocean blue, the truck and the $ bubble
+   COLOUR and TYPE: ocean #1f6fd6, land #f6b14a/#ffd36b, ink #0b1630, white bubbles; Archivo Black + Archivo, Caveat for signatures
+   LAYOUT: map on top (left on desktop), action sheet below (right); paper documents pop over the map */
+:root{color-scheme:light dark;--ocean:#1f6fd6;--land:#f6b14a;--land2:#ffd36b;--ink:#0b1630;--bg:light-dark(#fff,#0b1630);--txt:light-dark(#0b1630,#eef3ff);--mute:light-dark(#5b6683,#a8b4d4);--card:light-dark(#f3f6fc,#14224a);--line:light-dark(#dbe2ef,#26386b);--red:#d81f2a;--green:light-dark(#0a7d48,#4fd08b);--yel:#ffcc2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:800;background:var(--card);color:var(--txt)}
+button.go{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
+:root:not([data-theme=light]) button.go{background:light-dark(var(--ink),var(--yel));color:light-dark(#fff,var(--ink))}
+button.y{background:var(--yel);color:var(--ink);box-shadow:0 3px 0 #b88a00}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:100vh;height:100dvh}
+#mapwrap{position:relative;overflow:hidden;background:var(--ocean)}
+#map{position:absolute;inset:0;width:100%;height:100%}
+#truck{position:absolute;width:74px;height:34px;left:0;top:0;transform:translate(-50%,-80%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));display:none}
+#truck.flip svg{transform:scaleX(-1)}#truck.flip svg text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+#bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#000;border:3px solid #000;border-radius:14px;padding:4px 14px;font:28px/1.1 'Archivo Black',sans-serif;white-space:nowrap;pointer-events:none;display:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#000;border-bottom:0}
+#hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+#hud span{background:rgba(11,22,48,.88);color:#fff;border-radius:10px;padding:5px 10px;font-weight:800;font-size:14px}
+#banner{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;font:18px/1.2 'Archivo Black',sans-serif;white-space:nowrap;display:none;box-shadow:0 0 0 3px #fff}
+#banner b{color:var(--yel);font-weight:400}
+#sheet{overflow-y:auto;padding:18px 18px 40px;border-left:1px solid var(--line)}
+h1{font:28px/1.05 'Archivo Black',sans-serif;margin:0 0 4px}
+h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.week div{background:var(--card);border-radius:10px;padding:8px 10px}.week b{display:block;font-size:18px}.week span{font-size:12px;color:var(--mute)}
+.load{display:block;width:100%;text-align:left;background:var(--card);border:3px solid transparent;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-weight:400;min-height:0}
+.load.on{border-color:var(--txt)}
+.lane{font-weight:800;font-size:17px}.lane i{font-style:normal;color:var(--mute)}
+.lrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:3px}
+.price{font:24px/1 'Archivo Black',sans-serif;color:var(--txt)}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bub{max-width:88%;padding:8px 12px;border-radius:14px;font-size:15px}
+.bub.b{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.me{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+:root:not([data-theme=light]) .bub.me{background:light-dark(var(--ink),#2f4da0)}
+.bub small{display:block;font-size:12px;font-weight:800;opacity:.65}
+.opts{display:flex;flex-direction:column;gap:8px}.opts button{text-align:left}
+.offer{display:flex;gap:8px;margin:8px 0}.offer input{flex:1;font-size:20px;font-weight:800;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);min-height:48px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chips button{min-height:36px;padding:0 12px;font-size:14px}
+.rpm{font-size:14px;color:var(--mute);margin-bottom:8px}
+.sum{width:100%;border-collapse:collapse;margin:8px 0 14px}.sum td{padding:6px 0;border-bottom:1px solid var(--line)}.sum td:last-child{text-align:right;font-weight:800}
+.sum tr.tot td{font:20px 'Archivo Black',sans-serif;border:0;padding-top:10px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.tip{background:var(--yel);color:var(--ink);border-radius:14px;padding:12px 14px;margin:10px 0 14px;font-weight:600}
+.tip b{font-family:'Archivo Black',sans-serif;font-weight:400}
+.tip.bad{background:#ffd9db}
+.checks{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+/* paper documents */
+#doc{position:fixed;inset:0;background:rgba(5,12,30,.6);display:none;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow-y:auto;z-index:20}
+#doc.on{display:flex}
+.paper{background:#fffdf7;color:#111;width:min(640px,100%);border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:18px 18px 16px;font-size:13px;position:relative;animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(30px) rotate(-1.5deg);opacity:0}}
+.paper h3{margin:0;font:18px/1.1 'Archivo Black',sans-serif;letter-spacing:.2px}
+.paper .hdr{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #111}
+.grid2>div{padding:6px 8px;border:1px solid #111;margin:-1px 0 0 -1px}
+.lbl{font-size:10.5px;font-weight:800;color:#444;display:block}
+.paper table{width:100%;border-collapse:collapse;margin:8px 0}.paper th,.paper td{border:1px solid #111;padding:4px 6px;text-align:left;font-size:12.5px}.paper th{background:#eee;font-size:10.5px}
+.sig{font:26px/1 Caveat,cursive;color:#1d3a8f;min-height:28px}
+.stamp{position:absolute;right:18px;bottom:78px;border:4px solid var(--red);color:var(--red);font:26px/1 'Archivo Black',sans-serif;padding:6px 12px;transform:rotate(-12deg);opacity:.85;border-radius:6px;background:rgba(255,255,255,.4)}
+.stamp small{display:block;font:12px/1.2 Archivo,sans-serif;font-weight:800;text-align:center}
+.hl{background:#fff1a8}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dacts button{background:#111;color:#fff;box-shadow:none}.dacts button.alt{background:#e7e7e7;color:#111}
+#homeB{position:absolute;left:10px;top:calc(10px + env(safe-area-inset-top));z-index:3;min-height:38px;padding:0 12px;background:rgba(11,22,48,.85);color:#fff;font-size:14px}
+.bar2{height:8px;background:var(--card);border-radius:4px;margin-bottom:14px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--yel)}
+.lvl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-weight:400;min-height:0}
+.lvl .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:16px 'Archivo Black'}
+:root:not([data-theme=light]) .lvl .num{background:light-dark(var(--ink),var(--yel));color:light-dark(#fff,var(--ink))}
+.lvl .lt{flex:1}.lvl .lt b{display:block;font-weight:800}.lvl .lt small{color:var(--mute);font-size:13px}.lvl .st{color:#e2a400;font-size:18px;white-space:nowrap}
+.lvl.lock{opacity:.5}
+.lesson{background:var(--card);border-radius:14px;padding:12px 16px;margin:10px 0}.lesson ul{margin:6px 0 0;padding-left:20px}.lesson li{margin:4px 0}
+.stars{font-size:40px;color:#e2a400;margin:0}
+.qa.right{background:#c9f1d9;color:#0b3d22}.qa.wrong{background:#ffd3d6;color:#5a0b12}.qa:disabled{opacity:1}
+.cks{display:flex;flex-direction:column;gap:6px}.cks label{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 12px;font-weight:600}.cks input{width:20px;height:20px}
+.flds{display:flex;flex-direction:column;gap:4px}.fld{display:block;text-align:left;background:#fff;color:#111;border:1px solid #111;border-radius:4px;min-height:44px;padding:6px 10px;font-weight:600;box-shadow:none}.fld:hover{background:#fff6c7}
+.checks .alt{background:#eceff5;color:#111;box-shadow:none}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:52vh auto;height:auto}#sheet{border-left:0}#mapwrap{height:52vh}#bubble{font-size:22px}#banner{font-size:15px}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.paper{animation:none}}
+@media(max-width:420px){.paper{padding:14px 10px}.paper th,.paper td{font-size:10.5px;padding:3px 3px}.paper th{font-size:9px}#banner{top:58px;font-size:14px}}
+</style></head><body>
+<div id="app">
+ <div id="mapwrap">
+  <svg id="map" viewBox="0 0 470 270" preserveAspectRatio="xMidYMid meet" aria-label="US freight map"><defs><linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7fe6"/><stop offset="1" stop-color="#1557b8"/></linearGradient><linearGradient id="ld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f4a43c"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="1.5" stdDeviation="1" flood-color="#7a3d00" flood-opacity=".45"/></filter></defs>
+   <rect x="-500" y="-500" width="1500" height="1300" fill="url(#oc)"/><g id="land"></g><g id="states"></g><g id="roads"></g><g id="route"></g><g id="dots"></g><g id="labels"></g></svg>
+  <div id="truck"><svg viewBox="0 0 74 34"><rect x="1" y="4" width="46" height="21" rx="2" fill="#fff" stroke="#0b1630" stroke-width="1.6"/><path d="M50 9h11l8 8v8H50z" fill="#1d3a8f" stroke="#0b1630" stroke-width="1.6"/><path d="M53 11h7l5 6h-12z" fill="#bfe0ff"/><rect x="47" y="21" width="23" height="4" fill="#0b1630"/><circle cx="10" cy="28" r="4" fill="#111"/><circle cx="19" cy="28" r="4" fill="#111"/><circle cx="55" cy="28" r="4" fill="#111"/><circle cx="66" cy="28" r="4" fill="#111"/><circle cx="10" cy="28" r="1.5" fill="#ccc"/><circle cx="19" cy="28" r="1.5" fill="#ccc"/><circle cx="55" cy="28" r="1.5" fill="#ccc"/><circle cx="66" cy="28" r="1.5" fill="#ccc"/><text x="24" y="18" text-anchor="middle" font-family="Archivo Black" font-size="8" fill="#1d3a8f">BLUE LINE</text></svg></div>
+  <button id="homeB" data-home="1" aria-label="Academy">☰ Academy</button><div id="bubble"></div><div id="banner"></div><div id="hud"></div>
+ </div>
+ <div id="sheet"></div>
+</div>
+<div id="doc"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=Math.random,ri=(a,b)=>Math.floor(a+R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)],r25=x=>Math.round(x/25)*25;
+const money=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const rpm=(r,m)=>m>0?'$'+(r/m).toFixed(2):'—';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- map ---------- */
+const P=(lon,lat)=>[(lon+125)*7.9,(50-lat)*10];
+const US=[[-124.7,48.4],[-124.1,46.2],[-124.2,43],[-124.4,40.4],[-123.8,39],[-122.5,37.7],[-121.9,36.6],[-120.6,34.6],[-118.5,34],[-117.1,32.5],[-114.7,32.7],[-111,31.3],[-108.2,31.3],[-106.5,31.8],[-104.5,29.6],[-103,29],[-101.4,29.8],[-99.5,27.5],[-97.4,25.9],[-97.4,27.8],[-95,29.2],[-93.8,29.7],[-91.5,29.5],[-89.6,29],[-89,30.2],[-88,30.4],[-86.5,30.4],[-85,29.7],[-84,30],[-82.8,29],[-82.6,27.5],[-81.8,26],[-80.9,25.1],[-80.1,25.8],[-80.1,26.8],[-80.6,28.5],[-81.3,30],[-81.4,31.2],[-80.9,32],[-79.2,33.2],[-77.9,34],[-76.5,34.7],[-75.5,35.3],[-75.9,36.9],[-76.3,37.9],[-75.6,38],[-75,38.8],[-74,40.5],[-72,41],[-70,41.6],[-70.6,42.6],[-70.2,43.6],[-69,44.1],[-67,44.7],[-67.8,47.1],[-69.2,47.4],[-70.9,45.2],[-74.7,45],[-76.3,44.2],[-79,43.3],[-82.5,42],[-83.1,42.3],[-82.4,43],[-82.5,45.3],[-84.5,46.5],[-88.4,48.3],[-89.6,48],[-95.2,49],[-123,49],[-123.2,48.2]];
+const LAKES=[[[-87.5,41.6],[-86.5,42.2],[-86.2,43.5],[-85.6,45.4],[-87,45.6],[-87.9,44.5],[-87.8,42.5]],[[-83,41.7],[-81,41.6],[-79.1,42.7],[-80.5,42.6],[-82.4,42.1]]];
+const C={'Chicago, IL':[-87.63,41.88,1],'Detroit, MI':[-83.05,42.33,.9],'Milwaukee, WI':[-87.91,43.04,.85],'Indianapolis, IN':[-86.16,39.77,.9],'Columbus, OH':[-83,39.96,.85],'Cleveland, OH':[-81.69,41.5,.85],'Pittsburgh, PA':[-80,40.44,.8],'Harrisburg, PA':[-76.88,40.27,.85],'Philadelphia, PA':[-75.16,39.95,.7],'New York, NY':[-74,40.71,.45],'Boston, MA':[-71.06,42.36,.4],'Richmond, VA':[-77.44,37.54,.7],'Charlotte, NC':[-80.84,35.23,.75],'Atlanta, GA':[-84.39,33.75,.75],'Jacksonville, FL':[-81.66,30.33,.55],'Orlando, FL':[-81.38,28.54,.45],'Tampa, FL':[-82.46,27.95,.45],'Miami, FL':[-80.19,25.76,.35],'Birmingham, AL':[-86.8,33.52,.75],'Nashville, TN':[-86.78,36.16,.8],'Louisville, KY':[-85.76,38.25,.8],'Memphis, TN':[-90.05,35.15,.85],'New Orleans, LA':[-90.07,29.95,.6],'St. Louis, MO':[-90.2,38.63,.8],'Kansas City, MO':[-94.58,39.1,.75],'Omaha, NE':[-95.93,41.26,.7],'Minneapolis, MN':[-93.27,44.98,.8],'Dallas, TX':[-96.8,32.78,.85],'Houston, TX':[-95.37,29.76,.8],'Laredo, TX':[-99.5,27.5,1.05],'Oklahoma City, OK':[-97.52,35.47,.65],'Denver, CO':[-104.99,39.74,.5],'Phoenix, AZ':[-112.07,33.45,.6],'Salt Lake City, UT':[-111.89,40.76,.6],'Los Angeles, CA':[-118.24,34.05,1]};
+const CN=Object.keys(C),cxy=c=>P(C[c][0],C[c][1]),short=c=>c.split(',')[0];
+function miles(a,b){if(a===b)return 0;const p=C[a],q=C[b],t=Math.PI/180,dl=(q[1]-p[1])*t,dg=(q[0]-p[0])*t;const h=Math.sin(dl/2)**2+Math.cos(p[1]*t)*Math.cos(q[1]*t)*Math.sin(dg/2)**2;return Math.round(3959*2*Math.asin(Math.sqrt(h))*1.18)}
+const poly=pts=>pts.map(p=>P(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
+$('#land').innerHTML=`<polygon points="${poly(US)}" fill="url(#ld)" stroke="#fff3c9" stroke-width="1.2" stroke-linejoin="round" filter="url(#sh)"/>${LAKES.map(l=>`<polygon points="${poly(l)}" fill="#2a7fe6"/>`).join('')}`;
+{const seen=new Set();let s='';CN.forEach(a=>{CN.filter(b=>b!==a).sort((x,y)=>miles(a,x)-miles(a,y)).slice(0,3).forEach(b=>{const k=[a,b].sort().join('|');if(seen.has(k))return;seen.add(k);const[p,q]=[cxy(a),cxy(b)];s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`})});$('#roads').innerHTML=`<g stroke="#fff6dc" stroke-width=".7" opacity=".85">${s}</g>`}
+const ST={WA:[-120.5,47.4],OR:[-120.6,43.9],CA:[-119.8,37.2],NV:[-116.9,39.3],ID:[-114.6,44.1],MT:[-109.6,47],WY:[-107.5,43],UT:[-111.7,39.3],AZ:[-111.7,34.3],CO:[-105.5,39],NM:[-106.1,34.4],ND:[-100.5,47.4],SD:[-100.2,44.4],NE:[-99.8,41.5],KS:[-98.4,38.5],OK:[-97.5,35.6],TX:[-99.3,31.4],MN:[-94.3,46.3],IA:[-93.5,42],MO:[-92.5,38.4],AR:[-92.4,34.9],LA:[-92.2,31],WI:[-89.8,44.6],IL:[-89.2,40],MI:[-84.7,43.6],IN:[-86.3,39.9],OH:[-82.8,40.3],KY:[-85.3,37.5],TN:[-86.3,35.8],MS:[-89.7,32.7],AL:[-86.8,32.8],GA:[-83.4,32.7],FL:[-81.6,28.3],SC:[-80.9,33.9],NC:[-79.4,35.5],VA:[-78.7,37.5],WV:[-80.6,38.6],PA:[-77.7,40.9],NY:[-75.5,42.9],VT:[-72.7,44.1],NH:[-71.6,43.7],ME:[-69.2,45.3],MA:[-71.8,42.3],RI:[-71.5,41.6],CT:[-72.7,41.6],NJ:[-74.6,40.1],DE:[-75.4,38.9],MD:[-76.8,39.2]};
+const small=new Set(['VT','NH','MA','RI','CT','NJ','DE','MD']);
+$('#states').innerHTML=Object.entries(ST).map(([k,[lo,la]])=>{const[x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Archivo Black" font-size="${small.has(k)?4.2:7}" fill="#a85a00" opacity=".7">${k}</text>`}).join('');
+$('#dots').innerHTML=CN.map(c=>{const[x,y]=cxy(c);return`<circle cx="${x}" cy="${y}" r="1.9" fill="#0b1630"/>`}).join('');
+const svg=$('#map');let VB=[0,0,470,270];
+function setVB(b){VB=b;svg.setAttribute('viewBox',b.map(v=>v.toFixed(2)).join(' '));place()}
+async function zoomTo(t,ms=900){const s=VB.slice();if(RM){setVB(t);return}const t0=performance.now();await new Promise(res=>{const f=n=>{const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setVB(s.map((v,i)=>v+(t[i]-v)*e));k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+function boxFor(cities,pad=34){const ps=cities.map(cxy);let x0=Math.min(...ps.map(p=>p[0]))-pad,x1=Math.max(...ps.map(p=>p[0]))+pad,y0=Math.min(...ps.map(p=>p[1]))-pad*1.3,y1=Math.max(...ps.map(p=>p[1]))+pad;const w=Math.max(x1-x0,120),h=Math.max(y1-y0,80);return[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]}
+function labels(list){$('#labels').innerHTML=list.map(([c,k])=>{const[x,y]=cxy(c);const fs=Math.max(4,VBs()*0.032);return`<circle cx="${x}" cy="${y}" r="${fs*.42}" fill="${k==='o'?'#0b1630':'#d81f2a'}" stroke="#fff" stroke-width="${fs*.15}"/><text x="${x}" y="${y+fs*1.6}" text-anchor="middle" font-family="Archivo Black" font-size="${fs}" fill="#0b1630" stroke="#fff" stroke-width="${fs*.22}" paint-order="stroke">${esc(short(c))}</text>`}).join('')}
+const VBs=()=>VB[2];
+/* route arc */
+let RT=null;
+function arc(a,b){const p=cxy(a),q=cxy(b),mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,k=Math.min(.22*L,40);let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}return{p,q,c:[mx+nx*k,my+ny*k]}}
+const bz=(r,t)=>[(1-t)**2*r.p[0]+2*(1-t)*t*r.c[0]+t*t*r.q[0],(1-t)**2*r.p[1]+2*(1-t)*t*r.c[1]+t*t*r.q[1]];
+function drawRoute(a,b,dash){RT=arc(a,b);const d=`M${RT.p} Q${RT.c} ${RT.q}`;const w=Math.max(.9,VBs()*.007);
+ $('#route').innerHTML=`<path d="${d}" fill="none" stroke="#0b1630" stroke-width="${w}" stroke-dasharray="${dash?w*3+' '+w*2.5:'none'}" opacity="${dash?.55:.25}"/><path id="done" d="${d}" fill="none" stroke="#0b1630" stroke-width="${w*1.5}" stroke-linecap="round"/>`;
+ const pd=$('#done'),len=pd.getTotalLength();pd.style.strokeDasharray=len;pd.style.strokeDashoffset=len;RT.len=len;RT.t=0}
+function setProg(t){RT.t=t;const pd=$('#done');if(pd)pd.style.strokeDashoffset=RT.len*(1-t);place()}
+/* truck + bubble overlay */
+let showT=false,bubbleTxt='';
+function toScreen(x,y){const pt=svg.createSVGPoint();pt.x=x;pt.y=y;const m=svg.getScreenCTM();if(!m)return[0,0];const s=pt.matrixTransform(m),r=$('#mapwrap').getBoundingClientRect();return[s.x-r.left,s.y-r.top]}
+function place(){const tr=$('#truck'),bb=$('#bubble');if(!RT||!showT){tr.style.display='none';bb.style.display='none';return}
+ const[x,y]=bz(RT,RT.t),[sx,sy]=toScreen(x,y),a=bz(RT,Math.min(1,RT.t+.01)),b=bz(RT,Math.max(0,RT.t-.01));
+ tr.style.display='block';tr.style.left=sx+'px';tr.style.top=sy+'px';if(Math.abs(a[0]-b[0])>1e-6)tr.classList.toggle('flip',a[0]<b[0]);
+ if(bubbleTxt){bb.style.display='block';bb.textContent=bubbleTxt;bb.style.left=sx+'px';bb.style.top=(sy-34)+'px'}else bb.style.display='none'}
+addEventListener('resize',()=>{place()});
+function banner(h,ms){const b=$('#banner');b.innerHTML=h;b.style.display='block';if(ms)setTimeout(()=>b.style.display='none',ms)}
+const hideBanner=()=>$('#banner').style.display='none';
+
+/* ---------- game state ---------- */
+const BRK=[{n:'Northline Logistics',r:'Jenna'},{n:'BlueRiver Freight',r:'Tom'},{n:'Apex Load Partners',r:'Maria'},{n:'Keystone Brokerage',r:'Derek'}];
+const SHIP=['Midwest Packaging Co.','Great Lakes Foods','Prairie Paper Mills','Heartland Beverage','Summit Building Supply','Riverbend Auto Parts'];
+const RECV=['Sunshine Distribution Ctr','Coastal Grocers DC','Metro Home Retail DC','Southern Supply Warehouse','Atlantic Foods DC','Valley Wholesale'];
+const COM=[['Packaged food','FAK','70'],['Paper products','161040','55'],['Auto parts','FAK','85'],['Canned goods','FAK','65'],['Household goods','FAK','100'],['Beverages','FAK','60']];
+const FEE=.08;
+const G={city:'Chicago, IL',clock:6,hos:11,wk:{rev:0,loaded:0,dh:0,net:0,loads:0},loads:[],sel:null,L:null};
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const clk=h=>{const d=Math.floor(h/24),m=Math.round((h%24)*60);return DN[d%7]+' '+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const dateOf=h=>{const x=new Date(2026,11,7+Math.floor(h/24));return(x.getMonth()+1)+'/'+x.getDate()+'/2026'};
+const outRpm=c=>1.45+.95*C[c][2];
+function mkLoad(o,d){const mi=miles(o,d),oi=C[o][2],di=C[d][2];
+ const r=1.45+.95*oi+(mi<450?.9*(450-mi)/450:0)+(.8-di)*.6+(R()-.5)*.25,market=r25(r*mi);
+ const c=pick(COM);return{o,d,mi,market,posted:r25(market*(.86+R()*.06)),max:r25(market*(1.03+R()*.07)),b:pick(BRK),pal:ri(18,26),wt:ri(30,43)*1000,com:c,id:'L'+ri(48000,49999),pu:'PU'+ri(100000,999999),bol:String(ri(7100000,7999999)),seal:String(ri(400000,499999)),trl:'5'+ri(300,399),shp:pick(SHIP),rcv:pick(RECV),short:R()<.3}}
+function genLoads(){const o=G.city;const near=CN.filter(c=>c!==o&&miles(o,c)<=140).sort((a,b)=>miles(o,a)-miles(o,b));
+ const orig=()=>R()<.5||!near.length?o:pick(near.slice(0,3));
+ const weak=CN.filter(c=>C[c][2]<.6&&miles(o,c)>350&&miles(o,c)<1500),strong=CN.filter(c=>C[c][2]>=.75&&miles(o,c)>250&&miles(o,c)<1200&&c!==o);
+ const L=[];if(weak.length)L.push(mkLoad(orig(),pick(weak)));
+ while(L.length<3){const pool=strong.length?strong:CN.filter(c=>c!==o);const d=pick(pool);if(!L.some(x=>x.d===d))L.push(mkLoad(orig(),d))}
+ G.loads=L.sort(()=>R()-.5);G.sel=null}
+
+/* ---------- screens ---------- */
+const sheet=h=>{$('#sheet').innerHTML=h;$('#sheet').scrollTop=0};
+const weekHtml=()=>`<div class="week"><div><b class="pos">${money(G.wk.net)}</b><span>Your earnings</span></div><div><b>${money(G.wk.rev)}</b><span>Truck gross</span></div><div><b id="wkClk">${clk(G.clock)}</b><span>Clock · ${G.wk.loads} loads</span></div></div>`;
+async function pickScreen(){
+ showT=true;bubbleTxt='';RT=null;place();labels([[G.city,'o']]);$('#route').innerHTML='';$('#hud').innerHTML='';
+ if(!G.loads.length)genLoads();
+ RT=arc(G.city,G.city);RT.len=0;RT.t=0;place();
+ await zoomTo(boxFor([G.city,...G.loads.map(l=>l.d)],30));place();
+ sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck T101 is empty in <b>${esc(G.city)}</b>. Tap a load to see it on the map.</p>
+ ${G.loads.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load ${G.sel===i?'on':''}" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded${dh?` · ${dh} mi deadhead`:''}</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.b.n)}</span><span>${l.wt.toLocaleString('en-US')} lb · ${esc(l.com[0])}</span></div></button>`}).join('')}
+ <button class="go" id="callB" style="width:100%" ${G.sel==null?'disabled':''}>📞 Call broker</button>`);
+}
+function preview(i){G.sel=i;const l=G.loads[i];const dh=miles(G.city,l.o);
+ document.querySelectorAll('.load').forEach((b,j)=>b.classList.toggle('on',j===i));{const cb=$('#callB');if(cb)cb.disabled=false}
+ drawRoute(l.o,l.d,true);showT=true;bubbleTxt=money(l.posted);setProg(0);labels([...(dh?[[G.city,'o']]:[]),[l.o,'o'],[l.d,'d']]);
+ zoomTo(boxFor([G.city,l.o,l.d]),600).then(()=>{drawRoute(l.o,l.d,true);setProg(0);labels([...(dh?[[G.city,'o']]:[]),[l.o,'o'],[l.d,'d']])});
+ if(innerWidth<=760)$('#mapwrap').scrollIntoView({behavior:RM?'auto':'smooth'});
+}
+/* negotiation */
+let CALL=null;
+function callScreen(){const l=G.loads[G.sel];G.L=l;CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'open',bo:l.posted,round:0};rCall()}
+function rCall(){const l=G.L,C=CALL,dh=miles(G.city,l.o);let ctl='';
+ if(C.step==='open')ctl=`<div class="opts"><button data-o="hi">Hi ${esc(l.b.r)}, Blue Line Transport, MC 1234567. Calling on ${esc(short(l.o))} to ${esc(short(l.d))} — still available?</button></div>`;
+ if(C.step==='q')ctl=`<div class="opts"><button data-o="q1" ${C.q1?'disabled':''}>What are the pickup and delivery times?</button><button data-o="q2" ${C.q2?'disabled':''}>How many pallets, and is it no-touch?</button><button class="go" data-o="rate">What are you paying on it?</button></div>`;
+ if(C.step==='rate'||C.step==='final')ctl=`${C.step==='rate'?`<div class="chips">${[0,100,200,350].map(v=>`<button data-add="${v}">${v?'+$'+v:'Their rate'}</button>`).join('')}</div><div class="offer"><input id="of" type="number" inputmode="numeric" step="25" value="${C.bo+200}" aria-label="Your rate"><button class="go" data-o="offer">Counter</button></div><div class="rpm" id="rp"></div>`:''}<div class="opts"><button class="y" data-o="acc">✅ Book it at ${money(C.bo)}</button><button data-o="pass">Pass</button></div>`;
+ if(C.step==='booked')ctl=`<div class="tip">Booked at <b>${money(C.rate)}</b> — ${rpm(C.rate,l.mi)}/mi loaded, ${rpm(C.rate,l.mi+dh)}/mi with deadhead. Market today ≈ ${money(l.market)}.</div><button class="go" data-o="rc" style="width:100%">📄 Open the rate confirmation</button>`;
+ sheet(`<h2>📞 ${esc(l.b.n)}</h2><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${l.mi} mi · posted ${money(l.posted)}</p>${G.mode==='l3'?`<div class="tip">🎯 Goal: book at <b>${money(G.target)}</b> or more. Lane average (7 days): <b>${money(l.market)}</b>.</div>`:''}<div class="chat">${C.log.map(m=>`<div class="bub ${m.w}">${m.w==='b'?`<small>${esc(l.b.r)}</small>`:''}${esc(m.x)}</div>`).join('')}</div>${ctl}`);
+ const of=$('#of');if(of){const up=()=>{const v=+of.value;$('#rp').textContent=v?`${rpm(v,l.mi)}/mi loaded · ${rpm(v,l.mi+dh)}/mi all-in`:''};of.oninput=up;up()}
+ $('#sheet').scrollTop=$('#sheet').scrollHeight;
+}
+function callOpt(k){const l=G.L,C=CALL,say=(w,x)=>C.log.push({w,x});
+ if(k==='hi'){say('me',`Hi ${l.b.r}, Blue Line Transport, MC 1234567. Calling on ${short(l.o)} to ${short(l.d)} — still available?`);const dh=miles(G.city,l.o);say('b',`Yes it is. Where's your truck?`);say('me',dh?`Empty in ${short(G.city)}, ${dh} miles out.`:`Empty right here in ${short(G.city)}.`);say('b','Works for me. Questions on the load?');C.step='q'}
+ if(k==='q1'){C.q1=1;say('me','What are the pickup and delivery times?');say('b',`Pickup today, FCFS until 15:00. Delivery is an appointment, ${l.mi<500?'tomorrow':'in '+Math.ceil(l.mi/550)+' days'} at 08:00.`)}
+ if(k==='q2'){C.q2=1;say('me','How many pallets, and is it no-touch?');say('b',`${l.pal} pallets, ${l.wt.toLocaleString('en-US')} lb ${l.com[0].toLowerCase()}. No-touch, shipper loads.`)}
+ if(k==='rate'){say('me','What are you paying on it?');say('b',`I've got ${money(l.posted)} on it.`);C.step='rate'}
+ if(k==='offer'){const x=r25(+$('#of').value||0);if(!x)return;say('me',`Can you do ${money(x)}?`);
+  if(x<=C.bo){say('b',`Sure, ${money(x)}. Booked.`);C.rate=x;C.under=true;return book()}
+  if(x<=l.max){say('b',x>l.max*.97?`You're killing me… ${money(x)}, ok. Booked.`:`Ok, ${money(x)} works. Booked.`);C.rate=x;return book()}
+  if(G.mode==='l3'&&x>l.max*1.25){G.strikes++;if(G.strikes>=2){say('b','Look, I can\'t get anywhere near that. I\'m giving it to another carrier.');return l3End(false)}say('b','That\'s way above market. Try again and I might hang up.')}
+  C.round++;const nb=Math.min(l.max,r25(C.bo+(Math.min(x,l.max)-C.bo)*.55))||C.bo+25;
+  if(C.round>=3||nb>=l.max){C.bo=l.max;say('b',`Best I can do is ${money(l.max)}. Final.`);C.step='final'}else{C.bo=Math.max(nb,C.bo+25);say('b',pick([`I can go ${money(C.bo)}.`,`I'm at ${money(C.bo)}.`,`Meet me at ${money(C.bo)}?`]))}}
+ if(k==='acc'){say('me',`Ok, ${money(C.bo)}. Book it.`);say('b','Booked. Rate con is in your email.');C.rate=C.bo;return book()}
+ if(k==='pass'){if(G.mode==='l3')return l3End(false);CALL=null;G.sel=null;return pickScreen()}
+ if(k==='rc')return rcDoc();
+ rCall()}
+function book(){CALL.step='booked';G.L.rate=CALL.rate;bubbleTxt=money(CALL.rate);place();if(G.mode==='l3')return l3End(CALL.rate>=G.target,CALL.rate);rCall()}
+
+/* documents */
+const doc=h=>{const d=$('#doc');d.innerHTML=`<div class="paper">${h}</div>`;d.classList.add('on');d.scrollTop=0};
+const closeDoc=()=>$('#doc').classList.remove('on');
+function rcDoc(){const l=G.L;doc(`<div class="hdr"><div><h3>RATE CONFIRMATION</h3>${esc(l.b.n)} · Load ${l.id}</div><div style="text-align:right">Date: ${dateOf(G.clock)}<br>Rep: ${esc(l.b.r)}</div></div>
+ <div class="grid2"><div><span class="lbl">CARRIER</span>Blue Line Transport LLC<br>MC 1234567 · Truck T101 · Trl ${l.trl}</div><div><span class="lbl">EQUIPMENT</span>53' Dry Van</div>
+ <div><span class="lbl">PICKUP · ${dateOf(G.clock)} · FCFS to 15:00</span>${esc(l.shp)}<br>${esc(l.o)}<br>PU# <b>${l.pu}</b></div><div><span class="lbl">DELIVERY · APPT 08:00</span>${esc(l.rcv)}<br>${esc(l.d)}</div>
+ <div><span class="lbl">COMMODITY</span>${esc(l.com[0])} · ${l.pal} pallets · ${l.wt.toLocaleString('en-US')} lb</div><div><span class="lbl">LINE HAUL (ALL-IN)</span><b style="font-size:18px">${money(l.rate)}</b></div></div>
+ <p style="font-size:11.5px;margin:8px 0">Detention $50/hr after 2 free hrs. TONU $150. Driver must call/email in & out times. Signed BOL/POD required for payment. Quick pay 3%.</p>
+ <div class="grid2"><div><span class="lbl">BROKER</span><div class="sig">${esc(l.b.r)} ${l.b.n.split(' ')[0]}</div></div><div><span class="lbl">CARRIER SIGNATURE</span><div class="sig" id="cs"></div></div></div>
+ <div class="dacts"><button data-d="signrc">✍️ Sign & send back</button></div>`)}
+function bolDoc(stage){const l=G.L,sealed=stage!=='check',pod=stage==='pod',qty=l.short&&!l.fixed?l.pal-2:l.pal;
+ doc(`<div class="hdr"><div><h3>STRAIGHT BILL OF LADING</h3>Short form · Not negotiable</div><div style="text-align:right">BOL # <b>${l.bol}</b><br>Date: ${dateOf(l.puClock)}</div></div>
+ <div class="grid2"><div><span class="lbl">SHIP FROM</span>${esc(l.shp)}<br>${esc(l.o)}</div><div><span class="lbl">SHIP TO</span>${esc(l.rcv)}<br>${esc(l.d)}</div>
+ <div><span class="lbl">CARRIER</span>Blue Line Transport LLC · MC 1234567</div><div><span class="lbl">TRAILER # / SEAL #</span>${l.trl} / ${sealed?`<b>${l.seal}</b>`:'<span class="hl">— not sealed —</span>'}</div>
+ <div><span class="lbl">THIRD PARTY BILL TO</span>${esc(l.b.n)}</div><div><span class="lbl">CUSTOMER REF / PU #</span>${l.pu} · Load ${l.id}</div></div>
+ <table><thead><tr><th>Handling units</th><th>Type</th><th>Weight (lb)</th><th>HM</th><th>Description</th><th>NMFC</th><th>Class</th></tr></thead><tbody><tr><td>${qty}</td><td>PLT</td><td>${l.wt.toLocaleString('en-US')}</td><td></td><td>${esc(l.com[0])}</td><td>${l.com[1]}</td><td>${l.com[2]}</td></tr></tbody></table>
+ <p style="font-size:11px;margin:4px 0">Trailer loaded: ☑ By shipper · Freight counted: ☑ By shipper ☐ By driver — Received, subject to individually determined rates or contracts agreed upon in writing between carrier and shipper.</p>
+ <div class="grid2"><div><span class="lbl">SHIPPER SIGNATURE / DATE</span><div class="sig">${sealed||stage==='check'?'R. Kowalski':''}</div>${dateOf(l.puClock)}</div><div><span class="lbl">CARRIER (DRIVER) SIGNATURE / PICKUP DATE</span><div class="sig">${sealed?'Mike Johnson':''}</div>${sealed?dateOf(l.puClock):''}</div></div>
+ ${pod?`<div class="grid2" style="margin-top:8px;border-width:2px"><div><span class="lbl">CONSIGNEE: RECEIVED IN GOOD ORDER EXCEPT AS NOTED</span><div class="sig">${l.claim?'Short 2 plts — T. Reyes':'T. Reyes'}</div></div><div><span class="lbl">DELIVERED DATE / TIME</span><b>${dateOf(l.delClock)} · ${clk(l.delClock).slice(4)}</b><br>Seal intact: ${l.seal}</div></div><div class="stamp">${l.claim?'OS&amp;D':'DELIVERED'}<small>${dateOf(l.delClock)}</small></div>`:''}
+ <div id="bolActs"></div>`);
+ const a=$('#bolActs');
+ if(stage==='check')a.innerHTML=`<p style="margin:10px 0 4px;font-weight:800">Driver at the dock — check before signing:</p><div class="checks"><button class="alt" data-chk="pal">Count pallets vs. rate con (${l.pal})</button><button class="alt" data-chk="wt">Check weight & seal</button></div><div id="chkMsg"></div>`;
+ if(stage==='signed')a.innerHTML=`<div class="dacts"><button data-d="roll">🚛 Roll to ${esc(short(l.d))}</button></div>`;
+ if(stage==='pod')a.innerHTML=`<div class="dacts"><button data-d="sendpod">📤 Send POD to ${esc(l.b.n)}</button></div>`;
+}
+function checkItem(k){const l=G.L;G.chk=G.chk||{};G.chk[k]=1;const m=$('#chkMsg');
+ if(k==='pal'){if(l.short&&!l.fixed){m.innerHTML=`<div class="tip bad" style="margin-top:10px">BOL says <b>${l.pal-2} pallets</b>, the rate con says <b>${l.pal}</b>. What do you tell the driver?</div><div class="dacts"><button data-d="fixbol">Don't sign — call shipper & broker to fix it</button><button class="alt" data-d="signanyway">Just sign, we're late</button></div>`;return}
+  m.innerHTML+=`<p>✅ ${l.pal} pallets on the BOL — matches.</p>`}
+ if(k==='wt')m.innerHTML+=`<p>✅ ${l.wt.toLocaleString('en-US')} lb — legal (under ~45,000). Seal ${l.seal} applied.</p>`;
+ if(G.chk.pal&&G.chk.wt&&!(l.short&&!l.fixed))m.innerHTML+=`<div class="dacts"><button data-d="signbol">✍️ Driver signs the BOL</button></div>`}
+
+/* driving */
+async function drive(a,b,mi,kind){
+ drawRoute(a,b,kind==='dh');showT=true;bubbleTxt=kind==='dh'?'':money(G.L.rate);
+ labels(kind==='dh'?[[a,'o'],[b,'o']]:[[a,'o'],[b,'d']]);
+ await zoomTo(boxFor([a,b]),700);drawRoute(a,b,kind==='dh');labels(kind==='dh'?[[a,'o'],[b,'o']]:[[a,'o'],[b,'d']]);
+ banner(kind==='dh'?`Deadhead · <b>${mi} mi empty</b>`:`Loaded · <b>${short(a)} → ${short(b)}</b>`,1800);
+ const tok=G.tok;const dur=RM?1:Math.min(9000,Math.max(2600,mi*6.5));let m=0,last=performance.now(),fuelAt=G.fuel||0;
+ const hud=()=>{$('#hud').innerHTML=`<span>${kind==='dh'?'Empty':'Loaded'} · ${Math.max(0,mi-Math.round(m))} mi left</span><span>🕑 ${clk(G.clock)}</span><span>Drive left ${Math.max(0,G.hos).toFixed(1)} h</span>`;const w=$('#wkClk');if(w)w.textContent=clk(G.clock)};
+ while(m<mi){
+  const n=await new Promise(r=>requestAnimationFrame(r)),dt=Math.min(60,n-last);last=n;if(tok!==G.tok)return false;
+  const dm=Math.min(mi-m,mi*dt/dur);m+=dm;const h=dm/50;G.clock+=h;G.hos-=h;fuelAt+=dm;
+  setProg(m/mi);hud();
+  if(G.hos<=0&&m<mi){banner('😴 10-hour break · <b>HOS reset</b>');await sleep(RM?300:1500);if(tok!==G.tok)return false;G.clock+=10;G.hos=11;hideBanner();last=performance.now()}
+  if(fuelAt>=900&&m<mi){banner('⛽ Fuel stop · <b>~150 gal</b>');await sleep(RM?200:900);G.clock+=.5;fuelAt=0;hideBanner();last=performance.now()}
+ }
+ G.fuel=fuelAt;setProg(1);hud();
+}
+async function run(){
+ const l=G.L,dh=miles(G.city,l.o);l.dh=dh;closeDoc();
+ sheet(`${weekHtml()}<h2>🚛 On the road</h2><p class="sub">Dispatched T101 · Load ${l.id}. Watch the truck.</p>`);
+ if(dh>0&&await drive(G.city,l.o,dh,'dh')===false)return;
+ G.clock+=1.5;l.puClock=G.clock;banner(`📦 At shipper · <b>${short(l.o)}</b>`,1600);
+ sheet(`${weekHtml()}<h2>📦 At the shipper</h2><p class="sub">${esc(l.shp)}, ${esc(l.o)}. The driver sends you the BOL photo before signing.</p>`);
+ G.chk={};await sleep(RM?0:700);bolDoc('check');
+}
+async function roll(){const l=G.L;closeDoc();
+ sheet(`${weekHtml()}<h2>🛣️ Loaded and rolling</h2><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${l.mi} mi. HOS: 11 h driving, then a 10 h break.</p>`);
+ if(await drive(l.o,l.d,l.mi,'ld')===false)return;
+ G.clock+=2;l.delClock=G.clock;l.claim=l.short&&!l.fixed;G.city=l.d;
+ banner(`✅ Delivered · <b>${short(l.d)}</b>`,2000);
+ sheet(`${weekHtml()}<h2>📍 At the receiver</h2><p class="sub">Unloaded at ${esc(l.rcv)}. Here is the signed BOL — your proof of delivery.</p>`);
+ await sleep(RM?0:700);bolDoc('pod');
+}
+function summary(){const l=G.L;closeDoc();
+ const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,gross=l.rate-claim,fee=Math.round(gross*FEE);
+ G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;
+ const o=outRpm(l.d),weak=C[l.d][2]<.6;
+ bubbleTxt='+'+money(fee);place();
+ sheet(`${weekHtml()}<h1>You earned <span class="pos">${money(fee)}</span></h1><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${days} day${days>1?'s':''} · POD sent to ${esc(l.b.n)}</p>
+ <table class="sum"><tbody><tr><td>Line haul</td><td>${money(l.rate)}</td></tr>${claim?`<tr><td>Shortage claim (2 pallets)</td><td class="neg">${money(-claim)}</td></tr>`:''}<tr><td>Truck gross</td><td>${money(gross)}</td></tr><tr><td>Miles loaded / deadhead</td><td>${l.mi} / ${l.dh}</td></tr><tr><td>RPM loaded / all-in</td><td>${rpm(l.rate,l.mi)} / ${rpm(l.rate,tm)}</td></tr><tr class="tot"><td>Your dispatch fee (8%)</td><td class="pos">+${money(fee)}</td></tr></tbody></table>
+ ${claim?`<div class="tip bad"><b>Lesson:</b> the driver signed a BOL with 2 pallets short. The receiver noted it on the POD and the claim cut the gross — and your fee with it. Never sign a BOL that doesn't match the rate con.</div>`:''}${l.fixed?`<div class="tip"><b>Good call:</b> you caught the pallet count on the BOL before the driver signed. No claim.</div>`:''}
+ ${CALL&&CALL.under?`<div class="tip bad"><b>Lesson:</b> you offered at or below the broker's own number. Every dollar you negotiate adds 8% to your fee.</div>`:''}
+ <div class="tip ${weak?'bad':''}"><b>${weak?'Dead zone':'Good reload market'}:</b> outbound freight from ${esc(short(l.d))} pays about <b>$${o.toFixed(2)}/mi</b>. ${weak?`Next load will be cheaper or need deadhead, so your next fee will be smaller.`:`Your truck should find a good next load fast.`}</div>
+ <button class="go" data-d="next" style="width:100%">🔎 Find next load from ${esc(short(l.d))}</button>`);
+ if(G.mode==='l8'){G.l8++;const nb=$('[data-d=next]');nb.insertAdjacentHTML('beforebegin',`<p class="sub">Full run: ${G.l8}/3 loads delivered</p>`);if(G.l8>=3){nb.outerHTML=`<button class="y" data-l8f="1" style="width:100%">🏁 Finish the level</button>`}}
+}
+
+/* ---------- ACADEMY ---------- */
+const LV=[
+ {t:'Read the load board',d:'RPM, deadhead, weight and dead zones',pass:2,max:3,les:['<b>RPM</b> = rate ÷ loaded miles.','<b>All-in RPM</b> = rate ÷ (loaded + deadhead miles). This is what really pays.','Legal gross is <b>80,000 lb</b>. A dry van rig weighs ~35,000 lb, so freight over ~45,000 lb is a no-go.','Pick the load with the best all-in RPM that the truck can legally haul.']},
+ {t:'Call the broker',d:'Introduce yourself, be honest, ask the right questions',pass:3,max:4,les:['Open with your <b>name, company and MC number</b>.','Be honest about where the truck is. Brokers track trucks.','Before rate, ask: <b>times/appointments, commodity, weight, pallets, detention, lumper</b>.','New broker? They need your <b>carrier packet</b>: MC authority, W-9, certificate of insurance (COI).']},
+ {t:'Negotiate the rate',d:'Beat the target without losing the load',pass:1,max:1,les:['Never take the first number.','Check the <b>lane average</b> before you counter.','Counter in steps of $50–$200.','Ask for way too much and the broker gives the load to another carrier.']},
+ {t:'Check the rate con',d:'Spot the mistake before you sign',pass:2,max:3,les:['The rate confirmation is the <b>contract</b>. It beats anything said on the phone.','Compare <b>rate, dates, PU#, cities and weight</b> with your notes.','Wrong? Don\'t sign. Ask the broker for a <b>revised RC</b>.']},
+ {t:'Pickup & the BOL',d:'What the driver must check before signing',pass:2,max:3,les:['At pickup the driver signs the <b>Bill of Lading (BOL)</b> and becomes responsible for what is on it.','<b>Pallet count, consignee and weight</b> must match the rate con.','A <b>seal number</b> must be written on the BOL.','Something wrong? Don\'t sign. Call the shipper and the broker.']},
+ {t:'On the road',d:'Hours of Service, detention, ETAs',pass:2,max:3,les:['<b>HOS:</b> 11 h driving inside a 14 h window, then <b>10 h off</b>. In this game trucks average 50 mph.','Detention: tell the broker the <b>check-in time</b> early, send <b>in/out times</b> the same day.','Never push a driver past HOS. Find parking and send the broker a new ETA.']},
+ {t:'Delivery, POD & invoice',d:'Get paid without delays',pass:2,max:3,les:['<b>POD</b> = the BOL signed by the receiver. Notes like "short" or "damaged" (OS&D) cost money.','Invoice packet: <b>invoice + signed rate con + POD</b> (+ lumper receipt if there was one).','Send it to the broker\'s <b>billing / AP email</b>, not the rep.']},
+ {t:'Full run',d:'3 loads in a row, everything together',pass:3,max:3,les:['Book, check the RC, check the BOL, deliver and get the POD — three times.','Plan each next load from the delivery city.','Every dollar you negotiate adds 8% to your fee.']}
+];
+let PR={};try{PR=JSON.parse(localStorage.getItem('haulit-academy')||'{}')}catch(e){}
+const saveP=()=>{try{localStorage.setItem('haulit-academy',JSON.stringify(PR))}catch(e){}};
+const unlocked=i=>i===0||(PR[i-1]||0)>0;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+function resetMap(c){G.tok=(G.tok||0)+1;G.mode=null;G.city=c||'Chicago, IL';$('#route').innerHTML='';$('#hud').innerHTML='';hideBanner();RT=arc(G.city,G.city);RT.len=0;RT.t=0;showT=true;bubbleTxt='';labels([[G.city,'o']]);place()}
+async function academy(){closeDoc();CALL=null;resetMap();
+ const done=LV.filter((_,i)=>PR[i]>0).length;
+ sheet(`<h1>Dispatcher Academy</h1><p class="sub">Learn the US truck dispatcher job step by step. Pass a level to unlock the next. ${done}/${LV.length} done.</p>
+ <div class="bar2"><i style="width:${100*done/LV.length}%"></i></div>
+ ${LV.map((v,i)=>`<button class="lvl ${unlocked(i)?'':'lock'}" data-lv="${i}" ${unlocked(i)?'':'disabled'}><span class="num">${i+1}</span><span class="lt"><b>${v.t}</b><small>${v.d}</small></span><span class="st">${unlocked(i)?stars(PR[i]||0):'🔒'}</span></button>`).join('')}
+ <button data-free="1" style="width:100%;margin-top:6px">🚛 Free play</button>
+ ${PR[7]>0?`<button class="y" data-cert="1" style="width:100%;margin-top:8px">🎓 My certificate</button>`:''}`);
+ await zoomTo([0,0,470,270],600);
+}
+function lesson(i){const v=LV[i];resetMap();
+ sheet(`<p class="sub" style="margin:0">Level ${i+1} of ${LV.length}</p><h1>${v.t}</h1><div class="lesson"><b>What you need to know</b><ul>${v.les.map(x=>`<li>${x}</li>`).join('')}</ul></div><p class="sub">To pass: ${v.pass} of ${v.max}${v.max>1?' correct':''}.</p><button class="go" data-ls="${i}" style="width:100%">Start level</button><button data-home="1" style="width:100%;margin-top:8px">← Academy</button>`)}
+function finish(i,score){const v=LV[i],ok=score>=v.pass,st=ok?(score>=v.max?3:2):0;
+ if(st>(PR[i]||0)){PR[i]=st;saveP()}
+ bubbleTxt=ok?'+'+stars(st):'';place();
+ sheet(`<h1>${ok?'Level passed!':'Not yet'}</h1><p class="stars">${stars(st)}</p><p class="sub">Level ${i+1}: ${v.t} · score ${score}/${v.max}${ok?'':` · you need ${v.pass}`}</p>
+ ${ok&&i<LV.length-1?`<button class="go" data-lv="${i+1}" style="width:100%">Next level: ${LV[i+1].t} →</button>`:''}
+ ${ok&&i===LV.length-1?`<button class="y" data-cert="1" style="width:100%">🎓 Get your certificate</button>`:''}
+ <button data-ls="${i}" style="width:100%;margin-top:8px">↻ Try again</button><button data-home="1" style="width:100%;margin-top:8px">← Academy</button>`)}
+function startLevel(i){G.lv=i;G.sc=0;G.rd=0;G.mode='l'+(i+1);[l1,l2,l3,l4,l5,l6,l7,l8][i]()}
+
+/* quiz engine */
+let Q=null;
+function quiz(items,onDone,title){Q={items,i:0,score:0,onDone,title,ans:null};rQuiz()}
+function rQuiz(){const it=Q.items[Q.i];
+ sheet(`<p class="sub" style="margin:0">${Q.title} · ${Q.i+1}/${Q.items.length}</p>${it.ctx||''}<h2 style="margin-top:10px">${it.q}</h2>
+ <div class="opts">${it.opts.map((o,k)=>`<button class="qa ${Q.ans!=null?(o.ok?'right':k===Q.ans?'wrong':''):''}" data-qa="${k}" ${Q.ans!=null?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+ ${Q.ans!=null?`<div class="tip ${it.opts[Q.ans].ok?'':'bad'}"><b>${it.opts[Q.ans].ok?'Correct.':'Not quite.'}</b> ${it.why}</div><button class="go" data-qn="1" style="width:100%">${Q.i<Q.items.length-1?'Next':'See result'}</button>`:''}`)}
+const shuffle=a=>a.map(x=>[R(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+/* L1 load board */
+function l1(){G.rd++;const starts=['Chicago, IL','Dallas, TX','Atlanta, GA'];G.city=starts[(G.rd-1)%3];resetMap(G.city);G.mode='l1';
+ let L,g=0;do{const near=CN.filter(c=>miles(G.city,c)<=220).sort((a,b)=>miles(G.city,a)-miles(G.city,b));
+  L=[0,1,2].map(k=>{const o=near[Math.min(k*2,near.length-1)];let d;do{d=pick(CN)}while(d===o||miles(o,d)<300||miles(o,d)>1300);return mkLoad(o,d)});
+  const ow=ri(0,2);L[ow].wt=46500;L[ow].posted=r25(L[ow].posted*1.15);g++;
+  var ai=L.map(l=>l.wt>45000?-1:l.posted/(l.mi+miles(G.city,l.o)));var srt=ai.slice().sort((a,b)=>b-a);
+ }while(srt[0]-srt[1]<.06&&g<80);
+ G.loads=L;G.sel=null;G.best=ai.indexOf(Math.max(...ai));
+ sheet(`<p class="sub" style="margin:0">Load board · round ${G.rd}/3</p><h2>Which load pays best?</h2><p class="sub">T101 is empty in <b>${esc(G.city)}</b>. Think <b>all-in</b>: rate ÷ (loaded + deadhead miles). Check the weight too.</p>
+ ${L.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded · ${dh} mi deadhead</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.com[0])}</span><span>${l.wt.toLocaleString('en-US')} lb</span></div></button>`}).join('')}
+ <button class="go" id="callB" style="width:100%" disabled>✔ Choose this load</button>`);
+ zoomTo(boxFor([G.city,...L.map(l=>l.o),...L.map(l=>l.d)],30));
+}
+function l1Answer(){const L=G.loads,ok=G.sel===G.best;if(ok)G.sc++;
+ const rows=L.map((l,i)=>{const dh=miles(G.city,l.o);return`<tr><td>${esc(short(l.o))}→${esc(short(l.d))}${i===G.sel?' (you)':''}</td><td>${l.wt>45000?'<span class="neg">overweight</span>':rpm(l.posted,l.mi+dh)}</td></tr>`}).join('');
+ sheet(`<h2>${ok?'✅ Correct':'❌ Not the best one'}</h2><table class="sum"><tbody><tr><td><b>Load</b></td><td><b>All-in RPM</b></td></tr>${rows}</tbody></table>
+ <div class="tip ${ok?'':'bad'}">${ok?'You picked the highest all-in RPM that the truck can legally haul.':L[G.sel].wt>45000?'That load is 46,500 lb. With a ~35,000 lb truck it is over the 80,000 lb limit — the high rate is bait.':'Look at the deadhead: empty miles nobody pays for lower the real RPM.'}</div>
+ <button class="go" data-l1n="1" style="width:100%">${G.rd<3?'Next round':'See result'}</button>`)}
+
+/* L2 broker call quiz */
+function l2(){resetMap('Chicago, IL');const l=mkLoad('Chicago, IL','Atlanta, GA');G.L=l;const dh=0;
+ const bub=(w,x)=>`<div class="chat"><div class="bub ${w}">${w==='b'?`<small>${l.b.r} · ${l.b.n}</small>`:''}${x}</div></div>`;
+ quiz([
+  {ctx:bub('b',`${esc(l.b.n)}, this is ${l.b.r}.`),q:'How do you open the call?',opts:shuffle([{t:`Hi ${l.b.r}, this is Alex with Blue Line Transport, MC 1234567, calling on load ${l.id} Chicago to Atlanta.`,ok:1},{t:'Yo, how much for the Atlanta load?'},{t:'Hi, do you have any loads?'}]),why:'Brokers get hundreds of calls. Name, company, MC and the load number get you taken seriously and let them check your authority right away.'},
+  {ctx:bub('b','Where\'s your truck right now?'),q:'Your truck is empty in Milwaukee, 90 miles away. What do you say?',opts:shuffle([{t:'Empty in Milwaukee, about 90 miles out, can be there by 11:00.',ok:1},{t:'We\'re right next to the shipper, ready now.'},{t:'Doesn\'t matter, we\'ll make it.'}]),why:'Be exact and honest. Brokers track trucks; one lie and they stop working with you.'},
+  {ctx:bub('b','Ok. Any questions on the load?'),q:'What do you ask before talking rate?',opts:shuffle([{t:'Pickup/delivery times, commodity and weight, pallets, detention and lumper.',ok:1},{t:'No questions, just give me the rate.'},{t:'Is the shipper nice?'}]),why:'These answers decide if the truck can legally and profitably do the load — and what extra money (detention, lumper) you can claim later.'},
+  {ctx:bub('b','Booked. I don\'t have you set up — what can you send me?'),q:'What goes in the carrier packet?',opts:shuffle([{t:'MC authority letter, W-9 and certificate of insurance (COI).',ok:1},{t:'Driver\'s license and truck photos.'},{t:'An invoice for the load.'}]),why:'MC authority proves you are allowed to haul, the W-9 is for payment/tax, and the COI proves insurance with the broker listed as certificate holder.'}
+ ],s=>finish(1,s),'Broker call');
+}
+
+/* L3 negotiation */
+function l3(){resetMap('Chicago, IL');let g=0;do{genLoads();G.sel=G.loads.findIndex(l=>C[l.d][2]>=.6&&l.o===G.city);g++}while(G.sel<0&&g<30);if(G.sel<0)G.sel=0;
+ G.mode='l3';const l=G.loads[G.sel];G.target=r25(l.posted+(l.max-l.posted)*.5);G.strikes=0;preview(G.sel);callScreen();}
+function l3End(ok,rate){const l=G.L;const st=ok?1:0;
+ finish(2,st);const extra=`<div class="tip ${ok?'':'bad'}">${rate?`You booked at <b>${money(rate)}</b>. Target was ${money(G.target)}, broker's real max was ${money(l.max)}.`:'The broker gave the load to another carrier.'} ${ok?'':'Counter step by step and stop pushing once they say "final".'}</div>`;
+ $('#sheet').insertAdjacentHTML('afterbegin',extra)}
+
+/* L4 rate con check */
+function l4(){G.rd++;resetMap('Chicago, IL');const l=mkLoad(pick(['Chicago, IL','Indianapolis, IN','Detroit, MI']),pick(['Atlanta, GA','Dallas, TX','Charlotte, NC','Nashville, TN']));G.L=l;
+ l.rate=r25(l.posted*1.06);const del=Math.ceil((l.mi+100)/550);
+ const agreed={rate:money(l.rate),pu:short(l.o)+' · Mon 12/7',puno:l.pu,del:'Delivery '+DN[del%7]+' 08:00',wt:l.wt.toLocaleString('en-US')+' lb'};
+ const err=pick(['rate','pu','puno','del','wt','none']);G.err=err;
+ const rc={...agreed};
+ if(err==='rate')rc.rate=money(l.rate-r25(ri(100,300)));
+ if(err==='pu')rc.pu=short(pick(CN.filter(c=>c!==l.o)))+' · Mon 12/7';
+ if(err==='puno')rc.puno='PU'+String(+l.pu.slice(2)+ri(11,99));
+ if(err==='del')rc.del='Delivery '+DN[Math.max(1,del-1)%7]+' 08:00'+(del-1<1?'':'');
+ if(err==='wt')rc.wt=(l.wt+ri(4,8)*1000).toLocaleString('en-US')+' lb';
+ if(err==='del'&&rc.del===agreed.del)rc.del='Delivery '+DN[(del+1)%7]+' 06:00';
+ drawRoute(l.o,l.d,true);labels([[l.o,'o'],[l.d,'d']]);bubbleTxt=money(l.rate);zoomTo(boxFor([l.o,l.d]),600);
+ sheet(`<p class="sub" style="margin:0">Rate con check · round ${G.rd}/3</p><h2>Your notes from the call</h2><table class="sum"><tbody><tr><td>Rate</td><td>${agreed.rate}</td></tr><tr><td>Pickup</td><td>${esc(agreed.pu)}</td></tr><tr><td>PU #</td><td>${agreed.puno}</td></tr><tr><td>Delivery</td><td>${agreed.del}</td></tr><tr><td>Weight</td><td>${agreed.wt}</td></tr></tbody></table><button class="go" data-rcopen="1" style="width:100%">📄 Open the rate con</button>`);
+ G.rcv=rc;
+}
+function l4Doc(){const l=G.L,rc=G.rcv;const F=(k,lbl,v)=>`<button class="fld" data-f="${k}"><span class="lbl">${lbl}</span>${esc(v)}</button>`;
+ doc(`<div class="hdr"><div><h3>RATE CONFIRMATION</h3>${esc(l.b.n)} · Load ${l.id}</div><div style="text-align:right">Carrier: Blue Line Transport LLC<br>MC 1234567</div></div>
+ <p style="margin:0 0 8px;font-weight:800">Tap the line that is wrong — or sign if everything matches your notes.</p>
+ <div class="flds">${F('rate','LINE HAUL',rc.rate)}${F('pu','PICKUP',rc.pu)}${F('puno','PU #',rc.puno)}${F('del','DELIVERY',rc.del)}${F('wt','WEIGHT',rc.wt)}${F('x','EQUIPMENT',"53' Dry Van")}</div>
+ <div class="dacts"><button data-f="none">✍️ Everything matches — sign</button></div>`)}
+function l4Pick(f){const ok=f===G.err;if(ok)G.sc++;closeDoc();
+ const nm={rate:'the rate',pu:'the pickup city',puno:'the PU number',del:'the delivery date/time',wt:'the weight',none:'nothing — it was correct'};
+ sheet(`<h2>${ok?'✅ Correct':'❌ Missed it'}</h2><div class="tip ${ok?'':'bad'}">The mistake was <b>${nm[G.err]}</b>.${G.err!=='none'?' Ask the broker for a revised rate con before you sign — once signed, the RC is what you get paid.':''}</div><button class="go" data-l4n="1" style="width:100%">${G.rd<3?'Next round':'See result'}</button>`)}
+
+/* L5 BOL check */
+function l5(){G.rd++;resetMap('Chicago, IL');const l=mkLoad(pick(['Chicago, IL','Milwaukee, WI','Columbus, OH']),pick(['Atlanta, GA','Dallas, TX','Memphis, TN','Charlotte, NC']));G.L=l;l.rate=l.posted;l.puClock=8;l.fixed=true;l.short=false;
+ const err=pick(['pal','rcv','wt','seal','none']);G.err=err;
+ G.bolv={pal:l.pal,rcv:l.rcv,d:l.d,wt:l.wt,seal:l.seal};
+ if(err==='pal')G.bolv.pal=l.pal-ri(1,3);
+ if(err==='rcv'){G.bolv.rcv=pick(RECV.filter(r=>r!==l.rcv));G.bolv.d=pick(CN.filter(c=>c!==l.d&&c!==l.o))}
+ if(err==='wt')G.bolv.wt=l.wt+ri(5,9)*1000;
+ if(err==='seal')G.bolv.seal='';
+ drawRoute(l.o,l.d,true);labels([[l.o,'o'],[l.d,'d']]);RT.t=0;bubbleTxt='';zoomTo(boxFor([l.o,l.d]),600).then(()=>{drawRoute(l.o,l.d,true);setProg(0)});
+ sheet(`<p class="sub" style="margin:0">Pickup · round ${G.rd}/3</p><h2>Driver sent the BOL photo</h2><p class="sub">Compare it with the rate con before the driver signs.</p><table class="sum"><tbody><tr><td>Rate con: pallets</td><td>${l.pal}</td></tr><tr><td>Consignee</td><td>${esc(l.rcv)}, ${esc(short(l.d))}</td></tr><tr><td>Weight</td><td>${l.wt.toLocaleString('en-US')} lb</td></tr></tbody></table><button class="go" data-bolopen="1" style="width:100%">📄 Open the BOL</button>`)}
+function l5Doc(){const l=G.L,v=G.bolv;
+ doc(`<div class="hdr"><div><h3>STRAIGHT BILL OF LADING</h3>Short form · Not negotiable</div><div style="text-align:right">BOL # <b>${l.bol}</b><br>Date: 12/7/2026</div></div>
+ <div class="grid2"><div><span class="lbl">SHIP FROM</span>${esc(l.shp)}<br>${esc(l.o)}</div><div><span class="lbl">SHIP TO</span>${esc(v.rcv)}<br>${esc(v.d)}</div>
+ <div><span class="lbl">CARRIER</span>Blue Line Transport LLC · MC 1234567</div><div><span class="lbl">TRAILER # / SEAL #</span>${l.trl} / ${v.seal?`<b>${v.seal}</b>`:''}</div></div>
+ <table><thead><tr><th>Handling units</th><th>Type</th><th>Weight (lb)</th><th>Description</th><th>Class</th></tr></thead><tbody><tr><td>${v.pal}</td><td>PLT</td><td>${v.wt.toLocaleString('en-US')}</td><td>${esc(l.com[0])}</td><td>${l.com[2]}</td></tr></tbody></table>
+ <div class="grid2"><div><span class="lbl">SHIPPER SIGNATURE</span><div class="sig">R. Kowalski</div></div><div><span class="lbl">CARRIER (DRIVER) SIGNATURE</span><div class="sig"></div></div></div>
+ <p style="margin:12px 0 6px;font-weight:800">What do you tell the driver?</p>
+ <div class="checks">${[['none','✍️ All good — sign it'],['pal','Stop: pallet count is wrong'],['rcv','Stop: wrong consignee'],['wt','Stop: weight doesn\'t match'],['seal','Stop: no seal number']].map(([k,t])=>`<button class="alt" data-bo="${k}">${t}</button>`).join('')}</div>`)}
+function l5Pick(k){const ok=k===G.err;if(ok)G.sc++;closeDoc();
+ const why={pal:'Short pallets on a signed BOL become your shortage claim at delivery.',rcv:'Wrong consignee means the freight could go to the wrong place, and the broker won\'t pay.',wt:'Weight must match the RC — more weight can put the truck over 80,000 lb and gets fined at the scale.',seal:'No seal number on the BOL means you can\'t prove the trailer wasn\'t opened.',none:'Everything matched, so the driver can sign and roll.'};
+ sheet(`<h2>${ok?'✅ Correct':'❌ Not quite'}</h2><div class="tip ${ok?'':'bad'}">${why[G.err]}</div><button class="go" data-l5n="1" style="width:100%">${G.rd<3?'Next round':'See result'}</button>`)}
+
+/* L6 on the road */
+function l6(){resetMap('Indianapolis, IN');const l=mkLoad('Indianapolis, IN',pick(['Dallas, TX','Houston, TX','Miami, FL','Denver, CO']));G.L=l;l.rate=l.posted;
+ const h=l.mi/50,br=Math.max(0,Math.ceil(h/11)-1),tot=h+br*10+2,can=R()<.5,arr=8+tot,appt=Math.round(arr+(can?ri(2,5):-ri(3,6)));
+ const T=x=>{const d=Math.floor(x/24);return DN[d%7]+' '+String(Math.round(x%24)).padStart(2,'0')+':00'};
+ drive(l.o,l.d,l.mi,'ld');
+ quiz([
+  {ctx:`<div class="tip">Load ${esc(short(l.o))} → ${esc(short(l.d))}: <b>${l.mi} mi</b>. Loaded and leaving <b>Mon 08:00</b> (after 2 h at the dock). Delivery appointment: <b>${T(appt)}</b>.</div>`,q:'Can the driver legally make the appointment?',opts:[{t:'Yes',ok:can},{t:'No',ok:!can}],why:`${l.mi} mi ÷ 50 mph = ${h.toFixed(1)} h driving${br?` + ${br} × 10 h break`:''} + 2 h unloading ≈ arrives ${T(arr)}. Appointment ${T(appt)} → ${can?'it works.':'it doesn\'t — tell the broker before you book, or ask for a later appointment.'}`},
+  {ctx:`<div class="chat"><div class="bub b"><small>Driver · Mike</small>Checked in at the shipper 07:00. It's 10:30 and they still haven't loaded me.</div></div>`,q:'What do you do?',opts:shuffle([{t:'Email the broker now: check-in 07:00, still waiting, detention starts at 09:00. Ask Mike for the out time.',ok:1},{t:'Wait until he\'s loaded, then mention it.'},{t:'Tell Mike to leave without the load.'}]),why:'Detention is only paid if the broker hears about it in time with exact in/out times. Leaving the shipper would get you a cancelled load and an angry broker.'},
+  {ctx:`<div class="chat"><div class="bub b"><small>Driver · Mike</small>I have 1 hour left on my 11, but it's 90 miles to the receiver. Should I push it?</div></div>`,q:'What do you tell him?',opts:shuffle([{t:'No. Find safe parking, take the 10-hour break, and I\'ll send the broker a new ETA.',ok:1},{t:'Push it, it\'s only 90 miles.'},{t:'Switch off the ELD for an hour.'}]),why:'HOS violations mean fines, out-of-service orders and lost safety rating. A late ETA sent early is normal; a violation is not.'}
+ ],s=>finish(5,s),'On the road');
+}
+
+/* L7 delivery, POD, invoice */
+function l7(){resetMap('Nashville, TN');const l=mkLoad('Nashville, TN','Atlanta, GA');G.L=l;l.rate=l.posted;l.puClock=8;l.delClock=20;l.lumper=R()<.5;l.claim=R()<.5;l.short=l.claim;l.fixed=!l.claim;
+ drawRoute(l.o,l.d,false);labels([[l.o,'o'],[l.d,'d']]);setProg(1);bubbleTxt=money(l.rate);zoomTo(boxFor([l.o,l.d]),600).then(()=>{drawRoute(l.o,l.d,false);setProg(1)});
+ sheet(`<p class="sub" style="margin:0">Delivery · step 1/3</p><h2>Driver delivered and sent the POD</h2><p class="sub">${l.lumper?`The receiver used a lumper: $${l.lAmt}, paid by the driver, receipt saved.`:'Live unload, no lumper.'} Open the POD and check it.</p><button class="go" data-podopen="1" style="width:100%">📄 Open the POD</button>`)}
+function l7Doc(){const l=G.L;bolDoc('pod');$('#bolActs').innerHTML=`<p style="margin:12px 0 6px;font-weight:800">Is this POD clean?</p><div class="checks"><button class="alt" data-pod="clean">Clean — no exceptions</button><button class="alt" data-pod="osd">Not clean — shortage noted (OS&D)</button></div>`}
+function l7Pod(k){const l=G.L,ok=(k==='osd')===l.claim;if(ok)G.sc++;closeDoc();
+ const att=[['inv','Invoice',1],['rc','Signed rate con',1],['pod','POD / signed BOL',1],['lum','Lumper receipt',l.lumper],['w9','W-9',0],['dl','Driver\'s license',0],['fuel','Fuel receipts',0]];G.att=att;
+ sheet(`<div class="tip ${ok?'':'bad'}"><b>${ok?'Correct.':'Look again.'}</b> ${l.claim?'The receiver wrote "short 2 plts". Tell the broker right away — the claim will be deducted.':'Signed, no notes: a clean POD.'}</div>
+ <p class="sub" style="margin:0">Delivery · step 2/3</p><h2>Build the invoice packet</h2><p class="sub">Tick everything the broker needs to pay you${l.lumper?' (remember the lumper)':''} — and nothing else.</p>
+ <div class="cks">${att.map(([k,t])=>`<label><input type="checkbox" value="${k}">${t}</label>`).join('')}</div><button class="go" data-inv="1" style="width:100%;margin-top:10px">Attach</button>`)}
+function l7Inv(){const sel=[...document.querySelectorAll('.cks input:checked')].map(c=>c.value),need=G.att.filter(a=>a[2]).map(a=>a[0]);
+ const ok=sel.length===need.length&&need.every(k=>sel.includes(k));if(ok)G.sc++;
+ quiz([{ctx:`<div class="tip ${ok?'':'bad'}"><b>${ok?'Packet correct.':'Packet wrong.'}</b> Needed: ${G.att.filter(a=>a[2]).map(a=>a[1]).join(', ')}. W-9 belongs to the carrier packet; licenses and fuel receipts don't go with invoices.</div><p class="sub" style="margin:0">Delivery · step 3/3</p>`,q:'Where do you send the invoice?',opts:shuffle([{t:`Billing / AP email of ${G.L.b.n}`,ok:1},{t:`${G.L.b.r}, the broker rep who booked it`},{t:'The receiver'}]),why:'Reps book freight; Accounts Payable pays invoices. Sending to the rep delays your money.'}],s=>finish(6,G.sc+s),'Delivery');
+}
+
+/* L8 full run */
+function l8(){G.l8=0;G.wk={rev:0,loaded:0,dh:0,net:0,loads:0};resetMap('Chicago, IL');G.mode='l8';genLoads();pickScreen()}
+
+/* certificate */
+function cert(){let nm='';try{nm=localStorage.getItem('haulit-name')||''}catch(e){}
+ const tot=LV.reduce((s,_,i)=>s+(PR[i]||0),0);
+ doc(`<div style="text-align:center;padding:10px 4px"><div style="font:14px Archivo;letter-spacing:.5px">BLUE LINE DISPATCHER ACADEMY</div><h3 style="font-size:28px;margin:10px 0">Certificate of Completion</h3><p>This certifies that</p>
+ <input id="cname" value="${esc(nm)}" placeholder="Type your name" style="font:34px Caveat,cursive;text-align:center;border:0;border-bottom:2px solid #111;background:transparent;width:90%;color:#1d3a8f" aria-label="Your name">
+ <p>has completed all ${LV.length} levels of dispatcher training:<br>load board, broker calls, negotiation, rate confirmations, BOL, Hours of Service, POD and invoicing.</p><p style="font:22px 'Archivo Black'">${stars(Math.round(tot/LV.length))} · ${tot}/${LV.length*3} stars</p><p style="font-size:12px;color:#555">${new Date().toLocaleDateString('en-US')} · Training simulation — not an official license</p></div>
+ <div class="dacts"><button data-home="1">Close</button></div>`);
+ $('#cname').oninput=e=>{try{localStorage.setItem('haulit-name',e.target.value)}catch(_){}};
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l!=null)preview(+d.l);
+ else if(b.id==='callB')G.mode==='l1'?l1Answer():callScreen();
+ else if(d.lv!=null)lesson(+d.lv);
+ else if(d.ls!=null)startLevel(+d.ls);
+ else if(d.home){closeDoc();academy()}
+ else if(d.free){G.mode=null;G.wk={rev:0,loaded:0,dh:0,net:0,loads:0};genLoads();pickScreen()}
+ else if(d.cert)cert();
+ else if(d.qa!=null){Q.ans=+d.qa;if(Q.items[Q.i].opts[Q.ans].ok)Q.score++;rQuiz()}
+ else if(d.qn){if(Q.i<Q.items.length-1){Q.i++;Q.ans=null;rQuiz()}else Q.onDone(Q.score)}
+ else if(d.l1n)G.rd<3?l1():finish(0,G.sc);
+ else if(d.rcopen)l4Doc();
+ else if(d.f){l4Pick(d.f)}
+ else if(d.l4n)G.rd<3?l4():finish(3,G.sc);
+ else if(d.bolopen)l5Doc();
+ else if(d.bo)l5Pick(d.bo);
+ else if(d.l5n)G.rd<3?l5():finish(4,G.sc);
+ else if(d.podopen)l7Doc();
+ else if(d.pod)l7Pod(d.pod);
+ else if(d.inv)l7Inv();
+ else if(d.l8f)finish(7,3);
+ else if(d.add!=null){$('#of').value=CALL.bo+ +d.add;$('#of').dispatchEvent(new Event('input'))}
+ else if(d.o)callOpt(d.o);
+ else if(d.chk)checkItem(d.chk);
+ else if(d.d==='signrc'){$('#cs').textContent='Alex Morgan';G.L.start=G.clock;setTimeout(run,RM?0:700)}
+ else if(d.d==='fixbol'){G.L.fixed=true;G.clock+=1;bolDoc('check');G.chk={wt:G.chk.wt};$('#chkMsg').innerHTML='<p>📞 Shipper recounted: it was a typo, all '+G.L.pal+' pallets are on the trailer. Corrected BOL above.</p>';checkItem('pal')}
+ else if(d.d==='signanyway'||d.d==='signbol'){bolDoc('signed')}
+ else if(d.d==='roll')roll();
+ else if(d.d==='sendpod')summary();
+ else if(d.d==='next'){CALL=null;genLoads();pickScreen()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='of')callOpt('offer')});
+academy();
+}
+</script>
+</body></html>
