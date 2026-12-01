@@ -32,7 +32,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 #truck.flip svg{transform:scaleX(-1)}#truck.flip svg text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
 #bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#000;border:3px solid #000;border-radius:14px;padding:4px 14px;font:28px/1.1 'Archivo Black',sans-serif;white-space:nowrap;pointer-events:none;display:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 #bubble::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:9px solid transparent;border-top-color:#000;border-bottom:0}
-#hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+#map{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#map.drag{cursor:grabbing}
+#mapbtns{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:4}
+#mapbtns button{min-height:38px;padding:0 12px;background:rgba(11,22,48,.88);color:#fff;font-size:14px;border-radius:10px}
+#stPanel{position:absolute;left:10px;bottom:56px;z-index:5;width:min(300px,calc(100% - 20px));max-height:calc(100% - 70px);background:#fff;color:#0b1630;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+#stPanel[hidden]{display:none}
+.sph{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 12px;border-bottom:1px solid #e3e7ef}.sph button{min-height:36px;padding:0 10px;background:#eef1f6;color:#0b1630}
+#stList{overflow-y:auto;padding:6px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 10px;font-size:13.5px}
+#stList div{display:flex;gap:6px;padding:3px 0;border-bottom:1px solid #f0f2f6}#stList b{width:26px;flex:none;color:#a85a00}
+#hud{position:absolute;left:112px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 #hud span{background:rgba(11,22,48,.88);color:#fff;border-radius:10px;padding:5px 10px;font-weight:800;font-size:14px}
 #banner{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;font:18px/1.2 'Archivo Black',sans-serif;white-space:nowrap;display:none;box-shadow:0 0 0 3px #fff}
 #banner b{color:var(--yel);font-weight:400}
@@ -116,6 +124,8 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
    <rect x="-500" y="-500" width="1500" height="1300" fill="url(#oc)"/><g id="land"></g><g id="states"></g><g id="roads"></g><g id="route"></g><g id="dots"></g><g id="labels"></g></svg>
   <div id="truck"><svg viewBox="0 0 74 34"><rect x="1" y="4" width="46" height="21" rx="2" fill="#fff" stroke="#0b1630" stroke-width="1.6"/><path d="M50 9h11l8 8v8H50z" fill="#1d3a8f" stroke="#0b1630" stroke-width="1.6"/><path d="M53 11h7l5 6h-12z" fill="#bfe0ff"/><rect x="47" y="21" width="23" height="4" fill="#0b1630"/><circle cx="10" cy="28" r="4" fill="#111"/><circle cx="19" cy="28" r="4" fill="#111"/><circle cx="55" cy="28" r="4" fill="#111"/><circle cx="66" cy="28" r="4" fill="#111"/><circle cx="10" cy="28" r="1.5" fill="#ccc"/><circle cx="19" cy="28" r="1.5" fill="#ccc"/><circle cx="55" cy="28" r="1.5" fill="#ccc"/><circle cx="66" cy="28" r="1.5" fill="#ccc"/><text x="24" y="18" text-anchor="middle" font-family="Archivo Black" font-size="8" fill="#1d3a8f">BLUE LINE</text></svg></div>
   <div id="bubble"></div><div id="banner"></div><div id="hud"></div>
+  <div id="mapbtns"><button id="stBtn" aria-expanded="false" aria-controls="stPanel">States</button><button id="fitBtn" aria-label="Show whole USA">⤢</button></div>
+  <div id="stPanel" hidden><div class="sph"><b>US states</b><button id="stX" aria-label="Close">✕</button></div><div id="stList"></div></div>
  </div>
  <div id="sheet"></div>
 </div>
@@ -143,13 +153,17 @@ $('#land').innerHTML=`<polygon points="${poly(US)}" fill="url(#ld)" stroke="#fff
 {const seen=new Set();let s='';CN.forEach(a=>{CN.filter(b=>b!==a).sort((x,y)=>miles(a,x)-miles(a,y)).slice(0,3).forEach(b=>{const k=[a,b].sort().join('|');if(seen.has(k))return;seen.add(k);const[p,q]=[cxy(a),cxy(b)];s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`})});$('#roads').innerHTML=`<g stroke="#fff6dc" stroke-width=".7" opacity=".85">${s}</g>`}
 const ST={WA:[-120.5,47.4],OR:[-120.6,43.9],CA:[-119.8,37.2],NV:[-116.9,39.3],ID:[-114.6,44.1],MT:[-109.6,47],WY:[-107.5,43],UT:[-111.7,39.3],AZ:[-111.7,34.3],CO:[-105.5,39],NM:[-106.1,34.4],ND:[-100.5,47.4],SD:[-100.2,44.4],NE:[-99.8,41.5],KS:[-98.4,38.5],OK:[-97.5,35.6],TX:[-99.3,31.4],MN:[-94.3,46.3],IA:[-93.5,42],MO:[-92.5,38.4],AR:[-92.4,34.9],LA:[-92.2,31],WI:[-89.8,44.6],IL:[-89.2,40],MI:[-84.7,43.6],IN:[-86.3,39.9],OH:[-82.8,40.3],KY:[-85.3,37.5],TN:[-86.3,35.8],MS:[-89.7,32.7],AL:[-86.8,32.8],GA:[-83.4,32.7],FL:[-81.6,28.3],SC:[-80.9,33.9],NC:[-79.4,35.5],VA:[-78.7,37.5],WV:[-80.6,38.6],PA:[-77.7,40.9],NY:[-75.5,42.9],VT:[-72.7,44.1],NH:[-71.6,43.7],ME:[-69.2,45.3],MA:[-71.8,42.3],RI:[-71.5,41.6],CT:[-72.7,41.6],NJ:[-74.6,40.1],DE:[-75.4,38.9],MD:[-76.8,39.2]};
 const small=new Set(['VT','NH','MA','RI','CT','NJ','DE','MD']);
-$('#states').innerHTML=Object.entries(ST).map(([k,[lo,la]])=>{const[x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Archivo Black" font-size="${small.has(k)?4.2:7}" fill="#a85a00" opacity=".7">${k}</text>`}).join('');
+$('#states').innerHTML=Object.entries(ST).map(([k,[lo,la]])=>{const[x,y]=P(lo,la);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-family="Archivo Black" font-size="${small.has(k)?4.2:7}" ${small.has(k)?'data-s="1"':''} fill="#a85a00" opacity=".7">${k}</text>`}).join('');
+const SN={AL:'Alabama',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+$('#stList').innerHTML=Object.keys(SN).map(k=>`<div><b>${k}</b><span>${SN[k]}</span></div>`).join('');
 $('#dots').innerHTML=CN.map(c=>{const[x,y]=cxy(c);return`<circle cx="${x}" cy="${y}" r="1.9" fill="#0b1630"/>`}).join('');
 const svg=$('#map');let VB=[0,0,470,270];
-function setVB(b){VB=b;svg.setAttribute('viewBox',b.map(v=>v.toFixed(2)).join(' '));place()}
-async function zoomTo(t,ms=900){const s=VB.slice();if(RM){setVB(t);return}const t0=performance.now();await new Promise(res=>{const f=n=>{const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setVB(s.map((v,i)=>v+(t[i]-v)*e));k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+function setVB(b){VB=b;svg.setAttribute('viewBox',b.map(v=>v.toFixed(2)).join(' '));const rr=svg.getBoundingClientRect(),k=rr.width?Math.max(VB[2]/rr.width,VB[3]/rr.height):1,f=Math.min(11*k,8);document.querySelectorAll('#states text').forEach(t=>t.setAttribute('font-size',(t.dataset.s?f*.65:f).toFixed(2)));document.querySelectorAll('#dots circle').forEach(c=>c.setAttribute('r',Math.min(2.6*k,2).toFixed(2)));const rg=$('#roads g');if(rg)rg.setAttribute('stroke-width',Math.min(1*k,.7).toFixed(2));if(LBL)labels(LBL);place()}
+let LBL=null;
+let ZT=0;
+async function zoomTo(t,ms=900){const s=VB.slice(),my=++ZT;if(RM){setVB(t);return}const t0=performance.now();await new Promise(res=>{const f=n=>{if(my!==ZT)return res();const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;setVB(s.map((v,i)=>v+(t[i]-v)*e));k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 function boxFor(cities,pad=34){const ps=cities.map(cxy);let x0=Math.min(...ps.map(p=>p[0]))-pad,x1=Math.max(...ps.map(p=>p[0]))+pad,y0=Math.min(...ps.map(p=>p[1]))-pad*1.3,y1=Math.max(...ps.map(p=>p[1]))+pad;const w=Math.max(x1-x0,120),h=Math.max(y1-y0,80);return[(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]}
-function labels(list){$('#labels').innerHTML=list.map(([c,k])=>{const[x,y]=cxy(c);const fs=Math.max(4,VBs()*0.032);return`<circle cx="${x}" cy="${y}" r="${fs*.42}" fill="${k==='o'?'#0b1630':'#d81f2a'}" stroke="#fff" stroke-width="${fs*.15}"/><text x="${x}" y="${y+fs*1.6}" text-anchor="middle" font-family="Archivo Black" font-size="${fs}" fill="#0b1630" stroke="#fff" stroke-width="${fs*.22}" paint-order="stroke">${esc(short(c))}</text>`}).join('')}
+function labels(list){LBL=list;$('#labels').innerHTML=list.map(([c,k])=>{const[x,y]=cxy(c);const fs=Math.max(4,VBs()*0.032);return`<circle cx="${x}" cy="${y}" r="${fs*.42}" fill="${k==='o'?'#0b1630':'#d81f2a'}" stroke="#fff" stroke-width="${fs*.15}"/><text x="${x}" y="${y+fs*1.6}" text-anchor="middle" font-family="Archivo Black" font-size="${fs}" fill="#0b1630" stroke="#fff" stroke-width="${fs*.22}" paint-order="stroke">${esc(short(c))}</text>`}).join('')}
 const VBs=()=>VB[2];
 /* route arc */
 let RT=null;
@@ -167,6 +181,25 @@ function place(){const tr=$('#truck'),bb=$('#bubble');if(!RT||!showT){tr.style.d
  tr.style.display='block';tr.style.left=sx+'px';tr.style.top=sy+'px';if(Math.abs(a[0]-b[0])>1e-6)tr.classList.toggle('flip',a[0]<b[0]);
  if(bubbleTxt){bb.style.display='block';bb.textContent=bubbleTxt;bb.style.left=sx+'px';bb.style.top=(sy-34)+'px'}else bb.style.display='none'}
 addEventListener('resize',()=>{place()});
+/* touch / mouse pan & pinch zoom */
+{const ptr=new Map();let last=null;
+ const scale=()=>{const r=svg.getBoundingClientRect();return Math.max(VB[2]/r.width,VB[3]/r.height)};
+ const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(),k=scale(),ox=(r.width*k-VB[2])/2,oy=(r.height*k-VB[3])/2;return[VB[0]-ox+(cx-r.left)*k,VB[1]-oy+(cy-r.top)*k]};
+ const zoomAt=(cx,cy,f)=>{const w=Math.min(700,Math.max(45,VB[2]*f)),ff=w/VB[2],[px,py]=toSvg(cx,cy);setVB([px-(px-VB[0])*ff,py-(py-VB[1])*ff,VB[2]*ff,VB[3]*ff])};
+ const st=()=>{const a=[...ptr.values()];if(a.length===1)return{x:a[0].x,y:a[0].y};const[p,q]=a;return{x:(p.x+q.x)/2,y:(p.y+q.y)/2,d:Math.hypot(p.x-q.x,p.y-q.y)}};
+ svg.addEventListener('pointerdown',e=>{ZT++;svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});last=st();svg.classList.add('drag')});
+ svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=st();if(!last){last=n;return}
+  const k=scale();setVB([VB[0]-(n.x-last.x)*k,VB[1]-(n.y-last.y)*k,VB[2],VB[3]]);
+  if(n.d&&last.d)zoomAt(n.x,n.y,last.d/n.d);last=n});
+ const up=e=>{ptr.delete(e.pointerId);last=ptr.size?st():null;if(!ptr.size)svg.classList.remove('drag')};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('wheel',e=>{e.preventDefault();ZT++;zoomAt(e.clientX,e.clientY,e.deltaY>0?1.15:1/1.15)},{passive:false});
+ svg.addEventListener('dblclick',e=>{ZT++;zoomAt(e.clientX,e.clientY,.6)});
+}
+const stP=$('#stPanel'),stB=$('#stBtn');
+stB.onclick=()=>{stP.hidden=!stP.hidden;stB.setAttribute('aria-expanded',String(!stP.hidden))};
+$('#stX').onclick=()=>{stP.hidden=true;stB.setAttribute('aria-expanded','false')};
+$('#fitBtn').onclick=()=>zoomTo([0,0,470,270],600);
 function banner(h,ms){const b=$('#banner');b.innerHTML=h;b.style.display='block';if(ms)setTimeout(()=>b.style.display='none',ms)}
 const hideBanner=()=>$('#banner').style.display='none';
 
