@@ -44,3 +44,5 @@ Dispatch Academy is a training simulation. All companies, people, MC numbers and
 - Target audience: 18+ (adults learning a job)
 - Data safety: No data collected, no data shared
 - Government apps / Financial features / Health: No
+
+State outlines: derived from us-states.json in python-visualization/folium (MIT License), based on public-domain US Census data.
