@@ -2,7 +2,7 @@
 
 **Vlasnik i izdavač:** Milan Šušilović (lični Google Play nalog, milan.susilovic@gmail.com)
 **Oznaka aplikacije:** `com.milansusilovic.dispatchacademy` (posle prve objave ne može da se menja)
-**Naplata:** besplatno preuzimanje · 3 besplatne ture + besplatan kviz država · „Full Access" jednokratno $9.99 (proizvod `full_access`)
+**Naplata:** besplatno preuzimanje · 1 besplatna tura + besplatan kviz država + besplatan Dispatcher Cheat Sheet · „Full Access" jednokratno $9.99 (proizvod `full_access`)
 
 ---
 

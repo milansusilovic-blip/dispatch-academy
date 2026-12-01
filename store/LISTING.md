@@ -9,7 +9,7 @@
 
 ## Short description (max 80 characters)
 
-Learn US truck dispatching: book loads, call brokers, check the BOL and POD.
+Learn US truck dispatching: loads, brokers, BOL, POD + free terms cheat sheet.
 
 ## Full description
 
@@ -30,8 +30,11 @@ Your VIP Logistics truck drives the route across the map with deadhead, 10-hour 
 LEARN THE 50 STATES
 Free map quiz: a voice names a state and you tap it on the map. Turn on state names and abbreviations any time.
 
+DISPATCHER CHEAT SHEET
+57 terms every dispatcher uses — ETA, PU/DEL, FCFS, TONU, detention, BOL, POD, HOS, time zones — with ready-to-send example messages. Free.
+
 FREE TO TRY
-Play the states quiz and your first 3 loads for free. Unlock Full Access with a one-time purchase — no subscription — for unlimited loads and every future update.
+The states quiz, the cheat sheet and your first load are free. Unlock Full Access with a one-time purchase — no subscription — for unlimited loads and every future update.
 
 Dispatch Academy is a training simulation. All companies, people, MC numbers and rates in the app are fictional.
 

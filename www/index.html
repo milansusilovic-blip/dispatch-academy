@@ -128,6 +128,16 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
 .lbfoot{font-size:12px;color:var(--mute);padding:4px 14px 10px;margin:0}
 @media(max-width:760px){#lb{overflow-y:auto}.lbwrap{flex:none;overflow:visible}.lbd{position:fixed}.lbt{display:none}.lbcards{display:flex}.lbsearch label{flex:1 1 45%}.lbsearch select{max-width:none;width:100%}#lbGo{flex:1 1 100%}.lbdg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:52vh auto;height:auto}#sheet{border-left:0}#mapwrap{height:52vh}#bubble{font-size:22px}#banner{font-size:15px}h1{font-size:24px}}
+#gl{position:fixed;inset:0;z-index:31;background:var(--bg);color:var(--txt);display:none;flex-direction:column}
+#gl.on{display:flex}
+.glsearch{padding:10px 14px;border-bottom:1px solid var(--line)}.glsearch input{width:100%;font:inherit;font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--txt)}
+.glbody{flex:1;overflow-y:auto;padding:4px 14px 40px;max-width:760px;width:100%;margin:0 auto}
+.glbody h3{font:18px 'Archivo Black',sans-serif;margin:18px 0 6px;padding:6px 10px;background:var(--ink);color:#fff;border-radius:8px}
+:root:not([data-theme=light]) .glbody h3{background:light-dark(var(--ink),#1b2b55)}
+.gll{margin:0;padding-left:34px}.gll li{padding:8px 0;border-bottom:1px solid var(--line)}.gll li::marker{font-weight:800;color:var(--mute)}
+.glt b{font:17px 'Archivo Black',sans-serif}.glt span{color:var(--mute);font-weight:600;font-size:14px}
+.gll p{margin:3px 0 0;font-size:15px}
+.glex{margin-top:6px;background:var(--card);border-left:4px solid var(--yel);border-radius:6px;padding:6px 10px;font-size:14.5px;font-weight:600}
 .perks{margin:8px 0 14px;padding-left:20px}.perks li{margin:4px 0}
 @media(prefers-reduced-motion:reduce){.paper{animation:none}}
 @media(max-width:420px){.paper{padding:14px 10px}.paper th,.paper td{font-size:10.5px;padding:3px 3px}.paper th{font-size:9px}#banner{top:58px;font-size:14px}}
@@ -138,7 +148,7 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
    <rect x="-500" y="-500" width="1500" height="1300" fill="url(#oc)"/><g id="land"></g><g id="states"></g><g id="roads"></g><g id="route"></g><g id="dots"></g><g id="labels"></g></svg>
   <div id="truck"><svg viewBox="0 0 74 34"><rect x="1" y="4" width="46" height="21" rx="2" fill="#fff" stroke="#0b1630" stroke-width="1.6"/><path d="M50 9h11l8 8v8H50z" fill="#1d3a8f" stroke="#0b1630" stroke-width="1.6"/><path d="M53 11h7l5 6h-12z" fill="#bfe0ff"/><rect x="47" y="21" width="23" height="4" fill="#0b1630"/><circle cx="10" cy="28" r="4" fill="#111"/><circle cx="19" cy="28" r="4" fill="#111"/><circle cx="55" cy="28" r="4" fill="#111"/><circle cx="66" cy="28" r="4" fill="#111"/><circle cx="10" cy="28" r="1.5" fill="#ccc"/><circle cx="19" cy="28" r="1.5" fill="#ccc"/><circle cx="55" cy="28" r="1.5" fill="#ccc"/><circle cx="66" cy="28" r="1.5" fill="#ccc"/><text x="24" y="13.5" text-anchor="middle" font-family="Archivo Black" font-size="8" fill="#d81f2a">VIP</text><text x="24" y="21" text-anchor="middle" font-family="Archivo Black" font-size="6" fill="#1d3a8f" textLength="40" lengthAdjust="spacingAndGlyphs">LOGISTICS</text></svg></div>
   <div id="bubble"></div><div id="banner"></div><div id="hud"></div>
-  <div id="mapbtns"><button id="stBtn" aria-pressed="false">States</button><button id="qzBtn">Quiz</button><button id="fitBtn" aria-label="Show whole USA">⤢</button></div>
+  <div id="mapbtns"><button id="stBtn" aria-pressed="false">States</button><button id="qzBtn">Quiz</button><button id="glBtn">Terms</button><button id="fitBtn" aria-label="Show whole USA">⤢</button></div>
   <div id="qbar" hidden><div class="q1"><span>Tap</span><b id="qName"></b><button id="qSay" aria-label="Repeat">🔊</button></div><div class="q2"><span id="qProg"></span><span id="qPct"></span><span id="qTime"></span><button id="qVoice" aria-pressed="true">Voice on</button><button data-qx="1" aria-label="Quit quiz">✕</button></div><div id="qMsg" aria-live="polite"></div></div>
   <div id="qend" hidden></div>
  </div>
@@ -146,6 +156,7 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
 </div>
 <div id="doc"></div>
 <div id="lb"></div>
+<div id="gl"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -217,6 +228,7 @@ const stB=$('#stBtn');let NAMES=false;
 function setNames(on){NAMES=on;stB.setAttribute('aria-pressed',String(on));stB.classList.toggle('on',on);document.querySelectorAll('#states text').forEach(t=>{const k=t.dataset.k,x=t.getAttribute('x');t.innerHTML=on?`<tspan x="${x}" dy="-.45em">${SN[k]}</tspan><tspan x="${x}" dy="1.15em" font-size=".8em" opacity=".85">${k}</tspan>`:k});setVB(VB)}
 stB.onclick=()=>setNames(!NAMES);
 $('#qzBtn').onclick=()=>quizMenu();
+$('#glBtn').onclick=()=>openGL();
 $('#fitBtn').onclick=()=>zoomTo([0,0,470,270],600);
 function banner(h,ms){const b=$('#banner');b.innerHTML=h;b.style.display='block';if(ms)setTimeout(()=>b.style.display='none',ms)}
 const hideBanner=()=>$('#banner').style.display='none';
@@ -250,8 +262,8 @@ async function pickScreen(){if(locked())return paywall();
  if(!G.loads.length)genLoads();
  RT=arc(G.city,G.city);RT.len=0;RT.t=0;place();
  await zoomTo(boxFor([G.city,...G.loads.map(l=>l.d)],30));place();
- sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck T101 is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${FULL?'':` <b>Free loads left: ${Math.max(0,FREE_LOADS-DONE)}</b>`}</p>
- <button class="y" data-lb="1" style="width:100%;margin-bottom:14px">🔎 Open the load board</button><button data-qmenu="1" style="width:100%;margin-bottom:14px">🗺️ Learn the states — map quiz</button><h2 style="font-size:17px">Quick picks</h2>
+ sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck T101 is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${FULL?'':` <b>Free load${FREE_LOADS-DONE===1?'':'s'} left: ${Math.max(0,FREE_LOADS-DONE)}</b>`}</p>
+ <button class="y" data-lb="1" style="width:100%;margin-bottom:14px">🔎 Open the load board</button><button data-qmenu="1" style="width:100%;margin-bottom:8px">🗺️ Learn the states — map quiz</button><button data-gl="1" style="width:100%;margin-bottom:14px">📖 Dispatcher cheat sheet — terms & messages</button><h2 style="font-size:17px">Quick picks</h2>
  ${G.loads.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load ${G.sel===i?'on':''}" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded${dh?` · ${dh} mi deadhead`:''}</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.b.n)}</span><span>${l.wt.toLocaleString('en-US')} lb · ${esc(l.com[0])}</span></div></button>`}).join('')}
  <button class="go" id="callB" style="width:100%" ${G.sel==null?'disabled':''}>📞 Call broker</button>`);
 }
@@ -402,8 +414,87 @@ function quizMenu(){const e=$('#qend');document.body.classList.add('quizmode');s
  const b=n=>{let x=null;try{x=JSON.parse(localStorage.getItem('haul-quiz-'+n)||'null')}catch(_){}return x?` · best ${x.pct}%`:''};
  e.innerHTML=`<h2>States quiz</h2><p>A voice names a state — tap it on the map. Find all 50. Pinch to zoom for the small states in the Northeast. Three misses and the right state blinks.</p><div class="qacts"><button class="y" data-qz="50">Start — all 50 states${b(50)}</button><button data-qx="1">Back to dispatch</button></div>`}
 
+/* ---------- DISPATCHER CHEAT SHEET ---------- */
+const GL=[
+['Time & tracking',[
+ ['ETA','Estimated Time of Arrival','When the truck will arrive at pickup or delivery.',['ETA for PU: 2 hours','ETA for DEL: 2 hours']],
+ ['PU / DEL','Pickup / Delivery','Short forms used in every message to brokers and drivers.'],
+ ['Current location','Where the truck is right now','Send it whenever the broker asks, or with every update.',['Current location: Chicago, IL']],
+ ['Truck on a break','Driver stopped for a short time','Tell the broker before they ask.',['Current location: Chicago, IL. Driver is taking a short break, will start rolling again in about 1 hour.']],
+ ['Rolling again','Truck is moving again','Update the broker as soon as the driver moves.',['Driver is rolling again. Current location: Chicago, IL.']],
+ ['Check call','Status update','Broker or dispatcher asks the driver for location and ETA, usually every few hours.'],
+ ['AM / PM','Morning / afternoon & evening','7 AM = 7 in the morning. 7 PM = 7 in the evening (19:00). 12 PM = noon. 12 AM = midnight.'],
+ ['CT / CST','Central Time','Chicago time. Used for most of the Midwest and Texas. From Serbia: Chicago = Serbia minus 7 hours (most of the year).'],
+ ['ET / EST','Eastern Time','1 hour ahead of Chicago: Ohio, Michigan, Georgia, Florida and the whole East Coast. 10 AM in Chicago = 11 AM in New York.'],
+ ['MT / PT','Mountain / Pacific Time','Mountain = Chicago minus 1 hour (Denver). Pacific = Chicago minus 2 hours (Los Angeles, Seattle). Always check which time zone an appointment is in.'],
+ ['ASAP','As Soon As Possible','The broker needs it picked up or delivered right away — often pays more.']]],
+['Load board & rates',[
+ ['Load board','Website with posted loads','Where dispatchers search for freight by origin, destination, equipment and date.'],
+ ['RPM','Rate Per Mile','Rate ÷ loaded miles. $2,000 ÷ 800 mi = $2.50/mi.'],
+ ['All-in RPM','Rate per all miles','Rate ÷ (loaded miles + deadhead). This is what really pays the truck.'],
+ ['DH / DH-O','Deadhead (to origin)','Empty miles to the pickup. Nobody pays for them.'],
+ ['Lane','Route between two areas','For example Chicago → Atlanta. Good lanes pay well both ways.'],
+ ['Dead zone','Area with little outbound freight','Florida, Northeast, Denver: high rate in, low rate out.'],
+ ['FTL / LTL / Partial','Full / Less-than-truckload','FTL = whole trailer. LTL or partial = only part of the trailer, usually less pay.'],
+ ['Dry van / Reefer / Flatbed','Equipment types','Dry van = closed trailer. Reefer = refrigerated. Flatbed = open platform. Book only what your truck is.'],
+ ['Backhaul','Load back home','A load that brings the truck back toward its home area.']]],
+['Booking with the broker',[
+ ['Broker','Middleman between shipper and carrier','Posts the load, negotiates the rate, pays the carrier.'],
+ ['MC / DOT number','Carrier authority numbers','Say your MC number at the start of every call.'],
+ ['Carrier packet','Setup documents','MC authority letter, W-9 and Certificate of Insurance (COI) — sent once to every new broker.'],
+ ['Rate con (RC)','Rate confirmation','The contract for the load. Check rate, dates, addresses and PU# before you sign.'],
+ ['Credit score / DTP','Broker payment rating / Days To Pay','High credit score and short DTP = broker pays on time.'],
+ ['Dedicated truck','Truck only for one customer','Only their freight may be on the truck — no other loads.'],
+ ['Hazmat','Hazardous materials','Needs a Hazmat endorsement and placards. Our trucks do not haul Hazmat.'],
+ ['TWIC / TSA','Special driver ID cards','TWIC is needed at ports, TSA at airports. Ask before booking port or airport loads.']]],
+['Pickup & delivery',[
+ ['FCFS','First Come, First Served','Load or unload any time in the window, for example 8 AM – 3 PM, in order of arrival.'],
+ ['Appt','Appointment time','The truck must be there at the exact time, for example 8 AM.'],
+ ['Delivery direct','Same-day delivery','Pick up and deliver on the same day.'],
+ ['Live load / unload','Driver waits','The truck waits while it is loaded or unloaded.'],
+ ['Drop & hook','Swap trailers','Driver drops an empty trailer and takes a loaded one — fast, no waiting.'],
+ ['Dock high','Trailer floor at dock level','The truck backs into a loading dock; freight goes straight in.'],
+ ['LG / Lift gate','Hydraulic platform','Lifts freight from the ground into the trailer where there is no dock.'],
+ ['PJ / Pallet jack','Hand pallet truck','Needed for driver assist. Ask every driver to carry one.'],
+ ['Driver assist','Driver helps load or unload','Charge about $150 if the broker did not tell you before booking.'],
+ ['Load locks / straps','Cargo securement','Bars or straps that keep freight from moving.'],
+ ['Seal','Numbered lock on the trailer door','Seal number must be written on the BOL.'],
+ ['Lumper','Paid unloading crew','Driver pays, gets a receipt, broker reimburses if it is on the RC.']]],
+['Paperwork',[
+ ['BOL','Bill of Lading','Pickup paper. Driver signs at the shipper, takes a photo and sends it to you; you forward it to the broker.'],
+ ['POD','Proof of Delivery','Delivery paper, must be signed by the receiver. Send it to the broker — the load is finished.'],
+ ['OS&D','Over, Short & Damaged','Notes on the POD about missing or damaged freight. Can become a claim.']]],
+['Extra pay & fees',[
+ ['Detention','Paid waiting time','Usually $25–$50 per hour after the first 2 free hours. Report in/out times the same day.'],
+ ['TONU','Truck Ordered, Not Used','Broker cancels a booked load — you charge the standard $150.'],
+ ['Layover','Overnight wait','Truck must wait until the next day — usually $150–$250 per day.'],
+ ['Late fee','Penalty for being late','Some brokers deduct money if the truck misses the appointment.']]],
+['Driver rules (HOS)',[
+ ['HOS','Hours of Service','Federal driving limits: 11 hours driving inside a 14-hour work window.'],
+ ['10-hour break','Off-duty reset','After 11 hours driving the driver must rest 10 hours.'],
+ ['30-minute break','Required pause','Needed after 8 hours of driving.'],
+ ['70/8 & 34-hour reset','Weekly limit','Max 70 working hours in 8 days; 34 hours off resets the week.'],
+ ['ELD','Electronic Logging Device','Records the driver\'s hours. Never ask a driver to break it.'],
+ ['Team','Two drivers in one truck','The truck can run almost nonstop.']]],
+['Getting paid',[
+ ['Invoice','Bill to the broker','Send invoice + signed RC + POD (+ lumper receipt) to the broker\'s billing/AP email.'],
+ ['Quick pay','Faster payment','Broker pays in a few days for a 2–5% fee.'],
+ ['Factoring','Selling invoices','A factoring company pays you now and collects from the broker later.'],
+ ['NOA','Notice of Assignment','Letter telling the broker to pay your factoring company.']]]
+];
+function openGL(){const g=$('#gl');g.classList.add('on');rGL('')}
+function rGL(q){q=(q||'').toLowerCase();let n=0;
+ const secs=GL.map(([h,items])=>{const rows=items.map(it=>{n++;return[n,it]}).filter(([,it])=>!q||it.join(' ').toLowerCase().includes(q));
+  return rows.length?`<h3>${esc(h)}</h3><ol class="gll">${rows.map(([i,[t,f,d,ex]])=>`<li value="${i}"><div class="glt"><b>${esc(t)}</b> <span>${esc(f)}</span></div><p>${esc(d)}</p>${ex?ex.map(e=>`<div class="glex">“${esc(e)}”</div>`).join(''):''}</li>`).join('')}</ol>`:''}).join('');
+ const total=GL.reduce((s,[,i])=>s+i.length,0);
+ $('#gl').innerHTML=`<div class="lbtop"><div class="lblogo"><b>Dispatcher Cheat Sheet</b><span>${total} terms · free</span></div><button id="glX" aria-label="Close cheat sheet">✕</button></div>
+ <div class="glsearch"><input id="glQ" type="search" placeholder="Search: ETA, TONU, BOL…" value="${esc(q)}" aria-label="Search terms"></div>
+ <div class="glbody">${secs||'<p class="sub">No term found.</p>'}</div>`;
+ const i=$('#glQ');i.oninput=e=>{const v=e.target.value;rGL(v);const j=$('#glQ');j.focus();j.setSelectionRange(v.length,v.length)};
+}
+
 /* ---------- FREE / FULL ACCESS (Google Play one-time purchase) ---------- */
-const PID='full_access',FREE_LOADS=3;
+const PID='full_access',FREE_LOADS=1;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$9.99';
 const NP=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.NativePurchases)||(C.registerPlugin&&C.registerPlugin('NativePurchases'))}catch(e){}return null})();
@@ -413,13 +504,13 @@ async function billingInit(){if(!NP)return;
  try{const r=await NP.getPurchases({productType:'inapp'});if(owned(r)){FULL=true;store.set('haul-full',true)}}catch(e){}}
 const locked=()=>!FULL&&DONE>=FREE_LOADS;
 function paywall(msg){CALL=null;closeLB();closeDoc();
- sheet(`<h1>Unlock Full Access</h1><p class="sub">${msg||`You've finished your ${FREE_LOADS} free loads. Nice work, dispatcher!`}</p>
+ sheet(`<h1>Unlock Full Access</h1><p class="sub">${msg||`You've finished your free load. Nice work, dispatcher!`}</p>
  <div class="tip"><b>Full Access — one-time ${esc(PRICE)}</b><br>No subscription. Pay once, keep it forever.</div>
  <ul class="perks"><li>Unlimited loads across all 48 states</li><li>LoadFinder load board with every filter</li><li>All broker calls, rate cons, BOL and POD scenarios</li><li>Weekly earnings and stats</li><li>Every future update and new module</li></ul>
  <button class="y" data-buy="1" style="width:100%">Unlock for ${esc(PRICE)}</button>
  <p id="payMsg" class="sub" aria-live="polite" style="margin-top:8px"></p>
  <button data-restore="1" style="width:100%;margin-top:4px">Restore purchase</button>
- <button data-qmenu="1" style="width:100%;margin-top:8px">🗺️ States quiz stays free — play it</button>`)}
+ <p class="sub" style="margin:14px 0 6px">Always free:</p><button data-qmenu="1" style="width:100%">🗺️ States quiz</button><button data-gl="1" style="width:100%;margin-top:8px">📖 Dispatcher cheat sheet</button>`)}
 async function buy(){const m=$('#payMsg');
  if(!NP){FULL=true;store.set('haul-full',true);m.textContent='Preview mode: unlocked (in the Android app this opens Google Play).';setTimeout(()=>{genLoads();pickScreen()},900);return}
  m.textContent='Opening Google Play…';
@@ -508,10 +599,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.d==='sendpod')summary();
  else if(d.d==='next'){CALL=null;genLoads();pickScreen()}
  else if(d.buy)buy();
+ else if(d.gl)openGL();
+ else if(b.id==='glX')$('#gl').classList.remove('on');
  else if(d.restore)restore();
 });
 document.addEventListener('change',e=>{if(e.target.id==='lbS'){LB.sort=e.target.value;lbSort();rLB()}});
 document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-row]');if(tr){LB.sel=+tr.dataset.row;rLB()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#gl').classList.contains('on'))$('#gl').classList.remove('on')});
 document.addEventListener('keydown',e=>{const tr=e.target.closest&&e.target.closest('tr[data-row]');if(tr&&e.key==='Enter'){LB.sel=+tr.dataset.row;rLB()}
  if(e.key==='Escape'&&$('#lb').classList.contains('on')){if(LB.sel!=null){LB.sel=null;rLB()}else closeLB()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='of')callOpt('offer')});
