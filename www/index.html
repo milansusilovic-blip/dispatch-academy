@@ -53,7 +53,7 @@ svg.quiz #land path{cursor:pointer}
 .qacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 body.quizmode #mapbtns,body.quizmode #hud{display:none}
 @media(max-width:760px){body.quizmode #app{height:100dvh;grid-template-rows:100dvh}body.quizmode #mapwrap{height:100dvh}body.quizmode #sheet{display:none}}
-#hud{position:absolute;left:112px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+#hud{position:absolute;left:10px;right:10px;bottom:58px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
 #hud span{background:rgba(11,22,48,.88);color:#fff;border-radius:10px;padding:5px 10px;font-weight:800;font-size:14px}
 #banner{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;font:18px/1.2 'Archivo Black',sans-serif;white-space:nowrap;display:none;box-shadow:0 0 0 3px #fff}
 #banner b{color:var(--yel);font-weight:400}
@@ -128,6 +128,7 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
 .lbfoot{font-size:12px;color:var(--mute);padding:4px 14px 10px;margin:0}
 @media(max-width:760px){#lb{overflow-y:auto}.lbwrap{flex:none;overflow:visible}.lbd{position:fixed}.lbt{display:none}.lbcards{display:flex}.lbsearch label{flex:1 1 45%}.lbsearch select{max-width:none;width:100%}#lbGo{flex:1 1 100%}.lbdg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:52vh auto;height:auto}#sheet{border-left:0}#mapwrap{height:52vh}#bubble{font-size:22px}#banner{font-size:15px}h1{font-size:24px}}
+.perks{margin:8px 0 14px;padding-left:20px}.perks li{margin:4px 0}
 @media(prefers-reduced-motion:reduce){.paper{animation:none}}
 @media(max-width:420px){.paper{padding:14px 10px}.paper th,.paper td{font-size:10.5px;padding:3px 3px}.paper th{font-size:9px}#banner{top:58px;font-size:14px}}
 </style></head><body>
@@ -244,12 +245,12 @@ function genLoads(){const o=G.city;const near=CN.filter(c=>c!==o&&miles(o,c)<=14
 /* ---------- screens ---------- */
 const sheet=h=>{$('#sheet').innerHTML=h;$('#sheet').scrollTop=0};
 const weekHtml=()=>`<div class="week"><div><b class="pos">${money(G.wk.net)}</b><span>Your earnings</span></div><div><b>${money(G.wk.rev)}</b><span>Truck gross</span></div><div><b id="wkClk">${clk(G.clock)}</b><span>Clock · ${G.wk.loads} loads</span></div></div>`;
-async function pickScreen(){
+async function pickScreen(){if(locked())return paywall();
  showT=true;bubbleTxt='';RT=null;place();labels([[G.city,'o']]);$('#route').innerHTML='';$('#hud').innerHTML='';
  if(!G.loads.length)genLoads();
  RT=arc(G.city,G.city);RT.len=0;RT.t=0;place();
  await zoomTo(boxFor([G.city,...G.loads.map(l=>l.d)],30));place();
- sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck T101 is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.</p>
+ sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck T101 is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${FULL?'':` <b>Free loads left: ${Math.max(0,FREE_LOADS-DONE)}</b>`}</p>
  <button class="y" data-lb="1" style="width:100%;margin-bottom:14px">🔎 Open the load board</button><button data-qmenu="1" style="width:100%;margin-bottom:14px">🗺️ Learn the states — map quiz</button><h2 style="font-size:17px">Quick picks</h2>
  ${G.loads.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load ${G.sel===i?'on':''}" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded${dh?` · ${dh} mi deadhead`:''}</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.b.n)}</span><span>${l.wt.toLocaleString('en-US')} lb · ${esc(l.com[0])}</span></div></button>`}).join('')}
  <button class="go" id="callB" style="width:100%" ${G.sel==null?'disabled':''}>📞 Call broker</button>`);
@@ -262,7 +263,7 @@ function preview(i){G.sel=i;const l=G.loads[i];const dh=miles(G.city,l.o);
 }
 /* negotiation */
 let CALL=null;
-function callScreen(){const l=G.loads[G.sel];G.L=l;CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'open',bo:l.posted,round:0};rCall()}
+function callScreen(){if(locked())return paywall();const l=G.loads[G.sel];G.L=l;CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'open',bo:l.posted,round:0};rCall()}
 function rCall(){const l=G.L,C=CALL,dh=miles(G.city,l.o);let ctl='';
  if(C.step==='open')ctl=`<div class="opts"><button data-o="hi">Hi ${esc(l.b.r)}, VIP Logistics, MC 1234567. Calling on ${esc(short(l.o))} to ${esc(short(l.d))} — still available?</button></div>`;
  if(C.step==='q')ctl=`<div class="opts"><button data-o="q1" ${C.q1?'disabled':''}>What are the pickup and delivery times?</button><button data-o="q2" ${C.q2?'disabled':''}>How many pallets, and is it no-touch?</button><button class="go" data-o="rate">What are you paying on it?</button></div>`;
@@ -354,7 +355,7 @@ async function roll(){const l=G.L;closeDoc();
 }
 function summary(){const l=G.L;closeDoc();
  const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,gross=l.rate-claim,fee=Math.round(gross*FEE);
- G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;
+ G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;DONE++;store.set('haul-done',DONE);
  const o=outRpm(l.d),weak=C[l.d][2]<.6;
  bubbleTxt='+'+money(fee);place();
  sheet(`${weekHtml()}<h1>You earned <span class="pos">${money(fee)}</span></h1><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${days} day${days>1?'s':''} · POD sent to ${esc(l.b.n)}</p>
@@ -400,6 +401,33 @@ function qExit(){if(QZ)clearInterval(QZ.tm);try{speechSynthesis.cancel()}catch(e
 function quizMenu(){const e=$('#qend');document.body.classList.add('quizmode');svg.classList.add('quiz');showT=false;bubbleTxt='';place();$('#qbar').hidden=true;e.hidden=false;zoomTo([-4,-4,478,276],500);
  const b=n=>{let x=null;try{x=JSON.parse(localStorage.getItem('haul-quiz-'+n)||'null')}catch(_){}return x?` · best ${x.pct}%`:''};
  e.innerHTML=`<h2>States quiz</h2><p>A voice names a state — tap it on the map. Find all 50. Pinch to zoom for the small states in the Northeast. Three misses and the right state blinks.</p><div class="qacts"><button class="y" data-qz="50">Start — all 50 states${b(50)}</button><button data-qx="1">Back to dispatch</button></div>`}
+
+/* ---------- FREE / FULL ACCESS (Google Play one-time purchase) ---------- */
+const PID='full_access',FREE_LOADS=3;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$9.99';
+const NP=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.NativePurchases)||(C.registerPlugin&&C.registerPlugin('NativePurchases'))}catch(e){}return null})();
+const owned=r=>(r&&r.purchases||[]).some(p=>p.productIdentifier===PID&&(p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1'));
+async function billingInit(){if(!NP)return;
+ try{const{product}=await NP.getProduct({productIdentifier:PID,productType:'inapp'});if(product&&product.priceString)PRICE=product.priceString}catch(e){}
+ try{const r=await NP.getPurchases({productType:'inapp'});if(owned(r)){FULL=true;store.set('haul-full',true)}}catch(e){}}
+const locked=()=>!FULL&&DONE>=FREE_LOADS;
+function paywall(msg){CALL=null;closeLB();closeDoc();
+ sheet(`<h1>Unlock Full Access</h1><p class="sub">${msg||`You've finished your ${FREE_LOADS} free loads. Nice work, dispatcher!`}</p>
+ <div class="tip"><b>Full Access — one-time ${esc(PRICE)}</b><br>No subscription. Pay once, keep it forever.</div>
+ <ul class="perks"><li>Unlimited loads across all 48 states</li><li>LoadFinder load board with every filter</li><li>All broker calls, rate cons, BOL and POD scenarios</li><li>Weekly earnings and stats</li><li>Every future update and new module</li></ul>
+ <button class="y" data-buy="1" style="width:100%">Unlock for ${esc(PRICE)}</button>
+ <p id="payMsg" class="sub" aria-live="polite" style="margin-top:8px"></p>
+ <button data-restore="1" style="width:100%;margin-top:4px">Restore purchase</button>
+ <button data-qmenu="1" style="width:100%;margin-top:8px">🗺️ States quiz stays free — play it</button>`)}
+async function buy(){const m=$('#payMsg');
+ if(!NP){FULL=true;store.set('haul-full',true);m.textContent='Preview mode: unlocked (in the Android app this opens Google Play).';setTimeout(()=>{genLoads();pickScreen()},900);return}
+ m.textContent='Opening Google Play…';
+ try{await NP.purchaseProduct({productIdentifier:PID,productType:'inapp',quantity:1});FULL=true;store.set('haul-full',true);m.textContent='Unlocked! Thank you.';setTimeout(()=>{genLoads();pickScreen()},800)}
+ catch(e){m.textContent='Purchase not completed. '+(e&&e.message?e.message:'')}}
+async function restore(){const m=$('#payMsg');if(!NP){m.textContent='Restore works in the Android app.';return}
+ m.textContent='Checking your purchases…';
+ try{await NP.restorePurchases();const r=await NP.getPurchases({productType:'inapp'});if(owned(r)){FULL=true;store.set('haul-full',true);m.textContent='Restored!';setTimeout(()=>{genLoads();pickScreen()},800)}else m.textContent='No purchase found on this Google account.'}catch(e){m.textContent='Could not check purchases. Try again.'}}
 
 /* ---------- LOAD BOARD (DAT-style, fictional) ---------- */
 const LBRK=['Northline Logistics','BlueRiver Freight','Apex Load Partners','Keystone Brokerage','Summit Freight Solutions','Ironbridge Logistics','Prairie Wind Transport Brokers','Crossroads Freight Co.','Harbor Point Logistics','Redline Brokerage','Evergreen Freight Group','Trident Shipping Services'];
@@ -453,7 +481,7 @@ function lbDetail(l){const dh=miles(LB.o,l.o);
  ${l.wt>45000?`<div class="tip bad" style="margin-top:10px">${l.wt.toLocaleString('en-US')} lb is too heavy for a standard van rig (80,000 lb gross).</div>`:''}
  <button class="go" data-lbcall="${LB.sel}" style="width:100%;margin-top:12px" ${l.eqOk?'':'disabled'}>📞 Call ${esc(l.b.r)} at ${esc(l.b.n)}</button></div></div>`;
 }
-function lbCall(i){const l=LB.res[i];closeLB();l.show=true;G.loads=[l,...G.loads.filter(x=>x!==l)].slice(0,4);pickScreen().then(()=>{preview(0);callScreen()})}
+function lbCall(i){if(locked())return paywall();const l=LB.res[i];closeLB();l.show=true;G.loads=[l,...G.loads.filter(x=>x!==l)].slice(0,4);pickScreen().then(()=>{preview(0);callScreen()})}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -479,13 +507,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.d==='roll')roll();
  else if(d.d==='sendpod')summary();
  else if(d.d==='next'){CALL=null;genLoads();pickScreen()}
+ else if(d.buy)buy();
+ else if(d.restore)restore();
 });
 document.addEventListener('change',e=>{if(e.target.id==='lbS'){LB.sort=e.target.value;lbSort();rLB()}});
 document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-row]');if(tr){LB.sel=+tr.dataset.row;rLB()}});
 document.addEventListener('keydown',e=>{const tr=e.target.closest&&e.target.closest('tr[data-row]');if(tr&&e.key==='Enter'){LB.sel=+tr.dataset.row;rLB()}
  if(e.key==='Escape'&&$('#lb').classList.contains('on')){if(LB.sel!=null){LB.sel=null;rLB()}else closeLB()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='of')callOpt('offer')});
-genLoads();pickScreen();
+genLoads();pickScreen();billingInit();
 }
 </script>
 </body></html>

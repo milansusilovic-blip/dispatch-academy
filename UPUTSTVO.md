@@ -1,62 +1,38 @@
-# Dispatch Academy – uputstvo za objavu na Google Play
+# Dispatch Academy – plan objave na Google Play
 
-**Vlasnik i izdavač:** Milan Šušilović (lični Google Play nalog)
-**Kontakt:** milan.susilovic@gmail.com
-**Oznaka aplikacije (package name):** `com.milansusilovic.dispatchacademy`
-Oznaka se posle prve objave više ne može menjati.
-
-Ovo je gotov Android projekat, isti postupak kao za Lili's Lemonade. Aplikaciju (.aab fajl za Play Store) gradi GitHub besplatno, u oblaku. Na računar ne moraš ništa da instaliraš.
+**Vlasnik i izdavač:** Milan Šušilović (lični Google Play nalog, milan.susilovic@gmail.com)
+**Oznaka aplikacije:** `com.milansusilovic.dispatchacademy` (posle prve objave ne može da se menja)
+**Naplata:** besplatno preuzimanje · 3 besplatne ture + besplatan kviz država · „Full Access" jednokratno $9.99 (proizvod `full_access`)
 
 ---
 
-## Pregled celog puta
+## Ko šta radi kad sedneš za kompjuter
 
-| # | Korak | Ko radi | Status |
+| # | Korak | Ko | Napomena |
 |---|---|---|---|
-| 1 | Prazan GitHub repozitorijum `dispatch-academy` | Ti (1 minut) | čeka |
-| 2 | Postavljanje projekta na GitHub | Claude | posle koraka 1 |
-| 3 | GitHub gradi aplikaciju, Claude je potpisuje tvojim ključem | Claude | automatski |
-| 4 | Kreiranje aplikacije u Play Console-u | Ti (+ Claude pomaže) | |
-| 5 | Zatvoreni test: **12 testera, 14 dana** | Ti | 14+ dana |
-| 6 | Zahtev za produkciju, pa javna objava | Ti | Google pregleda oko 7 dana |
+| 1 | Prazan GitHub repozitorijum `dispatch-academy` (Public) | Claude u tvom pregledaču | ti si već prijavljen na GitHub |
+| 2 | Odobriš Claude-u pristup repozitorijumu | **Ti** – jedan klik na odobrenje | da bi Claude postavio projekat |
+| 3 | GitHub gradi aplikaciju, Claude je potpisuje tvojim ključem | Claude | ~10 minuta |
+| 4 | Payments profile (za naplatu) | **Ti** unosiš lične podatke i račun u banci | Claude ne sme da kuca bankovne podatke |
+| 5 | „Create app" u Play Console-u | Claude | |
+| 6 | Store listing: opisi, ikonica, slike | Claude | sve je spremno u `store/` |
+| 7 | App content: privatnost, rejting, publika, data safety | Claude | odgovori su u `store/LISTING.md` |
+| 8 | Upload .aab na **Closed testing** | Claude | |
+| 9 | In-app proizvod `full_access` – $9.99 | Claude | moguće tek kad je .aab gore i payments profile gotov |
+| 10 | Lista testera (12+ Gmail adresa) | **Ti** daješ adrese | |
+| 11 | Pošalješ testerima link, test traje **14 dana** | Ti | posle toga: zahtev za produkciju |
 
----
+## Šta treba da pripremiš
 
-## Korak 1 – Prazan repozitorijum na GitHub-u
-
-1. Otvori https://github.com/new (prijavljen kao `milansusilovic-blip`).
-2. Repository name: `dispatch-academy`
-3. Izaberi **Public**. Ništa drugo ne čekiraj (bez README-a).
-4. Klikni **Create repository** i javi Claude-u da je gotovo.
-
----
+1. Da budeš prijavljen u Chrome-u na **GitHub** (`milansusilovic-blip`) i na **Play Console** (milan.susilovic@gmail.com).
+2. Zip **dispatch-academy-KLJUC** sačuvan na računaru (Claude ga ima, ali neka bude i kod tebe).
+3. Za payments profile: adresa stanovanja, broj telefona i podaci tekućeg računa (unosiš ti).
+4. Što više Gmail adresa testera, najmanje 12, sa Android telefonima. Najbolje ljudi koji uče ili rade dispečerski posao.
 
 ## Ključ za potpisivanje
 
-U zip-u **dispatch-academy-KLJUC** su:
-- `dispatch-academy-upload.jks`, tvoj ključ
-- `KEYSTORE-PODACI.txt`, njegova lozinka
+`dispatch-academy-upload.jks` i lozinka u `KEYSTORE-PODACI.txt`. **Ne gubi ga** – bez njega nema novih verzija. Ne stavlja se na GitHub.
 
-Ključ se **ne nalazi na GitHub-u**. Za svaku novu verziju igre pošalji Claude-u ovaj zip da potpiše novi .aab. Sačuvaj ga na dva mesta, na primer na USB i u Google Drive.
+## Testiranje kupovine bez plaćanja
 
----
-
-## Korak 4 – Aplikacija u Play Console-u
-
-**Home → Create app**:
-- App name: `Dispatch Academy`
-- Default language: **English (United States) – en-US**
-- App or game: **App** (kategorija **Education**)
-- Free or paid: **Free**
-
-**App content:** odgovori kako piše u `store/LISTING.md` (nema reklama, ne skupljamo podatke, publika 18+).
-
-**Store listing:** prekopiraj opise iz `store/LISTING.md`, ikonica `store/icon-512.png`, feature graphic `store/feature-graphic-1024x500.png`, svih 6 slika iz `store/screenshots/`.
-
-**Privacy policy:** `https://github.com/milansusilovic-blip/dispatch-academy/blob/main/docs/PRIVACY.md`
-
----
-
-## Korak 5 – Zatvoreni test (12 testera, 14 dana)
-
-Kod ličnog naloga ovo je obavezno pre javne objave. Za ovu aplikaciju testeri su lako dostupni: ljudi koji uče ili rade dispečerski posao. Skupi 15–20 Gmail adresa (Android telefon je obavezan), dodaj ih u **Testing → Closed testing**, pošalji im link i neka igra ostane instalirana 14 dana.
+Play Console → Setup → **License testing**: dodaj svoj Gmail. Tada kupovina „Full Access" na tvom telefonu ide besplatno, samo za test.

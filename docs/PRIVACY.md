@@ -8,10 +8,12 @@ Dispatch Academy ("the app") is published by Milan Šušilović.
 
 - No account or sign-in is needed.
 - No analytics, advertising or tracking tools are used.
-- Your level progress, stars and the name you type on the certificate are saved only on your own device (local app storage). They never leave your device. Uninstalling the app deletes them.
+- Your game progress, free-load counter and quiz scores are saved only on your own device (local app storage). Uninstalling the app deletes them.
+- Purchases are processed entirely by Google Play. The app only asks Google Play whether "Full Access" was bought on your Google account; it never receives your payment details.
+- The voice in the states quiz uses your phone's built-in text-to-speech. No audio is recorded.
 - The app does not request access to your location, contacts, camera, microphone or files.
 
-All companies, people and numbers shown in the game are fictional.
+All companies, people and numbers shown in the app are fictional.
 
 ## Children
 

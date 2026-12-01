@@ -47,7 +47,7 @@ jobs:
           "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
       - name: Install packages
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Bundle fonts for offline play
         run: |
