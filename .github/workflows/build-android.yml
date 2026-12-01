@@ -25,7 +25,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.1.0' }}
       VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4

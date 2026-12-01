@@ -256,7 +256,7 @@ const dateOf=h=>{const x=new Date(2026,11,7+Math.floor(h/24));return(x.getMonth(
 const outRpm=c=>1.45+.95*C[c][2];
 function mkLoad(o,d){const mi=miles(o,d),oi=C[o][2],di=C[d][2];
  const r=1.45+.95*oi+(mi<450?.9*(450-mi)/450:0)+(.8-di)*.6+(R()-.5)*.25,market=r25(r*mi);
- const c=pick(COM);return{o,d,mi,market,posted:r25(market*(.86+R()*.06)),max:r25(market*(1.03+R()*.07)),b:pick(BRK),pal:ri(18,26),wt:ri(30,43)*1000,com:c,id:'L'+ri(48000,49999),pu:'PU'+ri(100000,999999),bol:String(ri(7100000,7999999)),seal:String(ri(400000,499999)),trl:'5'+ri(300,399),shp:pick(SHIP),rcv:pick(RECV),short:R()<.3}}
+ const c=pick(COM);return{o,d,mi,market,posted:r25(market*(.86+R()*.06)),max:r25(market*(1.03+R()*.07)),b:pick(BRK),pal:ri(18,26),wt:ri(30,43)*1000,com:c,id:'L'+ri(48000,49999),pu:'PU'+ri(100000,999999),bol:String(ri(7100000,7999999)),seal:String(ri(400000,499999)),trl:'5'+ri(300,399),shp:pick(SHIP),rcv:pick(RECV),short:R()<.3,evDet:R()<.45,evChk:R()<.5}}
 function genLoads(){const o=G.city;const near=CN.filter(c=>c!==o&&miles(o,c)<=140).sort((a,b)=>miles(o,a)-miles(o,b));
  const orig=()=>R()<.5||!near.length?o:pick(near.slice(0,3));
  const weak=CN.filter(c=>C[c][2]<.6&&miles(o,c)>350&&miles(o,c)<2700),strong=CN.filter(c=>C[c][2]>=.65&&miles(o,c)>250&&miles(o,c)<(R()<.4?2900:1300)&&c!==o);
@@ -266,6 +266,7 @@ function genLoads(){const o=G.city;const near=CN.filter(c=>c!==o&&miles(o,c)<=14
 
 /* ---------- screens ---------- */
 const sheet=h=>{$('#sheet').innerHTML=h;$('#sheet').scrollTop=0};
+let EVR=null;const decide=(h,opts)=>new Promise(r=>{EVR=r;sheet(h+`<div class="dacts">${opts.map(([k,t],i)=>`<button ${i?'class="alt"':''} data-d="ev:${k}">${t}</button>`).join('')}</div>`)});
 const weekHtml=()=>`<div class="week"><div><b class="pos">${money(G.wk.net)}</b><span>Your earnings</span></div><div><b>${money(G.wk.rev)}</b><span>Truck gross</span></div><div><b id="wkClk">${clk(G.clock)}</b><span>Clock · ${G.wk.loads} loads</span></div></div>`;
 async function pickScreen(){if(locked())return paywall();
  showT=true;bubbleTxt='';RT=null;place();labels([[G.city,'o']]);$('#route').innerHTML='';$('#hud').innerHTML='';
@@ -354,6 +355,11 @@ async function drive(a,b,mi,kind){
   const n=await new Promise(r=>requestAnimationFrame(r)),dt=Math.min(60,n-last);last=n;if(tok!==G.tok)return false;
   const dm=Math.min(mi-m,mi*dt/dur);m+=dm;const h=dm/50;G.clock+=h;G.hos-=h;fuelAt+=dm;
   setProg(m/mi);hud();
+  if(kind==='ld'&&G.L.evChk&&!G.L.chk&&m>mi*.45&&m<mi){const ld=G.L;
+   const a=await decide(`${weekHtml()}<h2>📧 Email from ${esc(ld.b.n)}</h2><div class="chat"><div class="bub b"><small>${esc(ld.b.r)}</small>Hi, need a location and ETA update on load ${ld.id} ASAP. Receiver is asking.</div></div>`,
+    [['ok','📍 Reply: current location + ETA for the appointment'],['miss','🙈 Ignore it, the driver is driving']]);
+   ld.chk=a;if(tok!==G.tok)return false;
+   sheet(`${weekHtml()}<h2>🛣️ Loaded and rolling</h2><p class="sub">${a==='ok'?`Check call sent. ${esc(ld.b.r)}: “Thanks, appreciate the update!”`:`No answer from you… ${esc(ld.b.r)} called the driver directly and noted it on your carrier profile.`}</p>`);last=performance.now()}
   if(G.hos<=0&&m<mi){banner('😴 10-hour break · <b>HOS reset</b>');await sleep(RM?300:1500);if(tok!==G.tok)return false;G.clock+=10;G.hos=11;hideBanner();last=performance.now()}
   if(fuelAt>=900&&m<mi){banner('⛽ Fuel stop · <b>~150 gal</b>');await sleep(RM?200:900);G.clock+=.5;fuelAt=0;hideBanner();last=performance.now()}
  }
@@ -365,6 +371,11 @@ async function run(){
  if(dh>0&&await drive(G.city,l.o,dh,'dh')===false)return;
  G.clock+=1.5;l.puClock=G.clock;banner(`📦 At shipper · <b>${short(l.o)}</b>`,1600);
  sheet(`${weekHtml()}<h2>📦 At the shipper</h2><p class="sub">${esc(l.shp)}, ${esc(l.o)}. The driver sends you the BOL photo before signing.</p>`);
+ if(l.evDet){await sleep(RM?0:600);const t0=clk(l.puClock);
+  const a=await decide(`${weekHtml()}<h2>⏳ Driver is waiting</h2><div class="chat"><div class="bub b"><small>Driver</small>Checked in at ${t0}. Still not loaded, they say maybe 2 more hours.</div></div><p class="sub">Most brokers pay detention (about $50/h) after 2 free hours — but only if you report the times on time.</p>`,
+   [['ok','📧 Email the broker now: in-time, still waiting, ask for detention'],['miss','🤷 Tell the driver to just wait']]);
+  G.clock+=4;l.det=a;l.detPay=a==='ok'?100:0;
+  sheet(`${weekHtml()}<h2>📦 Loaded after 4 hours</h2><p class="sub">${a==='ok'?`${esc(l.b.r)} confirmed: 2 h detention × $50 = <b>$100</b> added to the load.`:`No one told the broker. The 4 hours are lost — no detention.`}</p>`);await sleep(RM?0:1400)}
  G.chk={};await sleep(RM?0:700);bolDoc('check');
 }
 async function roll(){const l=G.L;closeDoc();
@@ -376,17 +387,29 @@ async function roll(){const l=G.L;closeDoc();
  await sleep(RM?0:700);bolDoc('pod');
 }
 function summary(){const l=G.L;closeDoc();
- const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,gross=l.rate-claim,fee=Math.round(gross*FEE);
+ const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,det=l.detPay||0,gross=l.rate-claim+det,fee=Math.round(gross*FEE);
  G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;DONE++;store.set('haul-done',DONE);
  const o=outRpm(l.d),weak=C[l.d][2]<.6;
  bubbleTxt='+'+money(fee);place();
  sheet(`${weekHtml()}<h1>You earned <span class="pos">${money(fee)}</span></h1><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${days} day${days>1?'s':''} · POD sent to ${esc(l.b.n)}</p>
- <table class="sum"><tbody><tr><td>Line haul</td><td>${money(l.rate)}</td></tr>${claim?`<tr><td>Shortage claim (2 pallets)</td><td class="neg">${money(-claim)}</td></tr>`:''}<tr><td>Truck gross</td><td>${money(gross)}</td></tr><tr><td>Miles loaded / deadhead</td><td>${l.mi} / ${l.dh}</td></tr><tr><td>RPM loaded / all-in</td><td>${rpm(l.rate,l.mi)} / ${rpm(l.rate,tm)}</td></tr><tr class="tot"><td>Your dispatch fee (8%)</td><td class="pos">+${money(fee)}</td></tr></tbody></table>
+ <table class="sum"><tbody><tr><td>Line haul</td><td>${money(l.rate)}</td></tr>${claim?`<tr><td>Shortage claim (2 pallets)</td><td class="neg">${money(-claim)}</td></tr>`:''}${det?`<tr><td>Detention (2 h)</td><td class="pos">+${money(det)}</td></tr>`:''}<tr><td>Truck gross</td><td>${money(gross)}</td></tr><tr><td>Miles loaded / deadhead</td><td>${l.mi} / ${l.dh}</td></tr><tr><td>RPM loaded / all-in</td><td>${rpm(l.rate,l.mi)} / ${rpm(l.rate,tm)}</td></tr><tr class="tot"><td>Your dispatch fee (8%)</td><td class="pos">+${money(fee)}</td></tr></tbody></table>
  ${claim?`<div class="tip bad"><b>Lesson:</b> the driver signed a BOL with 2 pallets short. The receiver noted it on the POD and the claim cut the gross — and your fee with it. Never sign a BOL that doesn't match the rate con.</div>`:''}${l.fixed?`<div class="tip"><b>Good call:</b> you caught the pallet count on the BOL before the driver signed. No claim.</div>`:''}
  ${CALL&&CALL.under?`<div class="tip bad"><b>Lesson:</b> you offered at or below the broker's own number. Every dollar you negotiate adds 8% to your fee.</div>`:''}
  <div class="tip ${weak?'bad':''}"><b>${weak?'Dead zone':'Good reload market'}:</b> outbound freight from ${esc(short(l.d))} pays about <b>$${o.toFixed(2)}/mi</b>. ${weak?`Next load will be cheaper or need deadhead, so your next fee will be smaller.`:`Your truck should find a good next load fast.`}</div>
+ ${scoreHtml(l,claim)}
  <button class="go" data-d="next" style="width:100%">🔎 Find next load from ${esc(short(l.d))}</button>`);
 }
+
+function scoreHtml(l,claim){const r=l.rate/l.market,left=Math.max(0,l.max-l.rate),dhp=l.dh/(l.mi+l.dh||1),rows=[];
+ const add=(ok,pts,max,t,tip)=>rows.push({ok,pts,max,t,tip});
+ add(r>=.98,r>=1?30:r>=.95?24:r>=.9?15:6,30,`Rate ${money(l.rate)} vs market ≈ ${money(l.market)}`,left?`The broker would have gone up to ${money(left+l.rate)} — you left ${money(left)} on the table. Counter higher and use the RPM.`:`You got the broker's top number. Nice negotiating.`);
+ add(dhp<=.12,dhp<=.12?20:dhp<=.25?13:5,20,`Deadhead ${l.dh} mi (${Math.round(dhp*100)}% empty)`,dhp<=.12?`Short deadhead — the truck earns on almost every mile.`:`Long empty miles eat the RPM. Look for loads closer to the truck.`);
+ add(!claim,claim?0:25,25,claim?'BOL signed with wrong pallet count':'BOL checked before signing',claim?`Always compare BOL with the rate con: pallets, weight, seal.`:`Pallets, weight and seal matched the rate con.`);
+ if(l.evDet)add(l.det==='ok',l.det==='ok'?15:0,15,l.det==='ok'?'Detention reported on time':'Detention not reported',l.det==='ok'?`Report in-time and wait time right away — that is how detention gets paid.`:`Email the broker as soon as the driver waits over 2 h, or the money is gone.`);
+ if(l.evChk)add(l.chk==='ok',l.chk==='ok'?10:0,10,l.chk==='ok'?'Check call answered':'Broker email ignored',l.chk==='ok'?`Fast updates = brokers call you first with good loads.`:`Brokers remember carriers who go silent. Always answer location/ETA requests.`);
+ const tot=rows.reduce((a,x)=>a+x.pts,0),max=rows.reduce((a,x)=>a+x.max,0),pc=Math.round(tot/max*100),g=pc>=90?'A':pc>=75?'B':pc>=60?'C':pc>=45?'D':'F';
+ return `<div class="card" style="border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0"><div style="display:flex;align-items:center;gap:12px"><div style="font:40px 'Archivo Black',sans-serif;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:${pc>=75?'#16a34a':pc>=60?'#f59e0b':'#dc2626'};color:#fff">${g}</div><div><b style="font-size:18px">Dispatcher score: ${pc}/100</b><div class="sub" style="margin:2px 0 0">How a senior dispatcher would grade this load</div></div></div>
+ ${rows.map(x=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>${x.ok?'✅':'⚠️'} ${esc(x.t)}</span><span>${x.pts}/${x.max}</span></div><div class="sub" style="margin:2px 0 0">${esc(x.tip)}</div></div>`).join('')}</div>`}
 
 /* ---------- STATES QUIZ (Seterra-style) ---------- */
 let QZ=null;
@@ -604,6 +627,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.add!=null){$('#of').value=CALL.bo+ +d.add;$('#of').dispatchEvent(new Event('input'))}
  else if(d.o)callOpt(d.o);
  else if(d.chk)checkItem(d.chk);
+ else if(d.d&&d.d.startsWith('ev:')){const r=EVR;EVR=null;r&&r(d.d.slice(3))}
  else if(d.d==='signrc'){$('#cs').textContent='Alex Morgan';G.L.start=G.clock;setTimeout(run,RM?0:700)}
  else if(d.d==='fixbol'){G.L.fixed=true;G.clock+=1;bolDoc('check');G.chk={wt:G.chk.wt};$('#chkMsg').innerHTML='<p>📞 Shipper recounted: it was a typo, all '+G.L.pal+' pallets are on the trailer. Corrected BOL above.</p>';checkItem('pal')}
  else if(d.d==='signanyway'||d.d==='signbol'){bolDoc('signed')}
