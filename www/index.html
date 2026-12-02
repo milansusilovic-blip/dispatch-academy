@@ -17,7 +17,9 @@
 :root{color-scheme:light dark;--ocean:#1f6fd6;--land:#f6b14a;--land2:#ffd36b;--ink:#0b1630;--bg:light-dark(#fff,#0b1630);--txt:light-dark(#0b1630,#eef3ff);--mute:light-dark(#5b6683,#a8b4d4);--card:light-dark(#f3f6fc,#14224a);--line:light-dark(#dbe2ef,#26386b);--red:#d81f2a;--green:light-dark(#0a7d48,#4fd08b);--yel:#ffcc2e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--sat);background:#0b1630;z-index:9995;pointer-events:none}
+:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px))}
+body{margin:0;padding-top:var(--sat);background:var(--bg);color:var(--txt);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:800;background:var(--card);color:var(--txt)}
 button.go{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
@@ -25,7 +27,7 @@ button.go{background:var(--ink);color:#fff;box-shadow:0 3px 0 #000}
 button.y{background:var(--yel);color:var(--ink);box-shadow:0 3px 0 #b88a00}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-#app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:100vh;height:100dvh}
+#app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:100vh;height:calc(100dvh - var(--sat))}
 #mapwrap{position:relative;overflow:hidden;background:var(--ocean)}
 #map{position:absolute;inset:0;width:100%;height:100%}
 #truck{position:absolute;width:74px;height:34px;left:0;top:0;transform:translate(-50%,-80%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));display:none}
@@ -52,7 +54,7 @@ svg.quiz + #truck{display:none}
 .poplbl.ok2{border-color:#c9a400}.poplbl.ok3{border-color:#e07b00}.poplbl.miss{border-color:#d81f2a}
 @keyframes popl{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-90%) scale(1.15);opacity:1}28%{transform:translate(-50%,-80%) scale(1)}70%{transform:translate(-50%,-80%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.45);opacity:0}}
 @media(prefers-reduced-motion:reduce){.poplbl{animation-duration:.01s}}
-#qbar{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:6;background:rgba(11,22,48,.92);color:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+#qbar{position:absolute;left:8px;right:8px;top:calc(8px + var(--sat));z-index:6;background:rgba(11,22,48,.92);color:#fff;border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
 #qbar[hidden],#qend[hidden]{display:none}
 .q1{display:flex;align-items:center;gap:8px}.q1 span{opacity:.75}.q1 b{font:24px/1.1 'Archivo Black',sans-serif;color:#0b1630;background:#fff;border-radius:999px;padding:6px 16px;margin-right:auto}
 .q2{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800}.q2 button{margin-left:auto}
@@ -119,7 +121,7 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
 .dacts button{background:#111;color:#fff;box-shadow:none}.dacts button.alt{background:#e7e7e7;color:#111}
 #lb{position:fixed;inset:0;z-index:30;background:light-dark(#eef1f6,#0a1226);color:var(--txt);display:none;flex-direction:column;overflow:hidden}
 #lb.on{display:flex}
-.lbtop{background:#0b1630;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+.lbtop{background:#0b1630;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;padding-top:calc(8px + var(--sat))}
 .lblogo{display:flex;align-items:center;gap:8px}.lblogo b{font:22px 'Archivo Black',sans-serif}.lblogo span{font-size:13px;opacity:.7}
 .lbtop button{background:rgba(255,255,255,.12);color:#fff}
 .lbsearch{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -136,7 +138,7 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
 .lbc{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:400;min-height:0}
 .lbc .r1{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.lbc .r1 b{color:var(--txt);font-size:17px}.lbc .r2{font-size:15px;margin:2px 0}.lbc i{color:var(--mute);font-style:normal;font-size:13px}
 .lbd{position:absolute;inset:0;background:rgba(5,12,30,.55);display:flex;justify-content:flex-end}
-.lbdin{background:var(--bg);width:min(460px,100%);height:100%;overflow-y:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top))}
+.lbdin{background:var(--bg);width:min(460px,100%);height:100%;overflow-y:auto;padding:16px;padding-top:calc(16px + var(--sat))}
 .lbdin .r1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .lbdin h3{font:16px 'Archivo Black',sans-serif;margin:14px 0 6px}
 .lbdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.lbdg div{background:var(--card);border-radius:10px;padding:8px 10px}.lbdg span{display:block;font-size:12px;color:var(--mute);font-weight:800}.lbdg small{display:block;color:var(--mute);font-size:12.5px}
@@ -156,6 +158,7 @@ h2{font:22px/1.1 'Archivo Black',sans-serif;margin:0 0 10px}
 .perks{margin:8px 0 14px;padding-left:20px}.perks li{margin:4px 0}
 @media(prefers-reduced-motion:reduce){.paper{animation:none}}
 @media(max-width:420px){.paper{padding:14px 10px}.paper th,.paper td{font-size:10.5px;padding:3px 3px}.paper th{font-size:9px}#banner{top:58px;font-size:14px}}
+.scr{font-weight:700}.scr .scs{float:right;margin-left:10px;white-space:nowrap}.scr .sct{display:block}.scr::after{content:"";display:block;clear:both}
 .sr{display:block;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:500;font-style:italic;font-size:.8em;line-height:1.25;letter-spacing:0;text-transform:none;opacity:.72;margin-top:2px;text-shadow:none}
 button .sr{opacity:.8}
 .cashfx{position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;background:rgba(11,22,48,.55);animation:cfin .25s ease-out;transition:opacity .5s}
@@ -202,7 +205,7 @@ body.quizmode #proTop{display:none}
 #intro p{font:600 clamp(16px,4.4vw,20px)/1.35 Archivo,system-ui,sans-serif;margin:0;opacity:.95;animation:inUp .6s 1.6s both}
 #intro .steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;animation:inUp .6s 2.3s both}
 #intro .steps span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font:700 14px Archivo,system-ui,sans-serif}
-#intro .skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;background:rgba(11,22,48,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 18px;min-height:44px;font:700 15px Archivo,system-ui,sans-serif}
+#intro .skip{position:absolute;top:calc(14px + var(--sat));right:14px;background:rgba(11,22,48,.35);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 18px;min-height:44px;font:700 15px Archivo,system-ui,sans-serif}
 #intro .bar{position:absolute;left:0;bottom:0;height:5px;background:#ffcc2e;animation:inBar 6.5s linear both}
 @keyframes inArc{from{stroke-dashoffset:60;opacity:0}to{stroke-dashoffset:0;opacity:1}}
 @keyframes inPop{from{transform:scale(0)}70%{transform:scale(1.3)}to{transform:scale(1)}}
@@ -212,7 +215,22 @@ body.quizmode #proTop{display:none}
 @media (prefers-reduced-motion:reduce){#intro *{animation:none!important}}
 #howv{position:fixed;inset:0;z-index:9996;background:rgba(5,10,24,.92);display:flex;align-items:center;justify-content:center;padding:16px}
 #howv video{max-width:100%;max-height:calc(100% - 70px);border-radius:16px;background:#000}
-#howv .hx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;font-size:22px;background:#fff;color:#0b1630;border:0}
+#howv .hx{position:absolute;top:calc(12px + var(--sat));right:12px;width:48px;height:48px;border-radius:50%;font-size:22px;background:#fff;color:#0b1630;border:0}
+.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0 12px;background:#fff}
+.mail .mh{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#f2f5fb;border-bottom:1px solid var(--line)}
+.mail .mh b{display:block;font-size:15px}.mail .mh small{display:block;font-size:13px;color:#4a5878}
+.mav{width:34px;height:34px;border-radius:50%;background:#1f6fd6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.mail .mb{padding:10px 12px;font-size:15px}.mail .mb p{margin:0 0 6px}
+.law{background:#eef4ff;border-left:4px solid #1f6fd6;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px;font-weight:600}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}.rv div{background:#f2f5fb;border-radius:12px;padding:8px}.rv span{display:block;font-size:12px;color:#4a5878}.rv b{display:block;font-size:17px}.rv small{display:block;font-size:11.5px;color:#4a5878}
+.ofl{display:block;font-weight:700;margin:6px 0}.ofl input{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:700 22px Archivo,system-ui,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.chips button{min-height:40px;padding:6px 10px;font-size:14px}
+.les{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}.les button{text-align:left;font-size:14px;min-height:56px}.les button span{display:block;font-size:20px}.les button.done{border-color:#16a34a;background:#eafaf0}
+.req{padding-left:20px;margin:6px 0 12px}.req li{margin:4px 0}.req li.ok{color:#15803d;font-weight:700}.req li.ok::marker{content:'✅ '}
+.lpts{padding-left:20px}.lpts li{margin:8px 0;font-size:16px}
+.btnlink{display:block;text-align:center;background:var(--yel);color:var(--ink);border-radius:14px;padding:12px;font-weight:800;text-decoration:none;margin-top:10px}
+.eq.add{border-style:dashed}
+.dacts.opts{flex-direction:column}.dacts.opts button{width:100%;text-align:left;justify-content:flex-start}
 #exitAsk{position:fixed;inset:0;z-index:9995;background:rgba(11,22,48,.6);display:flex;align-items:center;justify-content:center;padding:20px}
 #exitAsk .xbox{background:#fff;color:#0b1630;border-radius:20px;padding:20px;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.45)}#exitAsk h2{margin:0 0 6px}#exitAsk p{margin:0 0 16px;color:#4a5878}
 #exitAsk .xrow{display:flex;gap:10px}#exitAsk .xrow button{flex:1;min-height:50px}
@@ -320,13 +338,14 @@ const clk=h=>{const d=Math.floor(h/24),m=Math.round((h%24)*60);return DN[d%7]+' 
 const dateOf=h=>{const x=new Date(2026,11,7+Math.floor(h/24));return(x.getMonth()+1)+'/'+x.getDate()+'/2026'};
 const outRpm=c=>1.45+.95*C[c][2];
 /* Beginner version: no surprises (short pallets, detention, check calls). Set ADV=true for the advanced level. */
-const ADV=false;
-function mkLoad(o,d){const mi=miles(o,d),oi=C[o][2],di=C[d][2];
+let ADV=false;
+function mkLoad(o,d,eq){const l=mkLoad0(o,d);l.eq='V';l.ut='PLT';if(ADV)proLoad(l,eq||G.eq);return l}
+function mkLoad0(o,d){const mi=miles(o,d),oi=C[o][2],di=C[d][2];
  const r=1.45+.95*oi+(mi<450?.9*(450-mi)/450:0)+(.8-di)*.6+(R()-.5)*.25,market=r25(r*mi);
  const c=pick(COM);return{o,d,mi,market,posted:r25(market*(.86+R()*.06)),max:r25(market*(1.03+R()*.07)),b:pick(BRK),pal:ri(18,26),wt:ri(30,43)*1000,com:c,id:'L'+ri(48000,49999),pu:'PU'+ri(100000,999999),bol:String(ri(7100000,7999999)),seal:String(ri(400000,499999)),trl:'5'+ri(300,399),shp:pick(SHIP),rcv:pick(RECV),short:ADV&&R()<.3,evDet:ADV&&R()<.45,evChk:ADV&&R()<.5}}
 function genLoads(){const o=G.city;const near=CN.filter(c=>c!==o&&miles(o,c)<=140).sort((a,b)=>miles(o,a)-miles(o,b));
  const orig=()=>R()<.5||!near.length?o:pick(near.slice(0,3));
- const weak=CN.filter(c=>C[c][2]<.6&&miles(o,c)>350&&miles(o,c)<2700),strong=CN.filter(c=>C[c][2]>=.65&&miles(o,c)>250&&miles(o,c)<(R()<.4?2900:1300)&&c!==o);
+ const mx=ADV?EQ[G.eq].maxMi:9999,weak=CN.filter(c=>C[c][2]<.6&&miles(o,c)>350&&miles(o,c)<Math.min(2700,mx)),strong=CN.filter(c=>C[c][2]>=.65&&miles(o,c)>(mx<1000?120:250)&&miles(o,c)<Math.min(mx,R()<.4?2900:1300)&&c!==o);
  const L=[];if(weak.length)L.push(mkLoad(orig(),pick(weak)));
  while(L.length<3){const pool=strong.length?strong:CN.filter(c=>c!==o);const d=pick(pool);if(!L.some(x=>x.d===d))L.push(mkLoad(orig(),d))}
  G.loads=L.sort(()=>R()-.5);G.sel=null}
@@ -340,9 +359,9 @@ async function pickScreen(){if(locked())return paywall();dealOff();
  if(!G.loads.length)genLoads();
  RT=arc(G.city,G.city);RT.len=0;RT.t=0;place();
  await zoomTo(boxFor([G.city,...G.loads.map(l=>l.d)],30));place();
- sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck T101 is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${FULL||UNLIMITED?'':` <b>Free load${FREE_LOADS-DONE===1?'':'s'} left: ${Math.max(0,FREE_LOADS-DONE)}</b>`}</p>
+ sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck ${T().id} (${esc(EQ[G.eq].s)}) is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${FULL?'':` <b>${DONE<FREE_LOADS?`Free loads left: ${FREE_LOADS-DONE}`:'Free plan: 1 load per day'}</b>`}</p>
  <button class="y" data-lb="1" style="width:100%;margin-bottom:14px">🔎 Open the load board</button>
- ${PRO_UI?`<h2 style="font-size:17px;margin:0 0 6px">Your equipment</h2><div class="eqrow">${EQUIP.map(([i,n,f])=>`<button class="eq ${f?'on':'lk'}" ${f?'aria-pressed="true"':'data-pro="1"'}><span class="ei">${i}</span><span class="en">${n}</span><span class="es">${f?'FREE':(FULL?'':'🔒 PRO')}</span></button>`).join('')}</div>`:''}<button data-qmenu="1" style="width:100%;margin-bottom:8px">🗺️ Learn the states — map quiz</button><button data-gl="1" style="width:100%;margin-bottom:8px">📖 Dispatcher cheat sheet — terms & messages</button><button data-how="1" style="width:100%;margin-bottom:14px">▶️ How it works — 20 s video</button><h2 style="font-size:17px">Quick picks</h2>
+ ${fleetHtml()}<button data-qmenu="1" style="width:100%;margin-bottom:8px">🗺️ Learn the states — map quiz</button><button data-gl="1" style="width:100%;margin-bottom:8px">📖 Dispatcher cheat sheet — terms & messages</button><button data-how="1" style="width:100%;margin-bottom:14px">▶️ How it works — 20 s video</button><h2 style="font-size:17px">Quick picks</h2>
  ${G.loads.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load ${G.sel===i?'on':''}" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded${dh?` · ${dh} mi deadhead`:''}</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.b.n)}</span><span>${l.wt.toLocaleString('en-US')} lb · ${esc(l.com[0])}</span></div></button>`}).join('')}
  ${FULL||!PRO_UI?'':`<button class="load proload" data-pro="1"><div class="lrow" style="margin:0"><span class="lane">🔒 PRO load <i>·</i> ${esc(short(G.city))} <i>→</i> Dallas</span><span class="price">${money(3450)}</span></div><div class="lrow"><span>Real problems on the way: detention, short pallets, TONU…</span></div></button>
  <button class="probtn" data-pro="1">⭐ PRO: real dispatcher problems — ${PRICE} one-time</button>`}
@@ -401,18 +420,19 @@ function cashFx(amount){sfx('cash');const d=document.createElement('div');d.clas
  setTimeout(()=>d.classList.add('out'),RM?300:2300);setTimeout(()=>d.remove(),RM?600:2900)}
 /* negotiation */
 let CALL=null;
-function callScreen(){if(locked())return paywall();dealOff();sfx('ring');const l=G.loads[G.sel];G.L=l;CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'open',bo:l.posted,round:0};rCall()}
+function callScreen(){if(locked())return paywall();if(ADV)return proCall();dealOff();sfx('ring');const l=G.loads[G.sel];G.L=l;CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'open',bo:l.posted,round:0};rCall()}
 function rCall(){const l=G.L,C=CALL,dh=miles(G.city,l.o);let ctl='';
  if(C.step==='open')ctl=`<div class="big"><button class="go" data-o="hi">👋 Ask if the load is still available</button></div>`;
  if(C.step==='ask')ctl=`<div class="big"><button class="go" data-o="rate">💲 Ask what they pay</button></div>`;
  if(C.step==='rate')ctl=`<div class="tip">Brokers usually have room in the price. Ask for a little more — the worst they can say is no.</div><div class="big"><button data-o="up10">⬆️ Ask for ${money(r25(C.bo*1.1))} (+10%)</button><button data-o="up20">⬆️⬆️ Ask for ${money(r25(C.bo*1.2))} (+20%)</button><button class="y" data-o="acc">✅ Accept ${money(C.bo)}</button></div>`;
  if(C.step==='final')ctl=`<div class="big"><button class="y" data-o="acc">✅ Book it at ${money(C.bo)}</button><button data-o="pass">Pass</button></div>`;
  if(C.step==='booked')ctl=`<div class="tip">Booked at <b>${money(C.rate)}</b> — ${rpm(C.rate,l.mi)}/mi loaded, ${rpm(C.rate,l.mi+dh)}/mi with deadhead. Market today ≈ ${money(l.market)}.</div><div class="big"><button class="go" data-o="rc">📄 Open the rate confirmation</button></div>`;
+ if(C.pro)ctl=proCtl();
  sheet(`<h2>📞 ${esc(l.b.n)}</h2><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${l.mi} mi · posted ${money(l.posted)}</p><div class="chat">${C.log.map(m=>`<div class="bub ${m.w}">${m.w==='b'?`<small>${esc(l.b.r)}</small>`:''}${esc(m.x)}</div>`).join('')}</div>${ctl}`);
  $('#sheet').scrollTop=$('#sheet').scrollHeight;
  const last=$('#sheet .big');if(last&&innerWidth<=760)setTimeout(()=>last.scrollIntoView({behavior:RM?'auto':'smooth',block:'end'}),60);
 }
-function callOpt(k){const l=G.L,C=CALL,say=(w,x)=>C.log.push({w,x});
+function callOpt(k){if(CALL&&CALL.pro&&k!=='pass'&&k!=='rc')return proOpt(k);const l=G.L,C=CALL,say=(w,x)=>C.log.push({w,x});
  if(k==='hi'){const dh=miles(G.city,l.o);say('me',`Hi ${l.b.r}, VIP Logistics, MC 1234567. Calling on ${short(l.o)} to ${short(l.d)} — still available?`);say('b',`Yes it is. Where's your truck?`);say('me',dh?`Empty in ${short(G.city)}, ${dh} miles out.`:`Empty right here in ${short(G.city)}.`);
   say('b',`Works for me. Pickup today, FCFS until 15:00. Delivery is an appointment, ${l.mi<500?'tomorrow':'in '+Math.ceil(l.mi/550)+' days'} at 08:00.`);say('b',`${l.pal} pallets, ${l.wt.toLocaleString('en-US')} lb ${l.com[0].toLowerCase()}. No-touch, shipper loads.`);C.step='ask'}
  if(k==='rate'){say('me','What are you paying on it?');say('b',`I've got ${money(l.posted)} on it.`);C.step='rate'}
@@ -429,10 +449,10 @@ function book(){sfx('deal');CALL.step='booked';G.L.rate=CALL.rate;bubbleTxt=mone
 const doc=h=>{const d=$('#doc');d.innerHTML=`<div class="paper">${h}</div>`;d.classList.add('on');d.scrollTop=0};
 const closeDoc=()=>$('#doc').classList.remove('on');
 function rcDoc(){const l=G.L;doc(`<div class="hdr"><div><h3>RATE CONFIRMATION</h3>${esc(l.b.n)} · Load ${l.id}</div><div style="text-align:right">Date: ${dateOf(G.clock)}<br>Rep: ${esc(l.b.r)}</div></div>
- <div class="grid2"><div><span class="lbl">CARRIER</span>VIP Logistics LLC<br>MC 1234567 · Truck T101 · Trl ${l.trl}</div><div><span class="lbl">EQUIPMENT</span>53' Dry Van</div>
+ <div class="grid2"><div><span class="lbl">CARRIER</span>VIP Logistics LLC<br>MC 1234567 · Truck ${T().id} · Trl ${l.trl}</div><div><span class="lbl">EQUIPMENT</span>${EQ[l.eq||'V'].n}${l.temp!=null?` · <b>${l.temp}°F continuous</b>, pre-cool`:''}${l.tarp?' · <b>4′ tarps required</b>':''}${l.h?` · cargo height ${fmtH(l.h)}`:''}</div>
  <div><span class="lbl">PICKUP · ${dateOf(G.clock)} · FCFS to 15:00</span>${esc(l.shp)}<br>${esc(l.o)}<br>PU# <b>${l.pu}</b></div><div><span class="lbl">DELIVERY · APPT 08:00</span>${esc(l.rcv)}<br>${esc(l.d)}</div>
  <div><span class="lbl">COMMODITY</span>${esc(l.com[0])} · ${l.pal} pallets · ${l.wt.toLocaleString('en-US')} lb</div><div><span class="lbl">LINE HAUL (ALL-IN)</span><b style="font-size:18px">${money(l.rate)}</b></div></div>
- <p style="font-size:11.5px;margin:8px 0">Detention $50/hr after 2 free hrs. TONU $150. Driver must call/email in & out times. Signed BOL/POD required for payment. Quick pay 3%.</p>
+ <p style="font-size:11.5px;margin:8px 0">Detention $50/hr after 2 free hrs. TONU $150. Late delivery without notice: $100. Lumper only with prior approval + receipt. Driver must call/email in & out times. Signed BOL/POD required for payment. Quick pay 3%.</p>
  <div class="grid2"><div><span class="lbl">BROKER</span><div class="sig">${esc(l.b.r)} ${l.b.n.split(' ')[0]}</div></div><div><span class="lbl">CARRIER SIGNATURE</span><div class="sig" id="cs"></div></div></div>
  <div class="dacts"><button data-d="signrc">✍️ Sign & send back</button></div>`)}
 function bolDoc(stage){const l=G.L,sealed=stage!=='check',pod=stage==='pod',qty=l.short&&!l.fixed?l.pal-2:l.pal;
@@ -440,9 +460,9 @@ function bolDoc(stage){const l=G.L,sealed=stage!=='check',pod=stage==='pod',qty=
  <div class="grid2"><div><span class="lbl">SHIP FROM</span>${esc(l.shp)}<br>${esc(l.o)}</div><div><span class="lbl">SHIP TO</span>${esc(l.rcv)}<br>${esc(l.d)}</div>
  <div><span class="lbl">CARRIER</span>VIP Logistics LLC · MC 1234567</div><div><span class="lbl">TRAILER # / SEAL #</span>${l.trl} / ${sealed?`<b>${l.seal}</b>`:'<span class="hl">— not sealed —</span>'}</div>
  <div><span class="lbl">THIRD PARTY BILL TO</span>${esc(l.b.n)}</div><div><span class="lbl">CUSTOMER REF / PU #</span>${l.pu} · Load ${l.id}</div></div>
- <table><thead><tr><th>Handling units</th><th>Type</th><th>Weight (lb)</th><th>HM</th><th>Description</th><th>NMFC</th><th>Class</th></tr></thead><tbody><tr><td>${qty}</td><td>PLT</td><td>${l.wt.toLocaleString('en-US')}</td><td></td><td>${esc(l.com[0])}</td><td>${l.com[1]}</td><td>${l.com[2]}</td></tr></tbody></table>
+ <table><thead><tr><th>Handling units</th><th>Type</th><th>Weight (lb)</th><th>HM</th><th>Description</th><th>NMFC</th><th>Class</th></tr></thead><tbody><tr><td>${qty}</td><td>${l.ut||'PLT'}</td><td>${l.wt.toLocaleString('en-US')}</td><td></td><td>${esc(l.com[0])}</td><td>${l.com[1]}</td><td>${l.com[2]}</td></tr></tbody></table>
  <p style="font-size:11px;margin:4px 0">Trailer loaded: ☑ By shipper · Freight counted: ☑ By shipper ☐ By driver — Received, subject to individually determined rates or contracts agreed upon in writing between carrier and shipper.</p>
- <div class="grid2"><div><span class="lbl">SHIPPER SIGNATURE / DATE</span><div class="sig">${sealed||stage==='check'?'R. Kowalski':''}</div>${dateOf(l.puClock)}</div><div><span class="lbl">CARRIER (DRIVER) SIGNATURE / PICKUP DATE</span><div class="sig">${sealed?'Mike Johnson':''}</div>${sealed?dateOf(l.puClock):''}</div></div>
+ <div class="grid2"><div><span class="lbl">SHIPPER SIGNATURE / DATE</span><div class="sig">${sealed||stage==='check'?'R. Kowalski':''}</div>${dateOf(l.puClock)}</div><div><span class="lbl">CARRIER (DRIVER) SIGNATURE / PICKUP DATE</span><div class="sig">${sealed?esc(T().drv):''}</div>${sealed?dateOf(l.puClock):''}</div></div>
  ${pod?`<div class="grid2" style="margin-top:8px;border-width:2px"><div><span class="lbl">CONSIGNEE: RECEIVED IN GOOD ORDER EXCEPT AS NOTED</span><div class="sig">${l.claim?'Short 2 plts — T. Reyes':'T. Reyes'}</div></div><div><span class="lbl">DELIVERED DATE / TIME</span><b>${dateOf(l.delClock)} · ${clk(l.delClock).slice(4)}</b><br>Seal intact: ${l.seal}</div></div><div class="stamp">${l.claim?'OS&amp;D':'DELIVERED'}<small>${dateOf(l.delClock)}</small></div>`:''}
  <div id="bolActs"></div>`);
  const a=$('#bolActs');
@@ -454,7 +474,7 @@ function bolDoc(stage){const l=G.L,sealed=stage!=='check',pod=stage==='pod',qty=
 function checkItem(k){const l=G.L;G.chk=G.chk||{};G.chk[k]=1;const m=$('#chkMsg');
  if(k==='pal'){if(l.short&&!l.fixed){m.innerHTML=`<div class="tip bad" style="margin-top:10px">BOL says <b>${l.pal-2} pallets</b>, the rate con says <b>${l.pal}</b>. What do you tell the driver?</div><div class="dacts"><button data-d="fixbol">Don't sign — call shipper & broker to fix it</button><button class="alt" data-d="signanyway">Just sign, we're late</button></div>`;return}
   m.innerHTML+=`<p>✅ ${l.pal} pallets on the BOL — matches.</p>`}
- if(k==='wt')m.innerHTML+=`<p>✅ ${l.wt.toLocaleString('en-US')} lb — legal (under ~45,000). Seal ${l.seal} applied.</p>`;
+ if(k==='wt')m.innerHTML+=`<p>✅ ${l.wt.toLocaleString('en-US')} lb — within the ${EQ[l.eq||'V'].n} limit (${EQ[l.eq||'V'].maxWt.toLocaleString('en-US')} lb). Seal ${l.seal} applied.</p>`;
  if(G.chk.pal&&G.chk.wt&&!(l.short&&!l.fixed))m.innerHTML+=`<div class="dacts"><button data-d="signbol">✍️ Driver signs the BOL</button></div>`}
 
 /* driving */
@@ -478,6 +498,8 @@ async function drive(a,b,mi,kind){
    const r=await decide(`${weekHtml()}<h2>📧 Email from ${esc(ld.b.n)}</h2><div class="chat"><div class="bub b"><small>${esc(ld.b.r)}</small>Hi, need a location and ETA update on load ${ld.id} ASAP. Receiver is asking.</div></div>`,
     [['ok','📍 Reply: current location + ETA for the appointment'],['miss','🙈 Ignore it, the driver is driving']]);
    ld.chk=r;chkDone=true;if(tok!==G.tok)return false;rollTxt();last=performance.now()}
+  if(kind==='ld'&&ADV&&G.L.ev){const ld=G.L,f=[C[a][0]+(C[b][0]-C[a][0])*m/mi,C[a][1]+(C[b][1]-C[a][1])*m/mi],nr=short(nearCity(f));
+   for(const[e,at]of[['break',.3],['late',.7]])if(has(ld,e)&&!ld['x'+e]&&m>mi*at){ld['x'+e]=1;await proRoad(ld,e,nr);if(tok!==G.tok)return false;rollTxt();hud();last=performance.now()}}
   if(kind==='ld'&&!ADV&&!chkDone&&mi>250&&m>mi*.5){chkDone=true;const f=[C[a][0]+(C[b][0]-C[a][0])*m/mi,C[a][1]+(C[b][1]-C[a][1])*m/mi],near=short(nearCity(f)),eta=((mi-m)/50).toFixed(1);
    if(!await pause(`<h2>📍 Check call time</h2><p class="sub">Brokers want to know where their freight is. Every few hours you send a short update.</p><div class="chat"><div class="bub me">Load ${G.L.id}: truck near ${esc(near)}, ETA to delivery ≈ ${eta} hours. All good.</div></div><div class="tip">Short and clear: location + ETA. Send it before the broker asks.</div>`,'📤 Send check call & keep driving'))return false}
   if(sinceBrk>=8&&G.hos>0.6){G.clock+=.5;sinceBrk=0;hud();
@@ -495,6 +517,7 @@ async function run(){
  if(dh>0&&await drive(G.city,l.o,dh,'dh')===false)return;
  G.clock+=1.5;l.puClock=G.clock;banner(`📦 At shipper · <b>${short(l.o)}</b>`,1600);
  sheet(`${weekHtml()}<h2>📦 At the shipper</h2><p class="sub">${esc(l.shp)}, ${esc(l.o)}. The driver sends you the BOL photo before signing.</p>`);
+ if(ADV){await proShipper(l);if(l.done)return;sheet(`${weekHtml()}<h2>📦 At the shipper</h2><p class="sub">${esc(l.shp)}, ${esc(l.o)}.</p>`)}
  if(l.evDet){await sleep(RM?0:600);const t0=clk(l.puClock);
   const a=await decide(`${weekHtml()}<h2>⏳ Driver is waiting</h2><div class="chat"><div class="bub b"><small>Driver</small>Checked in at ${t0}. Still not loaded, they say maybe 2 more hours.</div></div><p class="sub">Most brokers pay detention (about $50/h) after 2 free hours — but only if you report the times on time.</p>`,
    [['ok','📧 Email the broker now: in-time, still waiting, ask for detention'],['miss','🤷 Tell the driver to just wait']]);
@@ -507,34 +530,38 @@ async function roll(){const l=G.L;closeDoc();
  if(await drive(l.o,l.d,l.mi,'ld')===false)return;
  G.clock+=2;l.delClock=G.clock;l.claim=l.short&&!l.fixed;G.city=l.d;
  banner(`✅ Delivered · <b>${short(l.d)}</b>`,2000);
+ if(ADV)await proReceiver(l);
  sheet(`${weekHtml()}<h2>📍 At the receiver</h2><p class="sub">Unloaded at ${esc(l.rcv)}. Here is the signed BOL — your proof of delivery.</p>`);
  await sleep(RM?0:700);bolDoc('pod');
 }
-function summary(){const l=G.L;closeDoc();setTimeout(()=>cashFx(Math.round((l.rate-(l.claim?r25(l.rate/l.pal*2):0)+(l.detPay||0))*FEE)),250);
- const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,det=l.detPay||0,gross=l.rate-claim+det,fee=Math.round(gross*FEE);
+function summary(){const l=G.L;closeDoc();
+ const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,det=l.detPay||0,ad=(l.adj||[]).reduce((s,a)=>s+a[1],0),gross=l.rate-claim+det+ad,fee=Math.max(0,Math.round(gross*FEE));setTimeout(()=>{if(fee)cashFx(fee)},250);
+ if(!FULL&&DONE>=FREE_LOADS){const t=today(),x=store.get('haul-day',{});store.set('haul-day',{d:t,n:x.d===t?x.n+1:1})}
  G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;DONE++;store.set('haul-done',DONE);
  const o=outRpm(l.d),weak=C[l.d][2]<.6;
  bubbleTxt='+'+money(fee);place();
  sheet(`${weekHtml()}<h1>You earned <span class="pos">${money(fee)}</span></h1><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${days} day${days>1?'s':''} · POD sent to ${esc(l.b.n)}</p>
- <table class="sum"><tbody><tr><td>Line haul</td><td>${money(l.rate)}</td></tr>${claim?`<tr><td>Shortage claim (2 pallets)</td><td class="neg">${money(-claim)}</td></tr>`:''}${det?`<tr><td>Detention (2 h)</td><td class="pos">+${money(det)}</td></tr>`:''}<tr><td>Truck gross</td><td>${money(gross)}</td></tr><tr><td>Miles loaded / deadhead</td><td>${l.mi} / ${l.dh}</td></tr><tr><td>RPM loaded / all-in</td><td>${rpm(l.rate,l.mi)} / ${rpm(l.rate,tm)}</td></tr><tr class="tot"><td>Your dispatch fee (8%)</td><td class="pos">+${money(fee)}</td></tr></tbody></table>
+ <table class="sum"><tbody><tr><td>Line haul</td><td>${money(l.rate)}</td></tr>${claim?`<tr><td>Shortage claim (2 pallets)</td><td class="neg">${money(-claim)}</td></tr>`:''}${det?`<tr><td>Detention (2 h)</td><td class="pos">+${money(det)}</td></tr>`:''}${(l.adj||[]).map(([t,a])=>`<tr><td>${esc(t)}</td><td class="${a<0?'neg':'pos'}">${a<0?money(a):'+'+money(a)}</td></tr>`).join('')}${l.payL?`<tr><td>Paid by</td><td>${esc(l.payL)}</td></tr>`:''}<tr><td>Truck gross</td><td>${money(gross)}</td></tr><tr><td>Miles loaded / deadhead</td><td>${l.mi} / ${l.dh}</td></tr><tr><td>RPM loaded / all-in</td><td>${rpm(l.rate,l.mi)} / ${rpm(l.rate,tm)}</td></tr><tr class="tot"><td>Your dispatch fee (8%)</td><td class="pos">+${money(fee)}</td></tr></tbody></table>
  ${claim?`<div class="tip bad"><b>Lesson:</b> the driver signed a BOL with 2 pallets short. The receiver noted it on the POD and the claim cut the gross — and your fee with it. Never sign a BOL that doesn't match the rate con.</div>`:''}${l.fixed?`<div class="tip"><b>Good call:</b> you caught the pallet count on the BOL before the driver signed. No claim.</div>`:''}
  ${CALL&&CALL.under?`<div class="tip bad"><b>Lesson:</b> you offered at or below the broker's own number. Every dollar you negotiate adds 8% to your fee.</div>`:''}
  <div class="tip ${weak?'bad':''}"><b>${weak?'Dead zone':'Good reload market'}:</b> outbound freight from ${esc(short(l.d))} pays about <b>$${o.toFixed(2)}/mi</b>. ${weak?`Next load will be cheaper or need deadhead, so your next fee will be smaller.`:`Your truck should find a good next load fast.`}</div>
  ${scoreHtml(l,claim)}
  ${PRO_UI&&!FULL&&DONE===3?`<div class="procard"><b>🎉 You know the basics now!</b><p>Ready for the real job? Real dispatchers solve problems every day.</p><button class="probtn" data-pro="1" style="margin:0">⭐ See what PRO gives you</button></div>`:''}
  <button class="go" data-d="next" style="width:100%">🔎 Find next load from ${esc(short(l.d))}</button>`);
+ if(ADV&&l.pc!=null){PRO.loads++;PRO.sum+=l.pc;PRO.eqs=[...new Set([...(PRO.eqs||[]),l.eq])];proSave();saveT()}
 }
 
-function scoreHtml(l,claim){const r=l.rate/l.market,left=Math.max(0,l.max-l.rate),dhp=l.dh/(l.mi+l.dh||1),rows=[];
+function scoreHtml(l,claim,tonu){const r=l.rate/l.market,left=Math.max(0,l.max-l.rate),dhp=l.dh/(l.mi+l.dh||1),rows=[];
  const add=(ok,pts,max,t,tip)=>rows.push({ok,pts,max,t,tip});
  add(r>=.98,r>=1?30:r>=.95?24:r>=.9?15:6,30,`Rate ${money(l.rate)} vs market ≈ ${money(l.market)}`,left?`The broker would have gone up to ${money(left+l.rate)} — you left ${money(left)} on the table. Counter higher and use the RPM.`:`You got the broker's top number. Nice negotiating.`);
  add(dhp<=.12,dhp<=.12?20:dhp<=.25?13:5,20,`Deadhead ${l.dh} mi (${Math.round(dhp*100)}% empty)`,dhp<=.12?`Short deadhead — the truck earns on almost every mile.`:`Long empty miles eat the RPM. Look for loads closer to the truck.`);
- add(!claim,claim?0:25,25,claim?'BOL signed with wrong pallet count':'BOL checked before signing',claim?`Always compare BOL with the rate con: pallets, weight, seal.`:`Pallets, weight and seal matched the rate con.`);
+ if(!tonu)add(!claim,claim?0:25,25,claim?'BOL signed with wrong pallet count':'BOL checked before signing',claim?`Always compare BOL with the rate con: pallets, weight, seal.`:`Pallets, weight and seal matched the rate con.`);
  if(l.evDet)add(l.det==='ok',l.det==='ok'?15:0,15,l.det==='ok'?'Detention reported on time':'Detention not reported',l.det==='ok'?`Report in-time and wait time right away — that is how detention gets paid.`:`Email the broker as soon as the driver waits over 2 h, or the money is gone.`);
  if(l.evChk)add(l.chk==='ok',l.chk==='ok'?10:0,10,l.chk==='ok'?'Check call answered':'Broker email ignored',l.chk==='ok'?`Fast updates = brokers call you first with good loads.`:`Brokers remember carriers who go silent. Always answer location/ETA requests.`);
- const tot=rows.reduce((a,x)=>a+x.pts,0),max=rows.reduce((a,x)=>a+x.max,0),pc=Math.round(tot/max*100),g=pc>=90?'A':pc>=75?'B':pc>=60?'C':pc>=45?'D':'F';
+ (l.rows||[]).forEach(x=>rows.push(x));
+ const tot=rows.reduce((a,x)=>a+x.pts,0),max=rows.reduce((a,x)=>a+x.max,0)||1,pc=Math.round(tot/max*100);l.pc=pc;const g=pc>=90?'A':pc>=75?'B':pc>=60?'C':pc>=45?'D':'F';
  return `<div class="card" style="border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0"><div style="display:flex;align-items:center;gap:12px"><div style="font:40px 'Archivo Black',sans-serif;width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:${pc>=75?'#16a34a':pc>=60?'#f59e0b':'#dc2626'};color:#fff">${g}</div><div><b style="font-size:18px">Dispatcher score: ${pc}/100</b><div class="sub" style="margin:2px 0 0">How a senior dispatcher would grade this load</div></div></div>
- ${rows.map(x=>`<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>${x.ok?'✅':'⚠️'} ${esc(x.t)}</span><span>${x.pts}/${x.max}</span></div><div class="sub" style="margin:2px 0 0">${esc(x.tip)}</div></div>`).join('')}</div>`}
+ ${rows.map(x=>`<div style="margin-top:10px"><div class="scr"><b class="scs">${x.pts}/${x.max}</b><span class="sct">${x.ok?'✅':'⚠️'} ${esc(x.t)}</span></div><div class="sub" style="margin:2px 0 0">${esc(x.tip)}</div></div>`).join('')}</div>`}
 
 /* ---------- STATES QUIZ (Seterra-style) ---------- */
 let QZ=null;
@@ -655,53 +682,54 @@ function rGL(q){q=(q||'').toLowerCase();let n=0;
 }
 
 /* ---------- FREE / FULL ACCESS (Google Play one-time purchase) ---------- */
-const PID='full_access',FREE_LOADS=1;
+const PID='full_access',FREE_LOADS=5,DAILY=1;
+/* TESTING: during closed testing PRO unlocks for free. Set to false for the paid launch. */
+const TESTING=true;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const STORE_NAME=(()=>{try{return window.Capacitor.getPlatform()==='ios'?'the App Store':'Google Play'}catch(e){return 'Google Play'}})();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$9.90';
+let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$4.99';
 const NP=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.NativePurchases)||(C.registerPlugin&&C.registerPlugin('NativePurchases'))}catch(e){}return null})();
-const owned=r=>(r&&r.purchases||[]).some(p=>p.productIdentifier===PID&&(p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1'));
+const owned=r=>(r&&r.purchases||[]).some(p=>p.productIdentifier===PID&&!p.revocationDate&&(p.purchaseState==null||p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1'));
 async function billingInit(){if(!NP)return;
  try{const{product}=await NP.getProduct({productIdentifier:PID,productType:'inapp'});if(product&&product.priceString)PRICE=product.priceString}catch(e){}
- try{const r=await NP.getPurchases({productType:'inapp'});if(owned(r)){FULL=true;store.set('haul-full',true)}}catch(e){}}
-const UNLIMITED=true; // beginner level is free and unlimited
-const locked=()=>!UNLIMITED&&!FULL&&DONE>=FREE_LOADS;
-function paywall(msg){CALL=null;closeLB();closeDoc();
- sheet(`<h1>Unlock Full Access</h1><p class="sub">${msg||`You've finished your free load. Nice work, dispatcher!`}</p>
- <div class="tip"><b>Full Access — one-time ${esc(PRICE)}</b><br>No subscription. Pay once, keep it forever.</div>
- <ul class="perks"><li>Unlimited loads across all 48 states</li><li>LoadFinder load board with every filter</li><li>All broker calls, rate cons, BOL and POD scenarios</li><li>Weekly earnings and stats</li><li>Every future update and new module</li></ul>
- <button class="y" data-buy="1" style="width:100%">Unlock for ${esc(PRICE)}</button>
+ try{const r=await NP.getPurchases({productType:'inapp'});if(owned(r)&&!FULL){FULL=true;store.set('haul-full',true);proSync();genLoads();pickScreen()}}catch(e){}}
+const UNLIMITED=false;
+const locked=()=>{if(FULL||DONE<FREE_LOADS)return false;const x=store.get('haul-day',{});return x.d===today()&&x.n>=DAILY};
+function unlock(m,msg){FULL=true;store.set('haul-full',true);{const t=$('#proTop');if(t)t.remove()}if(m)m.textContent=msg;proSync();setTimeout(()=>{closeProOffer();genLoads();pickScreen()},900)}
+function paywall(msg){CALL=null;closeLB();closeDoc();dealOff();
+ sheet(`<h1>See you tomorrow, dispatcher!</h1><p class="sub">${msg||`You've used today's free load. The free plan gives you 1 new load every day.`}</p>
+ <div class="tip"><b>⭐ PRO — one-time ${esc(PRICE)}</b><br>No subscription. Pay once, keep it forever.</div>
+ <ul class="perks"><li>Unlimited loads, every day</li><li>All equipment: reefer, flatbed, step deck, box trucks, sprinter, hotshot, power only</li><li>Real problems, real negotiation, broker emails</li><li>Run 3–5 trucks · invoices & factoring</li><li>US rules academy, final exam & certificate</li></ul>
+ <button class="y" data-buy="1" style="width:100%">⭐ Unlock PRO for ${esc(PRICE)}</button>
  <p id="payMsg" class="sub" aria-live="polite" style="margin-top:8px"></p>
  <button data-restore="1" style="width:100%;margin-top:4px">Restore purchase</button>
  <p class="sub" style="margin:14px 0 6px">Always free:</p><button data-qmenu="1" style="width:100%">🗺️ States quiz</button><button data-gl="1" style="width:100%;margin-top:8px">📖 Dispatcher cheat sheet</button>`)}
-async function buy(){const m=$('#payMsg');
- if(!NP){FULL=true;store.set('haul-full',true);m.textContent='Preview mode: unlocked (in the Android app this opens Google Play).';setTimeout(()=>{genLoads();pickScreen()},900);return}
- m.textContent='Opening Google Play…';
- try{await NP.purchaseProduct({productIdentifier:PID,productType:'inapp',quantity:1});FULL=true;store.set('haul-full',true);m.textContent='Unlocked! Thank you.';setTimeout(()=>{genLoads();pickScreen()},800)}
+async function buy(){const m=$('#payMsg')||$('#proMsg');
+ if(TESTING||!NP)return unlock(m,'PRO unlocked — free during testing. Thank you for testing!');
+ m.textContent='Opening '+STORE_NAME+'…';
+ try{await NP.purchaseProduct({productIdentifier:PID,productType:'inapp',quantity:1});unlock(m,'PRO unlocked! Thank you.')}
  catch(e){m.textContent='Purchase not completed. '+(e&&e.message?e.message:'')}}
-async function restore(){const m=$('#payMsg')||$('#proMsg');if(!NP){m.textContent='Restore works in the Android app.';return}
+async function restore(){const m=$('#payMsg')||$('#proMsg');if(!NP){m.textContent='Restore works in the mobile app.';return}
  m.textContent='Checking your purchases…';
- try{await NP.restorePurchases();const r=await NP.getPurchases({productType:'inapp'});if(owned(r)){FULL=true;store.set('haul-full',true);m.textContent='Restored!';setTimeout(()=>{genLoads();pickScreen()},800)}else m.textContent='No purchase found on this Google account.'}catch(e){m.textContent='Could not check purchases. Try again.'}}
+ try{await NP.restorePurchases();const r=await NP.getPurchases({productType:'inapp'});if(owned(r))unlock(m,'Restored!');else m.textContent='No purchase found on this account.'}catch(e){m.textContent='Could not check purchases. Try again.'}}
 
 
 /* ---------- PRO offer ---------- */
-const PRO_UI=new URLSearchParams(location.search).has('pro')||window.PRO_UI===true; // PRO offer stays hidden until PRO launches
+const PRO_UI=true;
 const EQUIP=[['🚛','Dry Van 53′',1],['❄️','Reefer 53′',0],['🪵','Flatbed 48′',0],['📐','Step Deck',0],['📦','Box Truck 26′',0],['📦','Box Truck 22′',0],['🚐','Sprinter / Cargo Van',0],['🛻','Hotshot',0],['⚡','Power Only',0]];
-const PRO_ITEMS=[['🚚','Every truck and trailer','Reefer, Flatbed, Step Deck, Box Truck 26′ and 22′, Sprinter, Hotshot, Power Only'],['⚠️','Real dispatcher problems','Detention, short pallets, TONU, breakdowns, late pickups'],['💬','Real negotiation','Type your own rate — the broker reacts like the real market'],['📧','Broker emails','Carrier packet, check calls, questions about the rate con'],['🚛','Run 3–5 trucks','Plan reloads and the whole week'],['💵','Get paid like a pro','Invoices, factoring and quick pay'],['🎓','Pro Dispatcher certificate','Show it to your future employer']];
+const PRO_ITEMS=[['♾️','Unlimited loads','No daily limit — dispatch as much as you want'],['🚚','Every truck and trailer','Reefer, Flatbed, Step Deck, Box Truck 26′ and 22′, Sprinter, Hotshot, Power Only'],['⚠️','Real dispatcher problems','Detention, short pallets, TONU, breakdowns, late pickups'],['💬','Real negotiation','Type your own rate — the broker reacts like the real market'],['📧','Broker emails','Carrier packet, check calls, questions about the rate con'],['🚛','Run 3–5 trucks','Plan reloads and the whole week'],['💵','Get paid like a pro','Invoices, factoring and quick pay'],['🎓','US rules academy + certificate','Hours of service, weight, CDL, insurance, securement, fraud — final exam and your PRO certificate']];
 let proTimer=null;
 function proOffer(timed){if(FULL)return;closeProOffer();const o=document.createElement('div');o.id='pro';o.setAttribute('role','dialog');o.setAttribute('aria-label','Dispatch Academy PRO');
  o.innerHTML=`<div class="pbox"><div class="ptop"><span class="pbadge">PRO</span><h2>Become a real dispatcher</h2><p>You learned the basics. Real dispatchers solve problems every day — practice them before your first real truck.</p></div>
  <ul>${PRO_ITEMS.map(([i,t,d])=>`<li><span class="pi">${i}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
  <div class="pbot"><div class="pprice"><b>${PRICE}</b> <span>one-time · no subscription · yours forever</span></div>
- <button class="go pbuy" data-probuy="1">⭐ Unlock PRO for ${PRICE}</button><div id="proMsg" class="pmsg" role="status"></div>
+ <button class="go pbuy" data-probuy="1">⭐ Unlock PRO for ${PRICE}</button>${TESTING?'<div class="pmsg">🧪 Testing version: PRO unlocks for free.</div>':''}<div id="proMsg" class="pmsg" role="status"></div>
  <div class="prow"><button class="pfree" id="proClose" data-proclose="1" ${timed?'disabled':''}>${timed?'Continue with the free version in <span id="proSec">10</span> s':'Continue with the free version'}</button><button class="plink" data-restore="1">Restore purchase</button></div></div></div>`;
  document.body.appendChild(o);
  if(timed){let n=10;proTimer=setInterval(()=>{n--;const sp=$('#proSec');if(sp)sp.textContent=n;if(n<=0){clearInterval(proTimer);proTimer=null;const b=$('#proClose');if(b){b.disabled=false;b.textContent='✕ Continue with the free version'}}},1000)}}
 function closeProOffer(){if(proTimer){clearInterval(proTimer);proTimer=null}const o=$('#pro');if(o)o.remove()}
-async function proBuy(){const m=$('#proMsg');
- if(!NP){m.textContent='Preview: in the Android app this opens Google Play payment.';return}
- m.textContent='Opening Google Play…';
- try{await NP.purchaseProduct({productIdentifier:PID,productType:'inapp',quantity:1});FULL=true;store.set('haul-full',true);{const t=$('#proTop');if(t)t.remove()}m.textContent='PRO unlocked! Thank you.';setTimeout(closeProOffer,1200)}
- catch(e){m.textContent='PRO is coming very soon — you will be able to unlock it right here.'}}
+async function proBuy(){return buy()}
 /* ---------- LOAD BOARD (DAT-style, fictional) ---------- */
 const LBRK=['Northline Logistics','BlueRiver Freight','Apex Load Partners','Keystone Brokerage','Summit Freight Solutions','Ironbridge Logistics','Prairie Wind Transport Brokers','Crossroads Freight Co.','Harbor Point Logistics','Redline Brokerage','Evergreen Freight Group','Trident Shipping Services'];
 const CONT=['Jenna','Tom','Maria','Derek','Ashley','Kevin','Brianna','Luis','Megan','Tyler','Nicole','Andre'];
@@ -710,14 +738,14 @@ const st=c=>c.split(', ')[1];
 const LB={o:null,dh:150,dest:'*',eq:'V',day:0,res:[],sort:'age',sel:null};
 function lbGen(){LB.o=LB.o||G.city;const orig=CN.filter(c=>miles(LB.o,c)<=LB.dh);const out=[];let g=0;
  while(out.length<26&&g<400){g++;const o=R()<.45?LB.o:pick(orig);let d=LB.dest==='*'?pick(CN):pick(CN.filter(c=>st(c)===LB.dest||c===LB.dest));if(!d||d===o)continue;const mi=miles(o,d);if(mi<120||mi>3000)continue;
-  const l=mkLoad(o,d),k=out.length;const eqR=R();l.eq=LB.eq;l.fp=R()<.86?'F':'P';l.len=l.eq==='F'?48:53;if(l.fp==='P'){l.wt=ri(8,22)*1000;l.posted=r25(l.posted*.62);l.market=r25(l.market*.62);l.max=r25(l.max*.62)}
+  const l=mkLoad(o,d,LB.eq),k=out.length;l.eq=LB.eq;l.fp=R()<.86||!'VRF'.includes(l.eq)?'F':'P';l.len={B26:26,B22:22,SPR:12,HS:40,F:48,SD:48}[l.eq]||53;if(l.fp==='P'){l.wt=ri(8,22)*1000;l.posted=r25(l.posted*.62);l.market=r25(l.market*.62);l.max=r25(l.max*.62)}
   const bi=ri(0,LBRK.length-1);l.b={n:LBRK[bi],r:CONT[bi]};l.mcb=String(ri(100000,1299999));l.phone=`(${ri(200,989)}) 555-01${String(ri(0,99)).padStart(2,'0')}`;
-  l.cs=ri(68,99);l.dtp=ri(22,58);l.age=ri(1,240);l.show=R()<.72;l.puDay=LB.day;l.note=pick(NOTE);l.eqOk=l.eq==='V';out.push(l)}
+  l.cs=ri(68,99);l.dtp=ri(22,58);l.age=ri(1,240);l.show=R()<.72;l.puDay=LB.day;l.note=pick(NOTE);l.eqOk=l.eq===(ADV?G.eq:'V');out.push(l)}
  LB.res=out;LB.sel=null;lbSort()}
 function lbSort(){const k=LB.sort,f={age:l=>l.age,rate:l=>-(l.show?l.posted:0),rpm:l=>-(l.show?l.posted/l.mi:0),dh:l=>miles(LB.o,l.o),trip:l=>-l.mi,cs:l=>-l.cs}[k];LB.res.sort((a,b)=>f(a)-f(b))}
 const age=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const pud=d=>{const x=new Date(2026,11,7+Math.floor(G.clock/24)+d);return(x.getMonth()+1)+'/'+x.getDate()};
-function openLB(){LB.o=G.city;LB.day=0;lbGen();$('#lb').classList.add('on');rLB()}
+function openLB(){LB.o=G.city;LB.day=0;LB.eq=ADV?G.eq:'V';lbGen();$('#lb').classList.add('on');rLB()}
 function closeLB(){$('#lb').classList.remove('on')}
 function rLB(){const states=[...new Set(CN.map(st))].sort();
  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([k,t])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
@@ -728,11 +756,11 @@ function rLB(){const states=[...new Set(CN.map(st))].sort();
   <label>Origin${sel('lbO',CN.map(c=>[c,c]),LB.o)}</label>
   <label>DH-O${sel('lbD',[[50,'50 mi'],[100,'100 mi'],[150,'150 mi'],[200,'200 mi'],[300,'300 mi']],LB.dh)}</label>
   <label>Destination${sel('lbT',[['*','Anywhere'],...states.map(s=>[s,'State: '+s]),...CN.map(c=>[c,c])],LB.dest)}</label>
-  <label>Equipment${sel('lbE',[['V','Van (V)'],['R','Reefer (R)'],['F','Flatbed (F)']],LB.eq)}</label>
+  <label>Equipment${sel('lbE',ADV?EQK.map(k=>[k,EQ[k].n]):[['V','Van (V)'],['R','Reefer (R)'],['F','Flatbed (F)']],LB.eq)}</label>
   <label>Pickup${sel('lbP',[[0,'Today '+pud(0)],[1,'Tomorrow '+pud(1)]],LB.day)}</label>
   <button class="y" id="lbGo">Search</button>
  </div>
- <div class="lbbar"><b>${LB.res.length} results</b><span>· T101, 53' van, empty in ${esc(short(G.city))}</span><label class="srt">Sort ${sel('lbS',[['age','Age'],['rate','Rate'],['rpm','Rate/mi'],['dh','DH-O'],['trip','Trip'],['cs','Credit score']],LB.sort)}</label></div>
+ <div class="lbbar"><b>${LB.res.length} results</b><span>· ${T().id}, ${esc(EQ[G.eq].s)}, empty in ${esc(short(G.city))}</span><label class="srt">Sort ${sel('lbS',[['age','Age'],['rate','Rate'],['rpm','Rate/mi'],['dh','DH-O'],['trip','Trip'],['cs','Credit score']],LB.sort)}</label></div>
  <div class="lbwrap"><table class="lbt"><thead><tr><th>Age</th><th>Pickup</th><th>Truck</th><th>F/P</th><th class="n">DH-O</th><th>Origin</th><th class="n">Trip</th><th>Destination</th><th>Company</th><th class="n">CS</th><th class="n">DTP</th><th class="n">Length</th><th class="n">Weight</th><th class="n">Rate</th><th class="n">$/mi</th></tr></thead><tbody>
  ${rows.map(({l,i,dh})=>`<tr data-row="${i}" tabindex="0"><td>${age(l.age)}</td><td>${pud(l.puDay)}</td><td>${l.eq}</td><td>${l.fp}</td><td class="n">${dh}</td><td><b>${esc(l.o)}</b></td><td class="n">${l.mi}</td><td><b>${esc(l.d)}</b></td><td>${esc(l.b.n)}<br><small>${l.phone}</small></td><td class="n">${cs(l.cs)}</td><td class="n">${l.dtp}</td><td class="n">${l.len} ft</td><td class="n">${l.wt.toLocaleString('en-US')}</td><td class="n"><b>${l.show?money(l.posted):'—'}</b></td><td class="n">${l.show?rpm(l.posted,l.mi):'—'}</td></tr>`).join('')}
  </tbody></table>
@@ -745,16 +773,257 @@ function lbDetail(l){const dh=miles(LB.o,l.o);
  <div class="r1"><h2 style="margin:0">${esc(short(l.o))}, ${st(l.o)} → ${esc(short(l.d))}, ${st(l.d)}</h2><button data-lbclose="1" aria-label="Close details">✕</button></div>
  <p class="sub">Posted ${age(l.age)} ago · Pickup ${pud(l.puDay)} · ${l.mi} mi trip · ${dh} mi deadhead</p>
  <div class="lbdg"><div><span>Rate</span><b>${l.show?money(l.posted):'Call for rate'}</b>${l.show?`<small>${rpm(l.posted,l.mi)}/mi · ${rpm(l.posted,l.mi+dh)}/mi all-in</small>`:''}</div>
- <div><span>Equipment</span><b>${l.eq==='V'?'Van':l.eq==='R'?'Reefer':'Flatbed'} · ${l.len} ft · ${l.fp==='F'?'Full':'Partial'}</b></div>
+ <div><span>Equipment</span><b>${esc(EQ[l.eq]?EQ[l.eq].n:l.eq)} · ${l.len} ft · ${l.fp==='F'?'Full':'Partial'}</b></div>
  <div><span>Commodity / weight</span><b>${esc(l.com[0])} · ${l.wt.toLocaleString('en-US')} lb</b></div>
  <div><span>Comments</span><b>${esc(l.note)}</b></div></div>
  <h3>Company</h3><div class="lbdg"><div><span>Broker</span><b>${esc(l.b.n)}</b><small>MC ${l.mcb}</small></div><div><span>Contact</span><b>${esc(l.b.r)} · ${l.phone}</b><small>${esc(l.b.r.toLowerCase())}@${esc(l.b.n.split(' ')[0].toLowerCase())}freight.com</small></div>
  <div><span>Credit score</span><b>${l.cs}</b><small>${l.cs>=90?'Strong payer':l.cs>=80?'OK — check reviews':'Risky — consider quick pay or skip'}</small></div><div><span>Days to pay</span><b>${l.dtp} days</b></div></div>
- ${l.eqOk?'':`<div class="tip bad" style="margin-top:10px">Your truck is a 53' dry van — it can't haul ${l.eq==='R'?'reefer':'flatbed'} freight.</div>`}
- ${l.wt>45000?`<div class="tip bad" style="margin-top:10px">${l.wt.toLocaleString('en-US')} lb is too heavy for a standard van rig (80,000 lb gross).</div>`:''}
+ ${l.eqOk?'':`<div class="tip bad" style="margin-top:10px">Your truck is a ${esc(EQ[ADV?G.eq:'V'].s)} — it can't haul ${esc(EQ[l.eq].n)} freight.${ADV?'':' Other equipment is in PRO.'}</div>`}
+ ${l.wt>EQ[l.eq].maxWt?`<div class="tip bad" style="margin-top:10px">${l.wt.toLocaleString('en-US')} lb is over the ${esc(EQ[l.eq].n)} limit (${EQ[l.eq].maxWt.toLocaleString('en-US')} lb) — the truck would be overweight (80,000 lb gross).</div>`:''}
  <button class="go" data-lbcall="${LB.sel}" style="width:100%;margin-top:12px" ${l.eqOk?'':'disabled'}>📞 Call ${esc(l.b.r)} at ${esc(l.b.n)}</button></div></div>`;
 }
 function lbCall(i){if(locked())return paywall();const l=LB.res[i];closeLB();l.show=true;G.loads=[l,...G.loads.filter(x=>x!==l)].slice(0,4);pickScreen().then(()=>{preview(0);callScreen()})}
+
+/* ================= PRO LEVEL =================
+   Equipment, fleet (3–5 trucks), real problems, real negotiation,
+   broker emails, invoices & factoring, US rules lessons, exam, certificate. */
+const EQ={
+ V:{i:'🚛',n:'Dry Van 53′',s:'53′ dry van',k:1,maxWt:45000,maxMi:3000,ut:'PLT',pal:[18,26],wt:[30,43],cdl:'Class A CDL',
+  com:[['Packaged food','FAK','70'],['Paper products','161040','55'],['Auto parts','FAK','85'],['Canned goods','FAK','65'],['Household goods','FAK','100'],['Beverages','FAK','60']]},
+ R:{i:'❄️',n:'Reefer 53′',s:'53′ reefer',k:1.15,maxWt:43500,maxMi:3000,ut:'PLT',pal:[18,24],wt:[30,42],cdl:'Class A CDL',
+  com:[['Frozen chicken','FAK','55',-10],['Ice cream','FAK','55',-20],['Frozen vegetables','FAK','55',-10],['Fresh lettuce','FAK','70',34],['Fresh berries','FAK','70',34],['Dairy (milk, yogurt)','FAK','55',36]]},
+ F:{i:'🪵',n:'Flatbed 48′',s:'48′ flatbed',k:1.2,maxWt:48000,maxMi:3000,ut:'BDL',pal:[6,14],wt:[30,46],cdl:'Class A CDL',
+  com:[['Lumber bundles','FAK','55'],['Steel pipe','FAK','60'],['Rebar bundles','FAK','55'],['Roofing shingles','FAK','60'],['Concrete blocks','FAK','55']]},
+ SD:{i:'📐',n:'Step Deck 48′',s:'48′ step deck',k:1.3,maxWt:46000,maxMi:3000,ut:'PCS',pal:[1,2],wt:[18,44],cdl:'Class A CDL',
+  com:[['Excavator (CAT 320)','FAK','85'],['Industrial generator','FAK','85'],['Farm tractor','FAK','85'],['Electrical transformer','FAK','85']]},
+ B26:{i:'📦',n:'Box Truck 26′',s:'26′ box truck',k:.8,maxWt:10000,maxMi:900,ut:'PLT',pal:[6,12],wt:[3,9],cdl:'No CDL (GVWR under 26,001 lb)',
+  com:[['Furniture','FAK','150'],['Retail store fixtures','FAK','125'],['Appliances','FAK','125'],['Medical supplies','FAK','100']]},
+ B22:{i:'📦',n:'Box Truck 22′',s:'22′ box truck',k:.72,maxWt:7000,maxMi:700,ut:'PLT',pal:[4,10],wt:[2,6],cdl:'No CDL (GVWR under 26,001 lb)',
+  com:[['Office furniture','FAK','150'],['Trade-show booth','FAK','125'],['Retail goods','FAK','100']]},
+ SPR:{i:'🚐',n:'Sprinter / Cargo Van',s:'cargo van',k:.6,maxWt:3500,maxMi:1200,ut:'PLT',pal:[1,3],wt:[1,3],cdl:'No CDL',
+  com:[['Auto parts (hot shot)','FAK','85'],['Medical equipment','FAK','100'],['Electronics','FAK','100']]},
+ HS:{i:'🛻',n:'Hotshot 40′',s:'hotshot (pickup + 40′ gooseneck)',k:.85,maxWt:16500,maxMi:1500,ut:'PCS',pal:[1,4],wt:[6,15],cdl:'Class A CDL when GCWR is 26,001 lb or more',
+  com:[['Oilfield pipe','FAK','60'],['Skid steer','FAK','85'],['Steel beams','FAK','60']]},
+ PO:{i:'⚡',n:'Power Only',s:'power only (tractor pulls a shipper trailer)',k:.92,maxWt:45000,maxMi:3000,ut:'PLT',pal:[18,26],wt:[25,43],cdl:'Class A CDL',
+  com:[['Packaged food','FAK','70'],['Retail goods','FAK','100'],['Beverages','FAK','60']]}
+};
+const EQK=Object.keys(EQ);
+const DRV=['Mike Johnson','Carlos Rivera','Dana Brooks','Andre Lewis','Tom Novak'];
+const PRO=store.get('haul-pro',{loads:0,sum:0,eqs:[],les:[],exam:0,name:''});
+const proSave=()=>store.set('haul-pro',PRO);
+let FL=store.get('haul-fleet',null);
+const fleetSave=()=>store.set('haul-fleet',FL);
+function fleetInit(){if(FL&&FL.length)return;FL=[
+ {id:'T101',drv:DRV[0],eq:'V',city:'Chicago, IL',clock:6,hos:11},
+ {id:'T102',drv:DRV[1],eq:'R',city:'Atlanta, GA',clock:6,hos:11},
+ {id:'T103',drv:DRV[2],eq:'F',city:'Dallas, TX',clock:6,hos:11}];fleetSave()}
+G.t=0;G.eq='V';
+const T=()=>ADV&&FL?FL[G.t]:{id:'T101',drv:DRV[0],eq:'V'};
+function saveT(){if(!ADV||!FL)return;const t=FL[G.t];Object.assign(t,{city:G.city,clock:G.clock,hos:G.hos,fuel:G.fuel||0,sinceBrk:G.sinceBrk||0});t.loads=G.loads;fleetSave()}
+function useT(i){saveT();G.t=i;const t=FL[i];G.city=t.city||G.city;G.clock=t.clock||G.clock;G.hos=t.hos==null?11:t.hos;G.fuel=t.fuel||0;G.sinceBrk=t.sinceBrk||0;G.eq=t.eq;G.loads=(t.loads||[]).filter(l=>l.eq===t.eq&&l.o&&C[l.o]);G.sel=null;if(!G.loads.length)genLoads()}
+function proSync(){ADV=!!FULL;if(ADV){fleetInit();const t=FL[G.t]||FL[0];G.eq=t.eq;G.city=t.city;G.clock=t.clock||G.clock;G.hos=t.hos==null?11:t.hos}else{G.eq='V'}}
+function addTruck(eq){if(FL.length>=5)return;saveT();const n=FL.length;FL.push({id:'T10'+(n+1),drv:DRV[n],eq,city:pick(CN.filter(c=>C[c][2]>=.7)),clock:G.clock,hos:11});fleetSave();useT(FL.length-1);pickScreen()}
+
+/* ---------- PRO load details by equipment ---------- */
+function proLoad(l,eq){const E=EQ[eq];l.eq=eq;l.ut=E.ut;l.pal=ri(E.pal[0],E.pal[1]);l.wt=ri(E.wt[0],E.wt[1])*1000;l.com=pick(E.com);
+ const k=E.k*(eq==='SPR'||eq.startsWith('B')?(1+(l.mi<300?.35:0)):1);['market','posted','max'].forEach(x=>l[x]=r25(l[x]*k));
+ if(eq==='R'){l.temp=l.com[3];l.mode=l.temp<=0?'continuous':'continuous'}
+ if(eq==='F'||eq==='HS')l.tarp=R()<.6;
+ if(eq==='SD'){l.h=pick([9.5,10,10.5,11]);l.hDeck=3.5}
+ /* real problems: one equipment problem + up to two common ones */
+ const ev=[];const spec={R:'temp',F:'secure',HS:'secure',SD:'dims',PO:'trl'}[eq];if(spec&&R()<.75)ev.push(spec);
+ const common=['tonu','break','late','lumper','over','fraud'].filter(e=>!(e==='lumper'&&!['V','R','PO','B26','B22'].includes(eq))&&!(e==='over'&&!['V','R','F','PO'].includes(eq)));
+ while(ev.length<2+(R()<.4?1:0)){const e=pick(common);if(!ev.includes(e))ev.push(e)}
+ l.ev=ev;l.short=['V','R','PO','B26','B22'].includes(eq)&&R()<.3;l.evDet=R()<.4;l.evChk=R()<.45;
+ l.fraud=ev.includes('fraud');if(l.fraud)l.cs=ri(55,74);l.rows=[];l.adj=[];return l}
+const has=(l,e)=>l.ev&&l.ev.includes(e);
+const row=(l,ok,pts,max,t,tip)=>{l.rows=l.rows||[];l.rows.push({ok,pts,max,t,tip})};
+const adj=(l,t,a)=>{l.adj=l.adj||[];l.adj.push([t,a])};
+
+/* a choice with feedback (teaching) */
+async function lesson(h,opts,l,title,max){
+ const ord=opts.map((o,i)=>[R(),i]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ const k=await decideO(`${weekHtml()}${h}`,ord.map(i=>['o'+i,opts[i].t]));const o=opts[+k.slice(1)];
+ if(l&&title)row(l,o.ok,o.ok?max:0,max,(o.ok?'':'')+title,o.fb);
+ sfx(o.ok?'deal':'bad');
+ await decide(`${weekHtml()}<div class="tip ${o.ok?'':'bad'}"><b>${o.ok?'✅ Correct':'❌ Not the best choice'}</b><br>${o.fb}</div>${o.law?`<div class="law">⚖️ ${o.law}</div>`:''}`,[['c','▶️ Continue']]);
+ return o}
+const decideO=(h,opts)=>new Promise(r=>{EVR=r;sheet(h+`<div class="dacts opts">${opts.map(([k,t])=>`<button class="alt" data-d="ev:${k}">${t}</button>`).join('')}</div>`)});
+const mailH=(from,subj,body)=>`<div class="mail"><div class="mh"><span class="mav">${esc(from[0])}</span><div><b>${esc(from)}</b><small>${esc(subj)}</small></div></div><div class="mb">${body}</div></div>`;
+
+/* ---------- PRO negotiation ---------- */
+function proCall(){dealOff();sfx('ring');const l=G.loads[G.sel];G.L=l;l.rows=l.rows||[];l.adj=l.adj||[];
+ CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'p_open',bo:l.posted,round:0,pro:1};rCall()}
+function proCtl(){const l=G.L,C=CALL,E=EQ[l.eq],dh=miles(G.city,l.o);
+ if(C.step==='p_open')return`<p class="sub">How do you open the call?</p><div class="big"><button class="go" data-o="p_hi">👋 “Hi ${esc(l.b.r)}, ${esc(ME)} with VIP Logistics, MC 1234567. Calling on your ${esc(short(l.o))} to ${esc(short(l.d))}, load ${l.id}. Still available?”</button><button data-o="p_yo">💬 “Yo, how much you paying for that load?”</button></div>`;
+ if(C.step==='p_eq')return`<p class="sub">${esc(l.b.r)} asks about your truck. What do you answer?</p><div class="big"><button class="go" data-o="p_eqok">🚚 “${esc(E.s)}, ${dh?`empty in ${esc(short(G.city))}, ${dh} mi out`:`empty in ${esc(short(G.city))}`}. Driver has ${Math.max(0,G.hos).toFixed(0)} hours left today.”</button><button data-o="p_eqlie">🙊 “Yes, we have everything you need, just book it.”</button></div>`;
+ if(C.step==='p_rate'||C.step==='p_counter'){const lo=r25(l.market*.9),hi=r25(l.market*1.12),cnt=C.step==='p_counter';
+  return`<div class="rv"><div><span>Posted</span><b>${l.show===false?'Call':money(l.posted)}</b></div><div><span>Lane avg (RateView)</span><b>${money(l.market)}</b><small>${money(lo)}–${money(hi)} · ${rpm(l.market,l.mi)}/mi</small></div><div><span>All-in miles</span><b>${l.mi+dh}</b><small>${dh} deadhead</small></div></div>
+  <label class="ofl">Your ${cnt?'counter':'offer'} (all-in line haul, $)<input id="of" type="number" inputmode="numeric" min="0" step="25" value="${C.bo}"></label><div id="ofr" class="sub"></div>
+  <div class="chips">${[0,5,10,15].map(p=>`<button data-add="${r25(C.bo*(p/100))}">${p?`+${p}% · ${money(r25(C.bo*(1+p/100)))}`:`Their ${money(C.bo)}`}</button>`).join('')}</div>
+  <div class="big"><button class="go" data-o="offer">💬 Make the offer</button>${cnt?`<button class="y" data-o="p_acc">✅ Accept ${money(C.bo)}</button>`:''}<button data-o="pass">Pass on this load</button></div>`}
+ if(C.step==='final')return`<div class="big"><button class="y" data-o="p_acc">✅ Book it at ${money(C.bo)}</button><button data-o="pass">Pass</button></div>`;
+ if(C.step==='booked')return`<div class="tip">Booked at <b>${money(C.rate)}</b> — ${rpm(C.rate,l.mi)}/mi loaded, ${rpm(C.rate,l.mi+dh)}/mi all-in. Lane avg ≈ ${money(l.market)}.</div><div class="big"><button class="go" data-o="p_packet">📧 Next: the broker's emails</button></div>`;
+ return''}
+const ME='Alex';
+async function proOpt(k){const l=G.L,C=CALL,say=(w,x)=>C.log.push({w,x}),E=EQ[l.eq],dh=miles(G.city,l.o);
+ if(k==='p_hi'||k==='p_yo'){say('me',k==='p_hi'?`Hi ${l.b.r}, ${ME} with VIP Logistics, MC 1234567. Calling on your ${short(l.o)} to ${short(l.d)}, load ${l.id}. Still available?`:`Yo, how much you paying for that load?`);
+  if(k==='p_yo'){say('b',`Uh… who is this? I need your company name and MC first.`);row(l,false,0,5,'Professional call opening','Brokers first check who you are: company name, MC number, load number. Start every call like that.')}else row(l,true,5,5,'Professional call opening','Name, company, MC and load number — the broker can look you up at once.');
+  say('b',`${k==='p_yo'?'Ok. ':''}It's still open. What equipment do you have and where is the truck?`);C.step='p_eq'}
+ else if(k==='p_eqok'||k==='p_eqlie'){say('me',k==='p_eqok'?`${E.s[0].toUpperCase()+E.s.slice(1)}, ${dh?`empty in ${short(G.city)}, ${dh} miles out`:`empty in ${short(G.city)}`}. Driver has ${Math.max(0,G.hos).toFixed(0)} hours today.`:`Yes, we have everything you need, just book it.`);
+  if(k==='p_eqlie'){row(l,false,0,5,'Honest truck info','Never promise equipment or timing you don\'t have. A truck that shows up wrong = TONU against you and a broker who never calls back.');say('b',`I need specifics. ${E.s}? Ok…`)}else row(l,true,5,5,'Honest truck info','Exact equipment, location and hours. Brokers book carriers they can trust.');
+  const d=l.eq==='R'?` Reefer at ${l.temp}°F continuous, pre-cool the unit.`:l.tarp?` Tarps required, 4-foot.`:l.eq==='SD'?` Load is ${fmtH(l.h)} tall.`:l.eq==='PO'?` Preloaded trailer, drop and hook.`:'';
+  say('b',`Picks today, delivers ${l.mi<500?'tomorrow':'in '+Math.ceil(l.mi/550)+' days'}, appointment 08:00. ${l.pal} ${l.ut==='PLT'?'pallets':l.ut==='BDL'?'bundles':'pieces'}, ${l.wt.toLocaleString('en-US')} lb ${l.com[0].toLowerCase()}.${d}`);
+  if(l.wt>E.maxWt)say('b',`(Heads up: that's heavy for a ${E.s}.)`);
+  say('b',`What do you need on it?`);C.step='p_rate'}
+ else if(k==='offer'){const v=r25(+($('#of')&&$('#of').value)||0);if(!v)return;say('me',`I can do it for ${money(v)}.`);C.offers=(C.offers||0)+1;
+  if(v<=C.bo){if(v<l.posted)C.under=true;say('b',`Deal, ${money(v)}. Booked.`);C.rate=v;return proBook()}
+  if(v<=l.max){if(C.round===0&&v>l.market*1.02&&R()<.6){C.round++;C.bo=r25((v+C.bo)/2);say('b',`Can you meet me at ${money(C.bo)}?`);C.step='p_counter'}else{say('b',v>l.max*.97?`You're killing me… ${money(v)}. Ok, booked.`:`${money(v)} works. Booked.`);C.rate=v;return proBook()}}
+  else{C.round++;if(v>l.max*1.25&&C.round<3){say('b',`That's way above the market for this lane. I'm at ${money(C.bo)}.`);C.step='p_counter'}
+   else if(C.round>=3){C.bo=l.max;say('b',`Final offer: ${money(l.max)}. Take it or leave it.`);C.step='final'}
+   else{C.bo=r25(Math.min(l.max,C.bo+(l.max-C.bo)*.6));say('b',`Best I can do right now is ${money(C.bo)}.`);C.step='p_counter'}}}
+ else if(k==='p_acc'){say('me',`Ok, ${money(C.bo)}. Book it.`);say('b','Booked.');C.rate=C.bo;return proBook()}
+ else if(k==='p_packet')return proEmails();
+ rCall()}
+async function proBook(){const l=G.L;
+ if(has(l,'fraud')||l.cs<75){
+  const o=await lesson(`<h2>🔍 Before you book: check the broker</h2><div class="mail">${mailH(l.b.n,'Rate confirmation – sign ASAP',`<p>Hi, please sign the rate con and send it back in 10 minutes or the load goes to another carrier.</p><p class="sub">Sent from <b>${esc(l.b.r.toLowerCase())}.dispatch${ri(10,99)}@gmail.com</b> · Broker MC ${l.mcb||ri(1400000,1600000)} · credit score <b>${l.cs}</b></p>`)}</div>`,
+  [{t:'🔎 Verify first: look up the MC on FMCSA SAFER (active broker authority + BMC-84 bond), call the phone number listed on FMCSA, check the email domain',ok:true,fb:l.fraud?'Good catch! FMCSA shows a different phone number and email domain — someone is impersonating the broker (identity theft / double brokering). You skipped the load and saved the truck a week of unpaid work.':'Verified: active authority, $75,000 bond on file, the phone matches FMCSA. Safe to book.',law:'Arranging transport without broker authority is illegal (49 U.S.C. §14916) — up to $10,000 penalty per violation. Every broker must have active FMCSA authority and a $75,000 BMC-84 bond or BMC-85 trust.'},
+   {t:'⚡ Sign fast — someone else will take it',ok:false,fb:l.fraud?'This was a fake broker. The truck delivers, but nobody ever pays — the whole load is lost.':'You got lucky this time. Always verify brokers with a low credit score, a free email address or pressure to sign fast.'}],l,'Broker verified before booking',10);
+  if(o.ok&&l.fraud){CALL=null;G.loads=G.loads.filter(x=>x!==l);G.sel=null;return pickScreen()}
+  if(!o.ok&&l.fraud)l.unpaid=true}
+ sfx('deal');CALL.step='booked';l.rate=CALL.rate;
+ if(CALL.under)row(l,false,0,5,'Opened at or above the posted rate','You offered under the broker\'s posted number. Always ask for more — the posted rate is the floor.');
+ bubbleTxt=money(CALL.rate);place();rCall()}
+async function proEmails(){const l=G.L;
+ await lesson(`<h2>📧 Broker email</h2>${mailH(l.b.n,'Carrier setup – load '+l.id,`<p>Hi ${ME}, you're not set up with us yet. Please send your carrier packet so I can send the rate con.</p>`)}<p class="sub">What do you attach?</p>`,
+  [{t:'📎 MC authority letter, W-9, Certificate of Insurance (with the broker as certificate holder), signed broker–carrier agreement',ok:true,fb:'That is the standard carrier packet. With a factoring company you also send the NOA (Notice of Assignment).',law:'Federal minimum auto liability for general freight trucks over 10,001 lb is $750,000 (49 CFR 387.9). Most brokers ask for $1,000,000 auto liability and $100,000 cargo.'},
+   {t:'📎 Only the W-9 — the rest after delivery',ok:false,fb:'No broker will dispatch you without authority and insurance on file. The load goes to another carrier.'},
+   {t:'📎 The driver\'s CDL and Social Security number',ok:false,fb:'Never send a driver\'s personal data. Brokers need company documents: authority, W-9, insurance, agreement.'}],l,'Carrier packet sent correctly',10);
+ G.sel=G.loads.indexOf(l);rcDoc()}
+
+/* ---------- PRO problems on the road ---------- */
+async function proShipper(l){
+ if(has(l,'tonu')){const o=await lesson(`<h2>🚫 Load cancelled at the shipper</h2><div class="chat"><div class="bub b"><small>Driver</small>Shipper says the product isn't ready — load cancelled. I've been here since ${clk(l.puClock)}.</div></div>`,
+  [{t:'📧 Email the broker the check-in time + a photo, request TONU per the rate con ($150) and ask for another load',ok:true,fb:'TONU (Truck Ordered Not Used) pays the truck for the trip it made. Ask in writing and attach proof of arrival.'},
+   {t:'🚚 Just leave and look for another load',ok:false,fb:'The truck drove here for free. The rate con promised TONU — you only get it if you ask with proof.'}],l,'TONU claimed',15);
+  if(o.ok)adj(l,'TONU',150);return tonuEnd(l,o.ok)}
+ if(has(l,'trl')){const o=await lesson(`<h2>🔧 Pre-trip on the shipper's trailer</h2><p class="sub">Power only: your driver hooks a trailer that isn't yours. During the inspection he finds a flat inside tire and the annual inspection sticker is expired.</p>`,
+  [{t:'🛑 Don\'t hook it — report it to the broker, ask for a repaired trailer, write the damage on the interchange report',ok:true,fb:'A defect found in a roadside inspection is the carrier\'s violation, not the shipper\'s. Document everything before you hook.',law:'Every CMV needs a periodic (annual) inspection (49 CFR 396.17). Power only carriers need trailer interchange insurance for trailers they don\'t own.'},
+   {t:'🔗 Hook it anyway, we\'re late',ok:false,fb:'DOT stopped the truck: out of service, $350 tire service on the road and a violation on the carrier\'s CSA score.'}],l,'Trailer inspected before hooking',10);
+  if(!o.ok){adj(l,'Roadside tire service',-350);G.clock+=3}else G.clock+=1.5}
+ if(has(l,'temp')){const o=await lesson(`<h2>❄️ Reefer check</h2><p class="sub">The rate con says <b>${l.temp}°F continuous</b>. The shipper's BOL says <b>34°F cycle</b>.</p>`,
+  [{t:`🌡️ Stop: call broker & shipper, set the unit to ${l.temp}°F continuous, fix the BOL and write the pulp temperature on it`,ok:true,fb:'The rate con and BOL must match. Pre-cool the trailer, check pulp temperature, and keep the reefer download as proof.',law:'The FDA Sanitary Transportation rule (FSMA) requires carriers to keep food at the temperature the shipper specifies and to be able to show the temperature records.'},
+   {t:'👍 Follow the BOL, the shipper knows best',ok:false,fb:'The frozen load thawed. The receiver rejected it — cargo claim. The carrier pays the $2,500 insurance deductible.'}],l,'Reefer temperature verified',15);
+  if(!o.ok)adj(l,'Cargo claim (deductible)',-2500)}
+ if(has(l,'secure')){const need=Math.round(l.wt/2);const o=await lesson(`<h2>⛓️ Load securement</h2><p class="sub">${l.wt.toLocaleString('en-US')} lb of ${esc(l.com[0].toLowerCase())} on a ${esc(EQ[l.eq].s)}. What is the <b>minimum total working load limit (WLL)</b> of the chains/straps?</p>`,
+  [{t:`${Math.round(l.wt/4).toLocaleString('en-US')} lb (25% of the weight)`,ok:false,fb:`Too little. The rule is at least 50%: ${need.toLocaleString('en-US')} lb.`},
+   {t:`${need.toLocaleString('en-US')} lb (50% of the weight)`,ok:true,fb:`Right. Plus enough tie-downs for the length of each article, and edge protection. ${l.tarp?'This load also needs tarps (rate con).':''}`,law:'49 CFR 393.106: the aggregate WLL of all tie-downs must be at least 50% of the cargo weight. 393.110: 2 tie-downs for the first 10 ft of an article, +1 for each additional 10 ft.'},
+   {t:'No rule — the driver decides',ok:false,fb:`There is a federal rule: at least 50% of cargo weight = ${need.toLocaleString('en-US')} lb.`}],l,'Securement rule (WLL ≥ 50%)',15);
+  if(!o.ok){adj(l,'Securement violation fine',-500)}}
+ if(has(l,'dims')){const tot=l.h+l.hDeck,over=tot>13.5;const o=await lesson(`<h2>📏 Height check</h2><p class="sub">The machine is <b>${fmtH(l.h)}</b> tall. The lower deck of a step deck is about <b>${fmtH(l.hDeck)}</b> off the ground. Total ≈ <b>${fmtH(tot)}</b>.</p>`,
+  [{t:'✅ Legal height — no permit needed',ok:!over,fb:over?`${fmtH(tot)} is over 13′6″, the limit in most states. Without a permit = fine and a hit bridge risk.`:`Correct: ${fmtH(tot)} is under 13′6″, the usual state limit.`},
+   {t:'📝 Oversize — order permits and plan the route',ok:over,fb:over?'Correct. Over 13′6″ (most states) or 8′6″ wide needs an oversize permit from every state on the route.':`Not needed: ${fmtH(tot)} is under 13′6″. Permits cost money and time — only order them when you need them.`,law:'Federal width limit is 8′6″ (102 in). Height is set by each state — most use 13′6″, some western states 14′.'}],l,'Dimensions checked',10);
+  if(!o.ok&&over)adj(l,'Oversize ticket',-750)}
+ if(has(l,'over')){const gw=80000+ri(400,1600);const o=await lesson(`<h2>⚖️ CAT scale after loading</h2><p class="sub">The driver scaled the truck: gross <b>${gw.toLocaleString('en-US')} lb</b>.</p>`,
+  [{t:'🔙 Go back: the shipper removes or reworks weight, new BOL + scale ticket, tell the broker',ok:true,fb:'Overweight is the carrier\'s problem at the weigh station. Fix it at the shipper and ask the broker about rework pay.',law:'Interstate limits: 80,000 lb gross, 20,000 lb on a single axle, 34,000 lb on a tandem (23 U.S.C. 127).'},
+   {t:'🛣️ Run it — it\'s only a little over',ok:false,fb:'Weigh station: overweight ticket $500 and the truck waited while the load was shifted.'}],l,'Legal weight (80,000 lb)',10);
+  if(o.ok)G.clock+=2;else{adj(l,'Overweight ticket',-500);G.clock+=3}}
+}
+async function proRoad(l,k,near){
+ if(k==='break'){const o=await lesson(`<h2>🛞 Breakdown</h2><div class="chat"><div class="bub b"><small>Driver</small>Steer tire blowout near ${esc(near)}. I'm safe on the shoulder, triangles out. Roadside says 2–3 hours.</div></div>`,
+  [{t:'📞 Call the broker now: what happened, new ETA, ask to move the appointment. Send the roadside service to the carrier.',ok:true,fb:'Bad news early is part of the job. The broker can call the receiver and move the appointment.'},
+   {t:'🤐 Say nothing, maybe we still make it',ok:false,fb:'The truck missed the appointment with no warning. The rate con says $100 late fee without notice.'}],l,'Breakdown reported',10);
+  G.clock+=2.5;if(!o.ok)adj(l,'Late delivery without notice',-100)}
+ if(k==='late'){const o=await lesson(`<h2>🌨️ Weather delay</h2><p class="sub">Snow closed the interstate near ${esc(near)}. The truck will be about 3 hours late for the 08:00 appointment.</p>`,
+  [{t:'📧 Email the broker now with the reason and a new ETA, ask them to reschedule with the receiver — get the new time in writing',ok:true,fb:'Always get a rescheduled appointment in writing (email). Safety first — never push the driver through closed roads.'},
+   {t:'🚛 Tell the driver to push through the storm',ok:false,fb:'Never pressure a driver to drive unsafely or past his hours — that is illegal (coercion, 49 CFR 390.6). Report the delay and reschedule.',law:'FMCSA coercion rule (49 CFR 390.6): carriers, shippers, brokers can\'t pressure a driver to break safety or hours-of-service rules.'}],l,'Delay handled safely',10);
+  G.clock+=3;if(!o.ok)adj(l,'Late fee',-100)}
+}
+async function proReceiver(l){
+ if(has(l,'lumper')){const fee=pick([225,250,275,300]);const o=await lesson(`<h2>🧾 Lumper at the receiver</h2><p class="sub">The receiver uses a lumper service: <b>${money(fee)}</b> to unload.</p>`,
+  [{t:'📧 Get the broker\'s approval and a payment code (Comchek/EFS) first, keep the lumper receipt, add it to the invoice',ok:true,fb:'Lumper fees are reimbursed only with prior approval and the receipt.'},
+   {t:'💵 Driver pays cash, no receipt',ok:false,fb:`No receipt = no reimbursement. The carrier lost ${money(fee)}.`}],l,'Lumper approved & reimbursed',10);
+  if(o.ok){adj(l,'Lumper (reimbursed)',fee);adj(l,'Lumper paid',-fee)}else adj(l,'Lumper paid, not reimbursed',-fee)}
+}
+const fmtH=f=>Math.floor(f)+'′'+Math.round((f%1)*12)+'″';
+function tonuEnd(l,ok){l.evDet=false;l.evChk=false;const fee=ok?Math.round(150*FEE):0;G.city=l.o;G.wk.rev+=ok?150:0;G.wk.net+=fee;l.done=1;G.loads=[];
+ sheet(`${weekHtml()}<h1>Load cancelled</h1><p class="sub">${esc(short(l.o))} · ${esc(l.shp)}</p><table class="sum"><tbody><tr><td>TONU</td><td>${ok?money(150):'$0'}</td></tr><tr class="tot"><td>Your dispatch fee (8%)</td><td class="pos">+${money(fee)}</td></tr></tbody></table>${scoreHtml(l,0,1)}<button class="go" data-d="next" style="width:100%">🔎 Find a new load from ${esc(short(l.o))}</button>`);
+ if(fee)setTimeout(()=>cashFx(fee),250)}
+
+/* ---------- invoice & getting paid ---------- */
+async function invoice(l){closeDoc();const tot=l.rate+(l.adj||[]).filter(a=>a[1]>0).reduce((s,a)=>s+a[1],0);const inv='INV-'+ri(1000,9999);
+ const lines=[['Line haul',l.rate],...(l.adj||[]).filter(a=>a[1]>0)];l.inv=inv;
+ doc(`<div class="hdr"><div><h3>INVOICE ${inv}</h3>VIP Logistics LLC · MC 1234567</div><div style="text-align:right">Date: ${dateOf(G.clock)}<br>Terms: Net ${l.dtp||30}</div></div>
+ <div class="grid2"><div><span class="lbl">BILL TO</span>${esc(l.b.n)}</div><div><span class="lbl">LOAD / PO</span>${l.id} · PU# ${l.pu}</div><div><span class="lbl">ROUTE</span>${esc(l.o)} → ${esc(l.d)}</div><div><span class="lbl">ATTACHED</span>Signed rate con · BOL/POD${(l.adj||[]).some(a=>/Lumper/.test(a[0])&&a[1]>0)?' · lumper receipt':''}</div></div>
+ <table><thead><tr><th>Item</th><th style="text-align:right">Amount</th></tr></thead><tbody>${lines.map(([t,a])=>`<tr><td>${esc(t)}</td><td style="text-align:right">${money(a)}</td></tr>`).join('')}<tr><td><b>TOTAL DUE</b></td><td style="text-align:right"><b>${money(tot)}</b></td></tr></tbody></table>
+ <p style="font-size:12px">Broker: <b>${esc(l.b.n)}</b> · credit score <b>${l.cs||90}</b> · average days to pay <b>${l.dtp||30}</b></p><div class="dacts"><button data-d="ev:go">💵 Choose how to get paid</button></div>`);
+ await new Promise(r=>{EVR=r});closeDoc();const cs=l.cs||90;
+ const o=await lesson(`<h2>💵 How does the carrier get paid?</h2><p class="sub">Invoice ${inv}: <b>${money(tot)}</b>. ${esc(l.b.n)}: credit score <b>${cs}</b>, pays in about <b>${l.dtp||30} days</b>.</p>`,
+  [{t:`🏦 Standard terms — wait ~${l.dtp||30} days, no fee`,ok:cs>=90,fb:cs>=90?'Strong broker: waiting for the full amount is fine if the carrier has cash for fuel and payroll.':'With a weak credit score you risk waiting much longer — or never getting paid.'},
+   {t:'⚡ Broker quick pay — paid in ~2 days, 3% fee',ok:cs>=80,fb:cs>=80?'Fast cash for a small fee — good when the carrier needs money for fuel.':'Quick pay still depends on a broker with a weak credit score.'},
+   {t:'🏧 Factoring (non-recourse) — paid in 24 h, 3% fee, the factor takes the credit risk',ok:true,fb:'Non-recourse factoring moves the risk of non-payment to the factoring company. The carrier sends the NOA to the broker once, at setup.'}],l,'Payment method fits the broker',10);
+ l.payL=/factoring/i.test(o.t)?'Factoring (24 h)':/quick/i.test(o.t)?'Broker quick pay (~2 days)':'Standard terms ('+(l.dtp||30)+' days)';const fac=/factoring/i.test(o.t),k=/quick|factoring/i.test(o.t)?.03:0;
+ if(l.unpaid){adj(l,fac?'Factor declined: broker not approved — never paid':'Broker never paid (fake broker)',-tot);l.payL='Never paid — fake broker'}
+ else if(k)adj(l,fac?'Factoring fee (3%)':'Quick pay fee (3%)',-Math.round(tot*k))}
+
+/* ---------- lessons, exam, certificate ---------- */
+const LES=[
+ ['🏛️','Who is who: carrier, broker, dispatcher',['A motor carrier needs a USDOT number and, for for-hire interstate freight, MC operating authority from FMCSA.','A broker arranges freight and needs its own broker authority plus a $75,000 BMC-84 bond (or BMC-85 trust).','A dispatcher works for the carrier under a written dispatch agreement and is paid by the carrier (usually 5–10% of gross).','Taking money from shippers or brokers, or re-selling loads to other carriers, is brokering — it needs broker authority. Double brokering is illegal.'],[['Who needs a $75,000 bond?',['The broker','The truck driver','The receiver'],0],['A dispatcher is normally paid by…',['The carrier','The broker','The shipper'],0]]],
+ ['⏱️','Hours of Service (HOS) & ELD',['11 hours of driving after 10 hours off duty.','Driving must end by the 14th hour after coming on duty.','30-minute break after 8 hours of driving.','60 hours in 7 days or 70 hours in 8 days; a 34-hour restart resets the week.','Hours are recorded on an ELD (electronic logging device).'],[['Maximum driving after 10 hours off?',['11 hours','14 hours','8 hours'],0],['After how many hours of driving is a 30-minute break required?',['8','6','11'],0],['A 34-hour restart resets…',['The 60/70-hour limit','The 11-hour limit only','Nothing'],0]]],
+ ['⚖️','Weight & size',['80,000 lb gross vehicle weight on interstates.','20,000 lb on a single axle, 34,000 lb on a tandem.','Width 8′6″ (102 in). Height is set by states — mostly 13′6″.','Over the limits you need oversize/overweight permits from every state on the route.'],[['Max gross weight on the interstate (no permit)?',['80,000 lb','100,000 lb','45,000 lb'],0],['Federal width limit?',['8′6″','10′','12′'],0]]],
+ ['🪪','CDL & equipment',['A CDL is required when GVWR/GCWR is 26,001 lb or more, for hazmat with placards, or 16+ passengers.','Most 26′ box trucks are under 26,001 lb GVWR — no CDL needed.','Hotshot (pickup + gooseneck) usually needs a Class A CDL when the combination is 26,001 lb+.','Interstate CMV drivers need a DOT medical card.'],[['A box truck under 26,001 lb GVWR needs…',['No CDL','Class A CDL','Hazmat endorsement'],0],['Hazmat with placards requires…',['A CDL with hazmat endorsement','Nothing special','Only a medical card'],0]]],
+ ['🛡️','Insurance',['Federal minimum auto liability: $750,000 for general freight over 10,001 lb (49 CFR 387).','Brokers usually require $1,000,000 auto liability and $100,000 cargo.','Reefer carriers need reefer breakdown coverage; power only needs trailer interchange.','The COI must list the broker as certificate holder.'],[['Federal minimum liability for general freight (over 10,001 lb)?',['$750,000','$100,000','$5,000,000'],0],['Typical cargo insurance brokers ask for?',['$100,000','$5,000','$1,000,000'],0]]],
+ ['📄','Documents',['Rate confirmation: the contract for one load — rate, times, rules.','BOL (bill of lading): receipt for the freight; the signed copy at delivery is the POD.','Carrier packet: MC authority, W-9, COI, broker–carrier agreement (+ NOA when factoring).','Never sign a BOL that doesn\'t match the rate con.'],[['The signed BOL at delivery is called…',['POD','TONU','NOA'],0],['What is NOT in a carrier packet?',['Driver\'s SSN','W-9','Certificate of insurance'],0]]],
+ ['💲','Accessorials',['Detention: usually after 2 free hours, $50–75/hour — report in/out times right away.','TONU: Truck Ordered Not Used, when a load is cancelled after the truck is dispatched.','Lumper: unloading fee — get approval and keep the receipt.','Layover: when the truck waits a full day.'],[['A load is cancelled when the truck arrives. You ask for…',['TONU','Lumper','Layover'],0],['Detention normally starts after…',['2 free hours','15 minutes','8 hours'],0]]],
+ ['📦','Claims',['OS&D = Over, Short & Damaged — written on the POD.','Under the Carmack Amendment the carrier is liable for loss or damage; claims must be filed within 9 months of delivery.','Seal number on BOL must match the trailer seal.'],[['Cargo claims must be filed within…',['9 months','9 days','9 years'],0]]],
+ ['❄️','Reefer & food safety',['Frozen: usually 0°F to −10°F, continuous mode.','Fresh produce: around 34°F.','Pre-cool the trailer and check pulp temperature at pickup.','FSMA Sanitary Transportation rule: keep the required temperature and records.'],[['Frozen food is usually run in…',['Continuous mode','Cycle mode','No reefer'],0]]],
+ ['⛓️','Flatbed securement',['Total working load limit (WLL) of tie-downs ≥ 50% of cargo weight (49 CFR 393.106).','2 tie-downs for the first 10 ft of an article, +1 for each extra 10 ft.','Use edge protectors; tarp when the rate con says so.'],[['40,000 lb of cargo needs at least … total WLL',['20,000 lb','10,000 lb','40,000 lb'],0]]],
+ ['💵','Getting paid',['Days to pay (DTP) and credit score tell you how good a broker payer is.','Quick pay: broker pays faster for a fee (often 2–5%).','Factoring: a company buys the invoice; non-recourse = they take the non-payment risk.'],[['Non-recourse factoring means…',['The factor takes the non-payment risk','The carrier pays back if broker doesn\'t pay','No fee'],0]]],
+ ['🕵️','Fraud & safety',['Verify every new broker on FMCSA SAFER: active authority, bond, phone and email that match.','Red flags: free email address, pressure to sign fast, rates far above market, changed bank details.','Never pressure a driver to break HOS or drive unsafely (coercion, 49 CFR 390.6).'],[['A “broker” emails from a Gmail address and pushes you to sign in 10 minutes. You…',['Verify on FMCSA SAFER and call the listed number','Sign quickly','Send the driver\'s data'],0]]]
+];
+const proReady=()=>({loads:PRO.loads>=10,avg:PRO.loads&&PRO.sum/PRO.loads>=75,eqs:(PRO.eqs||[]).length>=3,les:(PRO.les||[]).length>=LES.length,exam:PRO.exam>=80});
+function proHub(){const r=proReady(),avg=PRO.loads?Math.round(PRO.sum/PRO.loads):0;
+ sheet(`${weekHtml()}<h1>🎓 PRO Academy</h1><p class="sub">US rules every dispatcher must know, the final exam and your certificate.</p>
+ <h2 style="font-size:17px">Lessons</h2><div class="les">${LES.map(([i,t],k)=>`<button data-les="${k}" class="${(PRO.les||[]).includes(k)?'done':''}"><span>${i}</span>${esc(t)}${(PRO.les||[]).includes(k)?' ✅':''}</button>`).join('')}</div>
+ <h2 style="font-size:17px">Certificate requirements</h2><ul class="req">
+ <li class="${r.loads?'ok':''}">10 PRO loads — ${Math.min(PRO.loads,10)}/10</li><li class="${r.avg?'ok':''}">Average dispatcher score 75+ — now ${avg}</li><li class="${r.eqs?'ok':''}">3 types of equipment — ${(PRO.eqs||[]).length}/3</li><li class="${r.les?'ok':''}">All ${LES.length} lessons — ${(PRO.les||[]).length}/${LES.length}</li><li class="${r.exam?'ok':''}">Final exam 80%+ — ${PRO.exam?PRO.exam+'%':'not taken'}</li></ul>
+ <button class="y" data-exam="1" style="width:100%" ${r.les?'':'disabled'}>📝 Final exam (20 questions)</button>
+ <button class="go" data-cert="1" style="width:100%;margin-top:8px" ${Object.values(r).every(Boolean)?'':'disabled'}>🎓 Get my certificate</button>
+ <button data-d="back" style="width:100%;margin-top:8px">← Back to the trucks</button>`)}
+async function lessonOpen(k){const[i,t,pts,qs]=LES[k];
+ await decide(`<h1>${i} ${esc(t)}</h1><ul class="lpts">${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="sub">Answer ${qs.length} question${qs.length>1?'s':''} to finish the lesson.</p>`,[['go','▶️ Questions']]);
+ let ok=0;for(const[q,a,c]of qs){const ord=a.map((x,j)=>[R(),j]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const r=await decideO(`<h2>${esc(q)}</h2>`,ord.map(j=>['a'+j,esc(a[j])]));const good=+r.slice(1)===c;ok+=good;sfx(good?'deal':'bad');
+  await decide(`<div class="tip ${good?'':'bad'}"><b>${good?'✅ Correct':'❌ Correct answer:'}</b> ${good?'':esc(a[c])}</div>`,[['c','▶️ Next']])}
+ if(ok===qs.length){PRO.les=[...new Set([...(PRO.les||[]),k])];proSave()}
+ await decide(`<h1>${ok===qs.length?'✅ Lesson done':'Try again'}</h1><p class="sub">${ok}/${qs.length} correct.${ok===qs.length?'':' All answers must be right to finish the lesson.'}</p>`,[['c','← Back to PRO Academy']]);proHub()}
+async function exam(){const all=LES.flatMap(x=>x[3]).map(q=>[R(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,20);let ok=0;
+ for(let n=0;n<all.length;n++){const[q,a,c]=all[n];const ord=a.map((x,j)=>[R(),j]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  const r=await decideO(`<p class="sub">Final exam · question ${n+1}/${all.length}</p><h2>${esc(q)}</h2>`,ord.map(j=>['a'+j,esc(a[j])]));ok+=+r.slice(1)===c}
+ const pc=Math.round(ok/all.length*100);PRO.exam=Math.max(PRO.exam||0,pc);proSave();sfx(pc>=80?'deal':'bad');
+ await decide(`<h1>${pc>=80?'🎉 Passed':'Not yet'}: ${pc}%</h1><p class="sub">${ok}/${all.length} correct. ${pc>=80?'':'You need 80%. Review the lessons and try again.'}</p>`,[['c','← Back to PRO Academy']]);proHub()}
+async function certificate(){const nm=await new Promise(r=>{EVR=r;sheet(`<h1>🎓 Your certificate</h1><label class="ofl">Your full name (as it should appear)<input id="cn" type="text" maxlength="40" value="${esc(PRO.name||'')}"></label><div class="dacts"><button class="go" data-d="ev:name">Create certificate</button></div>`)});
+ PRO.name=(($('#cn')||{}).value||PRO.name||'Dispatcher').trim()||'Dispatcher';
+ if(!PRO.cid)PRO.cid='DA-'+Date.now().toString(36).toUpperCase().slice(-6);proSave();
+ const cv=document.createElement('canvas');cv.width=1600;cv.height=1130;const x=cv.getContext('2d');
+ x.fillStyle='#fffdf5';x.fillRect(0,0,1600,1130);x.strokeStyle='#1f6fd6';x.lineWidth=18;x.strokeRect(30,30,1540,1070);x.strokeStyle='#ffcc2e';x.lineWidth=6;x.strokeRect(62,62,1476,1006);
+ x.textAlign='center';x.fillStyle='#0b1630';x.font='bold 46px Archivo, sans-serif';x.fillText('DISPATCH ACADEMY',800,190);
+ x.font='800 86px "Archivo Black", sans-serif';x.fillText('CERTIFICATE',800,320);x.font='600 34px Archivo, sans-serif';x.fillText('of completion — PRO Truck Dispatcher training',800,380);
+ x.font='italic 600 40px Archivo, sans-serif';x.fillText('This certifies that',800,490);x.font='800 76px "Archivo Black", sans-serif';x.fillStyle='#1f6fd6';x.fillText(PRO.name,800,590);
+ x.fillStyle='#0b1630';x.font='600 30px Archivo, sans-serif';
+ ['completed the PRO dispatcher program: load booking & negotiation, broker emails,','US hours-of-service, weight, CDL, insurance and securement rules, accessorials,','invoicing, factoring and fraud prevention — and passed the final exam.'].forEach((t,i)=>x.fillText(t,800,670+i*44));
+ x.font='bold 30px Archivo, sans-serif';x.fillText(`${PRO.loads} PRO loads · average score ${Math.round(PRO.sum/PRO.loads)} · exam ${PRO.exam}%`,800,840);
+ x.font='26px Archivo, sans-serif';x.fillText(`Certificate ID ${PRO.cid} · ${new Date().toLocaleDateString('en-US')}`,800,930);
+ x.font='italic 22px Archivo, sans-serif';x.fillStyle='#555';x.fillText('Training certificate from a simulation game. Not a government license or FMCSA authority.',800,1010);
+ const url=cv.toDataURL('image/png');
+ sheet(`<h1>🎓 Congratulations!</h1><img src="${url}" alt="Certificate for ${esc(PRO.name)}" style="width:100%;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18)"><p class="sub">Long-press the image to save it, or take a screenshot to share it.</p>${CAPAPP?'':`<a class="btnlink" href="${url}" download="Dispatch-Academy-Certificate.png">⬇️ Download certificate</a>`}<button data-d="back" style="width:100%;margin-top:10px">← Back to the trucks</button>`)}
+
+/* ---------- fleet strip on the pick screen ---------- */
+function fleetHtml(){if(!ADV)return`<h2 style="font-size:17px;margin:0 0 6px">Your equipment</h2><div class="eqrow">${EQK.map(k=>`<button class="eq ${k==='V'?'on':'lk'}" ${k==='V'?'aria-pressed="true"':'data-pro="1"'}><span class="ei">${EQ[k].i}</span><span class="en">${EQ[k].n}</span><span class="es">${k==='V'?'FREE':'🔒 PRO'}</span></button>`).join('')}</div>`;
+ saveT();return`<h2 style="font-size:17px;margin:0 0 6px">Your fleet · ${FL.length}/5 trucks</h2><div class="eqrow">${FL.map((t,i)=>`<button class="eq tk ${i===G.t?'on':''}" data-tk="${i}" aria-pressed="${i===G.t}"><span class="ei">${EQ[t.eq].i}</span><span class="en">${t.id} · ${EQ[t.eq].n}</span><span class="es">${esc(short(t.city))} · ${esc(t.drv.split(' ')[0])}</span></button>`).join('')}${FL.length<5?`<button class="eq add" data-addtk="1"><span class="ei">➕</span><span class="en">Add a truck</span><span class="es">up to 5</span></button>`:''}</div>
+ <button data-hub="1" style="width:100%;margin-bottom:8px">🎓 PRO Academy — US rules, exam & certificate</button>`}
+async function addTruckPick(){const k=await decide(`<h1>➕ Add a truck</h1><p class="sub">Choose the equipment. Each type has its own loads, rates and rules.</p>`,[...EQK.map(k=>[k,`${EQ[k].i} ${EQ[k].n} — ${EQ[k].cdl}`]),['x','Cancel']]);if(k!=='x')addTruck(k);else pickScreen()}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -782,14 +1051,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.d==='fixbol'){G.L.fixed=true;G.clock+=1;bolDoc('check');G.chk={wt:G.chk.wt};$('#chkMsg').innerHTML='<p>📞 Shipper recounted: it was a typo, all '+G.L.pal+' pallets are on the trailer. Corrected BOL above.</p>';checkItem('pal')}
  else if(d.d==='signanyway'||d.d==='signbol'){bolDoc('signed')}
  else if(d.d==='roll')roll();
- else if(d.d==='sendpod')summary();
- else if(d.d==='next'){CALL=null;genLoads();pickScreen()}
+ else if(d.d==='sendpod'){if(ADV)invoice(G.L).then(summary);else summary()}
+ else if(d.d==='next'){CALL=null;saveT();genLoads();pickScreen()}
  else if(d.buy)buy();
  else if(d.pro)proOffer(false);
  else if(d.xstay){const x=$('#exitAsk');if(x)x.remove()}
  else if(d.xexit)exitApp();
  else if(d.exit)exitAsk();
  else if(d.how)howVideo();
+ else if(d.tk!=null){useT(+d.tk);pickScreen()}
+ else if(d.addtk)addTruckPick();
+ else if(d.hub)proHub();
+ else if(d.les!=null)lessonOpen(+d.les);
+ else if(d.exam)exam();
+ else if(d.cert)certificate();
+ else if(d.d==='back')pickScreen();
  else if(d.probuy)proBuy();
  else if(d.proclose)closeProOffer();
  else if(d.gl)openGL();
@@ -838,7 +1114,7 @@ const trGet=t=>{const D=TR[TRL];if(!D)return null;const {k,tok}=trNorm(t);if(!/[
 const INL=new Set(['B','STRONG','I','EM','SMALL','SPAN','BR','CODE','A','U','SUB','SUP','KBD','MARK','IMG']);
 const isTB=e=>{if(e.classList.contains('sr'))return false;for(const c of e.children){if(!INL.has(c.tagName)||c.classList.contains('sr'))if(!c.classList.contains('sr'))return false}return /\S/.test(e.textContent)};
 function trScan(){if(!TRON)return;const all=document.body.querySelectorAll('body *:not(svg):not(svg *):not(script):not(style):not(option):not(select):not(input):not(textarea)');
- for(const e of all){if(e.closest('svg,.sr,#intro,#howv,#mapbtns,#bubble,#truck,#qbar,#trBtn,#trMenu,#deal .dl,#hud,#banner,#proTop,.eq'))continue;if(!isTB(e))continue;const pa=e.parentElement;if(pa&&pa!==document.body&&isTB(pa))continue;
+ for(const e of all){if(e.closest('svg,.sr,#intro,#howv,.rv,.chips,.ofl,#mapbtns,#bubble,#truck,#qbar,#trBtn,#trMenu,#deal .dl,#hud,#banner,#proTop,.eq'))continue;if(!isTB(e))continue;const pa=e.parentElement;if(pa&&pa!==document.body&&isTB(pa))continue;
   const own=[...e.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains('sr'))).map(n=>n.nodeType===1?' '+n.textContent+' ':n.textContent).join('');
   if(e.dataset.trk===own&&e.querySelector(':scope>.sr'))continue;e.querySelectorAll(':scope>.sr').forEach(x=>x.remove());e.dataset.trk=own;
   const v=trGet(own);if(v){const sp=document.createElement('span');sp.className='sr';sp.lang=TRL;sp.textContent=v;e.appendChild(sp)}}}
@@ -871,8 +1147,8 @@ function howVideo(){if($('#howv'))return;const o=document.createElement('div');o
  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.hx'))closeHow()});
  o.querySelector('video').addEventListener('ended',closeHow);
  document.body.appendChild(o)}
-genLoads();pickScreen();billingInit();showIntro();
-setTimeout(()=>{if(PRO_UI&&!FULL&&!$('#pro'))proOffer(true)},RM?0:10000);
+proSync();genLoads();pickScreen();billingInit();showIntro();
+{const tryOffer=()=>{if(FULL||$('#pro')||DONE<1)return;if($('#intro')||$('#howv')||$('#doc.on')||CALL){setTimeout(tryOffer,4000);return}proOffer(true)};setTimeout(tryOffer,RM?0:10000)}
 }
 </script>
 </body></html>
