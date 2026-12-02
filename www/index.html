@@ -312,19 +312,33 @@ function tone(f,d,o={}){if(!SND)return;const a=ac();if(!a)return;const t=a.curre
  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);os.connect(g).connect(a.destination);os.start(t);os.stop(t+d+.05)}
 function noise(d,o={}){if(!SND)return;const a=ac();if(!a)return;const t=a.currentTime+(o.at||0),n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);
  const sr=a.createBufferSource();sr.buffer=b;const f=a.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.value=o.f||2000;f.Q.value=o.q||1;const g=a.createGain();g.gain.value=o.vol||.15;sr.connect(f).connect(g).connect(a.destination);sr.start(t)}
+function nz(d,o={}){if(!SND)return;const a=ac();if(!a)return;const t=a.currentTime+(o.at||0),n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);
+ for(let i=0;i<n;i++)x[i]=Math.random()*2-1;const sr=a.createBufferSource();sr.buffer=b;const f=a.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||2000,t);if(o.fTo)f.frequency.exponentialRampToValueAtTime(o.fTo,t+d);f.Q.value=o.q||.8;
+ const g=a.createGain(),v=o.vol||.1,at=o.atk||.01,rl=o.rel||.05;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+at);g.gain.setValueAtTime(v,t+Math.max(at,d-rl));g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+ let out=g;if(o.am){const lfo=a.createOscillator(),lg=a.createGain(),mg=a.createGain();mg.gain.value=.5;lfo.frequency.setValueAtTime(o.am,t);if(o.amTo)lfo.frequency.linearRampToValueAtTime(o.amTo,t+d);lg.gain.value=.5;lfo.connect(lg).connect(mg.gain);g.connect(mg);out=mg;lfo.start(t);lfo.stop(t+d+.05)}
+ sr.connect(f).connect(g);out.connect(a.destination);sr.start(t);sr.stop(t+d+.05)}
 const SFX={
- click:()=>tone(880,.06,{type:'triangle',vol:.08}),
- pop:()=>{tone(520,.08,{type:'sine',vol:.12});tone(780,.1,{at:.05,vol:.1})},
- ring:()=>{for(let i=0;i<2;i++){tone(950,.18,{at:i*.28,vol:.09});tone(1200,.18,{at:i*.28,vol:.06})}},
- deal:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,{at:i*.08,vol:.13,type:'triangle'})),
- sign:()=>{for(let i=0;i<5;i++)noise(.06,{at:i*.07,f:3500+i*300,q:2,vol:.12})},
- horn:()=>{tone(233,.5,{type:'sawtooth',vol:.06});tone(185,.5,{type:'sawtooth',vol:.06})},
- engine:()=>tone(70,1.1,{type:'sawtooth',to:120,vol:.07}),
- stop:()=>{tone(660,.15,{vol:.12});tone(990,.25,{at:.12,vol:.1})},
- fuel:()=>{for(let i=0;i<6;i++)tone(300+Math.random()*120,.07,{at:i*.09,vol:.07,type:'sine'})},
- send:()=>tone(500,.25,{to:1400,vol:.1,type:'triangle'}),
- bad:()=>{tone(300,.25,{type:'square',vol:.06});tone(220,.35,{at:.18,type:'square',vol:.06})},
- cash:()=>{noise(.08,{f:5000,q:.8,vol:.25});[2093,2637,3136].forEach((f,i)=>tone(f,.6,{at:.05+i*.02,vol:.09}));for(let i=0;i<8;i++)tone(3000+Math.random()*2500,.05,{at:.35+i*.06,vol:.05,type:'triangle'});tone(1568,.5,{at:.85,vol:.08})}
+ // soft UI tick, like a quality app
+ click:()=>nz(.025,{f:4200,q:1.2,vol:.07,atk:.002,rel:.02}),
+ pop:()=>{tone(740,.09,{vol:.05});tone(1110,.12,{at:.06,vol:.04})},
+ // US phone ring (440 + 480 Hz) with natural tremolo
+ ring:()=>{for(let i=0;i<2;i++){tone(440,.4,{at:i*.55,vol:.045});tone(480,.4,{at:i*.55,vol:.045})}},
+ // confirmation chime – two soft bells
+ deal:()=>{tone(1046,.6,{vol:.06});tone(1568,.7,{at:.09,vol:.05});tone(2093,.5,{at:.09,vol:.015})},
+ // clean double click, like a pen being clicked
+ sign:()=>{nz(.018,{f:3000,q:1.5,vol:.12,atk:.001,rel:.012});nz(.02,{at:.07,f:2200,q:1.5,vol:.1,atk:.001,rel:.014})},
+ // truck start: short rising chime + spoken "Let's go!"
+ horn:()=>{tone(523,.18,{vol:.05});tone(784,.3,{at:.1,vol:.05});setTimeout(()=>speak("Let's go!"),RM?0:250)},
+ engine:()=>{},
+ // soft notification for stops
+ stop:()=>{tone(880,.35,{vol:.045});tone(1318,.45,{at:.12,vol:.04})},
+ // fuel nozzle: click + flowing diesel
+ fuel:()=>{nz(.03,{f:1500,q:2,vol:.1,atk:.002});nz(1.1,{at:.08,f:700,fTo:900,q:.6,vol:.06,atk:.15,rel:.3,am:9})},
+ // message sent: airy swoosh
+ send:()=>nz(.35,{f:900,fTo:5000,q:.9,vol:.07,atk:.05,rel:.2}),
+ bad:()=>{tone(330,.3,{vol:.05});tone(262,.4,{at:.15,vol:.05})},
+ // end of load: one clean click
+ cash:()=>nz(.02,{f:2600,q:1.4,vol:.14,atk:.001,rel:.014})
 };
 const sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}};
 function cashFx(amount){sfx('cash');const d=document.createElement('div');d.className='cashfx';d.innerHTML=`<div class="cf1">💵</div><div class="cf2">+<span>$0</span></div><div class="cf3">Cha-ching! Dispatch fee earned</div>`;document.body.appendChild(d);
@@ -475,6 +489,7 @@ function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const NTTS=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.TextToSpeech)||(C.registerPlugin&&C.registerPlugin('TextToSpeech'))}catch(e){}return null})();
 const WEBTTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+function speak(t){if(!SND)return;if(NTTS){try{NTTS.speak({text:t,lang:'en-US',rate:1,pitch:1.05,volume:1}).catch(()=>{})}catch(e){}return}if(!WEBTTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(VOICE)u.voice=VOICE;u.lang='en-US';u.rate=1;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 function say(t){if(!QZ||!QZ.voice)return;if(NTTS){try{NTTS.stop&&NTTS.stop().catch(()=>{});NTTS.speak({text:t,lang:'en-US',rate:.95,pitch:1.1,volume:1}).catch(()=>{})}catch(e){}return}if(!WEBTTS){const m=$('#qMsg');if(m&&!m.textContent)m.textContent='🔇 Voice is not supported in this viewer. Open the game in Chrome or in the app.';return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(VOICE)u.voice=VOICE;u.lang='en-US';u.rate=.95;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
 function quizStart(n){closeLB&&closeLB();n=50;const keys=Object.keys(STP);setNames(false);
  QZ={list:keys.map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),i:0,tries:0,first:0,res:{},t0:Date.now(),n,voice:QZ?QZ.voice:true,miss:[]};
