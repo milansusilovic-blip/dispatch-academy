@@ -675,9 +675,9 @@ function trSet(on,lg){if(lg)TRL=lg;TRON=on;try{localStorage.setItem('haul-lang',
  document.querySelectorAll('.sr').forEach(x=>x.remove());document.querySelectorAll('[data-trk]').forEach(x=>delete x.dataset.trk);
  if(on){trObs.observe(document.body,{childList:true,subtree:true,characterData:true});trSoon()}else trObs.disconnect()}
 function trMenu(){let m=$('#trMenu');if(m){m.remove();return}m=document.createElement('div');m.id='trMenu';
- m.style.cssText='position:absolute;right:8px;bottom:52px;z-index:50;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:170px';
+ m.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:#fff;border-radius:18px;box-shadow:0 12px 50px rgba(0,0,0,.45);padding:8px;display:flex;flex-direction:column;gap:2px;width:min(320px,90vw);max-height:80vh;overflow-y:auto';
  const it=(code,label)=>{const b=document.createElement('button');b.textContent=label;b.style.cssText='text-align:left;border:0;background:'+((code==='en'&&!TRON)||(TRON&&code===TRL)?'#ffcc2e':'transparent')+';padding:10px 12px;border-radius:10px;font:700 15px system-ui,sans-serif;color:#0b1630';b.onclick=e=>{e.stopPropagation();m.remove();code==='en'?trSet(false):trSet(true,code)};m.appendChild(b)};
- it('en','English only');Object.keys(TRNAME).forEach(c=>it(c,'English + '+TRNAME[c]));$('#mapwrap').appendChild(m)}
+ const h=document.createElement('div');h.textContent='Language · Jezik';h.style.cssText='font:800 13px system-ui,sans-serif;color:#5b6b8a;padding:8px 12px 4px;letter-spacing:.5px';m.appendChild(h);it('en','English only');Object.keys(TRNAME).forEach(c=>it(c,'English + '+TRNAME[c]));document.body.appendChild(m);setTimeout(()=>document.addEventListener('click',function cl(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('click',cl)}}),0)}
 trB.onclick=e=>{e.stopPropagation();trMenu()};
 try{if(localStorage.getItem('haul-trcollect'))window.__trMiss=new Set()}catch(e){}
 trSet(TRON);
