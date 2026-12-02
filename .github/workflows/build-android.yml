@@ -11,6 +11,7 @@ on:
       - "docs/**"
       - "store/**"
       - "*.md"
+      - ".github/workflows/build-ios.yml"
   workflow_dispatch:
     inputs:
       version_name:
