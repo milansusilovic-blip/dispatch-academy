@@ -79,9 +79,20 @@ jobs:
 
       - name: Write App Store Connect key
         if: env.HAS_KEY == 'true'
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s\n' "${{ secrets.ASC_KEY_P8 }}" > "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8"
+          python3 - <<'PY'
+          import os, re, textwrap
+          s = os.environ["P8"]
+          body = re.sub(r"-----[^-]*-----", "", s)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          print("key body length:", len(body), "(expected 200)")
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(body, 64)) + "\n-----END PRIVATE KEY-----\n"
+          open(os.path.join(os.environ["RUNNER_TEMP"], "keys", "AuthKey_" + os.environ["ASC_KEY_ID"] + ".p8"), "w").write(pem)
+          PY
+          openssl pkey -in "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" -noout && echo "key OK"
 
       - name: Archive (signed in the cloud)
         if: env.HAS_KEY == 'true'
