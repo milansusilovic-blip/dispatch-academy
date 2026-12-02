@@ -231,6 +231,15 @@ body.quizmode #proTop{display:none}
 .btnlink{display:block;text-align:center;background:var(--yel);color:var(--ink);border-radius:14px;padding:12px;font-weight:800;text-decoration:none;margin-top:10px}
 .eq.add{border-style:dashed}
 .dacts.opts{flex-direction:column}.dacts.opts button{width:100%;text-align:left;justify-content:flex-start}
+#eqi{position:fixed;inset:0;z-index:9993;background:rgba(5,10,24,.7);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(12px + var(--sat)) 10px 24px}
+#eqi .ebox{background:var(--bg);width:min(560px,100%);border-radius:20px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#eqi .etop{display:flex;align-items:center;gap:12px;margin-bottom:10px}#eqi .etop h2{margin:0;font-size:22px}#eqi .etop small{color:#4a5878;font-weight:700}
+#eqi .eico{font-size:34px;width:54px;height:54px;border-radius:14px;background:#eef4ff;display:flex;align-items:center;justify-content:center;flex:none}
+#eqi .ex{margin-left:auto;width:44px;height:44px;border-radius:50%;flex:none}
+#eqi .etab{width:100%;border-collapse:collapse;font-size:14.5px}#eqi .etab th{text-align:left;vertical-align:top;width:34%;padding:8px 8px 8px 0;color:#4a5878;border-bottom:1px solid var(--line)}#eqi .etab td{padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+#eqi h3{margin:14px 0 4px;font-size:17px}#eqi ul{margin:0;padding-left:20px}#eqi li{margin:6px 0;font-size:15px}
+#eqi .enote{font-size:13px;color:#4a5878;font-style:italic;margin:12px 0}
+#eqi .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#eqi .egrid button{min-height:64px;text-align:left;font-size:14.5px}#eqi .egrid span{display:block;font-size:22px}
 #exitAsk{position:fixed;inset:0;z-index:9995;background:rgba(11,22,48,.6);display:flex;align-items:center;justify-content:center;padding:20px}
 #exitAsk .xbox{background:#fff;color:#0b1630;border-radius:20px;padding:20px;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.45)}#exitAsk h2{margin:0 0 6px}#exitAsk p{margin:0 0 16px;color:#4a5878}
 #exitAsk .xrow{display:flex;gap:10px}#exitAsk .xrow button{flex:1;min-height:50px}
@@ -1019,10 +1028,63 @@ async function certificate(){const nm=await new Promise(r=>{EVR=r;sheet(`<h1>�
  const url=cv.toDataURL('image/png');
  sheet(`<h1>🎓 Congratulations!</h1><img src="${url}" alt="Certificate for ${esc(PRO.name)}" style="width:100%;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18)"><p class="sub">Long-press the image to save it, or take a screenshot to share it.</p>${CAPAPP?'':`<a class="btnlink" href="${url}" download="Dispatch-Academy-Certificate.png">⬇️ Download certificate</a>`}<button data-d="back" style="width:100%;margin-top:10px">← Back to the trucks</button>`)}
 
+/* ---------- Equipment guide (dimensions, weight, rules) ---------- */
+const EQI={
+ V:{dim:'Inside ≈ 52′6″ L × 8′2″ W × 8′11″ H · door ≈ 8′6″ wide',pay:'≈ 42,000–45,000 lb cargo',pal:'26 standard pallets (48″×40″) single-stacked, 52 if double-stacked',lic:'Class A CDL',
+  fr:'Packaged food, paper, beverages, retail goods, auto parts — anything that is not temperature-sensitive and fits through the doors.',
+  rules:['Gross weight max 80,000 lb · 20,000 lb single axle · 34,000 lb tandem','Check pallet count, weight and seal number on the BOL before the driver signs','“No-touch” = driver doesn\'t load/unload; “driver assist” pays extra','Heavy loads (40,000+ lb): ask for a scale ticket or scale it after loading'],
+  disp:['Most loads on the load boards — easiest equipment to keep busy','Plan reloads from strong markets; avoid dead zones (FL, Northeast, upper Midwest in winter)']},
+ R:{dim:'Inside ≈ 51′6″ L × 8′2″ W × 8′6″ H (walls are insulated, so a bit smaller than a van)',pay:'≈ 42,000–44,000 lb cargo (the reefer unit and fuel add weight)',pal:'26 pallets',lic:'Class A CDL',
+  fr:'Frozen food (0°F to −10°F), fresh produce (≈ 32–38°F), dairy, meat, flowers, pharmaceuticals.',
+  rules:['Temperature and mode (continuous / cycle) must match on rate con and BOL','Pre-cool the trailer before loading; check and write pulp temperatures','FSMA Sanitary Transportation rule: keep food at the required temperature and keep the records (reefer download)','Reefer breakdown insurance is required by most brokers'],
+  disp:['Pays more than dry van, but claims are expensive — one temperature mistake can cost the whole load','Produce season (spring–summer in CA, AZ, FL, TX) has the best rates']},
+ F:{dim:'Deck 48′ L × 8′6″ W · deck height ≈ 5′ · legal cargo height ≈ 8′6″ (to stay under 13′6″)',pay:'≈ 45,000–48,000 lb cargo',pal:'No box — freight is loaded from the sides and top with a forklift or crane',lic:'Class A CDL',
+  fr:'Lumber, steel, pipe, rebar, building materials, machinery, roofing.',
+  rules:['49 CFR 393 cargo securement: total working load limit (WLL) of tie-downs ≥ 50% of cargo weight','2 tie-downs for the first 10 ft of an article, +1 for every extra 10 ft','Tarps (4′, 6′, 8′ drop) when the rate con asks — tarping pays extra','Over 8′6″ wide or (in most states) 13′6″ high = oversize permits'],
+  disp:['Driver needs straps, chains, binders, edge protectors and tarps','Ask the broker: tarps? how many pieces? crane or forklift? permits?']},
+ SD:{dim:'Upper deck ≈ 10–11′ at ≈ 5′ · lower deck ≈ 37–38′ at ≈ 3′4″–3′6″ · width 8′6″',pay:'≈ 43,000–46,000 lb cargo',pal:'Machinery and tall freight on the lower deck',lic:'Class A CDL',
+  fr:'Excavators, tractors, generators, transformers — freight too tall for a flatbed.',
+  rules:['Legal cargo height on the lower deck ≈ 10′ (10′ + 3′6″ deck = 13′6″)','Taller or wider loads need oversize permits from every state on the route','Securement per 49 CFR 393; heavy machinery (10,000 lb+) has extra rules — at least 4 tie-downs','Ramps and loading method must be agreed before booking'],
+  disp:['Measure the total height every time — a bridge strike ends careers','Higher rates than flatbed because of the special equipment']},
+ B26:{dim:'Box ≈ 26′ L × 8′ W × 8′ H · usually with a liftgate',pay:'≈ 9,000–11,000 lb cargo (depends on the truck)',pal:'12 standard pallets',lic:'No CDL when GVWR is 26,000 lb or less',
+  fr:'Furniture, appliances, retail store deliveries, trade shows, final-mile freight.',
+  rules:['For-hire across state lines: USDOT number + MC authority still required','Over 10,001 lb GVWR: DOT medical card, HOS rules and logbook (ELD) apply','Liftgate and pallet jack needed for deliveries without a dock','Watch weight — box trucks get overweight fast with dense freight'],
+  disp:['Mostly regional loads (under ~900 mi) — plan several stops a day','Expedited and dedicated contracts are common']},
+ B22:{dim:'Box ≈ 22′ L × 8′ W × 8′ H',pay:'≈ 6,000–7,000 lb cargo',pal:'10 pallets',lic:'No CDL (GVWR under 26,001 lb)',
+  fr:'Office moves, retail, trade-show booths, small LTL partials.',
+  rules:['Same authority rules as the 26′: USDOT + MC for interstate for-hire','Over 10,001 lb GVWR: medical card + HOS'],
+  disp:['Short, local and regional runs; many direct shipper customers']},
+ SPR:{dim:'High-roof cargo van: cargo area ≈ 12–14′ L × 5′10″ W (≈ 4′5″ between wheel wells) × 6′3″ H',pay:'≈ 2,500–3,500 lb cargo',pal:'2–3 pallets',lic:'No CDL',
+  fr:'Hot-shot auto parts, medical supplies, electronics, urgent expedited freight.',
+  rules:['Under 10,001 lb GVWR: no USDOT medical card needed, but for-hire interstate still needs MC authority','Federal minimum liability for vehicles under 10,001 lb is $300,000 — brokers usually want $1,000,000','Freight must be secured even inside a van'],
+  disp:['Paid per mile, often direct “no stops” runs — team drivers for long trips','Low cost to start, but rates are lower than big trucks']},
+ HS:{dim:'1-ton dually pickup + 40′ gooseneck · deck 8′6″ wide',pay:'≈ 14,000–16,500 lb cargo',pal:'Pieces: pipe, skid steers, steel',lic:'Class A CDL when the combination is 26,001 lb or more (trailer over 10,000 lb)',
+  fr:'Oilfield equipment, small machinery, steel, building materials, urgent partials.',
+  rules:['Securement per 49 CFR 393 (WLL ≥ 50%)','Usually needs USDOT, MC, medical card and ELD','Watch the GCWR — most hotshots are CDL combinations'],
+  disp:['Faster than a big truck for small urgent loads','Ask for exact weight and dimensions — capacity is limited']},
+ PO:{dim:'Tractor only — pulls a trailer that belongs to the shipper/broker (often 53′ dry van)',pay:'Depends on the trailer — usually up to ≈ 45,000 lb',pal:'Preloaded trailers, drop & hook',lic:'Class A CDL',
+  fr:'Preloaded van trailers, retail and e-commerce networks, trailer moves.',
+  rules:['Trailer interchange insurance — the carrier is responsible for a trailer it doesn\'t own','Full pre-trip inspection (DVIR) before hooking: tires, lights, brakes, annual inspection sticker','Write all damage on the interchange report before leaving'],
+  disp:['Low cost (no trailer) and fast drop & hook loads','Check who pays for trailer repairs and tolls before booking']}
+};
+function eqInfo(k){const E=EQ[k],I=EQI[k];const o=document.createElement('div');o.id='eqi';o.setAttribute('role','dialog');o.setAttribute('aria-label',E.n+' guide');
+ const locked=!ADV&&k!=='V';
+ o.innerHTML=`<div class="ebox"><div class="etop"><span class="eico">${E.i}</span><div><h2>${E.n}</h2><small>${locked?'🔒 PRO equipment':'Equipment guide'}</small></div><button class="ex" data-eqx="1" aria-label="Close">✕</button></div>
+ <table class="etab"><tbody><tr><th>Dimensions</th><td>${I.dim}</td></tr><tr><th>Max cargo</th><td>${I.pay}</td></tr><tr><th>Capacity</th><td>${I.pal}</td></tr><tr><th>Driver license</th><td>${I.lic}</td></tr><tr><th>Typical freight</th><td>${I.fr}</td></tr><tr><th>Typical trips</th><td>${E.maxMi<3000?`Regional, up to ≈ ${E.maxMi} mi`:'Regional and long haul (OTR)'}</td></tr></tbody></table>
+ <h3>⚖️ Rules to know</h3><ul>${I.rules.map(r=>`<li>${r}</li>`).join('')}</ul>
+ <h3>🧭 Dispatcher tips</h3><ul>${I.disp.map(r=>`<li>${r}</li>`).join('')}</ul>
+ <p class="enote">Typical values — always check the real truck, trailer and rate con.</p>
+ ${locked?`<button class="y" data-pro="1" style="width:100%">⭐ Train with ${E.n} in PRO</button>`:''}<button data-eqx="1" style="width:100%;margin-top:8px">Close</button></div>`;
+ document.body.appendChild(o)}
+function eqGuide(){const o=document.createElement('div');o.id='eqi';o.setAttribute('role','dialog');o.setAttribute('aria-label','Equipment guide');
+ o.innerHTML=`<div class="ebox"><div class="etop"><span class="eico">🚚</span><div><h2>Equipment guide</h2><small>Dimensions, weight, licenses and rules</small></div><button class="ex" data-eqx="1" aria-label="Close">✕</button></div><div class="egrid">${EQK.map(k=>`<button data-eqi="${k}"><span>${EQ[k].i}</span>${EQ[k].n}</button>`).join('')}</div></div>`;
+ document.body.appendChild(o)}
+const eqClose=()=>{const o=$('#eqi');if(o)o.remove()};
+
 /* ---------- fleet strip on the pick screen ---------- */
-function fleetHtml(){if(!ADV)return`<h2 style="font-size:17px;margin:0 0 6px">Your equipment</h2><div class="eqrow">${EQK.map(k=>`<button class="eq ${k==='V'?'on':'lk'}" ${k==='V'?'aria-pressed="true"':'data-pro="1"'}><span class="ei">${EQ[k].i}</span><span class="en">${EQ[k].n}</span><span class="es">${k==='V'?'FREE':'🔒 PRO'}</span></button>`).join('')}</div>`;
+function fleetHtml(){if(!ADV)return`<h2 style="font-size:17px;margin:0 0 6px">Your equipment</h2><div class="eqrow">${EQK.map(k=>`<button class="eq ${k==='V'?'on':'lk'}" data-eqi="${k}" ${k==='V'?'aria-pressed="true"':''}><span class="ei">${EQ[k].i}</span><span class="en">${EQ[k].n}</span><span class="es">${k==='V'?'FREE · ℹ️':'🔒 PRO · ℹ️'}</span></button>`).join('')}</div><p class="sub" style="margin:-4px 0 10px">Tap a truck to see its dimensions, weight limits and rules.</p>`;
  saveT();return`<h2 style="font-size:17px;margin:0 0 6px">Your fleet · ${FL.length}/5 trucks</h2><div class="eqrow">${FL.map((t,i)=>`<button class="eq tk ${i===G.t?'on':''}" data-tk="${i}" aria-pressed="${i===G.t}"><span class="ei">${EQ[t.eq].i}</span><span class="en">${t.id} · ${EQ[t.eq].n}</span><span class="es">${esc(short(t.city))} · ${esc(t.drv.split(' ')[0])}</span></button>`).join('')}${FL.length<5?`<button class="eq add" data-addtk="1"><span class="ei">➕</span><span class="en">Add a truck</span><span class="es">up to 5</span></button>`:''}</div>
- <button data-hub="1" style="width:100%;margin-bottom:8px">🎓 PRO Academy — US rules, exam & certificate</button>`}
+ <button data-eqg="1" style="width:100%;margin-bottom:8px">🚚 Equipment guide — dimensions, weight, rules</button><button data-hub="1" style="width:100%;margin-bottom:8px">🎓 PRO Academy — US rules, exam & certificate</button>`}
 async function addTruckPick(){const k=await decide(`<h1>➕ Add a truck</h1><p class="sub">Choose the equipment. Each type has its own loads, rates and rules.</p>`,[...EQK.map(k=>[k,`${EQ[k].i} ${EQ[k].n} — ${EQ[k].cdl}`]),['x','Cancel']]);if(k!=='x')addTruck(k);else pickScreen()}
 
 /* ---------- events ---------- */
@@ -1053,8 +1115,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.d==='roll')roll();
  else if(d.d==='sendpod'){if(ADV)invoice(G.L).then(summary);else summary()}
  else if(d.d==='next'){CALL=null;saveT();genLoads();pickScreen()}
+ else if(d.eqx)eqClose();
+ else if(d.eqi){eqClose();eqInfo(d.eqi)}
+ else if(d.eqg){eqClose();eqGuide()}
  else if(d.buy)buy();
- else if(d.pro)proOffer(false);
+ else if(d.pro){eqClose();proOffer(false)}
  else if(d.xstay){const x=$('#exitAsk');if(x)x.remove()}
  else if(d.xexit)exitApp();
  else if(d.exit)exitAsk();
@@ -1087,6 +1152,7 @@ function exitAsk(){if($('#exitAsk'))return;const o=document.createElement('div')
  o.innerHTML=`<div class="xbox"><h2>Exit Dispatch Academy?</h2><p>Your progress this session stays on this phone.</p><div class="xrow"><button class="alt" data-xstay="1">Stay</button><button class="go" data-xexit="1">Exit</button></div></div>`;document.body.appendChild(o)}
 function exitApp(){try{CAPAPP&&CAPAPP.exitApp()}catch(e){}}
 function goBack(){
+ if($('#eqi')){eqClose();return}
  if($('#intro')){endIntro();return}
  if($('#howv')){closeHow();return}
  if($('#exitAsk')){$('#exitAsk').remove();return}
@@ -1114,7 +1180,7 @@ const trGet=t=>{const D=TR[TRL];if(!D)return null;const {k,tok}=trNorm(t);if(!/[
 const INL=new Set(['B','STRONG','I','EM','SMALL','SPAN','BR','CODE','A','U','SUB','SUP','KBD','MARK','IMG']);
 const isTB=e=>{if(e.classList.contains('sr'))return false;for(const c of e.children){if(!INL.has(c.tagName)||c.classList.contains('sr'))if(!c.classList.contains('sr'))return false}return /\S/.test(e.textContent)};
 function trScan(){if(!TRON)return;const all=document.body.querySelectorAll('body *:not(svg):not(svg *):not(script):not(style):not(option):not(select):not(input):not(textarea)');
- for(const e of all){if(e.closest('svg,.sr,#intro,#howv,.rv,.chips,.ofl,#mapbtns,#bubble,#truck,#qbar,#trBtn,#trMenu,#deal .dl,#hud,#banner,#proTop,.eq'))continue;if(!isTB(e))continue;const pa=e.parentElement;if(pa&&pa!==document.body&&isTB(pa))continue;
+ for(const e of all){if(e.closest('svg,.sr,#intro,#howv,#eqi .etab th,.rv,.chips,.ofl,#mapbtns,#bubble,#truck,#qbar,#trBtn,#trMenu,#deal .dl,#hud,#banner,#proTop,.eq'))continue;if(!isTB(e))continue;const pa=e.parentElement;if(pa&&pa!==document.body&&isTB(pa))continue;
   const own=[...e.childNodes].filter(n=>!(n.nodeType===1&&n.classList.contains('sr'))).map(n=>n.nodeType===1?' '+n.textContent+' ':n.textContent).join('');
   if(e.dataset.trk===own&&e.querySelector(':scope>.sr'))continue;e.querySelectorAll(':scope>.sr').forEach(x=>x.remove());e.dataset.trk=own;
   const v=trGet(own);if(v){const sp=document.createElement('span');sp.className='sr';sp.lang=TRL;sp.textContent=v;e.appendChild(sp)}}}
