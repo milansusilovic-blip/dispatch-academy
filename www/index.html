@@ -325,7 +325,7 @@ async function pickScreen(){if(locked())return paywall();dealOff();
  ${G.loads.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load ${G.sel===i?'on':''}" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded${dh?` · ${dh} mi deadhead`:''}</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.b.n)}</span><span>${l.wt.toLocaleString('en-US')} lb · ${esc(l.com[0])}</span></div></button>`}).join('')}
  ${FULL||!PRO_UI?'':`<button class="load proload" data-pro="1"><div class="lrow" style="margin:0"><span class="lane">🔒 PRO load <i>·</i> ${esc(short(G.city))} <i>→</i> Dallas</span><span class="price">${money(3450)}</span></div><div class="lrow"><span>Real problems on the way: detention, short pallets, TONU…</span></div></button>
  <button class="probtn" data-pro="1">⭐ PRO: real dispatcher problems — ${PRICE} one-time</button>`}
- <button class="go" id="callB" style="width:100%" ${G.sel==null?'disabled':''}>📞 Call broker</button>${CAPAPP?`<button class="alt" data-exit="1" style="width:100%;margin-top:14px">⏻ Exit game</button>`:''}`);
+ <button class="go" id="callB" style="width:100%" ${G.sel==null?'disabled':''}>📞 Call broker</button>${CAPAPP&&IS_ANDROID?`<button class="alt" data-exit="1" style="width:100%;margin-top:14px">⏻ Exit game</button>`:''}`);
 }
 function preview(i){G.sel=i;const l=G.loads[i];const dh=miles(G.city,l.o);
  document.querySelectorAll('.load').forEach((b,j)=>b.classList.toggle('on',j===i));{const cb=$('#callB');if(cb)cb.disabled=false}
@@ -783,6 +783,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='of')c
 
 
 /* ---------- Android back button & exit ---------- */
+const IS_ANDROID=(()=>{try{return window.Capacitor.getPlatform()==="android"}catch(e){return false}})();
 const CAPAPP=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.App)||(C.registerPlugin&&C.registerPlugin('App'))}catch(e){}return null})();
 function exitAsk(){if($('#exitAsk'))return;const o=document.createElement('div');o.id='exitAsk';o.setAttribute('role','dialog');o.setAttribute('aria-label','Exit');
  o.innerHTML=`<div class="xbox"><h2>Exit Dispatch Academy?</h2><p>Your progress this session stays on this phone.</p><div class="xrow"><button class="alt" data-xstay="1">Stay</button><button class="go" data-xexit="1">Exit</button></div></div>`;document.body.appendChild(o)}
