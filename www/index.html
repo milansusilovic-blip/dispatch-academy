@@ -701,7 +701,7 @@ const TESTING=true;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const STORE_NAME=(()=>{try{return window.Capacitor.getPlatform()==='ios'?'the App Store':'Google Play'}catch(e){return 'Google Play'}})();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$4.99';
+let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$9.99';
 const NP=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.NativePurchases)||(C.registerPlugin&&C.registerPlugin('NativePurchases'))}catch(e){}return null})();
 const owned=r=>(r&&r.purchases||[]).some(p=>p.productIdentifier===PID&&!p.revocationDate&&(p.purchaseState==null||p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1'));
 async function billingInit(){if(!NP)return;
