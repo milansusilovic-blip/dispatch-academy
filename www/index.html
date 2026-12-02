@@ -230,6 +230,8 @@ body.quizmode #proTop{display:none}
 .lpts{padding-left:20px}.lpts li{margin:8px 0;font-size:16px}
 .btnlink{display:block;text-align:center;background:var(--yel);color:var(--ink);border-radius:14px;padding:12px;font-weight:800;text-decoration:none;margin-top:10px}
 .eq.add{border-style:dashed}
+.eqgb{display:block;width:100%;margin:0 0 10px;text-align:left;background:#eef4ff;border:2px solid #1f6fd6;color:#0b1630;font-weight:800;font-size:17px}.eqgb small{display:block;font-weight:600;font-size:13.5px;color:#4a5878;margin-top:2px}
+.eq .einfo{display:block;margin-top:4px;font-size:11.5px;font-weight:800;color:#1f6fd6}
 .dacts.opts{flex-direction:column}.dacts.opts button{width:100%;text-align:left;justify-content:flex-start}
 #eqi{position:fixed;inset:0;z-index:9993;background:rgba(5,10,24,.7);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(12px + var(--sat)) 10px 24px}
 #eqi .ebox{background:var(--bg);width:min(560px,100%);border-radius:20px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
@@ -1082,9 +1084,9 @@ function eqGuide(){const o=document.createElement('div');o.id='eqi';o.setAttribu
 const eqClose=()=>{const o=$('#eqi');if(o)o.remove()};
 
 /* ---------- fleet strip on the pick screen ---------- */
-function fleetHtml(){if(!ADV)return`<h2 style="font-size:17px;margin:0 0 6px">Your equipment</h2><div class="eqrow">${EQK.map(k=>`<button class="eq ${k==='V'?'on':'lk'}" data-eqi="${k}" ${k==='V'?'aria-pressed="true"':''}><span class="ei">${EQ[k].i}</span><span class="en">${EQ[k].n}</span><span class="es">${k==='V'?'FREE · ℹ️':'🔒 PRO · ℹ️'}</span></button>`).join('')}</div><p class="sub" style="margin:-4px 0 10px">Tap a truck to see its dimensions, weight limits and rules.</p>`;
+function fleetHtml(){if(!ADV)return`<h2 style="font-size:17px;margin:0 0 6px">Your equipment</h2><div class="eqrow">${EQK.map(k=>`<button class="eq ${k==='V'?'on':'lk'}" data-eqi="${k}" ${k==='V'?'aria-pressed="true"':''}><span class="ei">${EQ[k].i}</span><span class="en">${EQ[k].n}</span><span class="es">${k==='V'?'FREE':'🔒 PRO'}</span><span class="einfo">ℹ️ Info</span></button>`).join('')}</div><button class="eqgb" data-eqg="1">🚚 Equipment guide<small>Dimensions, weight, license and rules for every truck — tap here</small></button>`;
  saveT();return`<h2 style="font-size:17px;margin:0 0 6px">Your fleet · ${FL.length}/5 trucks</h2><div class="eqrow">${FL.map((t,i)=>`<button class="eq tk ${i===G.t?'on':''}" data-tk="${i}" aria-pressed="${i===G.t}"><span class="ei">${EQ[t.eq].i}</span><span class="en">${t.id} · ${EQ[t.eq].n}</span><span class="es">${esc(short(t.city))} · ${esc(t.drv.split(' ')[0])}</span></button>`).join('')}${FL.length<5?`<button class="eq add" data-addtk="1"><span class="ei">➕</span><span class="en">Add a truck</span><span class="es">up to 5</span></button>`:''}</div>
- <button data-eqg="1" style="width:100%;margin-bottom:8px">🚚 Equipment guide — dimensions, weight, rules</button><button data-hub="1" style="width:100%;margin-bottom:8px">🎓 PRO Academy — US rules, exam & certificate</button>`}
+ <button class="eqgb" data-eqg="1">🚚 Equipment guide<small>Dimensions, weight, license and rules for every truck — tap here</small></button><button data-hub="1" style="width:100%;margin-bottom:8px">🎓 PRO Academy — US rules, exam & certificate</button>`}
 async function addTruckPick(){const k=await decide(`<h1>➕ Add a truck</h1><p class="sub">Choose the equipment. Each type has its own loads, rates and rules.</p>`,[...EQK.map(k=>[k,`${EQ[k].i} ${EQ[k].n} — ${EQ[k].cdl}`]),['x','Cancel']]);if(k!=='x')addTruck(k);else pickScreen()}
 
 /* ---------- events ---------- */
