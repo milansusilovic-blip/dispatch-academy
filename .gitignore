@@ -3,5 +3,5 @@ node_modules/
 *.keystore
 KEYSTORE*.txt
 android/app/src/main/assets/public/
-ios/
+/ios/
 *.p8
