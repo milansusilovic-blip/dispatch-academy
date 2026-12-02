@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-latest
     env:
       VERSION_NAME: ${{ github.event.inputs.version_name || '1.2.1' }}
       BUILD_NUMBER: ${{ github.run_number }}
