@@ -240,6 +240,8 @@ body.quizmode #proTop{display:none}
 #eqi .ex{margin-left:auto;width:44px;height:44px;border-radius:50%;flex:none}
 #eqi .etab{width:100%;border-collapse:collapse;font-size:14.5px}#eqi .etab th{text-align:left;vertical-align:top;width:34%;padding:8px 8px 8px 0;color:#4a5878;border-bottom:1px solid var(--line)}#eqi .etab td{padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
 #eqi h3{margin:14px 0 4px;font-size:17px}#eqi ul{margin:0;padding-left:20px}#eqi li{margin:6px 0;font-size:15px}
+#eqi .elock{max-height:170px;overflow:hidden;filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+#eqi .elockmsg{background:#fff6d6;border:2px solid #f5c400;border-radius:14px;padding:12px;margin:10px 0;font-size:15px}
 #eqi .enote{font-size:13px;color:#4a5878;font-style:italic;margin:12px 0}
 #eqi .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#eqi .egrid button{min-height:64px;text-align:left;font-size:14.5px}#eqi .egrid span{display:block;font-size:22px}
 #exitAsk{position:fixed;inset:0;z-index:9995;background:rgba(11,22,48,.6);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -1072,14 +1074,15 @@ const EQI={
 function eqInfo(k){const E=EQ[k],I=EQI[k];const o=document.createElement('div');o.id='eqi';o.setAttribute('role','dialog');o.setAttribute('aria-label',E.n+' guide');
  const locked=!ADV&&k!=='V';
  o.innerHTML=`<div class="ebox"><div class="etop"><span class="eico">${E.i}</span><div><h2>${E.n}</h2><small>${locked?'🔒 PRO equipment':'Equipment guide'}</small></div><button class="ex" data-eqx="1" aria-label="Close">✕</button></div>
- <table class="etab"><tbody><tr><th>Dimensions</th><td>${I.dim}</td></tr><tr><th>Max cargo</th><td>${I.pay}</td></tr><tr><th>Capacity</th><td>${I.pal}</td></tr><tr><th>Driver license</th><td>${I.lic}</td></tr><tr><th>Typical freight</th><td>${I.fr}</td></tr><tr><th>Typical trips</th><td>${E.maxMi<3000?`Regional, up to ≈ ${E.maxMi} mi`:'Regional and long haul (OTR)'}</td></tr></tbody></table>
+ <table class="etab"><tbody><tr><th>Dimensions</th><td>${I.dim}</td></tr><tr><th>Max cargo</th><td>${I.pay}</td></tr></tbody></table>
+ <div class="${locked?'elock':''}"${locked?' aria-hidden="true"':''}><table class="etab"><tbody><tr><th>Capacity</th><td>${I.pal}</td></tr><tr><th>Driver license</th><td>${I.lic}</td></tr><tr><th>Typical freight</th><td>${I.fr}</td></tr><tr><th>Typical trips</th><td>${E.maxMi<3000?`Regional, up to ≈ ${E.maxMi} mi`:'Regional and long haul (OTR)'}</td></tr></tbody></table>
  <h3>⚖️ Rules to know</h3><ul>${I.rules.map(r=>`<li>${r}</li>`).join('')}</ul>
- <h3>🧭 Dispatcher tips</h3><ul>${I.disp.map(r=>`<li>${r}</li>`).join('')}</ul>
- <p class="enote">Typical values — always check the real truck, trailer and rate con.</p>
- ${locked?`<button class="y" data-pro="1" style="width:100%">⭐ Train with ${E.n} in PRO</button>`:''}<button data-eqx="1" style="width:100%;margin-top:8px">Close</button></div>`;
+ <h3>🧭 Dispatcher tips</h3><ul>${I.disp.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+ ${locked?`<div class="elockmsg">🔒 <b>Full ${E.n} guide is in PRO</b><br>License, freight, rules and dispatcher tips for all 9 trucks and trailers.</div>`:'<p class="enote">Typical values — always check the real truck, trailer and rate con.</p>'}
+ ${locked?`<button class="y" data-pro="1" style="width:100%">⭐ Unlock the full guide + PRO training</button>`:''}<button data-eqx="1" style="width:100%;margin-top:8px">Close</button></div>`;
  document.body.appendChild(o)}
 function eqGuide(){const o=document.createElement('div');o.id='eqi';o.setAttribute('role','dialog');o.setAttribute('aria-label','Equipment guide');
- o.innerHTML=`<div class="ebox"><div class="etop"><span class="eico">🚚</span><div><h2>Equipment guide</h2><small>Dimensions, weight, licenses and rules</small></div><button class="ex" data-eqx="1" aria-label="Close">✕</button></div><div class="egrid">${EQK.map(k=>`<button data-eqi="${k}"><span>${EQ[k].i}</span>${EQ[k].n}</button>`).join('')}</div></div>`;
+ o.innerHTML=`<div class="ebox"><div class="etop"><span class="eico">🚚</span><div><h2>Equipment guide</h2><small>Dimensions, weight, licenses and rules</small></div><button class="ex" data-eqx="1" aria-label="Close">✕</button></div><div class="egrid">${EQK.map(k=>`<button data-eqi="${k}"><span>${EQ[k].i}</span>${EQ[k].n}${!ADV&&k!=='V'?' 🔒':''}</button>`).join('')}</div></div>`;
  document.body.appendChild(o)}
 const eqClose=()=>{const o=$('#eqi');if(o)o.remove()};
 
