@@ -17,7 +17,7 @@ on:
       version_name:
         description: "Version shown in the App Store (e.g. 1.2.1)"
         required: true
-        default: "1.2.1"
+        default: "1.2.2"
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
   build:
     runs-on: macos-latest
     env:
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.2.1' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.2.2' }}
       BUILD_NUMBER: ${{ github.run_number }}
       TEAM_ID: LN3FG2FZ8S
       ASC_KEY_ID: DZ2J4SQ77C
