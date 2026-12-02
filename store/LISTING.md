@@ -33,8 +33,8 @@ Free map quiz: a voice names a state and you tap it on the map. Turn on state na
 DISPATCHER CHEAT SHEET
 57 terms every dispatcher uses — ETA, PU/DEL, FCFS, TONU, detention, BOL, POD, HOS, time zones — with ready-to-send example messages. Free.
 
-FREE TO TRY
-The states quiz, the cheat sheet and your first load are free. Unlock Full Access with a one-time purchase — no subscription — for unlimited loads and every future update.
+FREE BEGINNER COURSE
+The beginner course is completely free: unlimited loads to all 48 states, the states quiz and the cheat sheet. English with translation under it in Serbian, Spanish, Portuguese, Russian, Ukrainian, Polish and Romanian. An advanced level with real-world problems (detention, short pallets, broker check calls) is coming next.
 
 Dispatch Academy is a training simulation. All companies, people, MC numbers and rates in the app are fictional.
 
