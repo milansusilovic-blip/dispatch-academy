@@ -9,32 +9,38 @@
 
 ## Short description (max 80 characters)
 
-Learn US truck dispatching: loads, brokers, BOL, POD + free terms cheat sheet.
+Learn US truck dispatching step by step: loads, brokers, BOL, POD. Free.
 
 ## Full description
 
-Want to work as a US truck dispatcher? Dispatch Academy lets you practice the real job on an interactive map of the United States.
+Want to work as a US truck dispatcher? Dispatch Academy lets you practice the real job step by step on an interactive map of the United States. Made for beginners, made for your phone.
 
 BOOK LOADS LIKE A REAL DISPATCHER
-Search the LoadFinder load board by origin, deadhead, destination, equipment and pickup date. Compare rate per mile, broker credit score and days to pay — then call the broker.
+Pick a load from the LoadFinder load board or a quick pick, see the route on the map and tap "Deal with broker".
 
-NEGOTIATE WITH BROKERS
-Introduce yourself with your MC number, ask the right questions and counter the posted rate without losing the load.
+TALK TO THE BROKER
+Ask if the load is still available, ask what they pay, then ask for 10% or 20% more — or accept. Learn how the rate per mile (RPM) works.
 
 THE PAPERWORK THAT GETS YOU PAID
-Sign the rate confirmation, check the Bill of Lading at pickup (pallet count, seal, weight) and receive a signed Proof of Delivery. Catch mistakes before they turn into claims.
+Sign the rate confirmation, get the Bill of Lading signed at pickup and send the signed Proof of Delivery to the broker.
 
-WATCH YOUR TRUCK ROLL
-Your VIP Logistics truck drives the route across the map with deadhead, 10-hour HOS breaks and fuel stops. Loads go to all 48 lower states, from Seattle to Miami.
+FOLLOW YOUR TRUCK
+Your VIP Logistics truck drives across the map. At every fuel stop, 30-minute break, 10-hour HOS break and check call the game stops and explains what a dispatcher does — you continue when you are ready. Loads go to all 48 lower states.
+
+SEE WHAT YOU EARNED
+After every load you see your dispatch fee and a dispatcher score with tips.
 
 LEARN THE 50 STATES
-Free map quiz: a voice names a state and you tap it on the map. Turn on state names and abbreviations any time.
+Map quiz: a voice names a state and you tap it on the map. Turn on state names and abbreviations any time.
 
 DISPATCHER CHEAT SHEET
-57 terms every dispatcher uses — ETA, PU/DEL, FCFS, TONU, detention, BOL, POD, HOS, time zones — with ready-to-send example messages. Free.
+57 terms every dispatcher uses — ETA, PU/DEL, FCFS, TONU, detention, BOL, POD, HOS, time zones — with ready-to-send example messages.
 
-FREE BEGINNER COURSE
-The beginner course is completely free: unlimited loads to all 48 states, the states quiz and the cheat sheet. English with translation under it in Serbian, Spanish, Portuguese, Russian, Ukrainian, Polish and Romanian. An advanced level with real-world problems (detention, short pallets, broker check calls) is coming next.
+IN YOUR LANGUAGE
+Everything is in English, with a translation under it in Serbian, Spanish, Portuguese, Russian, Ukrainian, Polish or Romanian.
+
+FREE
+The beginner course is completely free with unlimited loads. An advanced level with real-world problems (detention, short pallets, late brokers) is coming next.
 
 Dispatch Academy is a training simulation. All companies, people, MC numbers and rates in the app are fictional.
 
