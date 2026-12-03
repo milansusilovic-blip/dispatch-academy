@@ -697,7 +697,7 @@ function rGL(q){q=(q||'').toLowerCase();let n=0;
 /* ---------- FREE / FULL ACCESS (Google Play one-time purchase) ---------- */
 const PID='full_access',FREE_LOADS=5,DAILY=1;
 /* TESTING: during closed testing PRO unlocks for free. Set to false for the paid launch. */
-const TESTING=true;
+const TESTING=(()=>{try{return window.Capacitor.getPlatform()!=='ios'}catch(e){return true}})(); /* iOS = paid PRO (store launch); Android/web = free PRO while closed testing runs */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const STORE_NAME=(()=>{try{return window.Capacitor.getPlatform()==='ios'?'the App Store':'Google Play'}catch(e){return 'Google Play'}})();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
