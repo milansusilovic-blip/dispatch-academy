@@ -561,9 +561,17 @@ function summary(){const l=G.L;closeDoc();
  ${scoreHtml(l,claim)}
  ${PRO_UI&&!FULL&&DONE===3?`<div class="procard"><b>🎉 You know the basics now!</b><p>Ready for the real job? Real dispatchers solve problems every day.</p><button class="probtn" data-pro="1" style="margin:0">⭐ See what PRO gives you</button></div>`:''}
  <button class="go" data-d="next" style="width:100%">🔎 Find next load from ${esc(short(l.d))}</button>`);
+ askReview(l.pc);
  if(ADV&&l.pc!=null){PRO.loads++;PRO.sum+=l.pc;PRO.eqs=[...new Set([...(PRO.eqs||[]),l.eq])];proSave();saveT()}
 }
 
+/* Store rating prompt (Apple SKStoreReviewController / Google Play In-App Review).
+   Asked only after a good load (score 75+, grade A/B), from the 3rd finished load on,
+   at most once every 60 days and 3 times a year. The OS decides if it really shows. */
+const RV=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.InAppReview)||(C.registerPlugin&&C.registerPlugin('InAppReview'))}catch(e){}return null})();
+function askReview(pc){try{if(!RV||pc==null||pc<75||DONE<3)return;const now=Date.now(),h=store.get('rv-asks',[]).filter(t=>now-t<365*864e5);
+ if(h.length>=3||(h.length&&now-h[h.length-1]<60*864e5))return;h.push(now);store.set('rv-asks',h);
+ setTimeout(()=>{try{RV.requestReview()}catch(e){}},2500)}catch(e){}}
 function scoreHtml(l,claim,tonu){const r=l.rate/l.market,left=Math.max(0,l.max-l.rate),dhp=l.dh/(l.mi+l.dh||1),rows=[];
  const add=(ok,pts,max,t,tip)=>rows.push({ok,pts,max,t,tip});
  add(r>=.98,r>=1?30:r>=.95?24:r>=.9?15:6,30,`Rate ${money(l.rate)} vs market ≈ ${money(l.market)}`,left?`The broker would have gone up to ${money(left+l.rate)} — you left ${money(left)} on the table. Counter higher and use the RPM.`:`You got the broker's top number. Nice negotiating.`);
