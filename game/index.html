@@ -33,6 +33,7 @@ header .wrap{display:flex;gap:8px;align-items:center;padding:8px 12px}
 #map .cty.home{fill:#fde9a6}
 #map.pick .cty{cursor:pointer}#map.pick .cty:hover{fill:#f7dd7f}#map .cty.sel{fill:#f2c230}
 #zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#zm button.on{background:#f2c230;box-shadow:0 0 0 3px #fff,0 2px 8px #0005}
 #zm button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:20px;box-shadow:0 2px 8px #0005}
 #mapNote{position:absolute;left:10px;right:62px;bottom:10px;background:#0b1630eb;border-left:4px solid var(--acc);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600;pointer-events:none;color:#fff}
 #clock{position:absolute;top:10px;right:10px;display:flex;gap:4px;background:#0b1630e6;border-radius:12px;padding:4px}
@@ -45,6 +46,7 @@ h2{font:800 19px Montserrat,sans-serif;margin-bottom:8px}h3{font:800 15px Montse
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--card2);color:var(--mut);margin:2px 3px 0 0;font-weight:600}
+.srch{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line,#ffffff22);border-radius:14px;padding:4px 6px 4px 12px;margin:6px 0}.srch input{flex:1;border:0;background:transparent;margin:0;padding:10px 0;min-width:0}.srch input:focus{outline:none}.citem{display:flex;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:12px;cursor:pointer}.citem:hover,.citem.sel{background:var(--card2)}
 .pill.hot{background:#f2c23026;color:var(--acc)}.pill.req{background:#ff7a6b22;color:#ffb0a6}.pill.okp{background:#2ecc8f22;color:var(--ok)}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--ink);border-top:1px solid #ffffff22;display:flex;z-index:9}
 nav button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:12px;color:var(--mut);box-shadow:none}
@@ -144,7 +146,7 @@ body.big main{display:none}body.big #mapNote{display:none}
 </head>
 <body>
 <header><div class="wrap"><div class="logo">Panonia <span>Dropshipping</span></div><div class="stat" id="hstat"></div></div></header>
-<div id="mapBox"><svg id="map" aria-label="World trade map"></svg><div id="zm"><button onclick="IA.zoom(1.4)" aria-label="Zoom in">+</button><button onclick="IA.zoom(1/1.4)" aria-label="Zoom out">−</button><button onclick="IA.zoom(0)" aria-label="Center">◎</button><button onclick="IA.salesView(!document.body.classList.contains('big'))" aria-label="Sales map">🛒</button></div><div id="sbn"><span></span><button onclick="IA.salesView(false)">✕ Back to desk</button></div><div id="dateTag"></div><div id="clock"></div><div id="mapNote"></div></div>
+<div id="mapBox"><svg id="map" aria-label="World trade map"></svg><div id="zm"><button onclick="IA.zoom(1.4)" aria-label="Zoom in">+</button><button onclick="IA.zoom(1/1.4)" aria-label="Zoom out">−</button><button id="flw" onclick="IA.toggleFollow()" aria-label="Follow the shipment" style="display:none">🎯</button><button onclick="IA.zoom(0)" aria-label="Center">◎</button><button onclick="IA.salesView(!document.body.classList.contains('big'))" aria-label="Sales map">🛒</button></div><div id="sbn"><span></span><button onclick="IA.salesView(false)">✕ Back to desk</button></div><div id="dateTag"></div><div id="clock"></div><div id="mapNote"></div></div>
 <main class="wrap" id="app"></main>
 <nav id="nav"></nav>
 <div id="toasts"></div>
@@ -202,6 +204,51 @@ const PRODUCTS=[
  {id:'planter',n:'Talavera ceramic planter',e:'🪴',src:{MX:7},w:1.5,v:.008,p:36.99,d:20,mfn:.06,c301:0,eu:.05,req:[],fee:6.6,cat:'Garden'},
  {id:'shears',n:'Garden pruning shears',e:'✂️',src:{CN:3.1},w:.3,v:.001,p:21.99,d:40,mfn:.01,c301:.25,eu:.017,req:[],fee:3.8,cat:'Garden'},
  {id:'beanie',n:'Knitted winter beanie',e:'🧶',src:{CN:1.4},w:.1,v:.0008,p:16.99,d:60,mfn:.16,c301:.075,eu:.12,req:[],fee:3.3,cat:'Fashion'},
+ {"id":"fridge","n":"Compact fridge 3.1 cu ft","e":"🧊","src":{"CN":78},"w":22,"v":0.22,"p":189.99,"d":14,"mfn":0,"c301":0.25,"eu":0.019,"req":["DOE"],"fee":34,"cat":"Appliances","big":1,"moq":40,"eprel":1},
+ {"id":"freezer","n":"Chest freezer 7 cu ft","e":"❄️","src":{"CN":135},"w":32,"v":0.45,"p":279.99,"d":9,"mfn":0,"c301":0.25,"eu":0.019,"req":["DOE"],"fee":52,"cat":"Appliances","big":1,"moq":30,"eprel":1},
+ {"id":"washer","n":"Portable washing machine","e":"🫧","src":{"CN":120},"w":28,"v":0.3,"p":259.99,"d":10,"mfn":0.014,"c301":0.25,"eu":0.026,"req":["DOE"],"fee":45,"cat":"Appliances","big":1,"moq":30,"eprel":1},
+ {"id":"dishw","n":"Countertop dishwasher","e":"🍽️","src":{"CN":140},"w":20,"v":0.15,"p":299.99,"d":8,"mfn":0.024,"c301":0.25,"eu":0.027,"req":["DOE"],"fee":38,"cat":"Appliances","big":1,"moq":30,"eprel":1},
+ {"id":"dehum","n":"Dehumidifier 35-pint","e":"💧","src":{"CN":85},"w":15,"v":0.1,"p":199.99,"d":16,"mfn":0.014,"c301":0.25,"eu":0.022,"req":["DOE"],"fee":30,"cat":"Appliances","big":1,"moq":50},
+ {"id":"winac","n":"Window air conditioner 8,000 BTU","e":"🌬️","src":{"CN":125},"w":25,"v":0.18,"p":279.99,"d":14,"mfn":0.022,"c301":0.25,"eu":0.027,"req":["DOE"],"fee":45,"cat":"Appliances","big":1,"moq":50,"eprel":1,"seas":"summer"},
+ {"id":"portac","n":"Portable air conditioner","e":"🌀","src":{"CN":160},"w":30,"v":0.25,"p":349.99,"d":10,"mfn":0.022,"c301":0.25,"eu":0.027,"req":["DOE"],"fee":52,"cat":"Appliances","big":1,"moq":40,"eprel":1,"seas":"summer"},
+ {"id":"micro","n":"Microwave oven 1.1 cu ft","e":"📡","src":{"CN":42},"w":12,"v":0.07,"p":109.99,"d":22,"mfn":0.02,"c301":0.25,"eu":0.05,"req":["FCC"],"fee":22,"cat":"Appliances","big":1,"moq":100},
+ {"id":"fryer","n":"Air fryer oven 10 qt","e":"🍟","src":{"CN":34},"w":7,"v":0.05,"p":99.99,"d":35,"mfn":0.027,"c301":0.25,"eu":0.027,"req":["FOODC"],"fee":18,"cat":"Appliances","big":1,"moq":150},
+ {"id":"robovac","n":"Robot vacuum cleaner","e":"🤖","src":{"CN":70},"w":4,"v":0.03,"p":229.99,"d":28,"mfn":0,"c301":0.25,"eu":0.022,"req":["FCC","BATT"],"fee":18,"cat":"Appliances","big":1,"moq":80},
+ {"id":"espresso","n":"Espresso machine","e":"☕","src":{"IT":140,"CN":65},"w":8,"v":0.05,"p":249.99,"d":14,"mfn":0,"c301":0.25,"eu":0.022,"req":["FOODC"],"fee":22,"cat":"Appliances","big":1,"moq":50},
+ {"id":"mixer","n":"Stand mixer 5 qt","e":"🥣","src":{"CN":58},"w":9,"v":0.05,"p":179.99,"d":18,"mfn":0.042,"c301":0.25,"eu":0.022,"req":["FOODC"],"fee":22,"cat":"Appliances","big":1,"moq":80},
+ {"id":"induct","n":"Induction cooktop (2 zones)","e":"🔥","src":{"CN":48},"w":6,"v":0.03,"p":139.99,"d":15,"mfn":0,"c301":0.25,"eu":0.027,"req":["FCC"],"fee":18,"cat":"Appliances","big":1,"moq":80},
+ {"id":"icemk","n":"Countertop ice maker","e":"🧊","src":{"CN":55},"w":10,"v":0.06,"p":139.99,"d":20,"mfn":0,"c301":0.25,"eu":0.019,"req":["FOODC"],"fee":22,"cat":"Appliances","big":1,"moq":80,"seas":"summer"},
+ {"id":"pool12","n":"Steel frame pool 12 ft","e":"🏊","src":{"CN":95},"w":45,"v":0.15,"p":299.99,"d":12,"mfn":0.04,"c301":0.25,"eu":0.027,"req":["P65"],"fee":55,"cat":"Pools & Garden","big":1,"moq":50,"seas":"summer"},
+ {"id":"poolinf","n":"Inflatable family pool 10 ft","e":"🛟","src":{"CN":22},"w":8,"v":0.03,"p":79.99,"d":30,"mfn":0,"c301":0.075,"eu":0.027,"req":["P65"],"fee":16,"cat":"Pools & Garden","big":1,"moq":150,"seas":"summer"},
+ {"id":"poolpump","n":"Sand filter pool pump","e":"⚙️","src":{"CN":75},"w":20,"v":0.08,"p":229.99,"d":10,"mfn":0,"c301":0.25,"eu":0.017,"req":["DOE"],"fee":35,"cat":"Pools & Garden","big":1,"moq":60,"seas":"summer"},
+ {"id":"spa","n":"Inflatable hot tub (4 people)","e":"♨️","src":{"CN":160},"w":35,"v":0.12,"p":449.99,"d":8,"mfn":0,"c301":0.25,"eu":0.027,"req":["P65"],"fee":55,"cat":"Pools & Garden","big":1,"moq":30},
+ {"id":"poolbot","n":"Cordless robotic pool cleaner","e":"🦀","src":{"CN":110},"w":10,"v":0.06,"p":349.99,"d":9,"mfn":0,"c301":0.25,"eu":0.022,"req":["FCC","BATT"],"fee":30,"cat":"Pools & Garden","big":1,"moq":40,"seas":"summer"},
+ {"id":"patio","n":"Rattan patio set (4 pieces)","e":"🪑","src":{"VN":120,"CN":105},"w":40,"v":0.9,"p":449.99,"d":7,"mfn":0,"c301":0.25,"eu":0,"req":[],"fee":85,"cat":"Pools & Garden","big":1,"moq":30,"seas":"summer"},
+ {"id":"shed","n":"Metal garden shed 8×6 ft","e":"🏚️","src":{"CN":140},"w":60,"v":0.25,"p":399.99,"d":6,"mfn":0,"c301":0.25,"eu":0,"req":[],"fee":70,"cat":"Pools & Garden","big":1,"moq":30},
+ {"id":"mower","n":"Cordless lawn mower 40V","e":"🌱","src":{"CN":95},"w":20,"v":0.2,"p":299.99,"d":12,"mfn":0,"c301":0.25,"eu":0.017,"req":["BATT"],"fee":48,"cat":"Pools & Garden","big":1,"moq":50,"seas":"summer"},
+ {"id":"grill","n":"Pellet grill","e":"🍖","src":{"CN":160,"VN":170},"w":50,"v":0.35,"p":549.99,"d":7,"mfn":0,"c301":0.25,"eu":0.027,"req":[],"fee":80,"cat":"Pools & Garden","big":1,"moq":30},
+ {"id":"gen","n":"Gas portable generator 4,000 W","e":"⛽","src":{"CN":170},"w":48,"v":0.2,"p":499.99,"d":9,"mfn":0.025,"c301":0.25,"eu":0.027,"req":["EPA"],"fee":70,"cat":"Tools & Machines","big":1,"moq":30},
+ {"id":"powerst","n":"Portable power station 1,000 Wh","e":"🔋","src":{"CN":260},"w":11,"v":0.03,"p":599.99,"d":14,"mfn":0.034,"c301":0.25,"eu":0.027,"req":["BATT","FCC"],"fee":25,"cat":"Tools & Machines","big":1,"moq":50},
+ {"id":"tread","n":"Folding treadmill","e":"🏃","src":{"CN":210},"w":55,"v":0.35,"p":599.99,"d":10,"mfn":0.046,"c301":0.25,"eu":0.027,"req":["FCC"],"fee":85,"cat":"Fitness equipment","big":1,"moq":30},
+ {"id":"bike","n":"Exercise bike","e":"🚴","src":{"CN":95},"w":30,"v":0.2,"p":349.99,"d":12,"mfn":0.046,"c301":0.25,"eu":0.027,"req":[],"fee":55,"cat":"Fitness equipment","big":1,"moq":40},
+ {"id":"rower","n":"Rowing machine","e":"🚣","src":{"CN":120},"w":35,"v":0.25,"p":399.99,"d":8,"mfn":0.046,"c301":0.25,"eu":0.027,"req":[],"fee":60,"cat":"Fitness equipment","big":1,"moq":30},
+ {"id":"rack","n":"Power rack + bench","e":"🏋️","src":{"CN":150,"IN":165},"w":75,"v":0.3,"p":549.99,"d":6,"mfn":0.046,"c301":0.25,"eu":0.027,"req":[],"fee":90,"cat":"Fitness equipment","big":1,"moq":30},
+ {"id":"dumb","n":"Adjustable dumbbells (pair)","e":"🏋️‍♀️","src":{"CN":85,"IN":90},"w":24,"v":0.04,"p":299.99,"d":15,"mfn":0.046,"c301":0.25,"eu":0.027,"req":[],"fee":40,"cat":"Fitness equipment","big":1,"moq":60},
+ {"id":"dresser","n":"6-drawer dresser (MDF)","e":"🗄️","src":{"VN":75,"MX":85},"w":45,"v":0.3,"p":299.99,"d":9,"mfn":0,"c301":0,"eu":0,"req":["STURDY","TSCA"],"fee":70,"cat":"Furniture","big":1,"moq":40},
+ {"id":"chair","n":"Ergonomic office chair","e":"💺","src":{"CN":48,"VN":55},"w":16,"v":0.12,"p":199.99,"d":20,"mfn":0,"c301":0.25,"eu":0,"req":[],"fee":35,"cat":"Furniture","big":1,"moq":80},
+ {"id":"desk","n":"Electric standing desk","e":"🖥️","src":{"CN":110,"VN":120},"w":30,"v":0.1,"p":349.99,"d":14,"mfn":0,"c301":0.25,"eu":0,"req":["FCC"],"fee":50,"cat":"Furniture","big":1,"moq":50},
+ {"id":"sofa","n":"3-seat sofa (boxed)","e":"🛋️","src":{"VN":190,"MX":210},"w":55,"v":0.5,"p":799.99,"d":6,"mfn":0,"c301":0,"eu":0,"req":["FLAM","TSCA"],"fee":110,"cat":"Furniture","big":1,"moq":20},
+ {"id":"mattress","n":"Memory foam mattress, queen","e":"🛏️","src":{"PL":140,"MX":125},"w":30,"v":0.1,"p":449.99,"d":14,"mfn":0.03,"c301":0,"eu":0.037,"req":["FLAM"],"fee":55,"cat":"Furniture","big":1,"moq":50},
+ {"id":"table","n":"Solid oak dining table","e":"🪵","src":{"RS":260,"PL":280},"w":45,"v":0.3,"p":799.99,"d":5,"mfn":0,"c301":0,"eu":0,"req":[],"fee":90,"cat":"Furniture","big":1,"moq":20},
+ {"id":"drill","n":"Cordless drill kit","e":"🔩","src":{"CN":28},"w":3,"v":0.01,"p":99.99,"d":40,"mfn":0.017,"c301":0.25,"eu":0.027,"req":["BATT"],"fee":12,"cat":"Tools & Machines","big":1,"moq":200},
+ {"id":"pwash","n":"Electric pressure washer","e":"🚿","src":{"CN":70},"w":14,"v":0.1,"p":199.99,"d":15,"mfn":0,"c301":0.25,"eu":0.017,"req":[],"fee":35,"cat":"Tools & Machines","big":1,"moq":60},
+ {"id":"tsaw","n":"Benchtop table saw","e":"🪚","src":{"CN":95},"w":25,"v":0.12,"p":299.99,"d":8,"mfn":0.03,"c301":0.25,"eu":0.022,"req":[],"fee":45,"cat":"Tools & Machines","big":1,"moq":40},
+ {"id":"welder","n":"MIG welder 140 A","e":"👨‍🏭","src":{"CN":110},"w":15,"v":0.07,"p":299.99,"d":10,"mfn":0,"c301":0.25,"eu":0.027,"req":[],"fee":30,"cat":"Tools & Machines","big":1,"moq":50},
+ {"id":"compr","n":"Air compressor 6 gal","e":"🎈","src":{"CN":60},"w":14,"v":0.08,"p":169.99,"d":16,"mfn":0,"c301":0.25,"eu":0.022,"req":[],"fee":30,"cat":"Tools & Machines","big":1,"moq":60},
+ {"id":"laser","n":"Desktop laser engraver","e":"✴️","src":{"CN":160},"w":10,"v":0.06,"p":449.99,"d":9,"mfn":0,"c301":0.25,"eu":0.027,"req":["LASER","FCC"],"fee":30,"cat":"Tools & Machines","big":1,"moq":50},
+ {"id":"print3d","n":"3D printer","e":"🖨️","src":{"CN":140},"w":12,"v":0.08,"p":349.99,"d":12,"mfn":0,"c301":0.25,"eu":0,"req":["FCC"],"fee":30,"cat":"Tools & Machines","big":1,"moq":50},
+ {"id":"ebike","n":"Electric bike","e":"🚲","src":{"PT":520,"VN":410},"w":26,"v":0.25,"p":1199.99,"d":9,"mfn":0,"c301":0,"eu":0.06,"req":["BATT","MICRO"],"fee":95,"cat":"E-mobility","big":1,"moq":20},
+ {"id":"scooter","n":"Electric scooter","e":"🛴","src":{"CN":160,"VN":175},"w":15,"v":0.1,"p":449.99,"d":18,"mfn":0,"c301":0.25,"eu":0,"req":["BATT","MICRO"],"fee":40,"cat":"E-mobility","big":1,"moq":50},
  {id:'drop',n:'Phone accessory bundle (US dropship supplier)',e:'📦',src:{US:9.5},w:.3,v:.001,p:24.99,d:50,mfn:0,c301:0,eu:0,req:[],fee:0,cat:'Dropship',drop:true}
 ];
 const REQ={
@@ -211,8 +258,18 @@ const REQ={
  FDAF:{n:'FDA registration + Prior Notice + English label',c:300,crit:true,t:'Food imports to the US need FDA facility registration, a Prior Notice before arrival and an English label.',sr:'Uvoz hrane u SAD traži FDA registraciju, Prior Notice pre dolaska i etiketu na engleskom.'},
  MOCRA:{n:'Cosmetics listing + label (FDA)',c:300,crit:false,t:'Cosmetic soaps need FDA cosmetics registration/listing and correct labeling.',sr:'Kozmetički sapuni traže FDA prijavu i ispravnu etiketu.'},
  P65:{n:'California Prop 65 warning',c:50,crit:false,t:'California requires a warning label if a product can contain listed chemicals.',sr:'Kalifornija traži upozorenje ako proizvod može sadržati navedene hemikalije.'},
+ DOE:{n:'DOE energy certification (CCMS)',c:900,crit:true,t:'US appliances such as fridges, freezers, washers, dishwashers, air conditioners, dehumidifiers and pool pumps must meet Department of Energy efficiency standards. The importer counts as the manufacturer and must certify each model in DOE\'s CCMS database before selling.',sr:'Aparati u SAD (frižideri, zamrzivači, veš i sudo mašine, klime, odvlaživači, pumpe za bazen) moraju ispuniti DOE standarde. Uvoznik se smatra proizvođačem i mora prijaviti svaki model u DOE bazi (CCMS) pre prodaje.'},
+ EPREL:{n:'EU energy label + EPREL registration',c:300,crit:true,t:'In the EU, appliances like fridges, washers, dishwashers and air conditioners need the EU energy label and a registration in the EPREL database.',sr:'U EU aparati kao frižideri, veš i sudo mašine i klime moraju imati EU energetsku etiketu i registraciju u EPREL bazi.'},
+ BATT:{n:'UN 38.3 lithium battery test',c:700,crit:true,t:'Products with lithium batteries need a UN 38.3 test report to be shipped. Batteries are dangerous goods: ships and planes accept them only with the right papers.',sr:'Proizvodi sa litijumskim baterijama traže UN 38.3 izveštaj o testu da bi se prevozili. Baterije su opasna roba: brodovi i avioni ih primaju samo sa ispravnim papirima.'},
+ MICRO:{n:'UL 2849 / UL 2272 certification',c:1500,crit:true,t:'E-bikes need UL 2849 and e-scooters UL 2272 certification. New York City and New York State forbid selling them without it, and many marketplaces ask for it everywhere.',sr:'E-bicikli traže UL 2849, a e-trotineti UL 2272 sertifikat. Njujork (grad i država) zabranjuje prodaju bez njega, a mnogi sajtovi ga traže svuda.'},
+ EPA:{n:'EPA engine emissions certificate',c:1200,crit:true,t:'Gas engines (generators, mowers) need an EPA certificate of conformity. California (CARB) has stricter rules and requires zero emissions for new portable generators from model year 2028.',sr:'Benzinski motori (agregati, kosilice) traže EPA sertifikat. Kalifornija (CARB) ima strožija pravila i od modela 2028 traži nultu emisiju za nove prenosne agregate.'},
+ STURDY:{n:'Tip-over test (STURDY Act, 16 CFR 1261)',c:600,crit:true,t:'Dressers and other clothing storage units must pass the US tip-over stability test and carry the warning label, with a Children\'s Product Certificate style certificate (GCC).',sr:'Komode i drugi ormari za odeću moraju proći američki test prevrtanja i imati etiketu upozorenja i sertifikat (GCC).'},
+ TSCA:{n:'TSCA Title VI formaldehyde label',c:300,crit:true,t:'Furniture with MDF, particleboard or plywood needs TSCA Title VI certified panels, a label on the product and an import certification for customs.',sr:'Nameštaj od iverice, MDF-a ili šperploče traži TSCA Title VI sertifikovane ploče, etiketu na proizvodu i izjavu za carinu.'},
+ FLAM:{n:'Flammability test + law label',c:500,crit:true,t:'Mattresses (16 CFR 1632/1633) and upholstered furniture (16 CFR 1640) must pass US flammability rules and carry the required label.',sr:'Dušeci (16 CFR 1632/1633) i tapacirani nameštaj (16 CFR 1640) moraju proći američka pravila o zapaljivosti i imati propisanu etiketu.'},
+ LASER:{n:'FDA laser product report',c:400,crit:true,t:'Laser products (engravers, cutters) must meet the FDA laser rules (21 CFR 1040) and the importer needs an FDA accession number for customs.',sr:'Laserski proizvodi (graveri, sekači) moraju ispuniti FDA pravila za lasere (21 CFR 1040), a uvozniku treba FDA broj za carinu.'},
  CE:{n:'CE + EU responsible person (GPSR)',c:300,crit:true,t:'Non-EU goods sold in the EU need an EU responsible person and CE marking where it applies.',sr:'Roba van EU prodata u EU mora imati odgovorno lice u EU i CE oznaku gde je potrebno.'}
 };
+const REQS={FOODC:'food test',P65:'Prop 65',DOE:'DOE energy',EPREL:'EU energy label',BATT:'battery test',MICRO:'UL e-bike',EPA:'EPA engine',STURDY:'tip-over test',TSCA:'formaldehyde label',FLAM:'fire test',LASER:'FDA laser'};
 const TIPS={
  start:['You are a small business: you find products abroad, ship them to the marketplace warehouse and sell online. Profit = price − (product + freight + duty + fees).','Vi ste mali biznis: nabavljate robu u inostranstvu, šaljete je u magacin prodajnog sajta i prodajete online. Profit = cena − (roba + prevoz + carina + takse).'],
  supplier:['Verified factories cost more but have fewer defects. New suppliers are cheap but risky.','Proverene fabrike su skuplje ali imaju manje grešaka. Novi dobavljači su jeftini ali rizični.'],
@@ -263,13 +320,13 @@ function buildRoute(o,mk,dk){
   L.push({k:'truck',pts:[O.fac,[112,28],[108.94,34.34]]});
   L.push({k:'rail',pts:RAIL});
   if(dk==='DE')L.push({k:'truck',pts:[[6.76,51.43],[9,51.3],D.fc]});
-  else{const sp=SEA.RTM_USE;L.push({k:'truck',pts:[[6.76,51.43],[4.48,51.92],sp[0]]});L.push({k:'sea',pts:sp});L.push({k:'truck',pts:[sp[sp.length-1],D.port,D.fc]})}
+  else{const sp=SEA.RTM_USE;L.push({k:'truck',pts:[[6.76,51.43],[4.48,51.92]]});L.push({k:'sea',pts:[[4.48,51.92],...sp,D.port]});L.push({k:'truck',pts:[D.port,D.fc]})}
  }else{ // sea — water-only lanes
   const key=o+'_'+(dk==='USW'?'USW':dk==='DE'?'DE':'USE'),sp=SEA[key];
   const last=sp[sp.length-1],lastN=[norm(last[0]),last[1]];
-  L.push({k:'truck',pts:[O.fac,O.port,sp[0]]});
-  L.push({k:'sea',pts:sp});
-  L.push({k:'truck',pts:[lastN,D.port,D.fc]});
+  L.push({k:'truck',pts:[O.fac,O.port]});
+  L.push({k:'sea',pts:[O.port,...sp,last[0]>180?[D.port[0]+360,D.port[1]]:D.port]});
+  L.push({k:'truck',pts:[D.port,D.fc]});
  }
  return L;
 }
@@ -295,22 +352,25 @@ function trk(id){const i=TRK.indexOf(id),en=TRD.en[i];if(i<0){const q=REQ[id.sli
 let S=null,view='home',draft=null,speed=1,Q=[],busy=false,customers=[];
 const KEY='importAcademy_v4';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}catch(e){}if(S&&S.country&&typeof CAPS!=='undefined'&&CAPS[S.country])S.home=capOf(S.country)}
+function load(){try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}catch(e){}if(S&&S.country&&!S.city&&typeof CAPS!=='undefined'&&CAPS[S.country])S.home=capOf(S.country)}
 
+// Offline list of larger world cities for Level 4 "choose your city": [name, country, lon, lat]
+const WCITIES=[["New York","United States",-74.01,40.71],["Los Angeles","United States",-118.24,34.05],["Chicago","United States",-87.63,41.88],["Houston","United States",-95.37,29.76],["Phoenix","United States",-112.07,33.45],["Philadelphia","United States",-75.17,39.95],["San Antonio","United States",-98.49,29.42],["San Diego","United States",-117.16,32.72],["Dallas","United States",-96.8,32.78],["Austin","United States",-97.74,30.27],["Jacksonville","United States",-81.66,30.33],["San Francisco","United States",-122.42,37.77],["San Jose","United States",-121.89,37.34],["Columbus","United States",-83.0,39.96],["Indianapolis","United States",-86.16,39.77],["Charlotte","United States",-80.84,35.23],["Seattle","United States",-122.33,47.61],["Denver","United States",-104.99,39.74],["Washington, D.C.","United States",-77.04,38.9],["Boston","United States",-71.06,42.36],["Nashville","United States",-86.78,36.16],["Detroit","United States",-83.05,42.33],["Portland","United States",-122.68,45.52],["Las Vegas","United States",-115.14,36.17],["Memphis","United States",-90.05,35.15],["Louisville","United States",-85.76,38.25],["Baltimore","United States",-76.61,39.29],["Milwaukee","United States",-87.91,43.04],["Albuquerque","United States",-106.65,35.08],["Tucson","United States",-110.97,32.22],["Atlanta","United States",-84.39,33.75],["Miami","United States",-80.19,25.76],["Orlando","United States",-81.38,28.54],["Tampa","United States",-82.46,27.95],["Minneapolis","United States",-93.27,44.98],["Kansas City","United States",-94.58,39.1],["St. Louis","United States",-90.2,38.63],["Cleveland","United States",-81.69,41.5],["Pittsburgh","United States",-79.99,40.44],["Cincinnati","United States",-84.51,39.1],["New Orleans","United States",-90.07,29.95],["Salt Lake City","United States",-111.89,40.76],["Sacramento","United States",-121.49,38.58],["Raleigh","United States",-78.64,35.78],["Oklahoma City","United States",-97.52,35.47],["Omaha","United States",-95.93,41.26],["Buffalo","United States",-78.88,42.89],["Anchorage","United States",-149.9,61.22],["Honolulu","United States",-157.86,21.31],["Boise","United States",-116.2,43.62],["Des Moines","United States",-93.61,41.59],["Richmond","United States",-77.44,37.54],["Toronto","Canada",-79.38,43.65],["Montreal","Canada",-73.57,45.5],["Vancouver","Canada",-123.12,49.28],["Calgary","Canada",-114.07,51.05],["Edmonton","Canada",-113.49,53.55],["Ottawa","Canada",-75.7,45.42],["Winnipeg","Canada",-97.14,49.9],["Quebec City","Canada",-71.21,46.81],["Halifax","Canada",-63.57,44.65],["Mexico City","Mexico",-99.13,19.43],["Guadalajara","Mexico",-103.35,20.67],["Monterrey","Mexico",-100.31,25.69],["Puebla","Mexico",-98.21,19.04],["Tijuana","Mexico",-117.04,32.51],["Cancún","Mexico",-86.85,21.16],["Mérida","Mexico",-89.62,20.97],["Guatemala City","Guatemala",-90.51,14.63],["San Salvador","El Salvador",-89.19,13.69],["Tegucigalpa","Honduras",-87.21,14.07],["Managua","Nicaragua",-86.25,12.11],["San José","Costa Rica",-84.09,9.93],["Panama City","Panama",-79.52,8.98],["Havana","Cuba",-82.37,23.11],["Santo Domingo","Dominican Rep.",-69.93,18.49],["Kingston","Jamaica",-76.79,18.02],["San Juan","Puerto Rico",-66.11,18.47],["Bogotá","Colombia",-74.07,4.71],["Medellín","Colombia",-75.57,6.24],["Cali","Colombia",-76.53,3.45],["Caracas","Venezuela",-66.9,10.48],["Quito","Ecuador",-78.47,-0.18],["Guayaquil","Ecuador",-79.89,-2.17],["Lima","Peru",-77.04,-12.05],["La Paz","Bolivia",-68.15,-16.5],["Santiago","Chile",-70.67,-33.45],["Buenos Aires","Argentina",-58.38,-34.6],["Córdoba","Argentina",-64.18,-31.42],["Rosario","Argentina",-60.64,-32.95],["Montevideo","Uruguay",-56.16,-34.9],["Asunción","Paraguay",-57.58,-25.26],["São Paulo","Brazil",-46.63,-23.55],["Rio de Janeiro","Brazil",-43.17,-22.91],["Brasília","Brazil",-47.88,-15.79],["Salvador","Brazil",-38.5,-12.97],["Fortaleza","Brazil",-38.54,-3.73],["Belo Horizonte","Brazil",-43.94,-19.92],["Manaus","Brazil",-60.02,-3.12],["Curitiba","Brazil",-49.27,-25.43],["Recife","Brazil",-34.88,-8.05],["Porto Alegre","Brazil",-51.23,-30.03],["London","United Kingdom",-0.13,51.51],["Manchester","United Kingdom",-2.24,53.48],["Birmingham","United Kingdom",-1.9,52.49],["Glasgow","United Kingdom",-4.25,55.86],["Edinburgh","United Kingdom",-3.19,55.95],["Liverpool","United Kingdom",-2.98,53.41],["Belfast","United Kingdom",-5.93,54.6],["Dublin","Ireland",-6.26,53.35],["Cork","Ireland",-8.47,51.9],["Paris","France",2.35,48.86],["Marseille","France",5.37,43.3],["Lyon","France",4.84,45.76],["Toulouse","France",1.44,43.6],["Nice","France",7.26,43.71],["Bordeaux","France",-0.58,44.84],["Lille","France",3.06,50.63],["Strasbourg","France",7.75,48.57],["Brussels","Belgium",4.35,50.85],["Antwerp","Belgium",4.4,51.22],["Amsterdam","Netherlands",4.9,52.37],["Rotterdam","Netherlands",4.48,51.92],["The Hague","Netherlands",4.3,52.08],["Luxembourg","Luxembourg",6.13,49.61],["Berlin","Germany",13.4,52.52],["Hamburg","Germany",9.99,53.55],["Munich","Germany",11.58,48.14],["Cologne","Germany",6.96,50.94],["Frankfurt","Germany",8.68,50.11],["Stuttgart","Germany",9.18,48.78],["Düsseldorf","Germany",6.78,51.23],["Leipzig","Germany",12.37,51.34],["Dresden","Germany",13.74,51.05],["Nuremberg","Germany",11.08,49.45],["Hanover","Germany",9.73,52.37],["Bremen","Germany",8.8,53.08],["Vienna","Austria",16.37,48.21],["Graz","Austria",15.44,47.07],["Salzburg","Austria",13.04,47.8],["Innsbruck","Austria",11.4,47.27],["Zurich","Switzerland",8.54,47.37],["Geneva","Switzerland",6.14,46.2],["Bern","Switzerland",7.45,46.95],["Basel","Switzerland",7.59,47.56],["Madrid","Spain",-3.7,40.42],["Barcelona","Spain",2.17,41.39],["Valencia","Spain",-0.38,39.47],["Seville","Spain",-5.98,37.39],["Bilbao","Spain",-2.93,43.26],["Málaga","Spain",-4.42,36.72],["Zaragoza","Spain",-0.89,41.65],["Palma","Spain",2.65,39.57],["Lisbon","Portugal",-9.14,38.72],["Porto","Portugal",-8.61,41.15],["Rome","Italy",12.5,41.9],["Milan","Italy",9.19,45.46],["Naples","Italy",14.27,40.85],["Turin","Italy",7.69,45.07],["Florence","Italy",11.26,43.77],["Bologna","Italy",11.34,44.49],["Venice","Italy",12.32,45.44],["Palermo","Italy",13.36,38.12],["Genoa","Italy",8.93,44.41],["Bari","Italy",16.87,41.12],["Athens","Greece",23.73,37.98],["Thessaloniki","Greece",22.94,40.64],["Nicosia","Cyprus",33.38,35.19],["Copenhagen","Denmark",12.57,55.68],["Aarhus","Denmark",10.2,56.16],["Oslo","Norway",10.75,59.91],["Bergen","Norway",5.32,60.39],["Stockholm","Sweden",18.07,59.33],["Gothenburg","Sweden",11.97,57.71],["Malmö","Sweden",13.0,55.6],["Helsinki","Finland",24.94,60.17],["Tampere","Finland",23.76,61.5],["Reykjavík","Iceland",-21.94,64.15],["Tallinn","Estonia",24.75,59.44],["Riga","Latvia",24.11,56.95],["Vilnius","Lithuania",25.28,54.69],["Kaunas","Lithuania",23.9,54.9],["Warsaw","Poland",21.01,52.23],["Kraków","Poland",19.94,50.06],["Łódź","Poland",19.46,51.76],["Wrocław","Poland",17.03,51.11],["Poznań","Poland",16.93,52.41],["Gdańsk","Poland",18.65,54.35],["Szczecin","Poland",14.55,53.43],["Katowice","Poland",19.02,50.26],["Lublin","Poland",22.57,51.25],["Prague","Czech Rep.",14.42,50.08],["Brno","Czech Rep.",16.61,49.2],["Ostrava","Czech Rep.",18.29,49.82],["Bratislava","Slovakia",17.11,48.15],["Košice","Slovakia",21.26,48.72],["Budapest","Hungary",19.04,47.5],["Debrecen","Hungary",21.63,47.53],["Szeged","Hungary",20.15,46.25],["Ljubljana","Slovenia",14.51,46.06],["Maribor","Slovenia",15.65,46.55],["Zagreb","Croatia",15.98,45.81],["Split","Croatia",16.44,43.51],["Rijeka","Croatia",14.44,45.33],["Osijek","Croatia",18.69,45.55],["Sarajevo","Bosnia and Herz.",18.41,43.86],["Banja Luka","Bosnia and Herz.",17.19,44.77],["Mostar","Bosnia and Herz.",17.81,43.34],["Tuzla","Bosnia and Herz.",18.67,44.54],["Belgrade","Serbia",20.46,44.81],["Novi Sad","Serbia",19.84,45.27],["Niš","Serbia",21.9,43.32],["Kragujevac","Serbia",20.91,44.01],["Subotica","Serbia",19.67,46.1],["Kula","Serbia",19.53,45.61],["Crvenka","Serbia",19.46,45.66],["Sombor","Serbia",19.11,45.77],["Zrenjanin","Serbia",20.39,45.38],["Čačak","Serbia",20.35,43.89],["Kraljevo","Serbia",20.69,43.72],["Novi Pazar","Serbia",20.51,43.14],["Pančevo","Serbia",20.64,44.87],["Šabac","Serbia",19.69,44.75],["Podgorica","Montenegro",19.26,42.44],["Budva","Montenegro",18.84,42.29],["Skopje","Macedonia",21.43,42.0],["Tirana","Albania",19.82,41.33],["Pristina","Kosovo",21.17,42.67],["Sofia","Bulgaria",23.32,42.7],["Plovdiv","Bulgaria",24.75,42.15],["Varna","Bulgaria",27.91,43.21],["Bucharest","Romania",26.1,44.43],["Cluj-Napoca","Romania",23.6,46.77],["Timișoara","Romania",21.23,45.75],["Iași","Romania",27.6,47.16],["Constanța","Romania",28.65,44.18],["Chișinău","Moldova",28.86,47.01],["Kyiv","Ukraine",30.52,50.45],["Kharkiv","Ukraine",36.23,49.99],["Odesa","Ukraine",30.73,46.48],["Lviv","Ukraine",24.03,49.84],["Dnipro","Ukraine",35.05,48.46],["Minsk","Belarus",27.56,53.9],["Moscow","Russia",37.62,55.76],["Saint Petersburg","Russia",30.34,59.93],["Novosibirsk","Russia",82.93,55.03],["Yekaterinburg","Russia",60.6,56.84],["Kazan","Russia",49.11,55.79],["Vladivostok","Russia",131.89,43.12],["Istanbul","Turkey",28.98,41.01],["Ankara","Turkey",32.85,39.93],["Izmir","Turkey",27.14,38.42],["Antalya","Turkey",30.71,36.9],["Tbilisi","Georgia",44.79,41.72],["Yerevan","Armenia",44.51,40.18],["Baku","Azerbaijan",49.87,40.41],["Almaty","Kazakhstan",76.89,43.24],["Astana","Kazakhstan",71.43,51.13],["Tashkent","Uzbekistan",69.24,41.3],["Samarkand","Uzbekistan",66.96,39.65],["Bishkek","Kyrgyzstan",74.59,42.87],["Dushanbe","Tajikistan",68.79,38.56],["Ashgabat","Turkmenistan",58.38,37.95],["Tehran","Iran",51.39,35.69],["Baghdad","Iraq",44.36,33.31],["Erbil","Iraq",44.01,36.19],["Damascus","Syria",36.29,33.51],["Beirut","Lebanon",35.5,33.89],["Amman","Jordan",35.93,31.95],["Jerusalem","Israel",35.22,31.77],["Tel Aviv","Israel",34.78,32.09],["Riyadh","Saudi Arabia",46.68,24.71],["Jeddah","Saudi Arabia",39.19,21.49],["Dubai","United Arab Emirates",55.27,25.2],["Abu Dhabi","United Arab Emirates",54.37,24.45],["Doha","Qatar",51.53,25.29],["Kuwait City","Kuwait",47.98,29.38],["Manama","Bahrain",50.59,26.23],["Muscat","Oman",58.41,23.59],["Sana'a","Yemen",44.21,15.37],["Cairo","Egypt",31.24,30.04],["Alexandria","Egypt",29.92,31.2],["Casablanca","Morocco",-7.59,33.57],["Rabat","Morocco",-6.84,34.02],["Marrakesh","Morocco",-7.99,31.63],["Algiers","Algeria",3.06,36.75],["Tunis","Tunisia",10.18,36.81],["Tripoli","Libya",13.19,32.89],["Khartoum","Sudan",32.53,15.5],["Addis Ababa","Ethiopia",38.75,9.03],["Nairobi","Kenya",36.82,-1.29],["Mombasa","Kenya",39.67,-4.04],["Dar es Salaam","Tanzania",39.28,-6.79],["Kampala","Uganda",32.58,0.35],["Kigali","Rwanda",30.06,-1.94],["Lagos","Nigeria",3.38,6.52],["Abuja","Nigeria",7.4,9.08],["Kano","Nigeria",8.52,12.0],["Accra","Ghana",-0.19,5.6],["Abidjan","Côte d'Ivoire",-4.01,5.36],["Dakar","Senegal",-17.47,14.72],["Bamako","Mali",-8.0,12.64],["Douala","Cameroon",9.7,4.05],["Kinshasa","Dem. Rep. Congo",15.27,-4.44],["Luanda","Angola",13.23,-8.84],["Lusaka","Zambia",28.32,-15.39],["Harare","Zimbabwe",31.05,-17.83],["Maputo","Mozambique",32.57,-25.97],["Antananarivo","Madagascar",47.52,-18.88],["Johannesburg","South Africa",28.05,-26.2],["Cape Town","South Africa",18.42,-33.92],["Durban","South Africa",31.02,-29.86],["Pretoria","South Africa",28.19,-25.75],["Windhoek","Namibia",17.08,-22.56],["Gaborone","Botswana",25.91,-24.65],["Karachi","Pakistan",67.01,24.86],["Lahore","Pakistan",74.36,31.55],["Islamabad","Pakistan",73.05,33.68],["Faisalabad","Pakistan",73.08,31.42],["Kabul","Afghanistan",69.21,34.56],["Delhi","India",77.21,28.61],["Mumbai","India",72.88,19.08],["Bengaluru","India",77.59,12.97],["Kolkata","India",88.36,22.57],["Chennai","India",80.27,13.08],["Hyderabad","India",78.49,17.39],["Ahmedabad","India",72.57,23.02],["Pune","India",73.86,18.52],["Jaipur","India",75.79,26.91],["Surat","India",72.83,21.17],["Lucknow","India",80.95,26.85],["Kanpur","India",80.33,26.45],["Kochi","India",76.27,9.93],["Dhaka","Bangladesh",90.41,23.81],["Chittagong","Bangladesh",91.78,22.36],["Kathmandu","Nepal",85.32,27.72],["Colombo","Sri Lanka",79.86,6.93],["Yangon","Myanmar",96.2,16.87],["Bangkok","Thailand",100.5,13.76],["Chiang Mai","Thailand",98.99,18.79],["Phnom Penh","Cambodia",104.92,11.56],["Vientiane","Laos",102.63,17.98],["Hanoi","Vietnam",105.85,21.03],["Ho Chi Minh City","Vietnam",106.7,10.78],["Da Nang","Vietnam",108.22,16.05],["Hai Phong","Vietnam",106.68,20.86],["Kuala Lumpur","Malaysia",101.69,3.14],["Penang","Malaysia",100.33,5.41],["Singapore","Singapore",103.82,1.35],["Jakarta","Indonesia",106.85,-6.21],["Surabaya","Indonesia",112.75,-7.25],["Bandung","Indonesia",107.62,-6.91],["Medan","Indonesia",98.67,3.6],["Bali (Denpasar)","Indonesia",115.22,-8.65],["Manila","Philippines",120.98,14.6],["Cebu","Philippines",123.89,10.32],["Davao","Philippines",125.61,7.07],["Beijing","China",116.4,39.9],["Shanghai","China",121.47,31.23],["Guangzhou","China",113.26,23.13],["Shenzhen","China",114.06,22.54],["Chengdu","China",104.07,30.57],["Chongqing","China",106.55,29.56],["Wuhan","China",114.31,30.59],["Xi'an","China",108.94,34.34],["Hangzhou","China",120.16,30.27],["Nanjing","China",118.8,32.06],["Tianjin","China",117.2,39.13],["Yiwu","China",120.07,29.31],["Ningbo","China",121.55,29.87],["Qingdao","China",120.38,36.07],["Xiamen","China",118.09,24.48],["Shenyang","China",123.43,41.8],["Harbin","China",126.64,45.76],["Kunming","China",102.83,24.88],["Urumqi","China",87.62,43.83],["Hong Kong","China",114.17,22.32],["Macau","China",113.54,22.2],["Taipei","Taiwan",121.56,25.03],["Kaohsiung","Taiwan",120.3,22.63],["Seoul","Korea",126.98,37.57],["Busan","Korea",129.08,35.18],["Incheon","Korea",126.71,37.46],["Pyongyang","Dem. Rep. Korea",125.75,39.02],["Ulaanbaatar","Mongolia",106.92,47.92],["Tokyo","Japan",139.69,35.69],["Osaka","Japan",135.5,34.69],["Yokohama","Japan",139.64,35.44],["Nagoya","Japan",136.91,35.18],["Sapporo","Japan",141.35,43.06],["Fukuoka","Japan",130.4,33.59],["Kyoto","Japan",135.77,35.01],["Sydney","Australia",151.21,-33.87],["Melbourne","Australia",144.96,-37.81],["Brisbane","Australia",153.03,-27.47],["Perth","Australia",115.86,-31.95],["Adelaide","Australia",138.6,-34.93],["Canberra","Australia",149.13,-35.28],["Darwin","Australia",130.84,-12.46],["Gold Coast","Australia",153.43,-28.02],["Auckland","New Zealand",174.76,-36.85],["Wellington","New Zealand",174.78,-41.29],["Christchurch","New Zealand",172.64,-43.53],["Port Moresby","Papua New Guinea",147.18,-9.44],["Suva","Fiji",178.44,-18.14]];
 /* ================= LEVELS / PURCHASES ================= */
-// Free: 2 imports. Level 2 (pd_level2): FCL, kids & food, ads, +$10k capital, Europe & rail. Level 3 (pd_level3): own brand.
+// Free: 2 imports. Level 2 (pd_level2): FCL, kids & food, ads, +$10k capital, Europe & rail. Level 3 (pd_level3): own brand. Level 4 (pd_level4, $5.99): includes Level 2 + any start city, big-products catalog with search, +$15k, product suggestions by email.
 const FREE_IMPORTS=2;
-const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'}};
+const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'},l4:{id:'pd_level4',price:'$5.99',name:'Level 4 · Big Store'}};
 const scaled=()=>has('l2');
 let OWN=(()=>{try{return JSON.parse(localStorage.getItem('pd-owned')||'{}')}catch(e){return {}}})();
 function saveOwn(){try{localStorage.setItem('pd-owned',JSON.stringify(OWN))}catch(e){}}
-const has=k=>!!OWN[k];
+const has=k=>!!OWN[k]||(k==='l2'&&!!OWN.l4); // Level 4 includes everything in Level 2
 const native=()=>window.PDStore&&typeof window.PDStore.buy==='function';
 function priceOf(k){try{const p=native()&&window.PDStore.prices&&window.PDStore.prices[LVL[k].id];if(p)return p}catch(e){}return LVL[k].price}
 function importsUsed(){return S?S.orders.length:0}
 function lockTag(k){return `<span class="lock">🔒 Level ${k.slice(1)}</span>`}
 function grant(k,silent){if(OWN[k])return;OWN[k]=true;if(k==='l3')OWN.l2=OWN.l2||false;saveOwn();
- if(k==='l2'&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
+ if((k==='l2'||k==='l4')&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
+ if(k==='l4'&&S&&!S.l4cap){S.l4cap=true;S.cash+=15000;S.goal=(S.goal||35000)+40000;log('⭐ Level 4: +$15,000 extra capital for big products');save()}
  if(!silent){toast('⭐ '+LVL[k].name+' unlocked!');levels()}
  if(S&&!titleOn())render()}
 // Called by the native app after a purchase or restore succeeds.
@@ -335,6 +395,36 @@ const PLATFORM=CAP?CAP.getPlatform():'web';
   async restore(){try{await NP.restorePurchases()}catch(e){}sync(true)}};
  (async()=>{try{const r=await NP.getProducts({productIdentifiers:ids,productType:'inapp'});(r&&r.products||[]).forEach(p=>{if(p.priceString)window.PDStore.prices[p.identifier]=p.priceString})}catch(e){}sync(false)})();
 })();
+/* ---- Level 4: choose any city (offline list) ---- */
+const fold=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ł/g,'l').replace(/đ/g,'d');
+function cityList(q){q=fold(q.trim());const cur=S?S.country:st.country;
+ let L=WCITIES.map((c,i)=>[c,i]);
+ if(q)L=L.filter(([c])=>fold(c[0]).includes(q)||fold(c[1]).includes(q)).sort((a,b)=>(fold(b[0][0]).startsWith(q)-fold(a[0][0]).startsWith(q)));
+ else if(cur)L=L.filter(([c])=>c[1]===cur).concat(L.filter(([c])=>c[1]!==cur));
+ L=L.slice(0,40);
+ return L.length?L.map(([c,i])=>`<div class="citem" onclick="IA.pickCity(${i})"><b>${esc(c[0])}</b><span class="mut">${esc(c[1])}</span></div>`).join(''):'<p class="mut" style="padding:10px">No city found. Try the English name, e.g. “Belgrade”, “Munich”.</p>'}
+function cityPick(){if(!has('l4'))return levels('🔒 Choosing any city in the world is in Level 4.');
+ modal(`<div class="row sp"><h2>🏙 Choose your city</h2><button class="sm" onclick="IA.closeM()">✕</button></div><p class="mut">Your seller pin starts here. ${WCITIES.length} larger cities — works offline.</p>
+ <div class="srch"><span aria-hidden="true">🔍</span><input id="cq" type="search" placeholder="Type a city or country" oninput="document.getElementById('clist').innerHTML=IA.cityList(this.value)" autocomplete="off" enterkeyhint="search"></div>
+ <div id="clist" style="max-height:52vh;overflow:auto">${cityList('')}</div>`);setTimeout(()=>{const i=$('#cq');if(i&&!('ontouchstart' in window))i.focus()},80)}
+function pickCity(i){const c=WCITIES[i];if(!c)return;$('#modal').style.display='none';
+ if(!S){st.city=c[0];st.country=c[1];st.coord=[c[2],c[3]];st.market=EUROPE.includes(c[1])&&has('l2')?null:'US';drawStartMap(true);goLL(c[2],c[3],EUROPE.includes(c[1])?260:420);renderStart();return}
+ S.city=c[0];S.home=[c[2],c[3]];log(`🏙 Seller base moved to ${c[0]}, ${c[1]}.`);save();refresh();stopFollow();goLL(c[2],c[3],300);toast('📍 You now work from '+c[0])}
+/* ---- Level 4: product suggestions (sent by the player's own email app) ---- */
+const SUG_MAIL='office@panonia-games.com';
+function suggest(auto){if(!has('l4'))return levels('🔒 Suggesting products is part of Level 4.');
+ modal(`<div class="row sp"><h2>💡 ${auto?'What should we add?':'Suggest a product'}</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
+ <p class="mut">${auto?'🎉 You just made your 3rd sale! ':''}Which products, countries or features would you like in the store?</p>
+ <textarea id="sugT" maxlength="600" rows="4" style="width:100%;margin-top:8px;font:inherit;font-size:16px;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px" placeholder="e.g. Solar panels from Vietnam, kayaks, office printers…"></textarea>
+ <div class="tip" style="font-size:12.5px">🔒 <b>How your message is used:</b> “Send” opens your own email app with a message to <b>${SUG_MAIL}</b> — nothing is sent until you press send there. Panonia Games uses it only to choose new products and improve the game, and may answer to your email address. We don't share it or use it for ads. The game itself does not collect or store your message.</div>
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.sendSug()">✉️ Send by email</button>
+ <button style="width:100%;margin-top:8px" onclick="IA.closeM()">${auto?'Not now':'Cancel'}</button>`)}
+function sendSug(){const t=($('#sugT')||{}).value||'';if(!t.trim()){toast('Write your idea first ✍️');return}
+ const body=t.trim()+'\n\n—\nSent from Panonia Dropshipping (Level 4 player)';
+ const url='mailto:'+SUG_MAIL+'?subject='+encodeURIComponent('Panonia Dropshipping — product suggestion')+'&body='+encodeURIComponent(body);
+ if(S){S.sugAsked=true;save()}
+ try{window.location.href=url}catch(e){}
+ setTimeout(()=>modal(`<h2>✉️ Thank you!</h2><p class="mut">Your email app should open now with the message ready — press send there.</p><p class="mut" style="margin-top:6px">If nothing opened, write to <b>${SUG_MAIL}</b>.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">OK</button>`),400)}
 function levels(why){
  const fromTitle=titleOn();
  const L1=`<div class="lvl own"><h3><span>Level 1 · Free</span><span class="good">✓</span></h3><ul><li>Whole import flow: factory → transport → customs → sales</li><li>${FREE_IMPORTS} imports · $5,000 start · selling in the USA</li></ul></div>`;
@@ -345,6 +435,8 @@ function levels(why){
  ${L1}
  ${card('l2',['Unlimited imports','Own 20ft container (FCL)','Kids products & food — CPC and FDA rules','Ads for your listings','+$10,000 extra capital',FL.EU+' Sell in Europe + 🚆 China–Europe train'])}
  ${card('l3',['Your own brand: logo, packaging, trademark','Brand Registry protection','Brand products sell better and at higher prices'])}
+ ${card('l4',['Everything in Level 2','🏙 Start from any city in the world','📦 Big store: '+PRODUCTS.filter(p=>p.big).length+'+ bigger products — appliances, pools, fitness, furniture, tools, e-bikes','🔍 Product search','Real US rules for big goods: DOE energy, tip-over, battery, engine and laser rules','+$15,000 extra capital','💡 Suggest products we should add'])}
+ ${has('l4')?`<div class="row" style="gap:8px;margin-bottom:8px"><button style="flex:1" onclick="IA.cityPick()">🏙 Change my city</button><button style="flex:1" onclick="IA.suggest()">💡 Suggest a product</button></div>`:''}
  <p class="mut" style="font-size:12px">One-time purchases, no subscription. Prices are shown in your local currency in the store. The game teaches how importing works — it does not promise any earnings.</p>
  <button style="width:100%;margin-top:6px" onclick="IA.restore()">↻ Restore purchases</button>`);
  $('#modal').style.zIndex=fromTitle?50:20;
@@ -366,7 +458,7 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 /* ================= MAP (hand-made SVG, Jetsetique-style movement) ================= */
 const K=4,FW=1440,FH=568,PJ=(lon,lat)=>[(lon+180)*K,(84-lat)*K];
 const COL={sea:'#ffffff',air:'#f2c230',rail:'#e07a5f',truck:'#0b1630'};
-let mapEl=null,WPATH='',vb={x:330,y:40,w:560,h:520},mW=390,mH=380,ambObj=[],dispT={},lastF=0,ptrs=new Map(),last=null,pinch=null,moved=false,anim=0;
+let mapEl=null,WPATH='',vb={x:330,y:40,w:560,h:520},mW=390,mH=380,ambObj=[],dispT={},lastF=0,ptrs=new Map(),last=null,pinch=null,moved=false,anim=0,cam={mode:null,id:null,w:260},camTo=null,tickAt=0;
 const OCEANS=[[-42,30,'Atlantic Ocean',20],[-150,18,'Pacific Ocean',24],[170,25,'Pacific Ocean',20],[78,-16,'Indian Ocean',20],[-25,-32,'South Atlantic',15],[17.5,34.2,'Mediterranean Sea',8],[3,56.5,'North Sea',7],[38,20.5,'Red Sea',6],[-80,24,'Gulf of Mexico',7],[115,15,'South China Sea',8]];
 const CONTS=[[-100,47,'NORTH AMERICA',17],[-58,-8,'SOUTH AMERICA',14],[15,50,'EUROPE',11],[18,3,'AFRICA',19],[95,52,'ASIA',24],[134,-25,'AUSTRALIA',14]];
 const CITY=[['New York',-74,40.7,'r'],['Los Angeles',-118.2,34,'r'],['Chicago',-87.6,41.9,'l'],['Houston',-95.4,29.8,'r'],['London',-0.1,51.5,'l'],['Amsterdam',4.9,52.4,'r'],['Madrid',-3.7,40.4,'l'],['Belgrade',20.46,44.81,'r'],['Istanbul',29,41,'r'],['Dubai',55.3,25.2,'l'],['Mumbai',72.9,19.1,'l'],['Shenzhen',114.1,22.5,'l'],['Shanghai',121.5,31.2,'r'],['Tokyo',139.7,35.7,'r'],['Ho Chi Minh',106.7,10.8,'l'],['São Paulo',-46.6,-23.5,'r'],['Mexico City',-99.1,19.4,'l']];
@@ -418,12 +510,12 @@ function initMap(){
  // interaction
  mapEl.addEventListener('pointerdown',e=>{mapEl.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;cancelAnimationFrame(anim);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}else last=[e.clientX,e.clientY];mapEl.classList.add('drag')});
  mapEl.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=true;return}
-  if(last){const dx=e.clientX-last[0],dy=e.clientY-last[1];if(moved||Math.abs(dx)+Math.abs(dy)>6){const u=vb.w/mW;vb.x-=dx*u;vb.y-=dy*u;setVB();last=[e.clientX,e.clientY];moved=true}}});
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);cam.w=vb.w;pinch=d;moved=true;return}
+  if(last){const dx=e.clientX-last[0],dy=e.clientY-last[1];if(moved||Math.abs(dx)+Math.abs(dy)>6){stopFollow();const u=vb.w/mW;vb.x-=dx*u;vb.y-=dy*u;setVB();last=[e.clientX,e.clientY];moved=true}}});
  const up=e=>{const wasTap=!moved&&ptrs.size===1;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===1)last=[...ptrs.values()][0];else if(!ptrs.size){last=null;mapEl.classList.remove('drag')}
   if(wasTap&&e.type==='pointerup'&&!S){const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('.cty');if(c){const r=mapEl.getBoundingClientRect(),u=vb.w/mW,x=vb.x+(e.clientX-r.left)*u,y=vb.y+(e.clientY-r.top)*u;pickCountry(c.dataset.n,CC[c.dataset.n]||[x/K-180,84-y/K])}}};
  mapEl.addEventListener('pointerup',up);mapEl.addEventListener('pointercancel',up);
- mapEl.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+ mapEl.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY);cam.w=vb.w},{passive:false});
  new ResizeObserver(()=>{mW=mapEl.clientWidth||390;mH=mapEl.clientHeight||380;setVB()}).observe(mapEl);
  requestAnimationFrame(frame);
 }
@@ -438,8 +530,28 @@ function setVB(){
 function zoomAt(f,px,py){const r=mapEl.getBoundingClientRect(),u=vb.w/mW,ox=vb.x+(px-r.left)*u,oy=vb.y+(py-r.top)*u,nw=vb.w/f,q=nw/vb.w;vb.x=ox-(ox-vb.x)*q;vb.y=oy-(oy-vb.y)*q;vb.w=nw;setVB()}
 function goTo(cx,cy,w,ms){if(!mapEl)return;cancelAnimationFrame(anim);const a={...vb},asp=mH/mW,b={w,x:cx-w/2,y:cy-w*asp/2},t0=performance.now(),D=ms||900;
  const st=()=>{const t=Math.min(1,(performance.now()-t0)/D),e=1-(1-t)**3;vb.x=a.x+(b.x-a.x)*e;vb.y=a.y+(b.y-a.y)*e;vb.w=a.w+(b.w-a.w)*e;setVB();if(t<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+/* camera: zoom on the factory while producing, then follow the shipment */
+function camStep(dt){
+ if(cam.mode!=='follow'||!S){camTo=null;return}
+ const o=S.orders.find(x=>x.id===cam.id);
+ if(!o||!['transit','held'].includes(o.stage)){cam.mode=null;camTo=null;flwBtn();return}
+ if(!camTo||ptrs.size)return;
+ const k=Math.min(1,dt*2.4),asp=mH/mW,w=vb.w+(cam.w-vb.w)*k,tx=camTo[0]-w/2,ty=camTo[1]-w*asp/2;
+ const nx=vb.x+(tx-vb.x)*k,ny=vb.y+(ty-vb.y)*k;
+ if(Math.abs(nx-vb.x)+Math.abs(ny-vb.y)+Math.abs(w-vb.w)<.15)return;
+ vb.x=nx;vb.y=ny;vb.w=w;setVB();
+}
+function prodPct(o){if(o.stage!=='prod')return 1;const n=Math.max(1,o.prodEnd-o.start),fr=speed&&!open()&&!fxOn()?Math.min(1,(performance.now()-tickAt)/(speed===1?650:280)):0;return Math.max(0,Math.min(1,(S.day-o.start+(S.day<o.prodEnd?fr:0))/n))}
+function prodLabel(o,pc){return o.stage==='prod'?`🏭 ${Math.floor(pc*100)}% produced`:'✅ 100% produced'}
+function activeShip(){return S&&S.orders.filter(o=>o.legs&&['transit','held'].includes(o.stage)).sort((a,b)=>b.id-a.id)[0]}
+function follow(id,w){cancelAnimationFrame(anim);cam={mode:'follow',id,w:w||Math.min(Math.max(vb.w,160),300)};flwBtn()}
+function stopFollow(){if(cam.mode==='follow'){cam.mode=null;flwBtn()}}
+function toggleFollow(){if(cam.mode==='follow'){stopFollow();toast('🖐 Free map — drag to look around');return}const o=activeShip();if(!o){toast('Nothing on the road right now');return}follow(o.id);toast('🎯 Following your shipment')}
+function flwBtn(){const b=$('#flw');if(!b)return;const on=!!activeShip();b.style.display=on?'':'none';b.classList.toggle('on',cam.mode==='follow');b.setAttribute('aria-label',cam.mode==='follow'?'Stop following the shipment':'Follow the shipment')}
+function focusFactory(o){cam={mode:'fac',id:o.id,w:cam.w};flwBtn();const f=ORIG[o.origin].fac;goLL(f[0],f[1],Math.max(95,70*mW/Math.max(mH,1)),1600)}
+function routeView(o){cam.mode=null;flwBtn();fit([ORIG[o.origin].fac,...o.legs.flatMap(l=>l.pts)])}
 function goLL(lon,lat,w,ms){const p=PJ(lon,lat);goTo(p[0],p[1],w,ms)}
-function zoom(f){if(!mapEl)return;if(!f){const h=S?S.home:[10,40];goLL(h[0],h[1],320);return}const r=mapEl.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)}
+function zoom(f){if(!mapEl)return;if(!f){stopFollow();const h=S?S.home:[10,40];goLL(h[0],h[1],320);return}const r=mapEl.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2);cam.w=vb.w}
 function fit(pts){
  if(!pts.length)return;if(pts.some(p=>p[0]>180)){goLL(160,25,1250);return}
  const P2=pts.map(p=>PJ(p[0],p[1])),xs=P2.map(p=>p[0]),ys=P2.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -450,25 +562,29 @@ function alongP(P,f){const T2=plen(P)*f;let s=0;for(let i=1;i<P.length;i++){cons
 function frame(ts){
  const dt=Math.min(.1,(ts-(lastF||ts))/1000);lastF=ts;const u=vb.w/mW;
  ambObj.forEach((a,i)=>{a.t+=dt*a.sp*K/a.L;if(a.t>1)a.t-=1;const r=alongP(a.P,a.t),el=document.getElementById('am'+i);if(el){el.setAttribute('transform',`translate(${r.p[0].toFixed(1)},${r.p[1].toFixed(1)}) rotate(${r.a.toFixed(1)}) scale(${(u*.85).toFixed(3)})`)}});
- if(S)S.orders.forEach(o=>{if(!o.legs||!['transit','held','arrived'].includes(o.stage))return;const tg=Math.min(1,o.el/o.days);let d=dispT[o.id];if(d==null)d=tg;d+=(tg-d)*Math.min(1,dt*2.2);dispT[o.id]=d;const el=document.getElementById('vh'+o.id);if(!el)return;const r=posAt(o,d),q=PJ(norm(r.p[0]),r.p[1]);el.setAttribute('transform',`translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) scale(${u.toFixed(3)})`)});
+ if(S)S.orders.forEach(o=>{if(!o.legs||!['transit','held','arrived'].includes(o.stage))return;const tg=Math.min(1,o.el/o.days);let d=dispT[o.id];if(d==null)d=tg;d+=(tg-d)*Math.min(1,dt*2.2);dispT[o.id]=d;const el=document.getElementById('vh'+o.id);if(!el)return;const r=posAt(o,d),q=PJ(norm(r.p[0]),r.p[1]);el.setAttribute('transform',`translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) scale(${u.toFixed(3)})`);const k=o.stage==='held'?'held':o.legs[r.li].k;if(el.dataset.k!==k){el.dataset.k=k;const tx=el.querySelector('text');if(tx)tx.textContent=k==='held'?'🛑':IC[k]}if(cam.mode==='follow'&&cam.id===o.id)camTo=q});
+ if(S)S.orders.forEach(o=>{if(o.stage!=='prod')return;const t=document.getElementById('pft'+o.id);if(!t)return;const pc=prodPct(o);t.textContent=prodLabel(o,pc);const b=document.getElementById('pfb'+o.id);if(b)b.setAttribute('width',(124*pc).toFixed(1))});
+ camStep(dt);
  requestAnimationFrame(frame);
 }
 function pinSVG(x,y,col,txt,side,u){const w=txt.length*6.9+16,lx=side==='l'?-14-w:side==='b'?-w/2:14,ly=side==='b'?16:-30;return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${u.toFixed(3)})"><path d="M0 0C-6-8-11-13-11-19A11 11 0 1 1 11-19C11-13 6-8 0 0Z" fill="${col}" stroke="#fff" stroke-width="2.5"/><circle cy="-19" r="4.5" fill="#fff"/><g transform="translate(${lx},${ly})"><rect width="${w}" height="22" y="-11" rx="11" fill="#0b1630" stroke="${col}" stroke-width="2"/><text x="${w/2}" y="4.5" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="12" fill="#fff">${esc(txt)}</text></g></g>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function pinsList(){
- const L=[];if(!S){if(st&&st.country&&st.coord)L.push([st.coord,'#f2c230','You · '+(CAPS[st.country]?CAPS[st.country][0]+', ':'')+st.country,'r']);return L}const seen=new Set();
+ const L=[];if(!S){if(st&&st.country&&st.coord)L.push([st.coord,'#f2c230','You · '+(st.city?st.city+', ':CAPS[st.country]?CAPS[st.country][0]+', ':'')+st.country,'r']);return L}const seen=new Set();
  S.orders.filter(o=>o.legs&&o.stage!=='done').forEach(o=>{const f='f'+o.origin,w='w'+o.dest;if(!seen.has(f)){seen.add(f);L.push([ORIG[o.origin].fac,'#e07a5f','Factory · '+ORIG[o.origin].n,'l'])}if(!seen.has(w)){seen.add(w);L.push([DEST[o.dest].fc,'#2ecc8f','Warehouse · '+DEST[o.dest].n.split('— ')[1],'r'])}});
  Object.keys(S.list).forEach(id=>{const w=S.list[id].wh;if(w&&!seen.has('w'+w)){seen.add('w'+w);L.push([w,'#2ecc8f','Warehouse','r'])}});
- L.push([S.home,'#f2c230','Seller · You'+(CAPS[S.country]?' · '+CAPS[S.country][0]:''),L.some(p=>Math.hypot(p[0][0]-S.home[0],p[0][1]-S.home[1])<6)?'b':'r']);return L;
+ L.push([S.home,'#f2c230','Seller · You'+(S.city?' · '+S.city:CAPS[S.country]?' · '+CAPS[S.country][0]:''),L.some(p=>Math.hypot(p[0][0]-S.home[0],p[0][1]-S.home[1])<6)?'b':'r']);return L;
 }
 function drawOverlay(){
  if(!mapEl||!$('#ovl'))return;const u=vb.w/mW;let h='';const pins=pinsList();
  if(u<1.25&&!document.body.classList.contains('big'))CITY.forEach(c=>{if(pins.some(p=>Math.hypot(p[0][0]-c[1],p[0][1]-c[2])<2.5))return;const p=PJ(c[1],c[2]),l=c[3]==='l';h+=`<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)}) scale(${u.toFixed(3)})"><circle r="3" fill="#0b1630" stroke="#fff" stroke-width="1.2"/><text x="${l?-6:6}" y="4" text-anchor="${l?'end':'start'}" font-family="Poppins,sans-serif" font-weight="700" font-size="11" fill="#0b1630" paint-order="stroke" stroke="#fbf7ee" stroke-width="3.5">${c[0]}</text></g>`});
  pins.forEach(p=>{const q=PJ(norm(p[0][0]),p[0][1]);h+=pinSVG(q[0],q[1],p[1],p[2],p[3],u)});
  if(S)S.orders.filter(o=>o.legs&&!['done'].includes(o.stage)).forEach(o=>{
-  if(['prod','ready','wait'].includes(o.stage)){const q=PJ(...ORIG[o.origin].fac);h+=`<g transform="translate(${q[0]},${q[1]}) scale(${u.toFixed(3)})"><circle class="pulse" r="14" fill="#f2c230" style="animation-iteration-count:infinite"/><text y="-30" text-anchor="middle" font-size="20">🏭</text></g>`;return}
+  if(['prod','ready','wait'].includes(o.stage)){const q=PJ(...ORIG[o.origin].fac),pc=prodPct(o),near=u<.45;h+=`<g transform="translate(${q[0]},${q[1]}) scale(${u.toFixed(3)})"><circle class="pulse" r="14" fill="#f2c230" style="animation-iteration-count:infinite"/><text y="-30" text-anchor="middle" font-size="20">🏭</text>
+   <g transform="translate(0,${near?-104:-74})"><rect x="-78" y="-17" width="156" height="${near?62:44}" rx="12" fill="#0b1630" stroke="#f2c230" stroke-width="2"/><text id="pft${o.id}" y="1" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="13" fill="#fff">${prodLabel(o,pc)}</text>
+   <rect x="-62" y="9" width="124" height="8" rx="4" fill="#ffffff33"/><rect id="pfb${o.id}" x="-62" y="9" width="${(124*pc).toFixed(1)}" height="8" rx="4" fill="#2ecc8f"/>${near?`<text y="34" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600" font-size="10.5" fill="#cfe0ff">${esc(o.qty+' × '+P(o.pid).n).slice(0,30)}</text>`:''}</g></g>`;return}
   const d=dispT[o.id]!=null?dispT[o.id]:Math.min(1,o.el/o.days),r=posAt(o,d),q=PJ(norm(r.p[0]),r.p[1]),ic=o.stage==='held'?'🛑':IC[o.legs[r.li].k];
-  h+=`<g id="vh${o.id}" transform="translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) scale(${u.toFixed(3)})"><circle r="17" fill="#f2c230" fill-opacity=".25" stroke="#f2c230" stroke-width="2"/><text y="8" text-anchor="middle" font-size="22">${ic}</text></g>`});
+  h+=`<g id="vh${o.id}" data-k="${o.stage==='held'?'held':o.legs[r.li].k}" transform="translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) scale(${u.toFixed(3)})"><circle r="17" fill="#f2c230" fill-opacity=".25" stroke="#f2c230" stroke-width="2"/><text y="8" text-anchor="middle" font-size="22">${ic}</text></g>`});
  $('#ovl').innerHTML=h;
 }
 function drawRoutes(){
@@ -701,7 +817,7 @@ function clock(){
 function anyActivity(){return S.orders.some(o=>['prod','transit'].includes(o.stage))||Object.keys(S.list).some(k=>S.list[k].drop||((S.stock[k]||{}).qty>0))}
 function tick(){
  if(!S||open()||busy||titleOn()||fxOn()||!anyActivity())return;
- S.day++;
+ S.day++;tickAt=performance.now();
  S.orders.forEach(o=>{
   if(o.stage==='prod'){if(S.day>=o.prodEnd){o.stage='ready';Q.push(()=>fxFactory(o,()=>readyPopup(o)))}}
   else if(o.stage==='transit'){
@@ -714,7 +830,7 @@ function tick(){
  save();refresh();nextQ();
 }
 function nextQ(){if(open()||fxOn()||!Q.length)return;Q.shift()()}
-function refresh(){header();drawGame();drawSales();salesBanner();mapNote();$('#dateTag').textContent=`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`;if(view==='home')renderHome();if(view==='store'&&!document.activeElement.matches('input'))renderStore()}
+function refresh(){flwBtn();header();drawGame();drawSales();salesBanner();mapNote();$('#dateTag').textContent=`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`;if(view==='home')renderHome();if(view==='store'&&!document.activeElement.matches('input'))renderStore()}
 
 /* ================= MONEY HELP ================= */
 // Money already promised to open orders (balance, freight, duties not paid yet).
@@ -724,7 +840,7 @@ const LOAN_MAX=10000,LOAN_FEE=.05;
 const loanRoom=()=>Math.max(0,LOAN_MAX-(S.loan||0));
 function takeLoan(amt,then){amt=Math.ceil(Math.min(amt,loanRoom())/100)*100;if(amt<=0)return;S.cash+=amt;S.loan=(S.loan||0)+Math.round(amt*(1+LOAN_FEE));log(`🏦 Seller loan ${m(amt)} (fee 5%). Paid back from sales automatically.`);save();toast('🏦 +'+m(amt));
  $('#modal').style.display='none';refresh();if(then)then();else render()}
-function cheaperIdeas(budget){return PRODUCTS.filter(p=>!p.drop&&!needL2(p)&&!(S.market==='EU'&&p.drop)).map(p=>{const o=Object.keys(p.src).sort((a,b)=>p.src[a]-p.src[b])[0];const moq=o==='CN'?300:200;return {p,cost:p.src[o]*moq*1.75,o}}).filter(x=>x.cost<=budget).sort((a,b)=>b.p.p/b.p.src[b.o]-a.p.p/a.p.src[a.o]).slice(0,3)}
+function cheaperIdeas(budget){return PRODUCTS.filter(p=>!p.drop&&!needL2(p)&&!needL4(p)&&!(S.market==='EU'&&p.drop)).map(p=>{const o=Object.keys(p.src).sort((a,b)=>p.src[a]-p.src[b])[0];const moq=o==='CN'?300:200;return {p,cost:p.src[o]*moq*1.75,o}}).filter(x=>x.cost<=budget).sort((a,b)=>b.p.p/b.p.src[b.o]-a.p.p/a.p.src[a.o]).slice(0,3)}
 function selling(){return Object.keys(S.list).some(id=>{const L=S.list[id];return L.drop||((S.stock[id]||{}).qty>0)})}
 function loanBox(need,act){if(loanRoom()<100)return '';const amt=Math.min(loanRoom(),Math.ceil(need/100)*100);
  return `<div class="opt" onclick="${act.replace('AMT',amt)}"><b>🏦 Seller loan ${m(amt)}</b><div class="mut">Fee 5% (${m(Math.round(amt*LOAN_FEE))}). Paid back automatically from your sales — no monthly payments.</div></div>`}
@@ -743,25 +859,26 @@ function fitQty(){const d=draft,p=P(d.pid),k=d.calc.mode.k,free=freeCash();
  d.qty=q;d.modes=e.ms;d.mi=e.mi;d.step='review';orderModal();
  if(e.t>free)setTimeout(()=>moneyHelp(`Even the minimum order (${d.sup.moq} pcs) costs about ${m(e.t)}.`,e.t,loanBox(e.t-free,`IA.takeLoan(AMT,()=>IA.orderModal())`)),50)}
 /* ================= START ================= */
-let st={lang:'en',country:null,coord:null,market:null,brand:''};
-function pickCountry(name,c){st.country=name;st.coord=capOf(name);st.market=EUROPE.includes(name)&&has('l2')?null:'US';drawStartMap(true);goLL(st.coord[0],st.coord[1],EUROPE.includes(name)?300:520);renderStart();setTimeout(()=>{const e=$('#step2');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+let st={lang:'en',country:null,coord:null,market:null,brand:'',city:null};
+function pickCountry(name,c){st.city=null;st.country=name;st.coord=capOf(name);st.market=EUROPE.includes(name)&&has('l2')?null:'US';drawStartMap(true);goLL(st.coord[0],st.coord[1],EUROPE.includes(name)?300:520);renderStart();setTimeout(()=>{const e=$('#step2');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
 function renderStart(){
  const eu=st.country&&EUROPE.includes(st.country);
  $('#app').innerHTML=`<div class="hero"><h1 style="font:400 24px 'Tenor Sans',serif;letter-spacing:2px;text-transform:uppercase">Panonia <span>Dropshipping</span></h1><p class="mut">Source. Ship. Sell. — learn how small businesses import goods and sell online.</p></div>
  <div class="card"><h2>1. Where do you live and work from?</h2><p class="mut">Tap your country on the map above — or choose from the list:</p>
  <select onchange="this.value&&IA.pickCountry(this.value)"><option value="">Choose country…</option>${GROUPS.map(([g,l])=>`<optgroup label="${g}">${l.map(c=>`<option ${st.country===c?'selected':''}>${c}</option>`).join('')}</optgroup>`).join('')}</select>
- ${st.country?`<p style="margin-top:8px">📍 <b>${CAPS[st.country]?CAPS[st.country][0]+', ':''}${st.country}</b> <span class="mut">· ${eu?'Europe':st.country==='United States'?'USA':'works remotely'}</span></p>`:''}</div>
+ <button class="sm" style="margin-top:8px;width:100%" onclick="${has('l4')?'IA.cityPick()':"IA.levels('🔒 Choosing any city in the world as your start is in Level 4.')"}">🏙 Choose any city in the world ${has('l4')?'':lockTag('l4')}</button>
+ ${st.country?`<p style="margin-top:8px">📍 <b>${st.city?st.city+', ':CAPS[st.country]?CAPS[st.country][0]+', ':''}${st.country}</b> <span class="mut">· ${eu?'Europe':st.country==='United States'?'USA':'works remotely'}</span></p>`:''}</div>
  ${st.country?`<div class="card" id="step2"><h2>2. Where do you sell?</h2>
   <div class="opt ${st.market==='US'?'sel':''}" onclick="IA.st.market='US';IA.renderStart()"><b>${FL.US} ${SITE} USA</b><div class="mut">Biggest market. US customs and tariffs apply.</div></div>
   ${eu?`<div class="opt ${st.market==='EU'?'sel':''} ${has('l2')?'':'optl'}" onclick="${has('l2')?"IA.st.market='EU';IA.renderStart()":"IA.levels('🔒 Selling in Europe (with the China–Europe train) is in Level 2. You can start free in the USA.')"}"><b>${FL.EU} ${SITE} Europe (warehouse in Germany)</b> ${has('l2')?'':lockTag('l2')}<div class="mut">China–Europe train available. EU customs, VAT and product-safety rules.</div></div>`:'<p class="mut">Living outside Europe you sell to US customers.</p>'}</div>
  <div class="card"><h2>3. Your brand</h2>
  <input placeholder="Your brand name (e.g. Panonia Home)" maxlength="28" value="${st.brand}" oninput="IA.st.brand=this.value">
  <button class="sm" style="margin-top:8px" onclick="IA.langSheet()">🌐 Translation: ${langName()}</button></div>
- <button class="pri" style="width:100%;padding:14px" ${st.market?'':'disabled'} onclick="IA.start()">Start with ${scaled()?'$15,000':'$5,000'} →</button>`:''}
+ <button class="pri" style="width:100%;padding:14px" ${st.market?'':'disabled'} onclick="IA.start()">Start with ${m((scaled()?15000:5000)+(has('l4')?15000:0))} →</button>`:''}
  <p class="disc">Educational game by Panonia Games. Panonia is the in-game shop of Panonia Games, not a real store. Prices, freight and duty rates are simplified examples (status Dec 2026) — before a real import check hts.usitc.gov and a licensed customs broker. No earnings are promised.</p>`;
 }
 function start(){
- S={country:st.country,home:st.coord,group:EUROPE.includes(st.country)?'EU':st.country==='United States'?'US':'OT',market:st.market,mkName:SITE+(st.market==='US'?' USA':' Europe'),lang:st.lang,brand:st.brand||'My Brand',cash:scaled()?15000:5000,goal:scaled()?35000:15000,l2cap:scaled(),day:0,orders:[],stock:{},list:{},log:[],sales:0,profit:0,warn:0,rev:{},dropQuiz:false};
+ S={country:st.country,home:st.coord,group:EUROPE.includes(st.country)?'EU':st.country==='United States'?'US':'OT',market:st.market,mkName:SITE+(st.market==='US'?' USA':' Europe'),lang:st.lang,city:st.city||null,brand:st.brand||'My Brand',cash:(scaled()?15000:5000)+(has('l4')?15000:0),goal:(scaled()?35000:15000)+(has('l4')?40000:0),l2cap:scaled(),l4cap:has('l4'),day:0,orders:[],stock:{},list:{},log:[],sales:0,profit:0,warn:0,rev:{},dropQuiz:false};
  save();view='home';speed=1;render();goLL(S.home[0],S.home[1],420);
  modal(`<h2>👋 Welcome, ${S.brand}!</h2>${tip('start')}
  <ol class="mut" style="margin:8px 18px"><li>Pick a product and a factory</li><li>Watch it being produced 🏭</li><li>Choose transport and follow it on the map ${isEU()?'🚢✈️🚆🚚':'🚢✈️🚚'}</li><li>Pass customs with the right documents 📄</li><li>Publish it on ${SITE} and watch it sell 🛒</li></ol>
@@ -799,8 +916,8 @@ function renderHome(){
  const nw=netWorth(),act=S.orders.filter(o=>!['done','live'].includes(o.stage));
  const live=Object.keys(S.list);
  $('#app').innerHTML=`
- <div class="card"><div class="row sp"><div><div class="mut">Net worth (cash + goods)</div><div class="big">${m(nw)}</div></div><div style="text-align:right"><div class="mut">Goal</div><b>${m(15000)}</b></div></div>
- <div class="bar"><i style="width:${Math.min(100,Math.max(0,(nw-5000)/100))}%"></i></div>
+ <div class="card"><div class="row sp"><div><div class="mut">Net worth (cash + goods)</div><div class="big">${m(nw)}</div></div><div style="text-align:right"><div class="mut">Goal</div><b>${m(S.goal||15000)}</b></div></div>
+ <div class="bar"><i style="width:${(()=>{const g=S.goal||15000,c0=5000+(S.l2cap?10000:0)+(S.l4cap?15000:0);return Math.min(100,Math.max(0,(nw-c0)/Math.max(1,g-c0)*100))})()}%"></i></div>
  <button class="pri" style="width:100%;margin-top:12px" onclick="IA.go('source')">➕ Order a product</button></div>
  ${act.length?`<div class="card"><h3>📦 Your shipments</h3>${act.map(oRow).join('')}</div>`:''}
  ${live.length?`<div class="card"><h3>🛒 Selling on ${S.mkName}</h3>${live.map(id=>{const p=P(id),L=S.list[id],q=(S.stock[id]||{}).qty;return `<div class="row sp" style="padding:4px 0"><span>${p.e} ${p.n}</span><span class="mut">${L.drop?'dropship':q+' left'} · sold ${L.sold||0} · <b class="${(L.prof||0)<0?'badc':'good'}">${m(L.prof||0)}</b></span></div>`}).join('')}</div>`:''}
@@ -808,7 +925,7 @@ function renderHome(){
  <button class="sm" onclick="IA.reset()">↺ Restart game</button>`;
 }
 function reset(){modal(`<h2>Restart?</h2><p class="mut">Progress will be deleted.</p><div class="row" style="margin-top:12px"><button onclick="IA.closeM()">Cancel</button><button class="pri" onclick="IA.wipe()">Restart</button></div>`)}
-function wipe(){hideTitle();S=null;Q=[];try{localStorage.removeItem(KEY)}catch(e){}$('#modal').style.display='none';st={lang:'en',country:null,coord:null,market:null,brand:''};render()}
+function wipe(){hideTitle();S=null;Q=[];try{localStorage.removeItem(KEY)}catch(e){}$('#modal').style.display='none';st={lang:'en',country:null,coord:null,market:null,brand:'',city:null};render()}
 
 /* ================= SOURCE ================= */
 let filt='hot';
@@ -819,19 +936,31 @@ function hotPicks(){
  return ['bands','stand','mount','glove','claw','bottle','utensil','throw','drop'];
 }
 function needL2(p){return !has('l2')&&['Kids','Food'].includes(p.cat)}
-function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){r=r.filter(x=>!['P65','MOCRA','FDAF'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
-function renderSource(){
- const cats=['hot','all',...new Set(PRODUCTS.map(p=>p.cat))],hot=hotPicks();
- const list=PRODUCTS.filter(p=>!(p.drop&&S.market==='EU')&&(filt==='all'||p.cat===filt||(filt==='hot'&&hot.includes(p.id))));
- $('#app').innerHTML=`<div class="row sp"><h2>🔎 Choose a product</h2>${scaled()?'':`<button class="sm" onclick="IA.levels()">Free imports: ${Math.max(0,FREE_IMPORTS-importsUsed())}/${FREE_IMPORTS}</button>`}</div>
- <div class="row" style="margin:8px 0;overflow-x:auto;flex-wrap:nowrap">${cats.map(c=>`<button class="sm ${filt===c?'pri':''}" style="flex:none" onclick="IA.filt('${c}')">${c==='hot'?'🔥 For you':c==='all'?'All':c}</button>`).join('')}</div>
+function needL4(p){return !!p.big&&!has('l4')}
+let srch='';
+function prodMatch(p,q){if(!q)return true;const t=(p.n+' '+p.cat+' '+p.id).toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w)||t.includes(w.replace(/s$/,'')))}
+function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){if(r.includes('DOE')&&p.eprel)r.push('EPREL');r=r.filter(x=>!['P65','MOCRA','FDAF','DOE','EPA','STURDY','TSCA','FLAM','LASER','MICRO'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
+function srcList(){
+ const hot=hotPicks(),q=srch.trim();
+ const list=PRODUCTS.filter(p=>!(p.drop&&S.market==='EU')&&(q?prodMatch(p,q):(filt==='all'||p.cat===filt||(filt==='hot'&&hot.includes(p.id)))));
+ return `${q?`<p class="mut" style="margin:-2px 0 8px">${list.length?list.length+' found for “'+esc(q)+'”':'Nothing found for “'+esc(q)+'”. Try another word.'+(has('l4')?' <a href="#" onclick="IA.suggest();return false">Suggest it to us 💡</a>':'')}</p>`:''}
  <div class="grid">${list.map(p=>{const rq=reqsFor(p,S.market,Object.keys(p.src)[0]);
   return `<div class="card" style="margin:0;cursor:pointer" onclick="IA.startOrder('${p.id}')"><b>${p.e} ${p.n}</b>
   <div class="mut">Sells ~${m(p.p,2)} · buy from ${Object.entries(p.src).map(([k,v])=>`<span style="white-space:nowrap">${ORIG[k].f} ${ORIG[k].n} ${m(v,2)}</span>`).join(' · ')}</div>
-  <div>${needL2(p)?lockTag('l2'):''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${r==='FOODC'?'food test':r==='P65'?'Prop 65':r}</span>`).join('')}</div></div>`}).join('')}</div>`;
+  <div>${needL2(p)?lockTag('l2'):''}${needL4(p)?lockTag('l4'):''}${p.big?'<span class="pill">📦 big item · MOQ '+p.moq+'</span>':''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${REQS[r]||r}</span>`).join('')}</div></div>`}).join('')}</div>`;
 }
+function srcCats(){const q=srch.trim(),cats=['hot','all',...new Set(PRODUCTS.map(p=>p.cat))],bigCats=new Set(PRODUCTS.filter(p=>p.big).map(p=>p.cat));
+ return cats.map(c=>`<button class="sm ${!q&&filt===c?'pri':''}" style="flex:none" onclick="IA.filt('${c}')">${c==='hot'?'🔥 For you':c==='all'?'All':c}${bigCats.has(c)&&!has('l4')?' 🔒':''}</button>`).join('')}
+function renderSource(){
+ $('#app').innerHTML=`<div class="row sp"><h2>🔎 Choose a product</h2>${scaled()?'':`<button class="sm" onclick="IA.levels()">Free imports: ${Math.max(0,FREE_IMPORTS-importsUsed())}/${FREE_IMPORTS}</button>`}</div>
+ <div class="srch"><span aria-hidden="true">🔍</span><input id="srch" type="text" placeholder="Search ${PRODUCTS.length} products — fridge, pool, treadmill…" value="${esc(srch)}" oninput="IA.search(this.value)" enterkeyhint="search" autocomplete="off"><button class="sm" id="srchX" style="display:${srch?'':'none'}" onclick="IA.search('',1)" aria-label="Clear search">✕</button></div>
+ <div class="row" id="scats" style="margin:8px 0;overflow-x:auto;flex-wrap:nowrap">${srcCats()}</div>
+ <div id="plist">${srcList()}</div>`;
+}
+function search(v,clear){srch=v||'';if(clear){const i=$('#srch');if(i)i.value=''}const pl=$('#plist');if(!pl){renderSource();return}pl.innerHTML=srcList();$('#scats').innerHTML=srcCats();$('#srchX').style.display=srch?'':'none'}
 function startOrder(pid){
  const p=P(pid),os=Object.keys(p.src);
+ if(needL4(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 4 — big products: appliances, pools, fitness, furniture, tools and e-bikes, with their own US rules.`);
  if(needL2(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 2 — kids products and food have extra US rules (CPC, FDA).`);
  if(!scaled()&&importsUsed()>=FREE_IMPORTS)return levels(`🎉 You finished your <b>${FREE_IMPORTS} free imports</b>. Unlock Level 2 to keep importing.`);
  draft={pid,origin:os.length===1?os[0]:null,step:os.length===1?'supplier':'origin'};
@@ -850,7 +979,7 @@ function dropAns(ok,pid){
 function destFor(o,mk){if(mk==='EU')return 'DE';if(mk==='rail')return 'USE';if(o==='MX')return 'UST';if(['CN','VN'].includes(o))return 'USW';return 'USE'}
 function modesFor(o,mkt,vol,kg){
  const M=[],eu=mkt==='EU',asia=['CN','VN','IN'].includes(o),euro=['RS','IT','PT','PL'].includes(o);
- M.push({k:'exp',n:'Express courier',ic:'✈️',days:Math.round(rnd(5,7)),cost:Math.max(90,kg*9.5)});
+ if(kg<=600)M.push({k:'exp',n:'Express courier',ic:'✈️',days:Math.round(rnd(5,7)),cost:Math.max(90,kg*9.5)});
  if(!(eu&&euro)&&o!=='MX')M.push({k:'air',n:'Air freight',ic:'✈️',days:Math.round(rnd(8,11)),cost:Math.max(250,kg*5.6)+180});
  if(eu&&euro)M.push({k:'truck',n:'Truck',ic:'🚚',days:o==='RS'?Math.round(rnd(5,7)):Math.round(rnd(3,5)),cost:Math.max(180,kg*.38)+120,note:o==='RS'?'Serbia → EU: customs at the border':'Inside the EU: no customs'});
  if(o==='MX'&&!eu)M.push({k:'truck',n:'Truck across the border (Laredo)',ic:'🚚',days:Math.round(rnd(5,7)),cost:Math.max(350,kg*1.1)+150,note:'USMCA: 0% duty with certificate of origin'});
@@ -858,7 +987,7 @@ function modesFor(o,mkt,vol,kg){
  if(!(eu&&euro)&&!(o==='MX'&&!eu)){
   const b=asia?(eu?rnd(40,48):(o==='IN'?rnd(38,45):rnd(30,38))):rnd(24,30);
   M.push({k:'lcl',n:'Ship — shared container (LCL)',ic:'🚢',days:Math.round(b),cost:Math.max(1,vol)*95+420});
-  if(vol>=10)M.push({k:'fcl',n:'Ship — own 20ft container (FCL)',ic:'🚢',days:Math.round(b-4),cost:(asia?2900:2400)+500});
+  if(vol>=10){const nc=Math.ceil(vol/28);M.push({k:'fcl',n:nc>1?`Ship — ${nc} own 20ft containers (FCL)`:'Ship — own 20ft container (FCL)',ic:'🚢',days:Math.round(b-4),cost:(asia?2900:2400)*nc+500})}
  }
  return M;
 }
@@ -882,7 +1011,8 @@ function dutyCalc(p,o,mkt,val,mk){
 function suppliersFor(p,o){
  const b=p.src[o];if(o==='US')return [{n:'US wholesale dropshipper',tag:'Ships under your name',mult:1,q:.93,moq:1,ver:true,price:b}];
  const nm={CN:['Shenzhen','Yiwu','Ningbo'],VN:['Saigon','Binh Duong','Hanoi'],IN:['Jaipur','Mumbai','Kanpur'],RS:['Novi Sad','Kula','Čačak'],IT:['Firenze','Bologna','Napoli'],PT:['Porto','Braga','Aveiro'],PL:['Łódź','Poznań','Kraków'],MX:['Jalisco','Puebla','Monterrey']}[o];
- return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:o==='CN'?300:200,ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:100},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:o==='CN'?500:300}].map(s=>({...s,price:r2(b*s.mult)}));
+ const mq=p.moq?[p.moq,Math.max(10,Math.round(p.moq*.5/10)*10),Math.round(p.moq*1.5/10)*10]:[o==='CN'?300:200,100,o==='CN'?500:300];
+ return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:mq[0],ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:mq[1]},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:mq[2]}].map(s=>({...s,price:r2(b*s.mult)}));
 }
 function dutyHint(p,k){if(S.market==='EU')return EU_ORIG.includes(k)?'no customs (EU)':k==='RS'?'0% duty (EU–Serbia deal)':`EU duty ~${Math.round(p.eu*100)}%`;if(k==='MX')return '0% duty (USMCA)';if(k==='CN')return `US duty ~${Math.round((p.mfn+p.c301+.125)*100)}%`;if(EU_ORIG.includes(k))return `US duty ~${Math.round(Math.max(p.mfn,.1)*100)}%`;return `US duty ~${Math.round(p.mfn*100)}%`}
 function orderModal(){
@@ -894,7 +1024,7 @@ function orderModal(){
   ${d.sup.ver?'':`<label class="row" style="margin-top:10px"><input type="checkbox" style="width:auto" ${d.sample?'checked':''} onchange="IA.draft.sample=this.checked"> Order a sample first ($95, +7 days, fewer defects)</label>`}
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','qty')">Accept ${m(d.price,2)} →</button>`;
  if(d.step==='qty'){d.qty=d.qty||d.sup.moq;
-  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="50" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
+  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="${d.sup.moq<50?10:50}" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','${p.drop?'review':'freight'}')">Next →</button>`}
  if(d.step==='freight'){
   const kg=d.qty*p.w,vol=d.qty*p.v;d.modes=d.modes||modesFor(d.origin,S.market,vol,kg);
@@ -938,7 +1068,7 @@ function placeOrder(){
  const prodDays=ORIG[d.origin].prod+(d.sample?7:0);
  const o={id:Date.now(),pid:d.pid,origin:d.origin,dest:dk,qty:d.qty,price:d.price,mode:c.mode,legs,fr,custAt:fr[fr.length-2]||.9,start:S.day,prodEnd:S.day+prodDays,stage:'prod',balance:r2(c.goods*.7),freight:c.mode.cost,duty:c.du.t,dutyL:c.du.L,missing:Object.entries(d.certs||{}).filter(([k,v])=>!v).map(([k])=>k),certs:Object.entries(d.certs||{}).filter(([k,v])=>v).map(([k])=>k),insp:!!d.insp,sample:!!d.sample,quality:Math.min(.99,d.sup.q+(d.sample?.03:0)+(d.insp?.04:0)),landed:r2(c.landed),days:c.mode.days,el:0};
  S.orders.push(o);log(`Order: ${d.qty} × ${p.n} from ${ORIG[d.origin].n}. Deposit ${m(now)} paid.`);
- $('#modal').style.display='none';save();view='home';speed=speed||1;render();fit([ORIG[d.origin].fac,...legs.flatMap(l=>l.pts)]);
+ $('#modal').style.display='none';save();view='home';speed=speed||1;render();focusFactory(o);
  modal(`<div class="factory">🏭</div><h2 style="text-align:center">Production started!</h2>
  <ul class="docs"><li>✅ Proforma invoice (PI) signed<small>${trk('d_pi')}</small></li><li>✅ Deposit 30% paid — ${m(c.goods*.3)}<small>${trk('d_dep')}</small></li></ul>
  <p class="mut">Production takes about ${prodDays} days. Watch the clock — the game runs faster than real time. ⏩ speeds it up.</p>
@@ -949,7 +1079,7 @@ const ord=id=>S.orders.find(x=>x.id===id);
 /* ================= MILESTONES ================= */
 function cancelOrd(id){const o=ord(id),p=P(o.pid),back=Math.round(o.balance/.7*.3*.5);S.cash+=back;S.orders=S.orders.filter(x=>x.id!==id);log(`✂️ Order cancelled: ${p.n}. ${m(back)} of the deposit returned.`);save();$('#modal').style.display='none';render();toast('✂️ Order cancelled · +'+m(back))}
 function readyPopup(o){
- const p=P(o.pid),miss=o.missing.length;o.stage='ready';
+ const p=P(o.pid),miss=o.missing.length;o.stage='ready';if(o.legs)routeView(o);
  if(o.good==null){const df=o.quality>.9?0:o.quality>.8?.04:rnd(.1,.2);o.good=Math.round(o.qty*(1-df))}const defect=1-o.good/o.qty;
  const canPay=S.cash>=o.balance+o.freight;
  modal(`<h2>✅ ${p.e} Production finished!</h2><p class="mut">${o.qty} × ${p.n} · ${ORIG[o.origin].f} ${ORIG[o.origin].n}</p>
@@ -983,7 +1113,7 @@ function ship(id){
  $('#modal').style.display='none';refresh();fxShip(o,()=>modal(`<h2>${o.mode.ic} On the road!</h2><p class="mut">${p.n} → ${DEST[o.dest].n} · about ${o.days} days</p>
  <ul class="docs">${shipDocs(o).map(x=>`<li>✅ ${x[0]}<small>${trk(x[1])}</small></li>`).join('')}</ul>
  ${o.delay?'<p class="mut">⚓ Port is congested — +5 days expected.</p>':''}
- <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Follow it on the map →</button>`));
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM();IA.follow(${o.id},${['air','exp'].includes(o.mode.k)?420:260})">Follow it on the map →</button>`));
 }
 function customsPopup(o){
  const p=P(o.pid),us=S.market==='US',intra=!us&&EU_ORIG.includes(o.origin);
@@ -1026,7 +1156,7 @@ function daySales(){
   const L=S.list[id],p=P(id),stv=S.stock[id]||{qty:0,unit:0};
   if(!L.drop&&stv.qty<=0){if(!L.oos&&L.sold){L.oos=true;log(`⚠️ ${p.n} is out of stock — reorder!`)}continue}
   L.oos=false;const rv=S.rev[id]||(S.rev[id]={n:0,r:0,q:.93});
-  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if([10,11].includes(mo))season*=1.3;
+  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if(p.seas==='summer')season=[4,5,6,7].includes(mo)?1.7:[3,8].includes(mo)?.9:.35;if([10,11].includes(mo))season*=1.3;
   const revF=.85+Math.min(.4,rv.n/80)*(rv.r>=4.2?1:.4);
   const ads=has('l2')?L.ads:0,br=!!(S.own&&has('l3'));
   const exp=(p.d/7)*Math.pow(p.p/Math.max(1,L.price),br?1.9:2.3)*revF*season*(br?1.25:1)*(S.market==='EU'?.8:1)+(ads/7)/0.95*.1;
@@ -1043,7 +1173,7 @@ function daySales(){
   }
   S.cash-=adsDay+stor;L.prof=(L.prof||0)+pr;tu+=u;tp+=pr;
  }
- S.today=tu;S.todayProfit=tp;S.sales+=tu;S.profit+=tp;
+ S.today=tu;S.todayProfit=tp;S.sales+=tu;S.profit+=tp;if(has('l4')&&!S.sugAsked&&S.sales>=3){S.sugAsked=true;Q.push(()=>suggest(true))}
  const nw=netWorth();
  if(nw>=(S.goal||15000)&&!S.won){S.won=true;Q.push(()=>modal(`<h2>🏆 Goal reached!</h2><p>${S.brand} reached ${m(nw)} in ${Math.floor(S.day/7)+1} weeks.</p><p class="mut">${has('l3')?'Try a new product line or a bigger container next.':'Next step: ⭐ Levels — bigger containers, Europe and your own brand.'}</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Keep playing</button>`))}
 }
@@ -1083,12 +1213,12 @@ function renderLearn(){
 }
 
 /* ================= BOOT ================= */
-window.IA={takeLoan,fitQty,moneyHelp,cancelOrd,levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
- d:(k,v,nx)=>dset(k,v,nx),filt:c=>{filt=c;renderSource()},get S(){return S},get st(){return st},get draft(){return draft}};
+window.IA={cityPick,cityList,pickCity,suggest,sendSug,follow,toggleFollow,takeLoan,fitQty,moneyHelp,cancelOrd,levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
+ d:(k,v,nx)=>dset(k,v,nx),filt:c=>{filt=c;srch='';renderSource()},search,get S(){return S},get st(){return st},get draft(){return draft}};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#pubb')&&!$('.factory'))closeM()});
 load();initMap();render();showTitle('start');
 let firstRun=true;try{firstRun=!localStorage.getItem('ia-lang')}catch(e){}
-if(firstRun){try{localStorage.setItem('ia-lang',LANG)}catch(e){}setTimeout(()=>langSheet(true),400)}if(S){const a=S.orders.find(o=>o.legs&&o.stage!=='done');if(a)fit([ORIG[a.origin].fac,...a.legs.flatMap(l=>l.pts)]);else goLL(S.home[0],S.home[1],420,10)}
+if(firstRun){try{localStorage.setItem('ia-lang',LANG)}catch(e){}setTimeout(()=>langSheet(true),400)}if(S){const a=S.orders.find(o=>o.legs&&o.stage!=='done');if(a&&a.stage==='prod')focusFactory(a);else if(a&&['transit','held'].includes(a.stage))follow(a.id,260);else if(a)fit([ORIG[a.origin].fac,...a.legs.flatMap(l=>l.pts)]);else goLL(S.home[0],S.home[1],420,10)}
 if(S)S.orders.forEach(o=>{if(o.stage==='ready')Q.push(()=>readyPopup(o));if(o.stage==='arrived')Q.push(()=>arrivePopup(o))}),nextQ();
 }
 </script>
