@@ -529,14 +529,14 @@ function setVB(){
 }
 function zoomAt(f,px,py){const r=mapEl.getBoundingClientRect(),u=vb.w/mW,ox=vb.x+(px-r.left)*u,oy=vb.y+(py-r.top)*u,nw=vb.w/f,q=nw/vb.w;vb.x=ox-(ox-vb.x)*q;vb.y=oy-(oy-vb.y)*q;vb.w=nw;setVB()}
 function goTo(cx,cy,w,ms){if(!mapEl)return;cancelAnimationFrame(anim);const a={...vb},asp=mH/mW,b={w,x:cx-w/2,y:cy-w*asp/2},t0=performance.now(),D=ms||900;
- const st=()=>{const t=Math.min(1,(performance.now()-t0)/D),e=1-(1-t)**3;vb.x=a.x+(b.x-a.x)*e;vb.y=a.y+(b.y-a.y)*e;vb.w=a.w+(b.w-a.w)*e;setVB();if(t<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+ const st=()=>{const t=Math.min(1,(performance.now()-t0)/D),e=D>1500?(t<.5?4*t*t*t:1-(-2*t+2)**3/2):1-(1-t)**3;vb.x=a.x+(b.x-a.x)*e;vb.y=a.y+(b.y-a.y)*e;vb.w=a.w+(b.w-a.w)*e;setVB();if(t<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
 /* camera: zoom on the factory while producing, then follow the shipment */
 function camStep(dt){
  if(cam.mode!=='follow'||!S){camTo=null;return}
  const o=S.orders.find(x=>x.id===cam.id);
  if(!o||!['transit','held'].includes(o.stage)){cam.mode=null;camTo=null;flwBtn();return}
  if(!camTo||ptrs.size)return;
- const k=Math.min(1,dt*2.4),asp=mH/mW,w=vb.w+(cam.w-vb.w)*k,tx=camTo[0]-w/2,ty=camTo[1]-w*asp/2;
+ const k=Math.min(1,dt*1.6),asp=mH/mW,w=vb.w+(cam.w-vb.w)*k,tx=camTo[0]-w/2,ty=camTo[1]-w*asp/2;
  const nx=vb.x+(tx-vb.x)*k,ny=vb.y+(ty-vb.y)*k;
  if(Math.abs(nx-vb.x)+Math.abs(ny-vb.y)+Math.abs(w-vb.w)<.15)return;
  vb.x=nx;vb.y=ny;vb.w=w;setVB();
@@ -548,6 +548,9 @@ function follow(id,w){cancelAnimationFrame(anim);cam={mode:'follow',id,w:w||Math
 function stopFollow(){if(cam.mode==='follow'){cam.mode=null;flwBtn()}}
 function toggleFollow(){if(cam.mode==='follow'){stopFollow();toast('🖐 Free map — drag to look around');return}const o=activeShip();if(!o){toast('Nothing on the road right now');return}follow(o.id);toast('🎯 Following your shipment')}
 function flwBtn(){const b=$('#flw');if(!b)return;const on=!!activeShip();b.style.display=on?'':'none';b.classList.toggle('on',cam.mode==='follow');b.setAttribute('aria-label',cam.mode==='follow'?'Stop following the shipment':'Follow the shipment')}
+function toMap(then){const se=document.scrollingElement||document.documentElement,y=se.scrollTop;if(y>4){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}}setTimeout(then,y>4?Math.min(700,250+y*.6):60)}
+function watchFactory(id){closeM();const o=S&&S.orders.find(x=>x.id===id);if(!o)return;cancelAnimationFrame(anim);routeView(o);toMap(()=>setTimeout(()=>{const f=ORIG[o.origin].fac;cam={mode:'fac',id:o.id,w:cam.w};flwBtn();goLL(f[0],f[1],Math.max(95,70*mW/Math.max(mH,1)),2600)},700))}
+function watchShip(id,w){closeM();toMap(()=>follow(id,w))}
 function focusFactory(o){cam={mode:'fac',id:o.id,w:cam.w};flwBtn();const f=ORIG[o.origin].fac;goLL(f[0],f[1],Math.max(95,70*mW/Math.max(mH,1)),1600)}
 function routeView(o){cam.mode=null;flwBtn();fit([ORIG[o.origin].fac,...o.legs.flatMap(l=>l.pts)])}
 function goLL(lon,lat,w,ms){const p=PJ(lon,lat);goTo(p[0],p[1],w,ms)}
@@ -1068,11 +1071,11 @@ function placeOrder(){
  const prodDays=ORIG[d.origin].prod+(d.sample?7:0);
  const o={id:Date.now(),pid:d.pid,origin:d.origin,dest:dk,qty:d.qty,price:d.price,mode:c.mode,legs,fr,custAt:fr[fr.length-2]||.9,start:S.day,prodEnd:S.day+prodDays,stage:'prod',balance:r2(c.goods*.7),freight:c.mode.cost,duty:c.du.t,dutyL:c.du.L,missing:Object.entries(d.certs||{}).filter(([k,v])=>!v).map(([k])=>k),certs:Object.entries(d.certs||{}).filter(([k,v])=>v).map(([k])=>k),insp:!!d.insp,sample:!!d.sample,quality:Math.min(.99,d.sup.q+(d.sample?.03:0)+(d.insp?.04:0)),landed:r2(c.landed),days:c.mode.days,el:0};
  S.orders.push(o);log(`Order: ${d.qty} × ${p.n} from ${ORIG[d.origin].n}. Deposit ${m(now)} paid.`);
- $('#modal').style.display='none';save();view='home';speed=speed||1;render();focusFactory(o);
+ $('#modal').style.display='none';save();view='home';speed=speed||1;render();routeView(o);
  modal(`<div class="factory">🏭</div><h2 style="text-align:center">Production started!</h2>
  <ul class="docs"><li>✅ Proforma invoice (PI) signed<small>${trk('d_pi')}</small></li><li>✅ Deposit 30% paid — ${m(c.goods*.3)}<small>${trk('d_dep')}</small></li></ul>
  <p class="mut">Production takes about ${prodDays} days. Watch the clock — the game runs faster than real time. ⏩ speeds it up.</p>
- <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Watch it on the map →</button>`);
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.watchFactory(${o.id})">Watch it on the map →</button>`);
 }
 const ord=id=>S.orders.find(x=>x.id===id);
 
@@ -1113,7 +1116,7 @@ function ship(id){
  $('#modal').style.display='none';refresh();fxShip(o,()=>modal(`<h2>${o.mode.ic} On the road!</h2><p class="mut">${p.n} → ${DEST[o.dest].n} · about ${o.days} days</p>
  <ul class="docs">${shipDocs(o).map(x=>`<li>✅ ${x[0]}<small>${trk(x[1])}</small></li>`).join('')}</ul>
  ${o.delay?'<p class="mut">⚓ Port is congested — +5 days expected.</p>':''}
- <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM();IA.follow(${o.id},${['air','exp'].includes(o.mode.k)?420:260})">Follow it on the map →</button>`));
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.watchShip(${o.id},${['air','exp'].includes(o.mode.k)?420:260})">Follow it on the map →</button>`));
 }
 function customsPopup(o){
  const p=P(o.pid),us=S.market==='US',intra=!us&&EU_ORIG.includes(o.origin);
@@ -1213,7 +1216,7 @@ function renderLearn(){
 }
 
 /* ================= BOOT ================= */
-window.IA={cityPick,cityList,pickCity,suggest,sendSug,follow,toggleFollow,takeLoan,fitQty,moneyHelp,cancelOrd,levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
+window.IA={watchFactory,watchShip,cityPick,cityList,pickCity,suggest,sendSug,follow,toggleFollow,takeLoan,fitQty,moneyHelp,cancelOrd,levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
  d:(k,v,nx)=>dset(k,v,nx),filt:c=>{filt=c;srch='';renderSource()},search,get S(){return S},get st(){return st},get draft(){return draft}};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#pubb')&&!$('.factory'))closeM()});
 load();initMap();render();showTitle('start');
