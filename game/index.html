@@ -33,6 +33,14 @@ header .wrap{display:flex;gap:8px;align-items:center;padding:8px 12px}
 #map .cty.home{fill:#fde9a6}
 #map.pick .cty{cursor:pointer}#map.pick .cty:hover{fill:#f7dd7f}#map .cty.sel{fill:#f2c230}
 #zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#clock{display:none!important}
+#upg{position:absolute;top:12px;right:10px;z-index:4;border:0;border-radius:12px;padding:6px 11px;min-height:0;width:auto;font:800 12.5px Poppins,sans-serif;line-height:1.2;color:#0b1630;cursor:pointer;
+ background:linear-gradient(110deg,#f2c230 0%,#ffe27a 35%,#fff6c9 45%,#ffe27a 55%,#f2c230 100%);background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;
+ box-shadow:0 0 0 1.5px #fff,0 3px 10px #f2c23088,0 0 16px #f2c23055;display:none;align-items:center;gap:6px;white-space:nowrap;text-align:left}
+#upg.show{display:flex}#upg small{display:block;font:600 9.5px Poppins,sans-serif;opacity:.75}#upg:active{transform:scale(.96)}
+@keyframes shine{0%,55%{background-position:100% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){#upg{animation:none;background-position:40% 0}}
+.lvl.next{box-shadow:0 0 0 2px var(--acc),0 0 18px #f2c23055}
 #zm button.on{background:#f2c230;box-shadow:0 0 0 3px #fff,0 2px 8px #0005}
 #zm button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:20px;box-shadow:0 2px 8px #0005}
 #mapNote{position:absolute;left:10px;right:62px;bottom:10px;background:#0b1630eb;border-left:4px solid var(--acc);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600;pointer-events:none;color:#fff}
@@ -146,7 +154,7 @@ body.big main{display:none}body.big #mapNote{display:none}
 </head>
 <body>
 <header><div class="wrap"><div class="logo">Panonia <span>Dropshipping</span></div><div class="stat" id="hstat"></div></div></header>
-<div id="mapBox"><svg id="map" aria-label="World trade map"></svg><div id="zm"><button onclick="IA.zoom(1.4)" aria-label="Zoom in">+</button><button onclick="IA.zoom(1/1.4)" aria-label="Zoom out">−</button><button id="flw" onclick="IA.toggleFollow()" aria-label="Follow the shipment" style="display:none">🎯</button><button onclick="IA.zoom(0)" aria-label="Center">◎</button><button onclick="IA.salesView(!document.body.classList.contains('big'))" aria-label="Sales map">🛒</button></div><div id="sbn"><span></span><button onclick="IA.salesView(false)">✕ Back to desk</button></div><div id="dateTag"></div><div id="clock"></div><div id="mapNote"></div></div>
+<div id="mapBox"><svg id="map" aria-label="World trade map"></svg><div id="zm"><button onclick="IA.zoom(1.4)" aria-label="Zoom in">+</button><button onclick="IA.zoom(1/1.4)" aria-label="Zoom out">−</button><button id="flw" onclick="IA.toggleFollow()" aria-label="Follow the shipment" style="display:none">🎯</button><button onclick="IA.zoom(0)" aria-label="Center">◎</button><button onclick="IA.salesView(!document.body.classList.contains('big'))" aria-label="Sales map">🛒</button></div><div id="sbn"><span></span><button onclick="IA.salesView(false)">✕ Back to desk</button></div><div id="dateTag"></div><div id="clock"></div><button id="upg" onclick="IA.levels()" aria-label="Unlock the next level"></button><div id="mapNote"></div></div>
 <main class="wrap" id="app"></main>
 <nav id="nav"></nav>
 <div id="toasts"></div>
@@ -372,7 +380,7 @@ function grant(k,silent){if(OWN[k])return;OWN[k]=true;if(k==='l3')OWN.l2=OWN.l2|
  if((k==='l2'||k==='l4')&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
  if(k==='l4'&&S&&!S.l4cap){S.l4cap=true;S.cash+=15000;S.goal=(S.goal||35000)+40000;log('⭐ Level 4: +$15,000 extra capital for big products');save()}
  if(!silent){toast('⭐ '+LVL[k].name+' unlocked!');levels()}
- if(S&&!titleOn())render()}
+ if(S&&!titleOn())render();upgBtn()}
 // Called by the native app after a purchase or restore succeeds.
 window.PDUnlock=function(productId){for(const k in LVL)if(LVL[k].id===productId)grant(k)};
 function buy(k){
@@ -425,10 +433,13 @@ function sendSug(){const t=($('#sugT')||{}).value||'';if(!t.trim()){toast('Write
  if(S){S.sugAsked=true;save()}
  try{window.location.href=url}catch(e){}
  setTimeout(()=>modal(`<h2>✉️ Thank you!</h2><p class="mut">Your email app should open now with the message ready — press send there.</p><p class="mut" style="margin-top:6px">If nothing opened, write to <b>${SUG_MAIL}</b>.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">OK</button>`),400)}
+function nextLvl(){return ['l2','l3','l4'].find(k=>!has(k))}
+function upgBtn(){const b=$('#upg');if(!b)return;const k=S&&nextLvl();if(!k){b.classList.remove('show');return}
+ b.innerHTML=`<span style="font-size:15px">⭐</span><span>Unlock Level ${k.slice(1)}<small>${priceOf(k)} · one-time</small></span>`;b.classList.add('show')}
 function levels(why){
  const fromTitle=titleOn();
  const L1=`<div class="lvl own"><h3><span>Level 1 · Free</span><span class="good">✓</span></h3><ul><li>Whole import flow: factory → transport → customs → sales</li><li>${FREE_IMPORTS} imports · $5,000 start · selling in the USA</li></ul></div>`;
- const card=(k,items)=>`<div class="lvl ${has(k)?'own':''}"><h3><span>${LVL[k].name}</span>${has(k)?'<span class="good">✓ Unlocked</span>':`<span class="pr">${priceOf(k)}</span>`}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+ const nx=nextLvl(),card=(k,items)=>`<div class="lvl ${has(k)?'own':''} ${k===nx?'next':''}" id="lv_${k}"><h3><span>${LVL[k].name}</span>${has(k)?'<span class="good">✓ Unlocked</span>':`<span class="pr">${priceOf(k)}</span>`}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>
  ${has(k)?'':`<button class="pri" style="width:100%" onclick="IA.buy('${k}')">Unlock for ${priceOf(k)}</button>`}</div>`;
  modal(`<div class="row sp"><h2>⭐ Levels</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
  ${why?`<p style="margin:6px 0">${why}</p>`:''}
@@ -440,6 +451,7 @@ function levels(why){
  <p class="mut" style="font-size:12px">One-time purchases, no subscription. Prices are shown in your local currency in the store. The game teaches how importing works — it does not promise any earnings.</p>
  <button style="width:100%;margin-top:6px" onclick="IA.restore()">↻ Restore purchases</button>`);
  $('#modal').style.zIndex=fromTitle?50:20;
+ if(!why&&nx&&nx!=='l2')setTimeout(()=>{const e=document.getElementById('lv_'+nx);if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},120);
 }
 const $=s=>document.querySelector(s);
 const m=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -833,7 +845,7 @@ function tick(){
  save();refresh();nextQ();
 }
 function nextQ(){if(open()||fxOn()||!Q.length)return;Q.shift()()}
-function refresh(){flwBtn();header();drawGame();drawSales();salesBanner();mapNote();$('#dateTag').textContent=`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`;if(view==='home')renderHome();if(view==='store'&&!document.activeElement.matches('input'))renderStore()}
+function refresh(){flwBtn();upgBtn();header();drawGame();drawSales();salesBanner();mapNote();$('#dateTag').textContent=`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`;if(view==='home')renderHome();if(view==='store'&&!document.activeElement.matches('input'))renderStore()}
 
 /* ================= MONEY HELP ================= */
 // Money already promised to open orders (balance, freight, duties not paid yet).
@@ -900,7 +912,7 @@ function nav(){
 }
 function go(v){view=v;render();window.scrollTo(0,0)}
 function render(){
- header();nav();clock();mapNote();
+ header();nav();clock();mapNote();upgBtn();
  if(!S){drawStartMap();return renderStart()}
  drawGeo();drawGame();
  ({home:renderHome,source:renderSource,store:renderStore,learn:renderLearn})[view]();
@@ -1074,7 +1086,7 @@ function placeOrder(){
  $('#modal').style.display='none';save();view='home';speed=speed||1;render();routeView(o);
  modal(`<div class="factory">🏭</div><h2 style="text-align:center">Production started!</h2>
  <ul class="docs"><li>✅ Proforma invoice (PI) signed<small>${trk('d_pi')}</small></li><li>✅ Deposit 30% paid — ${m(c.goods*.3)}<small>${trk('d_dep')}</small></li></ul>
- <p class="mut">Production takes about ${prodDays} days. Watch the clock — the game runs faster than real time. ⏩ speeds it up.</p>
+ <p class="mut">Production takes about ${prodDays} days. The game runs faster than real time — one day is about half a second.</p>
  <button class="pri" style="width:100%;margin-top:10px" onclick="IA.watchFactory(${o.id})">Watch it on the map →</button>`);
 }
 const ord=id=>S.orders.find(x=>x.id===id);
