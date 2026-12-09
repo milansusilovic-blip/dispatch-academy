@@ -86,6 +86,7 @@ input[type=range]{padding:0;accent-color:var(--acc)}
 .lvl ul{margin:6px 0 8px 18px;font-size:14px}
 .lvl .pr{font:800 20px Montserrat,sans-serif;color:var(--acc)}
 .optl{opacity:.6}
+.flg{display:inline-block;width:1.35em;height:.9em;vertical-align:-.08em;border-radius:2px;box-shadow:0 0 0 1px #0003;margin-right:2px}
 #title .tag{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;border:2px solid var(--acc);border-radius:30px;padding:7px 18px;font-weight:700;font-size:17px}
 #title .mc{width:100%;margin:22px 0 18px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 14px 30px #0007;aspect-ratio:1.05}
 #title .mc svg{display:block;width:100%;height:100%}
@@ -154,16 +155,17 @@ body.big main{display:none}body.big #mapNote{display:none}
 {
 /* ================= DATA ================= */
 const SITE='Panonia';
+const FL={"CN": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#de2910\"/><g transform=\"translate(6,6)\"><polygon points=\"0,-3 0.9,-0.9 3,-0.9 1.3,0.4 1.9,2.6 0,1.3 -1.9,2.6 -1.3,0.4 -3,-0.9 -0.9,-0.9\" fill=\"#ffde00\"/></g></svg>", "VN": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#da251d\"/><g transform=\"translate(15,10) scale(1.9)\"><polygon points=\"0,-3 0.9,-0.9 3,-0.9 1.3,0.4 1.9,2.6 0,1.3 -1.9,2.6 -1.3,0.4 -3,-0.9 -0.9,-0.9\" fill=\"#ffde00\"/></g></svg>", "IN": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"7\" fill=\"#ff9933\"/><rect y=\"6.6\" width=\"30\" height=\"6.8\" fill=\"#fff\"/><rect y=\"13.4\" width=\"30\" height=\"6.6\" fill=\"#138808\"/><circle cx=\"15\" cy=\"10\" r=\"2.3\" fill=\"none\" stroke=\"#000080\" stroke-width=\".8\"/></svg>", "RS": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"7\" fill=\"#c6363c\"/><rect y=\"6.6\" width=\"30\" height=\"6.8\" fill=\"#0c4076\"/><rect y=\"13.4\" width=\"30\" height=\"6.6\" fill=\"#fff\"/><rect x=\"7\" y=\"4.5\" width=\"5\" height=\"7\" rx=\"1.5\" fill=\"#c6363c\" stroke=\"#edb92e\" stroke-width=\".7\"/></svg>", "IT": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"10\" height=\"20\" fill=\"#009246\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce2b37\"/></svg>", "PT": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"12\" height=\"20\" fill=\"#046a38\"/><rect x=\"12\" width=\"18\" height=\"20\" fill=\"#da291c\"/><circle cx=\"12\" cy=\"10\" r=\"3.6\" fill=\"#ffe900\"/><rect x=\"10.6\" y=\"8.3\" width=\"2.8\" height=\"3.4\" fill=\"#fff\" stroke=\"#da291c\" stroke-width=\".5\"/></svg>", "PL": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"10\" fill=\"#fff\"/><rect y=\"10\" width=\"30\" height=\"10\" fill=\"#dc143c\"/></svg>", "MX": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"10\" height=\"20\" fill=\"#006847\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" width=\"10\" height=\"20\" fill=\"#ce1126\"/><circle cx=\"15\" cy=\"10\" r=\"2.4\" fill=\"#8c5a2b\"/></svg>", "US": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"0.00\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"3.08\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"6.15\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"9.23\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"12.31\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"15.38\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect y=\"18.46\" width=\"30\" height=\"1.54\" fill=\"#b22234\"/><rect width=\"13\" height=\"10.8\" fill=\"#3c3b6e\"/></svg>", "EU": "<svg class=\"flg\" viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#039\"/><circle cx=\"21.00\" cy=\"10.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"20.20\" cy=\"13.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"18.00\" cy=\"15.20\" r=\".9\" fill=\"#fc0\"/><circle cx=\"15.00\" cy=\"16.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"12.00\" cy=\"15.20\" r=\".9\" fill=\"#fc0\"/><circle cx=\"9.80\" cy=\"13.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"9.00\" cy=\"10.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"9.80\" cy=\"7.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"12.00\" cy=\"4.80\" r=\".9\" fill=\"#fc0\"/><circle cx=\"15.00\" cy=\"4.00\" r=\".9\" fill=\"#fc0\"/><circle cx=\"18.00\" cy=\"4.80\" r=\".9\" fill=\"#fc0\"/><circle cx=\"20.20\" cy=\"7.00\" r=\".9\" fill=\"#fc0\"/></svg>"};
 const ORIG={
- CN:{n:'China',f:'🇨🇳',fac:[114.06,22.54],port:[114.27,22.57],air:[113.81,22.64],prod:20},
- VN:{n:'Vietnam',f:'🇻🇳',fac:[106.7,10.8],port:[106.77,10.76],air:[106.66,10.82],prod:24},
- IN:{n:'India',f:'🇮🇳',fac:[75.79,26.91],port:[72.95,18.95],air:[72.87,19.09],prod:24},
- RS:{n:'Serbia',f:'🇷🇸',fac:[20.46,44.81],port:[14.43,45.33],air:[20.29,44.82],prod:14},
- IT:{n:'Italy',f:'🇮🇹',fac:[11.25,43.77],port:[10.3,43.55],air:[8.72,45.63],prod:18},
- PT:{n:'Portugal',f:'🇵🇹',fac:[-8.61,41.15],port:[-8.7,41.18],air:[-8.68,41.24],prod:18},
- PL:{n:'Poland',f:'🇵🇱',fac:[19.46,51.76],port:[18.65,54.4],air:[20.97,52.17],prod:14},
- MX:{n:'Mexico',f:'🇲🇽',fac:[-103.35,20.67],port:[-96.13,19.2],air:[-103.31,20.52],prod:15},
- US:{n:'USA (domestic)',f:'🇺🇸',fac:[-87.6,41.9],prod:1}
+ CN:{n:'China',f:FL.CN,fac:[114.06,22.54],port:[114.27,22.57],air:[113.81,22.64],prod:20},
+ VN:{n:'Vietnam',f:FL.VN,fac:[106.7,10.8],port:[106.77,10.76],air:[106.66,10.82],prod:24},
+ IN:{n:'India',f:FL.IN,fac:[75.79,26.91],port:[72.95,18.95],air:[72.87,19.09],prod:24},
+ RS:{n:'Serbia',f:FL.RS,fac:[20.46,44.81],port:[14.43,45.33],air:[20.29,44.82],prod:14},
+ IT:{n:'Italy',f:FL.IT,fac:[11.25,43.77],port:[10.3,43.55],air:[8.72,45.63],prod:18},
+ PT:{n:'Portugal',f:FL.PT,fac:[-8.61,41.15],port:[-8.7,41.18],air:[-8.68,41.24],prod:18},
+ PL:{n:'Poland',f:FL.PL,fac:[19.46,51.76],port:[18.65,54.4],air:[20.97,52.17],prod:14},
+ MX:{n:'Mexico',f:FL.MX,fac:[-103.35,20.67],port:[-96.13,19.2],air:[-103.31,20.52],prod:15},
+ US:{n:'USA (domestic)',f:FL.US,fac:[-87.6,41.9],prod:1}
 };
 const EU_ORIG=['IT','PT','PL'];
 const DEST={
@@ -200,6 +202,14 @@ const PRODUCTS=[
  {id:'planter',n:'Talavera ceramic planter',e:'🪴',src:{MX:7},w:1.5,v:.008,p:36.99,d:20,mfn:.06,c301:0,eu:.05,req:[],fee:6.6,cat:'Garden'},
  {id:'shears',n:'Garden pruning shears',e:'✂️',src:{CN:3.1},w:.3,v:.001,p:21.99,d:40,mfn:.01,c301:.25,eu:.017,req:[],fee:3.8,cat:'Garden'},
  {id:'beanie',n:'Knitted winter beanie',e:'🧶',src:{CN:1.4},w:.1,v:.0008,p:16.99,d:60,mfn:.16,c301:.075,eu:.12,req:[],fee:3.3,cat:'Fashion'},
+ {id:'fridge',n:'Compact mini fridge 3.1 cu ft',e:'🧊',src:{CN:78},w:20,v:.12,p:189.99,d:14,mfn:0,c301:.25,eu:.019,req:['DOE'],fee:24,cat:'Big & serious',lvl:4},
+ {id:'dishw',n:'Countertop dishwasher',e:'🍽️',src:{CN:115},w:18,v:.09,p:329.99,d:8,mfn:.024,c301:.25,eu:.027,req:['DOE','ETL'],fee:24,cat:'Big & serious',lvl:4},
+ {id:'espresso',n:'Semi-pro espresso machine',e:'☕',src:{IT:240,CN:120},w:12,v:.06,p:599.99,d:7,mfn:.039,c301:.25,eu:.027,req:['ETL'],fee:18,cat:'Big & serious',lvl:4},
+ {id:'pool',n:'Above-ground frame pool 12 ft',e:'🏊',src:{CN:95},w:30,v:.11,p:299.99,d:10,mfn:.04,c301:.075,eu:.027,req:['POOL'],fee:28,cat:'Big & serious',lvl:4},
+ {id:'gen',n:'Inverter generator 2200 W',e:'⚡',src:{CN:210},w:21,v:.08,p:549.99,d:7,mfn:.025,c301:.25,eu:.027,req:['EPA'],fee:25,cat:'Big & serious',lvl:4},
+ {id:'laser',n:'Desktop laser engraver 10 W',e:'🔦',src:{CN:160},w:9,v:.05,p:399.99,d:9,mfn:0,c301:.25,eu:.027,req:['LASER','FCC'],fee:15,cat:'Big & serious',lvl:4},
+ {id:'tread',n:'Folding electric treadmill',e:'🏃',src:{CN:165},w:35,v:.2,p:449.99,d:9,mfn:0,c301:.25,eu:.027,req:['ETL'],fee:35,cat:'Big & serious',lvl:4},
+ {id:'drill',n:'Benchtop drill press',e:'🛠️',src:{CN:70,PL:118},w:22,v:.06,p:189.99,d:8,mfn:0,c301:.25,eu:.017,req:['ETL'],fee:24,cat:'Big & serious',lvl:4},
  {id:'drop',n:'Phone accessory bundle (US dropship supplier)',e:'📦',src:{US:9.5},w:.3,v:.001,p:24.99,d:50,mfn:0,c301:0,eu:0,req:[],fee:0,cat:'Dropship',drop:true}
 ];
 const REQ={
@@ -209,6 +219,11 @@ const REQ={
  FDAF:{n:'FDA registration + Prior Notice + English label',c:300,crit:true,t:'Food imports to the US need FDA facility registration, a Prior Notice before arrival and an English label.',sr:'Uvoz hrane u SAD traži FDA registraciju, Prior Notice pre dolaska i etiketu na engleskom.'},
  MOCRA:{n:'Cosmetics listing + label (FDA)',c:300,crit:false,t:'Cosmetic soaps need FDA cosmetics registration/listing and correct labeling.',sr:'Kozmetički sapuni traže FDA prijavu i ispravnu etiketu.'},
  P65:{n:'California Prop 65 warning',c:50,crit:false,t:'California requires a warning label if a product can contain listed chemicals.',sr:'Kalifornija traži upozorenje ako proizvod može sadržati navedene hemikalije.'},
+ DOE:{n:'DOE energy certification (+ FTC EnergyGuide label)',c:900,crit:true,t:'In the US the importer counts as the manufacturer: appliances like fridges and dishwashers must be certified to the Department of Energy, or CBP refuses them at the border.',sr:'U SAD se uvoznik smatra proizvođačem: frižideri i mašine za sudove moraju imati DOE sertifikat, inače ih carina vraća.'},
+ ETL:{n:'UL / ETL safety listing',c:1500,crit:false,t:'Not a federal law, but big marketplaces and stores ask for a UL or ETL safety listing on electrical machines.',sr:'Nije zakon, ali veliki sajtovi i prodavnice traže UL ili ETL bezbednosni test za električne mašine.'},
+ EPA:{n:'EPA engine certificate + Form 3520-21',c:1500,crit:true,t:'Engines (generators, mowers) need an EPA certificate of conformity and an emissions label; your broker files the EPA import declaration.',sr:'Motori (agregati, kosilice) traže EPA sertifikat i etiketu o emisiji; špediter podnosi EPA deklaraciju.'},
+ LASER:{n:'FDA laser product report (accession no.)',c:1200,crit:true,t:'Laser engravers are radiation-emitting products: the maker files a report with FDA and the accession number goes on the import entry.',sr:'Laserski graveri moraju biti prijavljeni FDA; broj prijave ide u carinsku deklaraciju.'},
+ POOL:{n:'Pool safety test (ASTM F2666) + warnings',c:800,crit:true,t:'Above-ground pools must meet the pool safety standard with drowning warnings; CPSC has recalled millions of pools for climbable straps.',sr:'Bazeni moraju ispuniti standard bezbednosti sa upozorenjima o davljenju; CPSC je povukao milione bazena.'},
  CE:{n:'CE + EU responsible person (GPSR)',c:300,crit:true,t:'Non-EU goods sold in the EU need an EU responsible person and CE marking where it applies.',sr:'Roba van EU prodata u EU mora imati odgovorno lice u EU i CE oznaku gde je potrebno.'}
 };
 const TIPS={
@@ -241,6 +256,8 @@ const GIB_HH=[[-10,38],[-10,44],[-5,48.5],[1.5,50.8],[4,52.5],[8,54]];
 const RAIL=[[108.94,34.34],[103.8,36.06],[87.6,43.8],[80.4,44.2],[71.4,51.2],[49,53.2],[37.6,55.75],[27.56,53.9],[23.5,52.05],[13.4,52.5],[6.76,51.43]];
 const TRUCK_EU={RS:[[19.04,47.5],[16.37,48.2],[14.4,50.08]],IT:[[11.3,44.5],[11.5,47],[11.58,48.14]],PT:[[-3.7,40.4],[-0.58,44.84],[2.35,48.86],[8.68,50.1]],PL:[[17.03,51.1],[13.74,51.05]]};
 const SEA_EU_US={RS:[[14.5,44.5],[17,42],[18.5,40],[16,37.5],[11,37.4],[0,37],[-5.6,35.95],...ATL_NY],IT:[[9.5,41],[5,39],[0,37],[-5.6,35.95],...ATL_NY],PT:[[-20,40],[-45,41],[-65,40.5]],PL:[[14.5,55.2],[11,57.8],[7,57],[3,53],[1.5,51],[-5,49.5],[-30,45],[-55,42],[-68,40.5]]};
+// Sea lanes computed on the game's own world map: water only (Suez, Gibraltar, Malacca, English Channel, Danish straits).
+const SEA={"CN_USW":[[114.3,22.3],[117.5,22.7],[122.1,26.1],[149.7,29.5],[241.9,33.5]],"VN_USW":[[107.1,10.3],[107.7,9.7],[122.3,20.3],[241.9,33.5]],"IN_USE":[[72.7,18.9],[48,12.3],[45.5,12.2],[43.9,12.45],[43.4,12.6],[43,13.3],[42.3,14.8],[40.2,18.1],[38.3,21.4],[36.4,24.4],[34.6,27.1],[33.75,27.75],[33.5,28.1],[33.15,28.6],[32.85,29.1],[32.6,29.85],[32.35,31.25],[32.3,31.75],[31.3,32.5],[7.7,38.1],[-7.1,35.7],[-73.7,40.3]],"MX_USE":[[-96.1,19.5],[-79.7,25.3],[-74.5,36.9],[-73.7,40.3]],"RS_USE":[[14.3,44.9],[15.7,42.9],[18.9,40.3],[17.7,38.3],[14.7,35.9],[8.7,38.1],[-7.1,35.7],[-73.7,40.3]],"IT_USE":[[10.1,43.5],[7.5,42.1],[2.9,38.5],[-3.7,35.9],[-72.1,38.5],[-73.7,40.3]],"PT_USE":[[-8.9,40.9],[-73.7,40.3]],"PL_USE":[[18.5,54.9],[17.5,55.7],[14.9,54.7],[13,55],[12.75,55.45],[12.6,55.85],[12.4,56.15],[11.7,57.1],[10.9,57.85],[4.3,57.1],[-4.7,59.9],[-73.3,39.9],[-73.7,40.3]],"CN_DE":[[114.3,22.3],[105.7,3.5],[104.5,2.1],[104.3,1.9],[104.1,1.7],[103.9,1.7],[103.7,1.7],[103.5,1.7],[103.3,1.7],[103.1,1.7],[102.9,1.7],[102.7,1.7],[102.5,1.7],[102.3,1.9],[101.9,2.1],[101.7,2.3],[100.9,2.7],[96.9,6.1],[58.7,5.3],[50.3,12.9],[48,12.3],[45.5,12.2],[43.9,12.45],[43.4,12.6],[43,13.3],[42.3,14.8],[40.2,18.1],[38.3,21.4],[36.4,24.4],[34.6,27.1],[33.75,27.75],[33.5,28.1],[33.15,28.6],[32.85,29.1],[32.6,29.85],[32.35,31.25],[32.3,31.75],[7.9,38.1],[-7.1,35.7],[-9.9,37.3],[-9.3,44.7],[-3.9,49.5],[-1.5,50.5],[-1.3,50.7],[-0.7,50.9],[0.7,51.1],[0.9,51.3],[3.1,52.1],[6.5,54.3],[8.1,54.1]],"VN_DE":[[107.1,10.3],[104.5,2.1],[104.3,1.9],[104.1,1.7],[103.9,1.7],[103.7,1.7],[103.5,1.7],[103.3,1.7],[103.1,1.7],[102.9,1.7],[102.7,1.7],[102.5,1.7],[102.1,2.1],[101.9,2.1],[101.5,2.5],[101.1,2.5],[96.9,6.1],[58.7,5.3],[50.3,12.9],[48,12.3],[45.5,12.2],[43.9,12.45],[43.4,12.6],[43,13.3],[42.3,14.8],[40.2,18.1],[38.3,21.4],[36.4,24.4],[34.6,27.1],[33.75,27.75],[33.5,28.1],[33.15,28.6],[32.85,29.1],[32.6,29.85],[32.35,31.25],[32.3,31.75],[7.9,38.1],[-7.1,35.7],[-9.9,37.3],[-9.3,44.7],[-3.9,49.5],[-1.5,50.5],[-1.3,50.7],[-0.7,50.9],[0.7,51.1],[0.9,51.3],[3.1,52.1],[6.5,54.3],[8.1,54.1]],"IN_DE":[[72.7,18.9],[48,12.3],[45.5,12.2],[43.9,12.45],[43.4,12.6],[43,13.3],[42.3,14.8],[40.2,18.1],[38.3,21.4],[36.4,24.4],[34.6,27.1],[33.75,27.75],[33.5,28.1],[33.15,28.6],[32.85,29.1],[32.6,29.85],[32.35,31.25],[32.3,31.75],[7.9,38.1],[-7.1,35.7],[-9.9,37.3],[-9.3,44.7],[-3.9,49.5],[-1.5,50.5],[-1.3,50.7],[-0.7,50.9],[0.7,51.1],[0.9,51.3],[3.1,52.1],[6.5,54.3],[8.1,54.1]],"MX_DE":[[-96.1,19.5],[-82.9,23.9],[-1.1,50.7],[-0.9,50.9],[0.7,51.1],[0.9,51.3],[3.1,52.1],[6.5,54.3],[8.1,54.1]],"RTM_USE":[[3.9,52.1],[1.3,51.5],[1.1,51.3],[-0.5,50.9],[-0.9,50.9],[-1.1,50.7],[-6.1,49.1],[-73.7,40.3]]};
 const IC={truck:'🚚',sea:'🚢',air:'✈️',rail:'🚆'};
 function u(p,ref){return (ref>60&&p[0]<-30)?[p[0]+360,p[1]]:p} // unwrap eastward of Asia
 function buildRoute(o,mk,dk){
@@ -259,22 +276,13 @@ function buildRoute(o,mk,dk){
   L.push({k:'truck',pts:[O.fac,[112,28],[108.94,34.34]]});
   L.push({k:'rail',pts:RAIL});
   if(dk==='DE')L.push({k:'truck',pts:[[6.76,51.43],[9,51.3],D.fc]});
-  else{L.push({k:'truck',pts:[[6.76,51.43],[4.1,51.95]]});L.push({k:'sea',pts:[[4.1,51.95],[3,52.3],[1.5,51],[-5,49.5],[-30,45],[-60,41],D.port]});L.push({k:'truck',pts:[D.port,D.fc]})}
- }else{ // sea
-  L.push({k:'truck',pts:[O.fac,O.port]});
-  let s;
-  if(dk==='USW'){s=o==='VN'?[[108,9],[115,15],[122,22],...PAC]:PAC;s=[O.port,...s,[D.port[0]+360,D.port[1]]];L.push({k:'sea',pts:s});L.push({k:'truck',pts:[D.port,D.fc]});return L}
-  if(dk==='USE'){
-   if(o==='IN')s=[O.port,[60,14],...SUEZ,...ATL_NY,D.port];
-   else if(o==='MX')s=[O.port,[-88,23],[-81,24.5],[-78,30],D.port];
-   else s=[O.port,...SEA_EU_US[o],D.port];
-  }else{ // DE
-   if(o==='CN')s=[O.port,...IO_CN,...SUEZ,...GIB_HH,D.port];
-   else if(o==='VN')s=[O.port,...IO_VN,...SUEZ,...GIB_HH,D.port];
-   else if(o==='IN')s=[O.port,[60,14],...SUEZ,...GIB_HH,D.port];
-   else s=[O.port,[-88,23],[-80.5,24.5],[-75,30],[-40,40],[-10,46],[-5,48.5],[1.5,50.8],[4,52.5],[8,54],D.port];
-  }
-  L.push({k:'sea',pts:s});L.push({k:'truck',pts:[D.port,D.fc]});
+  else{const sp=SEA.RTM_USE;L.push({k:'truck',pts:[[6.76,51.43],[4.48,51.92],sp[0]]});L.push({k:'sea',pts:sp});L.push({k:'truck',pts:[sp[sp.length-1],D.port,D.fc]})}
+ }else{ // sea — water-only lanes
+  const key=o+'_'+(dk==='USW'?'USW':dk==='DE'?'DE':'USE'),sp=SEA[key];
+  const last=sp[sp.length-1],lastN=[norm(last[0]),last[1]];
+  L.push({k:'truck',pts:[O.fac,O.port,sp[0]]});
+  L.push({k:'sea',pts:sp});
+  L.push({k:'truck',pts:[lastN,D.port,D.fc]});
  }
  return L;
 }
@@ -295,7 +303,7 @@ const TRD={"en":["You are a small business: buy products abroad, ship them to yo
 const LANGS=[["en", "English only", "No translation"], ["sr", "Srpski", "Serbian"], ["ru", "Русский", "Russian"], ["kk", "Қазақша", "Kazakh"], ["uk", "Українська", "Ukrainian"], ["uz", "O‘zbekcha", "Uzbek"], ["es", "Español", "Spanish"], ["pt", "Português", "Portuguese"], ["pl", "Polski", "Polish"], ["ro", "Română", "Romanian"], ["de", "Deutsch", "German"], ["fr", "Français", "French"], ["it", "Italiano", "Italian"], ["tr", "Türkçe", "Turkish"], ["ar", "العربية", "Arabic"], ["hi", "हिन्दी", "Hindi"], ["ur", "اردو", "Urdu"], ["bn", "বাংলা", "Bengali"], ["fil", "Filipino", "Filipino"], ["id", "Bahasa Indonesia", "Indonesian"], ["vi", "Tiếng Việt", "Vietnamese"], ["th", "ไทย", "Thai"], ["zh", "中文", "Chinese"], ["ja", "日本語", "Japanese"], ["ko", "한국어", "Korean"], ["sw", "Kiswahili", "Swahili"], ["hu", "Magyar", "Hungarian"], ["el", "Ελληνικά", "Greek"], ["bg", "Български", "Bulgarian"], ["mk", "Македонски", "Macedonian"], ["sq", "Shqip", "Albanian"]];
 const LMAP={hr:'sr',bs:'sr',cnr:'sr',me:'sr',sh:'sr',be:'ru',tl:'fil',ms:'id',in:'id',iw:'en'};
 let LANG=(()=>{try{const v=localStorage.getItem('ia-lang');if(v&&(v==='en'||TRD[v]))return v}catch(e){}const n=String(navigator.language||'en').toLowerCase().split('-')[0];const c=LMAP[n]||n;return TRD[c]?c:'en'})();
-function trk(id){const i=TRK.indexOf(id),en=TRD.en[i];if(LANG==='en'||!TRD[LANG])return en;const rtl=['ar','ur'].includes(LANG);return en+`<div class="sr"${rtl?' dir="rtl"':''}>${TRD[LANG][i]}</div>`}
+function trk(id){const i=TRK.indexOf(id),en=TRD.en[i];if(i<0){const q=REQ[id.slice(2)];if(!q)return '';return q.t+(LANG==='sr'?`<div class="sr">${q.sr}</div>`:'')}if(LANG==='en'||!TRD[LANG])return en;const rtl=['ar','ur'].includes(LANG);return en+`<div class="sr"${rtl?' dir="rtl"':''}>${TRD[LANG][i]}</div>`}
 /* ================= STATE ================= */
 let S=null,view='home',draft=null,speed=1,Q=[],busy=false,customers=[];
 const KEY='importAcademy_v4';
@@ -305,16 +313,17 @@ function load(){try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}catch
 /* ================= LEVELS / PURCHASES ================= */
 // Free: 2 imports. Level 2 (pd_level2): FCL, kids & food, ads, +$10k capital, Europe & rail. Level 3 (pd_level3): own brand.
 const FREE_IMPORTS=2;
-const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'}};
+const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'},l4:{id:'pd_level4',price:'$4.99',name:'Level 4 · Big & Serious'}};
+const scaled=()=>has('l2')||has('l4');
 let OWN=(()=>{try{return JSON.parse(localStorage.getItem('pd-owned')||'{}')}catch(e){return {}}})();
 function saveOwn(){try{localStorage.setItem('pd-owned',JSON.stringify(OWN))}catch(e){}}
 const has=k=>!!OWN[k];
 const native=()=>window.PDStore&&typeof window.PDStore.buy==='function';
 function priceOf(k){try{const p=native()&&window.PDStore.prices&&window.PDStore.prices[LVL[k].id];if(p)return p}catch(e){}return LVL[k].price}
 function importsUsed(){return S?S.orders.length:0}
-function lockTag(k){return `<span class="lock">🔒 ${k==='l3'?'Level 3':'Level 2'}</span>`}
+function lockTag(k){return `<span class="lock">🔒 Level ${k.slice(1)}</span>`}
 function grant(k,silent){if(OWN[k])return;OWN[k]=true;if(k==='l3')OWN.l2=OWN.l2||false;saveOwn();
- if(k==='l2'&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
+ if((k==='l2'||k==='l4')&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
  if(!silent){toast('⭐ '+LVL[k].name+' unlocked!');levels()}
  if(S&&!titleOn())render()}
 // Called by the native app after a purchase or restore succeeds.
@@ -347,7 +356,8 @@ function levels(why){
  modal(`<div class="row sp"><h2>⭐ Levels</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
  ${why?`<p style="margin:6px 0">${why}</p>`:''}
  ${L1}
- ${card('l2',['Unlimited imports','Own 20ft container (FCL)','Kids products & food — CPC and FDA rules','Ads for your listings','+$10,000 extra capital','🇪🇺 Sell in Europe + 🚆 China–Europe train'])}
+ ${card('l2',['Unlimited imports','Own 20ft container (FCL)','Kids products & food — CPC and FDA rules','Ads for your listings','+$10,000 extra capital',FL.EU+' Sell in Europe + 🚆 China–Europe train'])}
+ ${card('l4',['Big products: appliances, pools, generators, machines','Real US rules: DOE energy, EPA engines, FDA lasers, pool safety','Bigger freight, bigger price — unlimited imports and own container included'])}
  ${card('l3',['Your own brand: logo, packaging, trademark','Brand Registry protection','Brand products sell better and at higher prices'])}
  <p class="mut" style="font-size:12px">One-time purchases, no subscription. Prices are shown in your local currency in the store. The game teaches how importing works — it does not promise any earnings.</p>
  <button style="width:100%;margin-top:6px" onclick="IA.restore()">↻ Restore purchases</button>`);
@@ -375,11 +385,11 @@ const OCEANS=[[-42,30,'Atlantic Ocean',20],[-150,18,'Pacific Ocean',24],[170,25,
 const CONTS=[[-100,47,'NORTH AMERICA',17],[-58,-8,'SOUTH AMERICA',14],[15,50,'EUROPE',11],[18,3,'AFRICA',19],[95,52,'ASIA',24],[134,-25,'AUSTRALIA',14]];
 const CITY=[['New York',-74,40.7,'r'],['Los Angeles',-118.2,34,'r'],['Chicago',-87.6,41.9,'l'],['Houston',-95.4,29.8,'r'],['London',-0.1,51.5,'l'],['Amsterdam',4.9,52.4,'r'],['Madrid',-3.7,40.4,'l'],['Belgrade',20.46,44.81,'r'],['Istanbul',29,41,'r'],['Dubai',55.3,25.2,'l'],['Mumbai',72.9,19.1,'l'],['Shenzhen',114.1,22.5,'l'],['Shanghai',121.5,31.2,'r'],['Tokyo',139.7,35.7,'r'],['Ho Chi Minh',106.7,10.8,'l'],['São Paulo',-46.6,-23.5,'r'],['Mexico City',-99.1,19.4,'l']];
 const AMBR=[
- ['sea',[[121.8,31.2],[124,27],[120,18],[112,10],[105,3],[103.8,1.2],[97,6],[80,5.8],[60,13],[51,12.5],[43.4,12.6],[38.5,20],[32.55,29.9],[32.3,31.6],[20,34],[11,37.4],[0,37],[-5.6,35.95],[-10,40],[-9.5,45],[-5,48.5],[1.5,50.8],[4.1,51.95]],.9],
- ['sea',[[4.1,51.95],[-5,49.5],[-30,45],[-55,42],[-74,40.5]],.9],
- ['sea',[[-118.2,33.75],[-125,35],[-150,38],[-179.9,40]],.8],
- ['sea',[[-46.3,-23.9],[-35,-8],[-25,10],[-15,30],[-9.3,38.6]],.8],
- ['sea',[[114.2,22.3],[125,30],[135,34],[139.7,35.3]],.7],
+ ['sea',[[121.9,31.3],[122.9,30.1],[109.9,7.7],[104.5,2.1],[104.3,1.9],[104.1,1.7],[103.9,1.7],[103.7,1.7],[103.5,1.7],[103.3,1.7],[103.1,1.7],[102.9,1.7],[102.7,1.7],[102.5,1.7],[102.3,1.9],[101.9,2.1],[101.7,2.3],[100.9,2.7],[96.9,6.1],[58.5,5.3],[50.3,12.9],[48,12.3],[45.5,12.2],[43.9,12.45],[43.4,12.6],[43,13.3],[42.3,14.8],[40.2,18.1],[38.3,21.4],[36.4,24.4],[34.6,27.1],[33.75,27.75],[33.5,28.1],[33.15,28.6],[32.85,29.1],[32.6,29.85],[32.35,31.25],[32.3,31.75],[31.3,32.5],[7.7,38.1],[-7.1,35.7],[-9.9,37.3],[-9.5,43.9],[-3.9,49.5],[-1.5,50.5],[-1.3,50.7],[-0.7,50.9],[0.7,51.1],[0.9,51.3],[3.7,52.3],[3.9,52.1]],.9],
+ ['sea',[[3.9,52.1],[1.3,51.5],[1.1,51.3],[-0.5,50.9],[-0.9,50.9],[-1.1,50.7],[-6.1,49.1],[-73.7,40.3]],.9],
+ ['sea',[[-118.5,33.7],[-179.9,40.1]],.8],
+ ['sea',[[-46.1,-24.1],[-41.7,-23.5],[-38.3,-17.7],[-9.5,38.5]],.8],
+ ['sea',[[113.9,22.3],[114.1,21.9],[118.1,23.3],[122.3,26.1],[139.3,34.1],[139.7,34.9]],.7],
  ['air',[[8.6,50],[-20,55],[-50,52],[-73.8,40.6]],2.2],
  ['air',[[55.4,25.2],[35,38],[10,48],[-0.45,51.47]],2.2],
  ['air',[[-118.4,33.9],[-95,40],[-73.8,40.6]],2],
@@ -720,6 +730,32 @@ function tick(){
 function nextQ(){if(open()||fxOn()||!Q.length)return;Q.shift()()}
 function refresh(){header();drawGame();drawSales();salesBanner();mapNote();$('#dateTag').textContent=`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`;if(view==='home')renderHome();if(view==='store'&&!document.activeElement.matches('input'))renderStore()}
 
+/* ================= MONEY HELP ================= */
+// Money already promised to open orders (balance, freight, duties not paid yet).
+function committed(){let c=0;S.orders.forEach(o=>{if(['prod','ready','wait'].includes(o.stage))c+=o.balance+o.freight+(o.duty||0);else if(['transit','held'].includes(o.stage))c+=(o.duty||0)});return c}
+const freeCash=()=>S.cash-committed();
+const LOAN_MAX=10000,LOAN_FEE=.05;
+const loanRoom=()=>Math.max(0,LOAN_MAX-(S.loan||0));
+function takeLoan(amt,then){amt=Math.ceil(Math.min(amt,loanRoom())/100)*100;if(amt<=0)return;S.cash+=amt;S.loan=(S.loan||0)+Math.round(amt*(1+LOAN_FEE));log(`🏦 Seller loan ${m(amt)} (fee 5%). Paid back from sales automatically.`);save();toast('🏦 +'+m(amt));
+ $('#modal').style.display='none';refresh();if(then)then();else render()}
+function cheaperIdeas(budget){return PRODUCTS.filter(p=>!p.drop&&!needL2(p)&&!needL4(p)&&!(S.market==='EU'&&p.drop)).map(p=>{const o=Object.keys(p.src).sort((a,b)=>p.src[a]-p.src[b])[0];const moq=o==='CN'?300:200;return {p,cost:p.src[o]*moq*1.75,o}}).filter(x=>x.cost<=budget).sort((a,b)=>b.p.p/b.p.src[b.o]-a.p.p/a.p.src[a.o]).slice(0,3)}
+function selling(){return Object.keys(S.list).some(id=>{const L=S.list[id];return L.drop||((S.stock[id]||{}).qty>0)})}
+function loanBox(need,act){if(loanRoom()<100)return '';const amt=Math.min(loanRoom(),Math.ceil(need/100)*100);
+ return `<div class="opt" onclick="${act.replace('AMT',amt)}"><b>🏦 Seller loan ${m(amt)}</b><div class="mut">Fee 5% (${m(Math.round(amt*LOAN_FEE))}). Paid back automatically from your sales — no monthly payments.</div></div>`}
+function moneyHelp(why,need,opts){
+ const ideas=cheaperIdeas(Math.max(0,freeCash()));
+ modal(`<h2>💵 Not enough money — yet</h2><p style="margin:6px 0">${why}</p>
+ <table><tr><td>You have</td><td>${m(S.cash)}</td></tr>${committed()?`<tr><td class="mut">Already promised to open orders</td><td>−${m(committed())}</td></tr>`:''}<tr class="tot"><td>Free to spend</td><td>${m(Math.max(0,freeCash()))}</td></tr><tr><td>Needed</td><td>${m(need)}</td></tr></table>
+ <p class="mut" style="margin:8px 0">This is normal in importing — the game is not stuck. Pick one:</p>
+ ${opts||''}
+ ${ideas.length&&(!opts||!opts.includes('IA.fitQty'))?`<p style="margin-top:8px"><b>Products that fit your budget:</b></p>${ideas.map(x=>`<div class="opt" onclick="IA.closeM();IA.startOrder('${x.p.id}')">${x.p.e} <b>${x.p.n}</b><div class="mut">about ${m(x.cost)} all-in · sells ~${m(x.p.p,2)}</div></div>`).join('')}`:''}
+ <div class="tip" style="margin-top:8px">💡 Real sellers keep money for the 70% balance, freight and duty before they order. Small business loans and marketplace financing exist — borrow only what your sales can pay back.</div>
+ <button style="width:100%;margin-top:8px" onclick="IA.closeM()">Back</button>`)}
+function fitQty(){const d=draft,p=P(d.pid),k=d.calc.mode.k,free=freeCash();
+ const est=q=>{const ms=modesFor(d.origin,S.market,q*p.v,q*p.w),mi=Math.max(0,ms.findIndex(x=>x.k===k)),md=ms[mi],g=q*d.price,cert=Object.keys(d.certs||{}).reduce((a,r)=>a+(d.certs[r]?REQ[r].c:0),0);return {t:g+md.cost+dutyCalc(p,d.origin,S.market,g,md.k).t+cert+(d.insp?300:0)+(d.sample?95:0),ms,mi}};
+ let q=Math.floor(d.qty/10)*10,e=est(q);while(q>d.sup.moq&&e.t>free){q=Math.max(d.sup.moq,q-10);e=est(q)}
+ d.qty=q;d.modes=e.ms;d.mi=e.mi;d.step='review';orderModal();
+ if(e.t>free)setTimeout(()=>moneyHelp(`Even the minimum order (${d.sup.moq} pcs) costs about ${m(e.t)}.`,e.t,loanBox(e.t-free,`IA.takeLoan(AMT,()=>IA.orderModal())`)),50)}
 /* ================= START ================= */
 let st={lang:'en',country:null,coord:null,market:null,brand:''};
 function pickCountry(name,c){st.country=name;st.coord=capOf(name);st.market=EUROPE.includes(name)&&has('l2')?null:'US';drawStartMap(true);goLL(st.coord[0],st.coord[1],EUROPE.includes(name)?300:520);renderStart();setTimeout(()=>{const e=$('#step2');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
@@ -730,16 +766,16 @@ function renderStart(){
  <select onchange="this.value&&IA.pickCountry(this.value)"><option value="">Choose country…</option>${GROUPS.map(([g,l])=>`<optgroup label="${g}">${l.map(c=>`<option ${st.country===c?'selected':''}>${c}</option>`).join('')}</optgroup>`).join('')}</select>
  ${st.country?`<p style="margin-top:8px">📍 <b>${CAPS[st.country]?CAPS[st.country][0]+', ':''}${st.country}</b> <span class="mut">· ${eu?'Europe':st.country==='United States'?'USA':'works remotely'}</span></p>`:''}</div>
  ${st.country?`<div class="card" id="step2"><h2>2. Where do you sell?</h2>
-  <div class="opt ${st.market==='US'?'sel':''}" onclick="IA.st.market='US';IA.renderStart()"><b>🇺🇸 ${SITE} USA</b><div class="mut">Biggest market. US customs and tariffs apply.</div></div>
-  ${eu?`<div class="opt ${st.market==='EU'?'sel':''} ${has('l2')?'':'optl'}" onclick="${has('l2')?"IA.st.market='EU';IA.renderStart()":"IA.levels('🔒 Selling in Europe (with the China–Europe train) is in Level 2. You can start free in the USA.')"}"><b>🇪🇺 ${SITE} Europe (warehouse in Germany)</b> ${has('l2')?'':lockTag('l2')}<div class="mut">China–Europe train available. EU customs, VAT and product-safety rules.</div></div>`:'<p class="mut">Living outside Europe you sell to US customers.</p>'}</div>
+  <div class="opt ${st.market==='US'?'sel':''}" onclick="IA.st.market='US';IA.renderStart()"><b>${FL.US} ${SITE} USA</b><div class="mut">Biggest market. US customs and tariffs apply.</div></div>
+  ${eu?`<div class="opt ${st.market==='EU'?'sel':''} ${has('l2')?'':'optl'}" onclick="${has('l2')?"IA.st.market='EU';IA.renderStart()":"IA.levels('🔒 Selling in Europe (with the China–Europe train) is in Level 2. You can start free in the USA.')"}"><b>${FL.EU} ${SITE} Europe (warehouse in Germany)</b> ${has('l2')?'':lockTag('l2')}<div class="mut">China–Europe train available. EU customs, VAT and product-safety rules.</div></div>`:'<p class="mut">Living outside Europe you sell to US customers.</p>'}</div>
  <div class="card"><h2>3. Your brand</h2>
  <input placeholder="Your brand name (e.g. Panonia Home)" maxlength="28" value="${st.brand}" oninput="IA.st.brand=this.value">
  <button class="sm" style="margin-top:8px" onclick="IA.langSheet()">🌐 Translation: ${langName()}</button></div>
- <button class="pri" style="width:100%;padding:14px" ${st.market?'':'disabled'} onclick="IA.start()">Start with ${has('l2')?'$15,000':'$5,000'} →</button>`:''}
+ <button class="pri" style="width:100%;padding:14px" ${st.market?'':'disabled'} onclick="IA.start()">Start with ${scaled()?'$15,000':'$5,000'} →</button>`:''}
  <p class="disc">Educational game by Panonia Games. Panonia is the in-game shop of Panonia Games, not a real store. Prices, freight and duty rates are simplified examples (status Dec 2026) — before a real import check hts.usitc.gov and a licensed customs broker. No earnings are promised.</p>`;
 }
 function start(){
- S={country:st.country,home:st.coord,group:EUROPE.includes(st.country)?'EU':st.country==='United States'?'US':'OT',market:st.market,mkName:SITE+(st.market==='US'?' USA':' Europe'),lang:st.lang,brand:st.brand||'My Brand',cash:has('l2')?15000:5000,goal:has('l2')?35000:15000,l2cap:has('l2'),day:0,orders:[],stock:{},list:{},log:[],sales:0,profit:0,warn:0,rev:{},dropQuiz:false};
+ S={country:st.country,home:st.coord,group:EUROPE.includes(st.country)?'EU':st.country==='United States'?'US':'OT',market:st.market,mkName:SITE+(st.market==='US'?' USA':' Europe'),lang:st.lang,brand:st.brand||'My Brand',cash:scaled()?15000:5000,goal:scaled()?35000:15000,l2cap:scaled(),day:0,orders:[],stock:{},list:{},log:[],sales:0,profit:0,warn:0,rev:{},dropQuiz:false};
  save();view='home';speed=1;render();goLL(S.home[0],S.home[1],420);
  modal(`<h2>👋 Welcome, ${S.brand}!</h2>${tip('start')}
  <ol class="mut" style="margin:8px 18px"><li>Pick a product and a factory</li><li>Watch it being produced 🏭</li><li>Choose transport and follow it on the map ${isEU()?'🚢✈️🚆🚚':'🚢✈️🚚'}</li><li>Pass customs with the right documents 📄</li><li>Publish it on ${SITE} and watch it sell 🛒</li></ol>
@@ -750,7 +786,7 @@ function start(){
 /* ================= RENDER ================= */
 function header(){
  if(!S){$('#hstat').innerHTML='';return}
- $('#hstat').innerHTML=`<button class="sm" style="min-height:28px;padding:3px 8px" onclick="IA.langSheet()">🌐</button><span>💵 <b class="${S.cash<0?'badc':''}">${m(S.cash)}</b></span><span>📈 <b class="${S.profit<0?'badc':'good'}">${m(S.profit)}</b></span>`;
+ $('#hstat').innerHTML=`<button class="sm" style="min-height:28px;padding:3px 8px" onclick="IA.langSheet()">🌐</button><span>💵 <b class="${S.cash<0?'badc':''}">${m(S.cash)}</b></span><span>📈 <b class="${S.profit<0?'badc':'good'}">${m(S.profit)}</b></span>${S.loan>0?`<span title="Seller loan">🏦 <b class="badc">${m(S.loan)}</b></span>`:''}`;
 }
 function nav(){
  if(!S){$('#nav').innerHTML='';return}
@@ -763,6 +799,7 @@ function render(){
  drawGeo();drawGame();
  ({home:renderHome,source:renderSource,store:renderStore,learn:renderLearn})[view]();
 }
+function netWorth(){return S.cash+invValue()-committed()-(S.loan||0)}
 function invValue(){let v=0;for(const id in S.stock)v+=S.stock[id].qty*S.stock[id].unit;S.orders.forEach(o=>{if(!['done','live'].includes(o.stage))v+=o.qty*o.landed});return v}
 function stageTxt(o){
  return {prod:`🏭 In production — ready ${dateStr(o.prodEnd)}`,ready:'✅ Ready — check documents',wait:`⏸ Waiting for 70% balance ${m(o.balance)}`,transit:`${vehicleOf(o).ic} On the way — ${Math.max(0,o.days-o.el)} days left`,held:`🛑 Held at customs: ${o.holdWhy}`,arrived:'🏬 Arrived — publish it',live:'🛒 Dropship listing live',done:'✅ Delivered'}[o.stage];
@@ -773,7 +810,7 @@ function oRow(o){const p=P(o.pid);
  ${o.stage==='held'?`<button class="sm pri" onclick="IA.fixHold(${o.id})">Fix documents: ${m(o.fixCost)}</button>`:''}${['wait','ready'].includes(o.stage)?`<button class="sm pri" onclick="IA.readyPopup(IA.ord(${o.id}))">Pay balance & ship</button>`:''}${o.stage==='arrived'?`<button class="sm pri" onclick="IA.arrivePopup(IA.ord(${o.id}))">Publish on ${SITE}</button>`:''}
  <div class="bar"><i style="width:${Math.min(100,pct(o))}%"></i></div></div>`}
 function renderHome(){
- const nw=S.cash+invValue(),act=S.orders.filter(o=>!['done','live'].includes(o.stage));
+ const nw=netWorth(),act=S.orders.filter(o=>!['done','live'].includes(o.stage));
  const live=Object.keys(S.list);
  $('#app').innerHTML=`
  <div class="card"><div class="row sp"><div><div class="mut">Net worth (cash + goods)</div><div class="big">${m(nw)}</div></div><div style="text-align:right"><div class="mut">Goal</div><b>${m(15000)}</b></div></div>
@@ -796,21 +833,23 @@ function hotPicks(){
  return ['bands','stand','mount','glove','claw','bottle','utensil','throw','drop'];
 }
 function needL2(p){return !has('l2')&&['Kids','Food'].includes(p.cat)}
-function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){r=r.filter(x=>!['P65','MOCRA','FDAF'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
+function needL4(p){return p.lvl===4&&!has('l4')}
+function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){r=r.filter(x=>!['P65','MOCRA','FDAF','DOE','EPA','LASER','POOL','ETL'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
 function renderSource(){
  const cats=['hot','all',...new Set(PRODUCTS.map(p=>p.cat))],hot=hotPicks();
  const list=PRODUCTS.filter(p=>!(p.drop&&S.market==='EU')&&(filt==='all'||p.cat===filt||(filt==='hot'&&hot.includes(p.id))));
- $('#app').innerHTML=`<div class="row sp"><h2>🔎 Choose a product</h2>${has('l2')?'':`<button class="sm" onclick="IA.levels()">Free imports: ${Math.max(0,FREE_IMPORTS-importsUsed())}/${FREE_IMPORTS}</button>`}</div>
+ $('#app').innerHTML=`<div class="row sp"><h2>🔎 Choose a product</h2>${scaled()?'':`<button class="sm" onclick="IA.levels()">Free imports: ${Math.max(0,FREE_IMPORTS-importsUsed())}/${FREE_IMPORTS}</button>`}</div>
  <div class="row" style="margin:8px 0;overflow-x:auto;flex-wrap:nowrap">${cats.map(c=>`<button class="sm ${filt===c?'pri':''}" style="flex:none" onclick="IA.filt('${c}')">${c==='hot'?'🔥 For you':c==='all'?'All':c}</button>`).join('')}</div>
  <div class="grid">${list.map(p=>{const rq=reqsFor(p,S.market,Object.keys(p.src)[0]);
   return `<div class="card" style="margin:0;cursor:pointer" onclick="IA.startOrder('${p.id}')"><b>${p.e} ${p.n}</b>
-  <div class="mut">Sells ~${m(p.p,2)} · buy from ${Object.entries(p.src).map(([k,v])=>ORIG[k].f+' '+m(v,2)).join('  ')}</div>
-  <div>${needL2(p)?lockTag('l2'):''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${r==='FOODC'?'food test':r==='P65'?'Prop 65':r}</span>`).join('')}</div></div>`}).join('')}</div>`;
+  <div class="mut">Sells ~${m(p.p,2)} · buy from ${Object.entries(p.src).map(([k,v])=>`<span style="white-space:nowrap">${ORIG[k].f} ${ORIG[k].n} ${m(v,2)}</span>`).join(' · ')}</div>
+  <div>${needL4(p)?lockTag('l4'):needL2(p)?lockTag('l2'):''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${r==='FOODC'?'food test':r==='P65'?'Prop 65':r}</span>`).join('')}</div></div>`}).join('')}</div>`;
 }
 function startOrder(pid){
  const p=P(pid),os=Object.keys(p.src);
+ if(needL4(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 4 — big products with their own US rules.`);
  if(needL2(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 2 — kids products and food have extra US rules (CPC, FDA).`);
- if(!has('l2')&&importsUsed()>=FREE_IMPORTS)return levels(`🎉 You finished your <b>${FREE_IMPORTS} free imports</b>. Unlock Level 2 to keep importing.`);
+ if(!scaled()&&importsUsed()>=FREE_IMPORTS)return levels(`🎉 You finished your <b>${FREE_IMPORTS} free imports</b>. Unlock Level 2 to keep importing.`);
  draft={pid,origin:os.length===1?os[0]:null,step:os.length===1?'supplier':'origin'};
  if(p.drop&&!S.dropQuiz)return dropQuiz(pid);
  orderModal();
@@ -859,7 +898,7 @@ function dutyCalc(p,o,mkt,val,mk){
 function suppliersFor(p,o){
  const b=p.src[o];if(o==='US')return [{n:'US wholesale dropshipper',tag:'Ships under your name',mult:1,q:.93,moq:1,ver:true,price:b}];
  const nm={CN:['Shenzhen','Yiwu','Ningbo'],VN:['Saigon','Binh Duong','Hanoi'],IN:['Jaipur','Mumbai','Kanpur'],RS:['Novi Sad','Kula','Čačak'],IT:['Firenze','Bologna','Napoli'],PT:['Porto','Braga','Aveiro'],PL:['Łódź','Poznań','Kraków'],MX:['Jalisco','Puebla','Monterrey']}[o];
- return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:o==='CN'?300:200,ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:100},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:o==='CN'?500:300}].map(s=>({...s,price:r2(b*s.mult)}));
+ return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:o==='CN'?300:200,ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:100},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:o==='CN'?500:300}].map(s=>({...s,moq:p.lvl===4?Math.max(10,Math.round(s.moq/10)):s.moq,price:r2(b*s.mult)}));
 }
 function dutyHint(p,k){if(S.market==='EU')return EU_ORIG.includes(k)?'no customs (EU)':k==='RS'?'0% duty (EU–Serbia deal)':`EU duty ~${Math.round(p.eu*100)}%`;if(k==='MX')return '0% duty (USMCA)';if(k==='CN')return `US duty ~${Math.round((p.mfn+p.c301+.125)*100)}%`;if(EU_ORIG.includes(k))return `US duty ~${Math.round(Math.max(p.mfn,.1)*100)}%`;return `US duty ~${Math.round(p.mfn*100)}%`}
 function orderModal(){
@@ -871,12 +910,12 @@ function orderModal(){
   ${d.sup.ver?'':`<label class="row" style="margin-top:10px"><input type="checkbox" style="width:auto" ${d.sample?'checked':''} onchange="IA.draft.sample=this.checked"> Order a sample first ($95, +7 days, fewer defects)</label>`}
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','qty')">Accept ${m(d.price,2)} →</button>`;
  if(d.step==='qty'){d.qty=d.qty||d.sup.moq;
-  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="50" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
+  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="${p.lvl===4?10:50}" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','${p.drop?'review':'freight'}')">Next →</button>`}
  if(d.step==='freight'){
   const kg=d.qty*p.w,vol=d.qty*p.v;d.modes=d.modes||modesFor(d.origin,S.market,vol,kg);
   h+=`<p class="mut">${d.qty} pcs · ${kg.toFixed(0)} kg · ${vol.toFixed(2)} m³ · ${ORIG[d.origin].n} → your ${SITE} warehouse</p>${tip(d.modes.some(x=>x.k==='rail')?'rail':'freight')}`+
-  d.modes.map((x,i)=>{const lk=!has('l2')&&['fcl','rail'].includes(x.k);return `<div class="opt ${d.mi===i?'sel':''} ${lk?'optl':''}" onclick="${lk?`IA.levels('🔒 ${x.k==='fcl'?'Your own container (FCL)':'The China–Europe train'} is in Level 2.')`:`IA.d('mi',${i})`}"><div class="row sp"><b>${x.ic} ${x.n}</b><b>${lk?lockTag('l2'):m(x.cost)}</b></div><div class="mut">~${x.days} days · ${m(x.cost/d.qty,2)} per unit${x.note?' · '+x.note:''}</div></div>`}).join('')+
+  d.modes.map((x,i)=>{const lk=(x.k==='fcl'&&!scaled())||(x.k==='rail'&&!has('l2'));return `<div class="opt ${d.mi===i?'sel':''} ${lk?'optl':''}" onclick="${lk?`IA.levels('🔒 ${x.k==='fcl'?'Your own container (FCL)':'The China–Europe train'} is in Level 2.')`:`IA.d('mi',${i})`}"><div class="row sp"><b>${x.ic} ${x.n}</b><b>${lk?lockTag('l2'):m(x.cost)}</b></div><div class="mut">~${x.days} days · ${m(x.cost/d.qty,2)} per unit${x.note?' · '+x.note:''}</div></div>`}).join('')+
   `<button class="pri" style="width:100%;margin-top:10px" ${d.mi==null?'disabled':''} onclick="IA.d('step','review')">Next: costs & documents →</button>`}
  if(d.step==='review'){
   const mode=p.drop?{k:'drop',n:'Supplier ships to customer',ic:'📦',days:0,cost:0}:d.modes[d.mi];
@@ -891,6 +930,7 @@ function orderModal(){
   <tr class="tot"><td>Total cost to your warehouse</td><td>${m(total)}</td></tr><tr><td><b>Your cost per unit</b></td><td><b>${m(landed,2)}</b></td></tr>
   <tr><td class="mut">${SITE} fees at ${m(p.p,2)} (15%${p.drop?'':' + shipping '+m(p.fee,2)})</td><td>${m(fee,2)}</td></tr>
   <tr><td>Profit per unit (estimate)</td><td class="${est>0?'good':'badc'}"><b>${m(est,2)}</b></td></tr></table>
+  ${p.drop?'':(()=>{const fc=freeCash();return total>fc?`<div class="tip" style="border-color:#ff7a6b">💵 <b>This order costs ${m(total)} in total, but you have ${m(Math.max(0,fc))} free.</b> You pay 30% now and the rest when production is done — keep money for it, or the goods wait at the factory.<button class="pri sm" style="width:100%;margin-top:8px" onclick="IA.fitQty()">Fit my budget: order fewer units</button></div>`:`<p class="good" style="margin-top:6px">✅ You can afford the whole order (free money ${m(fc)}).</p>`})()}
   <p class="mut" style="margin-top:6px">Pay now: <b>${p.drop?'$0 — you pay the supplier per sale':m(goods*.3+samp+cert+insp)+' (30% deposit + documents)'}</b></p>
   <button class="ok" style="width:100%;margin-top:10px" onclick="IA.placeOrder()">✅ Place order</button>`;
  }
@@ -907,7 +947,7 @@ function placeOrder(){
  const d=draft,p=P(d.pid),c=d.calc;
  if(p.drop){S.list[d.pid]=S.list[d.pid]||{price:p.p,ads:0,drop:true,unit:d.price,sold:0,prof:0};S.orders.push({id:Date.now(),pid:d.pid,origin:'US',qty:0,stage:'live'});log(`Dropship listing live: ${p.n}`);$('#modal').style.display='none';save();toast('🛒 Listing is live!');go('home');return}
  const now=c.goods*.3+(d.sample?95:0)+c.cert+(d.insp?300:0);
- if(now>S.cash){alert('Not enough cash for the deposit — order fewer units.');return}
+ if(c.total>freeCash()){const need=c.total-freeCash();return moneyHelp(`This order needs <b>${m(c.total)}</b> in total (30% now, the rest before shipping).`,c.total,`<div class="opt" onclick="IA.fitQty()"><b>📉 Order fewer units</b><div class="mut">The game picks a quantity you can pay in full.</div></div>`+loanBox(need,`IA.takeLoan(AMT,()=>IA.placeOrder())`))}
  S.cash-=now;
  const dk=c.mode.k==='rail'&&S.market==='US'?'USE':destFor(d.origin,S.market);
  const legs=buildRoute(d.origin,c.mode.k,dk),fr=legFracs(legs);
@@ -923,6 +963,7 @@ function placeOrder(){
 const ord=id=>S.orders.find(x=>x.id===id);
 
 /* ================= MILESTONES ================= */
+function cancelOrd(id){const o=ord(id),p=P(o.pid),back=Math.round(o.balance/.7*.3*.5);S.cash+=back;S.orders=S.orders.filter(x=>x.id!==id);log(`✂️ Order cancelled: ${p.n}. ${m(back)} of the deposit returned.`);save();$('#modal').style.display='none';render();toast('✂️ Order cancelled · +'+m(back))}
 function readyPopup(o){
  const p=P(o.pid),miss=o.missing.length;o.stage='ready';
  if(o.good==null){const df=o.quality>.9?0:o.quality>.8?.04:rnd(.1,.2);o.good=Math.round(o.qty*(1-df))}const defect=1-o.good/o.qty;
@@ -936,7 +977,11 @@ function readyPopup(o){
  ${o.certs.map(r=>`<li>✅ ${REQ[r].n}</li>`).join('')}${o.missing.map(r=>`<li class="badc">❌ ${REQ[r].n} — missing${REQ[r].crit?' (required!)':''}</li>`).join('')}</ul>
  ${miss?`<p class="mut">${trk('d_miss')}</p>`:''}
  <table style="margin-top:8px"><tr><td>70% balance to supplier</td><td>${m(o.balance)}</td></tr><tr><td>${o.mode.ic} ${o.mode.n}</td><td>${m(o.freight)}</td></tr><tr class="tot"><td>Pay now</td><td>${m(o.balance+o.freight)}</td></tr></table>
- ${canPay?`<button class="ok" style="width:100%;margin-top:10px" onclick="IA.ship(${o.id})">💸 Pay & send it on the road ${o.mode.ic}</button>`:`<p class="badc" style="margin-top:8px">Not enough cash yet. Sales will bring money — the goods wait at the factory.</p><button style="width:100%;margin-top:8px" onclick="IA.ord(${o.id}).stage='wait';IA.closeM()">OK</button>`}`);
+ ${canPay?`<button class="ok" style="width:100%;margin-top:10px" onclick="IA.ship(${o.id})">💸 Pay & send it on the road ${o.mode.ic}</button>`:`<div class="tip" style="border-color:#ff7a6b;margin-top:8px">💵 You need <b>${m(o.balance+o.freight)}</b> but have <b>${m(S.cash)}</b>. The goods are safe at the factory.</div>
+ ${loanBox(o.balance+o.freight-S.cash,`IA.takeLoan(AMT,()=>IA.ship(${o.id}))`)}
+ ${selling()?`<div class="opt" onclick="IA.ord(${o.id}).stage='wait';IA.closeM()"><b>⏳ Wait for sales</b><div class="mut">Your products are selling — come back with “Pay balance & ship”.</div></div>`:''}
+ <div class="opt" onclick="IA.cancelOrd(${o.id})"><b>✂️ Cancel this order</b><div class="mut">The factory sells the goods to another buyer and returns half of your deposit (${m(Math.round(o.balance/.7*.3*.5))}).</div></div>
+ <button style="width:100%;margin-top:8px" onclick="IA.ord(${o.id}).stage='wait';IA.closeM()">Decide later</button>`}`);
 }
 function shipDocs(o){
  const k=o.mode.k,us=S.market==='US',D=[];
@@ -961,7 +1006,7 @@ function customsPopup(o){
  const crit=o.missing.filter(r=>REQ[r].crit);
  if(crit.length){o.stage='held';o.holdWhy=crit.map(r=>REQ[r].n).join(', ')+' missing';o.fixCost=crit.reduce((a,r)=>a+REQ[r].c*2,0)+250;log(`🛑 ${p.n} held at customs.`);save();
   modal(`<h2 class="badc">🛑 Held at customs</h2><p>${p.e} ${p.n} cannot be released: <b>${o.holdWhy}</b>.</p><p class="mut" style="margin:8px 0">${trk('d_hold')}</p><button class="pri" style="width:100%" onclick="IA.fixHold(${o.id})">Fix it: pay ${m(o.fixCost)}</button><button style="width:100%;margin-top:8px" onclick="IA.closeM()">Later</button>`);return}
- if(intra){modal(`<h2>🇪🇺 No customs inside the EU</h2><p>${p.n} moves freely from ${ORIG[o.origin].n} to Germany. Only the CMR and invoice travel with the truck.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Continue →</button>`);return}
+ if(intra){modal(`<h2>${FL.EU} No customs inside the EU</h2><p>${p.n} moves freely from ${ORIG[o.origin].n} to Germany. Only the CMR and invoice travel with the truck.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Continue →</button>`);return}
  const exam=Math.random()<.12?300:0;S.cash-=o.duty+exam;o.dutyPaid=o.duty;o.duty=0;
  log(`🛃 ${p.n} cleared customs. Paid ${m(o.dutyPaid+exam)}.`);save();
  modal(`<h2>🛃 Customs ${us?'(US CBP)':'(EU — Germany)'}</h2><p class="mut">${p.n} arrived at the ${['air','exp'].includes(o.mode.k)?'airport':o.mode.k==='truck'?'border':'port'}.</p>
@@ -969,7 +1014,7 @@ function customsPopup(o){
  ${exam?`<li>🔍 Random inspection — ${m(exam)}</li>`:''}<li>✅ Duties & fees paid — <b>${m(o.dutyPaid)}</b><small>${o.dutyL.map(x=>x[0]+': '+m(x[1])).join(' · ')}</small></li><li>✅ <b>Released</b> — goods go to your warehouse 🚚</li></ul>
  <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Continue →</button>`);
 }
-function fixHold(id){const o=ord(id);if(S.cash<o.fixCost){alert('Not enough cash yet.');return}S.cash-=o.fixCost;o.missing=o.missing.filter(r=>!REQ[r].crit);o.stage='transit';o.days+=8;o.cust=false;o.el=Math.max(0,o.el-1);log(`Documents fixed for ${P(o.pid).n}.`);$('#modal').style.display='none';save();refresh();setTimeout(nextQ,100)}
+function fixHold(id){const o=ord(id);if(S.cash<o.fixCost)return moneyHelp('Fixing the documents costs '+m(o.fixCost)+'.',o.fixCost,loanBox(o.fixCost-S.cash,`IA.takeLoan(AMT,()=>IA.fixHold(${id}))`));S.cash-=o.fixCost;o.missing=o.missing.filter(r=>!REQ[r].crit);o.stage='transit';o.days+=8;o.cust=false;o.el=Math.max(0,o.el-1);log(`Documents fixed for ${P(o.pid).n}.`);$('#modal').style.display='none';save();refresh();setTimeout(nextQ,100)}
 function arrivePopup(o){
  const p=P(o.pid);o.stage='arrived';const good=o.good||o.qty;
  const L=S.list[o.pid];let price=L?L.price:p.p;
@@ -997,7 +1042,7 @@ function daySales(){
   const L=S.list[id],p=P(id),stv=S.stock[id]||{qty:0,unit:0};
   if(!L.drop&&stv.qty<=0){if(!L.oos&&L.sold){L.oos=true;log(`⚠️ ${p.n} is out of stock — reorder!`)}continue}
   L.oos=false;const rv=S.rev[id]||(S.rev[id]={n:0,r:0,q:.93});
-  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if([10,11].includes(mo))season*=1.3;
+  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='pool')season=[4,5,6,7].includes(mo)?1.7:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if([10,11].includes(mo))season*=1.3;
   const revF=.85+Math.min(.4,rv.n/80)*(rv.r>=4.2?1:.4);
   const ads=has('l2')?L.ads:0,br=!!(S.own&&has('l3'));
   const exp=(p.d/7)*Math.pow(p.p/Math.max(1,L.price),br?1.9:2.3)*revF*season*(br?1.25:1)*(S.market==='EU'?.8:1)+(ads/7)/0.95*.1;
@@ -1006,7 +1051,7 @@ function daySales(){
   const adsDay=ads/7,stor=L.drop?0:stv.qty*p.v*35.3*.78/30;
   let pr=-adsDay-stor;
   if(u>0){const unit=L.drop?L.unit:stv.unit,fee=L.price*.15+(L.drop?6.2:p.fee);
-   S.cash+=u*(L.price-fee)-(L.drop?u*unit:0);pr+=u*(L.price-fee-unit);
+   const inc=u*(L.price-fee)-(L.drop?u*unit:0);S.cash+=inc;if(S.loan>0&&inc>0){const pay=Math.min(S.loan,Math.round(inc*.3));S.loan-=pay;S.cash-=pay;if(!S.loan)log('🏦 Seller loan fully paid back.')}pr+=u*(L.price-fee-unit);
    if(Math.random()<.04){S.cash-=L.price*.3;pr-=L.price*.3}
    if(!L.drop)stv.qty-=u;L.sold=(L.sold||0)+u;rv.n+=Math.random()<u*.04?1:0;rv.r=Math.round((4+rv.q)*10)/10;
    for(let i=0;i<Math.min(u,4);i++){const c=cs[Math.floor(Math.random()*cs.length)];customers.push({name:'+$'+Math.round(L.price-fee-unit),city:c[0],value:[c[1]+rnd(-.3,.3),c[2]+rnd(-.2,.2)],from:L.wh||S.home,e:p.e})}
@@ -1015,7 +1060,7 @@ function daySales(){
   S.cash-=adsDay+stor;L.prof=(L.prof||0)+pr;tu+=u;tp+=pr;
  }
  S.today=tu;S.todayProfit=tp;S.sales+=tu;S.profit+=tp;
- const nw=S.cash+invValue();
+ const nw=netWorth();
  if(nw>=(S.goal||15000)&&!S.won){S.won=true;Q.push(()=>modal(`<h2>🏆 Goal reached!</h2><p>${S.brand} reached ${m(nw)} in ${Math.floor(S.day/7)+1} weeks.</p><p class="mut">${has('l3')?'Try a new product line or a bigger container next.':'Next step: ⭐ Levels — bigger containers, Europe and your own brand.'}</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Keep playing</button>`))}
 }
 
@@ -1027,7 +1072,7 @@ function brandCard(){
 }
 function brandFlow(step){
  const us=S.market==='US',tm=us?350:900,des=400;
- if(step==='go'){if(S.cash<tm+des){alert('Not enough cash yet.');return}S.cash-=tm+des;S.own={day:S.day};log(`🏷️ Brand ${S.brand}: trademark filed, packaging designed (${m(tm+des)})`);save();
+ if(step==='go'){if(S.cash<tm+des)return moneyHelp('Creating your brand costs '+m(tm+des)+'.',tm+des,loanBox(tm+des-S.cash,`IA.takeLoan(AMT,()=>IA.brandFlow())`));S.cash-=tm+des;S.own={day:S.day};log(`🏷️ Brand ${S.brand}: trademark filed, packaging designed (${m(tm+des)})`);save();
   modal(`<h2 class="good">🏷️ ${esc(S.brand)} is a brand!</h2><ul class="docs"><li>✅ Logo & packaging design<small>Your logo is on the product and the box — this is called private label.</small></li><li>✅ Trademark application ${us?'(USPTO)':'(EUIPO)'}<small>${us?'The USPTO fee is $350 per class. Full registration takes about a year, but many marketplaces already accept a filed application for brand protection.':'An EU trademark covers all EU countries. The EUIPO fee starts at €850 for one class.'}</small></li><li>✅ ${SITE} Brand Registry<small>Only you can edit your product pages, and copycats get reported.</small></li></ul>
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM();IA.go('store')">See my store →</button>`);return}
  modal(`<div class="row sp"><h2>🏷️ Your own brand</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
@@ -1054,7 +1099,7 @@ function renderLearn(){
 }
 
 /* ================= BOOT ================= */
-window.IA={levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
+window.IA={takeLoan,fitQty,moneyHelp,cancelOrd,levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
  d:(k,v,nx)=>dset(k,v,nx),filt:c=>{filt=c;renderSource()},get S(){return S},get st(){return st},get draft(){return draft}};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#pubb')&&!$('.factory'))closeM()});
 load();initMap();render();showTitle('start');

@@ -9,7 +9,7 @@ Panonia Dropshipping ("the app") is a game published by Milan Šušilović (Pano
 - No account or sign-in is needed.
 - No analytics, advertising or tracking tools are used.
 - Your game progress, your chosen language and your unlocked levels are saved only on your own device (local app storage). Uninstalling the app deletes them.
-- Purchases (Level 2 and Level 3) are processed entirely by Apple (App Store) or Google (Google Play). The app only asks the store which levels were bought on your account; it never receives your payment details.
+- Purchases (Level 2, Level 3 and Level 4) are processed entirely by Apple (App Store) or Google (Google Play). The app only asks the store which levels were bought on your account; it never receives your payment details.
 - The app does not request access to your location, contacts, camera, microphone, photos or files.
 
 "Panonia" in the game is a fictional online shop of Panonia Games, not a real store. All companies, suppliers, customers, prices and numbers in the game are fictional or simplified examples.

@@ -13,6 +13,7 @@
 |---|---|---|---|
 | pd_level2 | Level 2 – Scale Up | $2.99 (Tier 3) | Unlimited imports, your own container, kids products & food, ads, extra capital, Europe and the China–Europe train. |
 | pd_level3 | Level 3 – Own Brand | $3.99 (Tier 4) | Create your own brand: logo, packaging, trademark and brand protection. |
+| pd_level4 | Level 4 – Big & Serious | $4.99 | Import big products: appliances, pools, generators and machines, with their real US rules. |
 
 ## Google Play short description (≤80)
 Import goods from factories worldwide, follow the ship on the map and sell online.
@@ -30,6 +31,7 @@ HOW IT WORKS
 • Watch production, then choose transport: ship, plane, train or truck – and follow your goods live on the map.
 • Learn the real documents: proforma invoice, packing list, Bill of Lading, customs entry, CPC, FCC and more – each explained in one sentence.
 • Pass customs, see duties and fees, and compare your cost with the selling price.
+• Short on money? The game shows what you can afford, suggests cheaper products and offers a seller loan paid back from sales.
 • Publish on Panonia, the in-game shop, and watch orders fly across the USA.
 • Try dropshipping too: sell from a supplier who ships for you, and learn the rules.
 
@@ -40,6 +42,7 @@ LEVELS
 • Level 1 – Free: the whole import flow, 2 imports.
 • Level 2 – Scale Up: unlimited imports, your own container, kids products and food, ads, extra capital, Europe and the China–Europe train.
 • Level 3 – Own Brand: logo, packaging, trademark and brand protection.
+• Level 4 – Big & Serious: appliances, pools, generators and machines, with real US rules (DOE energy, EPA engines, FDA lasers, pool safety).
 One-time purchases, no subscription.
 
 PLEASE NOTE
@@ -54,4 +57,4 @@ Support: https://panonia-games.com  ·  Privacy: https://panonia-games.com/priva
 Contact email: office@panonia-games.com
 
 ## Review notes (App Store)
-No login needed. Level 1 is free (2 imports). Level 2 and Level 3 are non-consumable in-app purchases; "Restore purchases" is in ⭐ Levels on the title screen. The "Exit game" button is hidden on iOS.
+No login needed. Level 1 is free (2 imports). Level 2, Level 3 and Level 4 are non-consumable in-app purchases; "Restore purchases" is in ⭐ Levels on the title screen. The "Exit game" button is hidden on iOS.
