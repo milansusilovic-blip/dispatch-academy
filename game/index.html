@@ -202,14 +202,6 @@ const PRODUCTS=[
  {id:'planter',n:'Talavera ceramic planter',e:'🪴',src:{MX:7},w:1.5,v:.008,p:36.99,d:20,mfn:.06,c301:0,eu:.05,req:[],fee:6.6,cat:'Garden'},
  {id:'shears',n:'Garden pruning shears',e:'✂️',src:{CN:3.1},w:.3,v:.001,p:21.99,d:40,mfn:.01,c301:.25,eu:.017,req:[],fee:3.8,cat:'Garden'},
  {id:'beanie',n:'Knitted winter beanie',e:'🧶',src:{CN:1.4},w:.1,v:.0008,p:16.99,d:60,mfn:.16,c301:.075,eu:.12,req:[],fee:3.3,cat:'Fashion'},
- {id:'fridge',n:'Compact mini fridge 3.1 cu ft',e:'🧊',src:{CN:78},w:20,v:.12,p:189.99,d:14,mfn:0,c301:.25,eu:.019,req:['DOE'],fee:24,cat:'Big & serious',lvl:4},
- {id:'dishw',n:'Countertop dishwasher',e:'🍽️',src:{CN:115},w:18,v:.09,p:329.99,d:8,mfn:.024,c301:.25,eu:.027,req:['DOE','ETL'],fee:24,cat:'Big & serious',lvl:4},
- {id:'espresso',n:'Semi-pro espresso machine',e:'☕',src:{IT:240,CN:120},w:12,v:.06,p:599.99,d:7,mfn:.039,c301:.25,eu:.027,req:['ETL'],fee:18,cat:'Big & serious',lvl:4},
- {id:'pool',n:'Above-ground frame pool 12 ft',e:'🏊',src:{CN:95},w:30,v:.11,p:299.99,d:10,mfn:.04,c301:.075,eu:.027,req:['POOL'],fee:28,cat:'Big & serious',lvl:4},
- {id:'gen',n:'Inverter generator 2200 W',e:'⚡',src:{CN:210},w:21,v:.08,p:549.99,d:7,mfn:.025,c301:.25,eu:.027,req:['EPA'],fee:25,cat:'Big & serious',lvl:4},
- {id:'laser',n:'Desktop laser engraver 10 W',e:'🔦',src:{CN:160},w:9,v:.05,p:399.99,d:9,mfn:0,c301:.25,eu:.027,req:['LASER','FCC'],fee:15,cat:'Big & serious',lvl:4},
- {id:'tread',n:'Folding electric treadmill',e:'🏃',src:{CN:165},w:35,v:.2,p:449.99,d:9,mfn:0,c301:.25,eu:.027,req:['ETL'],fee:35,cat:'Big & serious',lvl:4},
- {id:'drill',n:'Benchtop drill press',e:'🛠️',src:{CN:70,PL:118},w:22,v:.06,p:189.99,d:8,mfn:0,c301:.25,eu:.017,req:['ETL'],fee:24,cat:'Big & serious',lvl:4},
  {id:'drop',n:'Phone accessory bundle (US dropship supplier)',e:'📦',src:{US:9.5},w:.3,v:.001,p:24.99,d:50,mfn:0,c301:0,eu:0,req:[],fee:0,cat:'Dropship',drop:true}
 ];
 const REQ={
@@ -219,11 +211,6 @@ const REQ={
  FDAF:{n:'FDA registration + Prior Notice + English label',c:300,crit:true,t:'Food imports to the US need FDA facility registration, a Prior Notice before arrival and an English label.',sr:'Uvoz hrane u SAD traži FDA registraciju, Prior Notice pre dolaska i etiketu na engleskom.'},
  MOCRA:{n:'Cosmetics listing + label (FDA)',c:300,crit:false,t:'Cosmetic soaps need FDA cosmetics registration/listing and correct labeling.',sr:'Kozmetički sapuni traže FDA prijavu i ispravnu etiketu.'},
  P65:{n:'California Prop 65 warning',c:50,crit:false,t:'California requires a warning label if a product can contain listed chemicals.',sr:'Kalifornija traži upozorenje ako proizvod može sadržati navedene hemikalije.'},
- DOE:{n:'DOE energy certification (+ FTC EnergyGuide label)',c:900,crit:true,t:'In the US the importer counts as the manufacturer: appliances like fridges and dishwashers must be certified to the Department of Energy, or CBP refuses them at the border.',sr:'U SAD se uvoznik smatra proizvođačem: frižideri i mašine za sudove moraju imati DOE sertifikat, inače ih carina vraća.'},
- ETL:{n:'UL / ETL safety listing',c:1500,crit:false,t:'Not a federal law, but big marketplaces and stores ask for a UL or ETL safety listing on electrical machines.',sr:'Nije zakon, ali veliki sajtovi i prodavnice traže UL ili ETL bezbednosni test za električne mašine.'},
- EPA:{n:'EPA engine certificate + Form 3520-21',c:1500,crit:true,t:'Engines (generators, mowers) need an EPA certificate of conformity and an emissions label; your broker files the EPA import declaration.',sr:'Motori (agregati, kosilice) traže EPA sertifikat i etiketu o emisiji; špediter podnosi EPA deklaraciju.'},
- LASER:{n:'FDA laser product report (accession no.)',c:1200,crit:true,t:'Laser engravers are radiation-emitting products: the maker files a report with FDA and the accession number goes on the import entry.',sr:'Laserski graveri moraju biti prijavljeni FDA; broj prijave ide u carinsku deklaraciju.'},
- POOL:{n:'Pool safety test (ASTM F2666) + warnings',c:800,crit:true,t:'Above-ground pools must meet the pool safety standard with drowning warnings; CPSC has recalled millions of pools for climbable straps.',sr:'Bazeni moraju ispuniti standard bezbednosti sa upozorenjima o davljenju; CPSC je povukao milione bazena.'},
  CE:{n:'CE + EU responsible person (GPSR)',c:300,crit:true,t:'Non-EU goods sold in the EU need an EU responsible person and CE marking where it applies.',sr:'Roba van EU prodata u EU mora imati odgovorno lice u EU i CE oznaku gde je potrebno.'}
 };
 const TIPS={
@@ -313,8 +300,8 @@ function load(){try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}catch
 /* ================= LEVELS / PURCHASES ================= */
 // Free: 2 imports. Level 2 (pd_level2): FCL, kids & food, ads, +$10k capital, Europe & rail. Level 3 (pd_level3): own brand.
 const FREE_IMPORTS=2;
-const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'},l4:{id:'pd_level4',price:'$4.99',name:'Level 4 · Big & Serious'}};
-const scaled=()=>has('l2')||has('l4');
+const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'}};
+const scaled=()=>has('l2');
 let OWN=(()=>{try{return JSON.parse(localStorage.getItem('pd-owned')||'{}')}catch(e){return {}}})();
 function saveOwn(){try{localStorage.setItem('pd-owned',JSON.stringify(OWN))}catch(e){}}
 const has=k=>!!OWN[k];
@@ -323,7 +310,7 @@ function priceOf(k){try{const p=native()&&window.PDStore.prices&&window.PDStore.
 function importsUsed(){return S?S.orders.length:0}
 function lockTag(k){return `<span class="lock">🔒 Level ${k.slice(1)}</span>`}
 function grant(k,silent){if(OWN[k])return;OWN[k]=true;if(k==='l3')OWN.l2=OWN.l2||false;saveOwn();
- if((k==='l2'||k==='l4')&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
+ if(k==='l2'&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
  if(!silent){toast('⭐ '+LVL[k].name+' unlocked!');levels()}
  if(S&&!titleOn())render()}
 // Called by the native app after a purchase or restore succeeds.
@@ -357,7 +344,6 @@ function levels(why){
  ${why?`<p style="margin:6px 0">${why}</p>`:''}
  ${L1}
  ${card('l2',['Unlimited imports','Own 20ft container (FCL)','Kids products & food — CPC and FDA rules','Ads for your listings','+$10,000 extra capital',FL.EU+' Sell in Europe + 🚆 China–Europe train'])}
- ${card('l4',['Big products: appliances, pools, generators, machines','Real US rules: DOE energy, EPA engines, FDA lasers, pool safety','Bigger freight, bigger price — unlimited imports and own container included'])}
  ${card('l3',['Your own brand: logo, packaging, trademark','Brand Registry protection','Brand products sell better and at higher prices'])}
  <p class="mut" style="font-size:12px">One-time purchases, no subscription. Prices are shown in your local currency in the store. The game teaches how importing works — it does not promise any earnings.</p>
  <button style="width:100%;margin-top:6px" onclick="IA.restore()">↻ Restore purchases</button>`);
@@ -738,7 +724,7 @@ const LOAN_MAX=10000,LOAN_FEE=.05;
 const loanRoom=()=>Math.max(0,LOAN_MAX-(S.loan||0));
 function takeLoan(amt,then){amt=Math.ceil(Math.min(amt,loanRoom())/100)*100;if(amt<=0)return;S.cash+=amt;S.loan=(S.loan||0)+Math.round(amt*(1+LOAN_FEE));log(`🏦 Seller loan ${m(amt)} (fee 5%). Paid back from sales automatically.`);save();toast('🏦 +'+m(amt));
  $('#modal').style.display='none';refresh();if(then)then();else render()}
-function cheaperIdeas(budget){return PRODUCTS.filter(p=>!p.drop&&!needL2(p)&&!needL4(p)&&!(S.market==='EU'&&p.drop)).map(p=>{const o=Object.keys(p.src).sort((a,b)=>p.src[a]-p.src[b])[0];const moq=o==='CN'?300:200;return {p,cost:p.src[o]*moq*1.75,o}}).filter(x=>x.cost<=budget).sort((a,b)=>b.p.p/b.p.src[b.o]-a.p.p/a.p.src[a.o]).slice(0,3)}
+function cheaperIdeas(budget){return PRODUCTS.filter(p=>!p.drop&&!needL2(p)&&!(S.market==='EU'&&p.drop)).map(p=>{const o=Object.keys(p.src).sort((a,b)=>p.src[a]-p.src[b])[0];const moq=o==='CN'?300:200;return {p,cost:p.src[o]*moq*1.75,o}}).filter(x=>x.cost<=budget).sort((a,b)=>b.p.p/b.p.src[b.o]-a.p.p/a.p.src[a.o]).slice(0,3)}
 function selling(){return Object.keys(S.list).some(id=>{const L=S.list[id];return L.drop||((S.stock[id]||{}).qty>0)})}
 function loanBox(need,act){if(loanRoom()<100)return '';const amt=Math.min(loanRoom(),Math.ceil(need/100)*100);
  return `<div class="opt" onclick="${act.replace('AMT',amt)}"><b>🏦 Seller loan ${m(amt)}</b><div class="mut">Fee 5% (${m(Math.round(amt*LOAN_FEE))}). Paid back automatically from your sales — no monthly payments.</div></div>`}
@@ -833,8 +819,7 @@ function hotPicks(){
  return ['bands','stand','mount','glove','claw','bottle','utensil','throw','drop'];
 }
 function needL2(p){return !has('l2')&&['Kids','Food'].includes(p.cat)}
-function needL4(p){return p.lvl===4&&!has('l4')}
-function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){r=r.filter(x=>!['P65','MOCRA','FDAF','DOE','EPA','LASER','POOL','ETL'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
+function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){r=r.filter(x=>!['P65','MOCRA','FDAF'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
 function renderSource(){
  const cats=['hot','all',...new Set(PRODUCTS.map(p=>p.cat))],hot=hotPicks();
  const list=PRODUCTS.filter(p=>!(p.drop&&S.market==='EU')&&(filt==='all'||p.cat===filt||(filt==='hot'&&hot.includes(p.id))));
@@ -843,11 +828,10 @@ function renderSource(){
  <div class="grid">${list.map(p=>{const rq=reqsFor(p,S.market,Object.keys(p.src)[0]);
   return `<div class="card" style="margin:0;cursor:pointer" onclick="IA.startOrder('${p.id}')"><b>${p.e} ${p.n}</b>
   <div class="mut">Sells ~${m(p.p,2)} · buy from ${Object.entries(p.src).map(([k,v])=>`<span style="white-space:nowrap">${ORIG[k].f} ${ORIG[k].n} ${m(v,2)}</span>`).join(' · ')}</div>
-  <div>${needL4(p)?lockTag('l4'):needL2(p)?lockTag('l2'):''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${r==='FOODC'?'food test':r==='P65'?'Prop 65':r}</span>`).join('')}</div></div>`}).join('')}</div>`;
+  <div>${needL2(p)?lockTag('l2'):''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${r==='FOODC'?'food test':r==='P65'?'Prop 65':r}</span>`).join('')}</div></div>`}).join('')}</div>`;
 }
 function startOrder(pid){
  const p=P(pid),os=Object.keys(p.src);
- if(needL4(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 4 — big products with their own US rules.`);
  if(needL2(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 2 — kids products and food have extra US rules (CPC, FDA).`);
  if(!scaled()&&importsUsed()>=FREE_IMPORTS)return levels(`🎉 You finished your <b>${FREE_IMPORTS} free imports</b>. Unlock Level 2 to keep importing.`);
  draft={pid,origin:os.length===1?os[0]:null,step:os.length===1?'supplier':'origin'};
@@ -898,7 +882,7 @@ function dutyCalc(p,o,mkt,val,mk){
 function suppliersFor(p,o){
  const b=p.src[o];if(o==='US')return [{n:'US wholesale dropshipper',tag:'Ships under your name',mult:1,q:.93,moq:1,ver:true,price:b}];
  const nm={CN:['Shenzhen','Yiwu','Ningbo'],VN:['Saigon','Binh Duong','Hanoi'],IN:['Jaipur','Mumbai','Kanpur'],RS:['Novi Sad','Kula','Čačak'],IT:['Firenze','Bologna','Napoli'],PT:['Porto','Braga','Aveiro'],PL:['Łódź','Poznań','Kraków'],MX:['Jalisco','Puebla','Monterrey']}[o];
- return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:o==='CN'?300:200,ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:100},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:o==='CN'?500:300}].map(s=>({...s,moq:p.lvl===4?Math.max(10,Math.round(s.moq/10)):s.moq,price:r2(b*s.mult)}));
+ return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:o==='CN'?300:200,ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:100},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:o==='CN'?500:300}].map(s=>({...s,price:r2(b*s.mult)}));
 }
 function dutyHint(p,k){if(S.market==='EU')return EU_ORIG.includes(k)?'no customs (EU)':k==='RS'?'0% duty (EU–Serbia deal)':`EU duty ~${Math.round(p.eu*100)}%`;if(k==='MX')return '0% duty (USMCA)';if(k==='CN')return `US duty ~${Math.round((p.mfn+p.c301+.125)*100)}%`;if(EU_ORIG.includes(k))return `US duty ~${Math.round(Math.max(p.mfn,.1)*100)}%`;return `US duty ~${Math.round(p.mfn*100)}%`}
 function orderModal(){
@@ -910,7 +894,7 @@ function orderModal(){
   ${d.sup.ver?'':`<label class="row" style="margin-top:10px"><input type="checkbox" style="width:auto" ${d.sample?'checked':''} onchange="IA.draft.sample=this.checked"> Order a sample first ($95, +7 days, fewer defects)</label>`}
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','qty')">Accept ${m(d.price,2)} →</button>`;
  if(d.step==='qty'){d.qty=d.qty||d.sup.moq;
-  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="${p.lvl===4?10:50}" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
+  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="50" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
   <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','${p.drop?'review':'freight'}')">Next →</button>`}
  if(d.step==='freight'){
   const kg=d.qty*p.w,vol=d.qty*p.v;d.modes=d.modes||modesFor(d.origin,S.market,vol,kg);
@@ -1042,7 +1026,7 @@ function daySales(){
   const L=S.list[id],p=P(id),stv=S.stock[id]||{qty:0,unit:0};
   if(!L.drop&&stv.qty<=0){if(!L.oos&&L.sold){L.oos=true;log(`⚠️ ${p.n} is out of stock — reorder!`)}continue}
   L.oos=false;const rv=S.rev[id]||(S.rev[id]={n:0,r:0,q:.93});
-  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='pool')season=[4,5,6,7].includes(mo)?1.7:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if([10,11].includes(mo))season*=1.3;
+  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if([10,11].includes(mo))season*=1.3;
   const revF=.85+Math.min(.4,rv.n/80)*(rv.r>=4.2?1:.4);
   const ads=has('l2')?L.ads:0,br=!!(S.own&&has('l3'));
   const exp=(p.d/7)*Math.pow(p.p/Math.max(1,L.price),br?1.9:2.3)*revF*season*(br?1.25:1)*(S.market==='EU'?.8:1)+(ads/7)/0.95*.1;
