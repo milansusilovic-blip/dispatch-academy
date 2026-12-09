@@ -1,0 +1,56 @@
+name: Panonia Dropshipping - Build Android
+
+# Builds an UNSIGNED release AAB (signing is done outside GitHub with the upload key).
+# The result is pushed to the "builds-pd" branch.
+on:
+  push:
+    branches: [pd-main]
+    paths-ignore: ["docs/**", "store/**", "*.md"]
+  workflow_dispatch:
+    inputs:
+      version_name: { description: "Version (e.g. 1.0.0)", required: true, default: "1.0.0" }
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Accept Android SDK licenses
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+      - run: npm install --legacy-peer-deps
+      - name: Prepare game (offline map + fonts)
+        run: ./prepare-www.sh
+      - run: npx cap sync android
+      - name: Build release AAB (unsigned)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panonia-dropshipping-${{ env.VERSION_NAME }}-build${{ github.run_number }}-unsigned
+          path: android/app/build/outputs/bundle/release/app-release.aab
+      - name: Publish AAB to the builds-pd branch
+        run: |
+          OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$OUT/panonia-dropshipping-${VERSION_NAME}-build${VERSION_CODE}-unsigned.aab"
+          cd "$OUT"
+          printf 'Version %s, build %s, from commit %s\n' "$VERSION_NAME" "$VERSION_CODE" "$GITHUB_SHA" > BUILD.txt
+          git init -q -b builds-pd
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "Build ${VERSION_NAME} (${VERSION_CODE})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" builds-pd
