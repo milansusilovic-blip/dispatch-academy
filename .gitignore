@@ -1,0 +1,10 @@
+node_modules/
+*.jks
+*.keystore
+KEYSTORE*.txt
+android/app/src/main/assets/public/
+/ios/
+*.p8
+www/index.html
+www/world.js
+www/fonts/

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Panonia Dropshipping — Learn to Import &amp; Sell</title>
+<meta name="claude:search" content="Panonia Dropshipping is a mobile business simulation game by Panonia Games about importing goods and selling them on Panonia, a fictional in-game online shop. The player picks their country on a world map, sources products from factories in China, India, Vietnam, Europe or Mexico, follows the shipment by ship, plane, train or truck, learns customs documents and sells to customers. Free to start with paid levels.">
+<style>
+/* VOICE: clear, bright trading game in the Panonia Games family — calm, readable, a little playful
+   IDEA: a navy-and-gold shipping chart: royal-blue sea, ivory continents with gold borders, labelled oceans and ports
+   PICTURE: the world map on top with Factory / Warehouse / Seller pins, the player's shipment moving slowly, light ambient traffic
+   COLOUR and TYPE: sea #2463b8→#0c3570, land #fbf7ee→#efe5cf, gold #f2c230 / #d9a441, ink #0b1630, panel #132554, profit #2ecc8f; Montserrat 800 titles, Poppins text, DM Serif Display italic for oceans
+   LAYOUT: map top 46vh with controls on it, panel below, bottom tab bar with Exit on the right */
+:root{--bg:#0b1630;--card:#132554;--card2:#1b3166;--line:#2a4378;--tx:#f4efe3;--mut:#b9b3a3;--acc:#f2c230;--gold:#d9a441;--ok:#2ecc8f;--bad:#ff7a6b;--blue:#2f7fe0;--ink:#0b1630}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.45;padding-bottom:70px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--card2);color:var(--tx);min-height:42px;font-weight:600}
+button.pri{background:var(--acc);color:var(--ink);font-weight:800;box-shadow:0 3px 0 #a37f12}
+button.ok{background:var(--ok);color:#06261a;font-weight:800;box-shadow:0 3px 0 #1c8a5f}
+button.sm{padding:6px 10px;font-size:13px;min-height:32px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:16px;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px}
+header{position:sticky;top:0;z-index:8;background:var(--ink);border-bottom:3px solid var(--acc)}
+header .wrap{display:flex;gap:8px;align-items:center;padding:8px 12px}
+.logo{font:800 16px Montserrat,sans-serif;letter-spacing:.3px;white-space:nowrap}.logo span{color:var(--acc)}
+.stat{margin-left:auto;display:flex;gap:10px;font-size:13px;color:var(--mut);align-items:center;white-space:nowrap}.stat b{color:var(--tx)}
+#mapBox{position:relative;height:46vh;min-height:270px;max-height:500px;overflow:hidden;background:#1452a3;border-bottom:1px solid var(--line)}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;display:block}
+#map.drag{cursor:grabbing}
+#map .cty{fill:url(#lg);stroke:#d9a441;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map .cty.home{fill:#fde9a6}
+#map.pick .cty{cursor:pointer}#map.pick .cty:hover{fill:#f7dd7f}#map .cty.sel{fill:#f2c230}
+#zm{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#zm button{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:20px;box-shadow:0 2px 8px #0005}
+#mapNote{position:absolute;left:10px;right:62px;bottom:10px;background:#0b1630eb;border-left:4px solid var(--acc);border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600;pointer-events:none;color:#fff}
+#clock{position:absolute;top:10px;right:10px;display:flex;gap:4px;background:#0b1630e6;border-radius:12px;padding:4px}
+#clock button{min-height:30px;padding:4px 10px;font-size:13px;background:none;color:#fff}#clock button.on{background:var(--acc);color:var(--ink)}
+#dateTag{position:absolute;top:10px;left:10px;background:#0b1630e6;border-radius:12px;padding:7px 11px;font-size:13px;font-weight:700;color:#fff}
+#dateTag:empty,#clock:empty{display:none}
+.card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0}
+h2{font:800 19px Montserrat,sans-serif;margin-bottom:8px}h3{font:800 15px Montserrat,sans-serif;margin:6px 0}
+.mut{color:var(--mut);font-size:13px}.sr{color:#ffd978;font-size:13px;font-style:italic;margin-top:3px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--card2);color:var(--mut);margin:2px 3px 0 0;font-weight:600}
+.pill.hot{background:#f2c23026;color:var(--acc)}.pill.req{background:#ff7a6b22;color:#ffb0a6}.pill.okp{background:#2ecc8f22;color:var(--ok)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--ink);border-top:1px solid #ffffff22;display:flex;z-index:9}
+nav button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:12px;color:var(--mut);box-shadow:none}
+nav button.on{color:var(--acc)}nav button.ex{color:#ff9a8a;border-left:1px solid #ffffff22}nav i{display:block;font-style:normal;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:5px 2px;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap}
+.tot td{font-weight:700;border-bottom:0}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0;cursor:pointer;background:var(--card2)}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:20}
+#modal .box{background:var(--card);width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;animation:up .25s ease;border-top:3px solid var(--acc)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.tip{border-left:3px solid var(--acc);background:#f2c23014;padding:10px;border-radius:8px;margin:8px 0;font-size:14px}
+.bar{height:7px;background:#ffffff1a;border-radius:4px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.big{font:800 30px Montserrat,sans-serif}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+.docs{list-style:none;margin:8px 0}.docs li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.docs li small{display:block;color:var(--mut)}
+.hero{text-align:center;padding:14px 8px 4px}.hero h1{font:800 26px Montserrat,sans-serif}.hero h1 span{color:var(--acc)}
+.disc{font-size:11px;color:var(--mut);margin-top:10px}
+.log div{padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+#toasts{position:fixed;left:0;right:0;bottom:78px;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:15;pointer-events:none}
+.toast{background:#0b1630;color:var(--ok);border:2px solid var(--ok);border-radius:20px;padding:6px 14px;font-size:14px;font-weight:700;animation:tin 2.6s forwards}
+@keyframes tin{0%{opacity:0;transform:translateY(10px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.factory{font-size:44px;text-align:center;animation:bob 1s infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
+.listing{background:#fff;color:#111;border-radius:14px;padding:12px;margin:10px 0}
+.listing .site{font:800 14px Montserrat,sans-serif;color:#1452a3}.listing .site span{color:#d9a441}.listing .pe{font-size:54px;text-align:center;background:#f4f1e8;border-radius:10px;margin:6px 0}
+.listing .pr{font:800 24px Montserrat,sans-serif}.listing .cart{background:var(--acc);color:#111;border-radius:20px;text-align:center;padding:8px;font-weight:700;margin-top:6px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.pulse{animation:pl 1.6s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes pl{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(2.4)}}
+.cash{animation:cu 2s ease-out forwards}@keyframes cu{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-14px)}}
+/* TITLE */
+#title{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;overflow:auto;background:linear-gradient(180deg,#2463b8 0%,#1452a3 45%,#0b1630 100%)}
+#title .tb{width:min(92%,440px);display:flex;flex-direction:column;align-items:center;min-height:100%;padding:max(42px,env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom))}
+#title h1{font:800 clamp(40px,12vw,60px)/1 Montserrat,sans-serif;color:#fff;text-align:center;text-shadow:0 4px 0 #0b163055;letter-spacing:.5px}
+#title h1 span{color:var(--acc);font-size:.6em;letter-spacing:1.5px}
+.lock{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#f2c23026;color:var(--acc);font-weight:700;margin:2px 3px 0 0}
+.lvl{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:var(--card2)}
+.lvl.own{border-color:var(--ok)}
+.lvl h3{margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+.lvl ul{margin:6px 0 8px 18px;font-size:14px}
+.lvl .pr{font:800 20px Montserrat,sans-serif;color:var(--acc)}
+.optl{opacity:.6}
+#title .tag{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;border:2px solid var(--acc);border-radius:30px;padding:7px 18px;font-weight:700;font-size:17px}
+#title .mc{width:100%;margin:22px 0 18px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 14px 30px #0007;aspect-ratio:1.05}
+#title .mc svg{display:block;width:100%;height:100%}
+#title .btns{width:100%;margin-top:auto}
+#title .btns button{width:100%;margin-top:10px;min-height:54px;font-size:18px;border-radius:16px}
+#title .ghost{background:#ffffff1f;color:#fff;border:2px solid #ffffff55;box-shadow:none}
+/* LANGUAGE SHEET */
+.lrow{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.lrow b{display:block;font-size:16px}.lrow span{font-size:12px;color:var(--mut)}
+.lrow.sel{background:#f2c2301f;outline:1px solid #f2c23077}.lrow .ck{color:var(--acc);font-weight:800}
+/* CINEMATIC SCENES */
+#fx{position:fixed;inset:0;z-index:35;display:none;background:#0b1630;overflow:hidden}
+#fx.on{display:block;animation:fxin .35s ease}@keyframes fxin{from{opacity:0}}
+.fxsvg{position:absolute;inset:0;width:100%;height:100%}
+.fxtop{position:absolute;left:0;right:0;top:0;z-index:2;padding:max(18px,env(safe-area-inset-top)) 18px 26px;text-align:center;background:linear-gradient(180deg,#0b1630f2,#0b163000)}
+.fxt{font:800 26px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 8px #0008}
+.fxs{font-weight:700;color:#f2c230;margin-top:4px;text-shadow:0 1px 6px #0008}
+.fxc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.fxc span{background:#0b1630d9;border:1px solid #f2c23088;color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;animation:chip .5s both}
+.fxc span:nth-child(2){animation-delay:.4s}.fxc span:nth-child(3){animation-delay:.8s}.fxc span:nth-child(4){animation-delay:1.2s}
+@keyframes chip{from{opacity:0;transform:translateY(8px)}}
+.fxbot{position:absolute;left:18px;right:18px;bottom:max(20px,env(safe-area-inset-bottom));z-index:2;display:flex;gap:12px;align-items:center}
+.fxbar{flex:1;height:8px;background:#ffffff33;border-radius:5px;overflow:hidden}.fxbar i{display:block;height:100%;background:#f2c230;width:0;animation:fxbar linear forwards}@keyframes fxbar{to{width:100%}}
+.fxbot button{background:#0b1630d9;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+#fx .fbox{animation:fb 2.8s linear infinite both}@keyframes fb{from{transform:translateX(-30px)}to{transform:translateX(430px)}}
+#fx .belt{animation:belt .5s linear infinite}@keyframes belt{to{transform:translateX(-22px)}}
+#fx .stamp{animation:stp .55s ease-in-out infinite}@keyframes stp{50%{transform:translateY(16px)}}
+#fx .qc{transform-box:fill-box;transform-origin:center;animation:qc 4.8s both}@keyframes qc{0%,40%{opacity:0;transform:scale(.4)}52%{opacity:1;transform:scale(1.25)}60%,100%{opacity:1;transform:scale(1)}}
+#fx .pbox{animation:pb .4s both}@keyframes pb{from{opacity:0;transform:translateY(-24px)}}
+#fx .cl1{animation:cl 7s linear both}#fx .cl2{animation:cl 11s linear both}@keyframes cl{to{transform:translateX(-70px)}}
+#fx .wv1{animation:wv 1.6s linear infinite}#fx .wv2{animation:wv 2.6s linear infinite}@keyframes wv{to{transform:translateX(-50px)}}
+#fx .crane{animation:crn 1.5s ease-in both}@keyframes crn{0%{transform:translateY(0)}90%{transform:translateY(136px);opacity:1}100%{transform:translateY(136px);opacity:0}}
+#fx .ship{animation:shp 6.2s ease-in both}@keyframes shp{0%,26%{transform:translateX(0)}100%{transform:translateX(420px)}}
+#fx .bob2{animation:bb 2.4s ease-in-out infinite}@keyframes bb{50%{transform:translateY(4px)}}
+#fx .wake{animation:wk 6.2s both}@keyframes wk{0%,26%{opacity:0}40%,100%{opacity:1}}
+#fx .plane{animation:pln 5.4s ease-in both}@keyframes pln{0%{transform:translate(-230px,404px)}45%{transform:translate(110px,404px) rotate(0)}62%{transform:translate(220px,380px) rotate(-9deg)}100%{transform:translate(470px,110px) rotate(-20deg) scale(.7)}}
+#fx .rwy{animation:rw .7s linear infinite}@keyframes rw{to{transform:translateX(-50px)}}
+#fx .train{animation:trn 5.4s linear both}@keyframes trn{from{transform:translateX(-100px)}to{transform:translateX(900px)}}
+#fx .wh{transform-box:fill-box;transform-origin:center;animation:whl .45s linear infinite}@keyframes whl{to{transform:rotate(360deg)}}
+#fx .mtn1{animation:mt 5.4s linear both}#fx .mtn2{animation:mt2 5.4s linear both}@keyframes mt{to{transform:translateX(-60px)}}@keyframes mt2{to{transform:translateX(-140px)}}
+#fx .truck{animation:trk 5.4s ease-in-out both}@keyframes trk{from{transform:translateX(-280px)}to{transform:translateX(430px)}}
+#fx .trees{animation:tre 5.4s linear both}#fx .hill{animation:mt 5.4s linear both}@keyframes tre{to{transform:translateX(-120px)}}
+body.big #mapBox{height:calc(100dvh - 54px - 62px);max-height:none}
+body.big main{display:none}body.big #mapNote{display:none}
+#sbn{position:absolute;left:10px;right:10px;top:54px;z-index:4;display:none;align-items:center;gap:8px;background:#0b1630eb;border:2px solid #2ecc8f;border-radius:14px;padding:6px 6px 6px 12px;color:#fff;font-size:13px}
+#sbn span{flex:1}#sbn button{min-height:34px;padding:4px 10px;font-size:12px;background:#2ecc8f;color:#06261a;font-weight:800;box-shadow:none}
+.sale{animation:sf 5.2s forwards}@keyframes sf{0%,75%{opacity:1}100%{opacity:0}}
+.sale .arc{stroke-dasharray:1;stroke-dashoffset:1;animation:arc 1.3s ease-out forwards}@keyframes arc{to{stroke-dashoffset:0}}
+.sale .dot{animation:dt .3s 1.2s both}@keyframes dt{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@400;600;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<script>window.echarts={registerMap:function(n,g){if(n==='world')window.__WORLD=g}};</script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+
+</head>
+<body>
+<header><div class="wrap"><div class="logo">Panonia <span>Dropshipping</span></div><div class="stat" id="hstat"></div></div></header>
+<div id="mapBox"><svg id="map" aria-label="World trade map"></svg><div id="zm"><button onclick="IA.zoom(1.4)" aria-label="Zoom in">+</button><button onclick="IA.zoom(1/1.4)" aria-label="Zoom out">−</button><button onclick="IA.zoom(0)" aria-label="Center">◎</button><button onclick="IA.salesView(!document.body.classList.contains('big'))" aria-label="Sales map">🛒</button></div><div id="sbn"><span></span><button onclick="IA.salesView(false)">✕ Back to desk</button></div><div id="dateTag"></div><div id="clock"></div><div id="mapNote"></div></div>
+<main class="wrap" id="app"></main>
+<nav id="nav"></nav>
+<div id="toasts"></div>
+<div id="fx"></div>
+<div id="title"></div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<script>
+{
+/* ================= DATA ================= */
+const SITE='Panonia';
+const ORIG={
+ CN:{n:'China',f:'🇨🇳',fac:[114.06,22.54],port:[114.27,22.57],air:[113.81,22.64],prod:20},
+ VN:{n:'Vietnam',f:'🇻🇳',fac:[106.7,10.8],port:[106.77,10.76],air:[106.66,10.82],prod:24},
+ IN:{n:'India',f:'🇮🇳',fac:[75.79,26.91],port:[72.95,18.95],air:[72.87,19.09],prod:24},
+ RS:{n:'Serbia',f:'🇷🇸',fac:[20.46,44.81],port:[14.43,45.33],air:[20.29,44.82],prod:14},
+ IT:{n:'Italy',f:'🇮🇹',fac:[11.25,43.77],port:[10.3,43.55],air:[8.72,45.63],prod:18},
+ PT:{n:'Portugal',f:'🇵🇹',fac:[-8.61,41.15],port:[-8.7,41.18],air:[-8.68,41.24],prod:18},
+ PL:{n:'Poland',f:'🇵🇱',fac:[19.46,51.76],port:[18.65,54.4],air:[20.97,52.17],prod:14},
+ MX:{n:'Mexico',f:'🇲🇽',fac:[-103.35,20.67],port:[-96.13,19.2],air:[-103.31,20.52],prod:15},
+ US:{n:'USA (domestic)',f:'🇺🇸',fac:[-87.6,41.9],prod:1}
+};
+const EU_ORIG=['IT','PT','PL'];
+const DEST={
+ USW:{n:SITE+' warehouse — California',fc:[-117.6,34.06],port:[-118.2,33.75],air:[-118.41,33.94]},
+ USE:{n:SITE+' warehouse — New Jersey',fc:[-74.5,40.3],port:[-74.15,40.67],air:[-73.78,40.64]},
+ UST:{n:SITE+' warehouse — Texas',fc:[-96.8,32.78],air:[-97.04,32.9]},
+ DE:{n:SITE+' warehouse — Leipzig',fc:[12.37,51.34],port:[9.97,53.54],air:[12.24,51.42]}
+};
+const PRODUCTS=[
+ {id:'utensil',n:'Silicone kitchen utensil set',e:'🍳',src:{CN:3.2,VN:3.6},w:.6,v:.004,p:24.99,d:60,mfn:.034,c301:.075,eu:.065,req:['FOODC'],fee:4.8,cat:'Kitchen'},
+ {id:'board',n:'Bamboo cutting board set',e:'🔪',src:{CN:4.5,VN:4.9},w:1.6,v:.006,p:29.99,d:45,mfn:.032,c301:.25,eu:.04,req:['FOODC'],fee:6.1,cat:'Kitchen'},
+ {id:'mug',n:'Ceramic coffee mugs (4)',e:'☕',src:{PT:8.5,CN:4.2},w:1.8,v:.009,p:34.99,d:30,mfn:.045,c301:.25,eu:.05,req:['FOODC','P65'],fee:7.2,cat:'Kitchen'},
+ {id:'copper',n:'Copper mule mugs (2)',e:'🍹',src:{IN:6.8},w:.7,v:.004,p:29.99,d:28,mfn:.03,c301:0,eu:.03,req:['FOODC'],fee:5.4,cat:'Kitchen'},
+ {id:'yoga',n:'TPE yoga mat',e:'🧘',src:{CN:5.8,IN:6.4},w:1.1,v:.012,p:32.99,d:50,mfn:.046,c301:.075,eu:.04,req:[],fee:6.8,cat:'Fitness'},
+ {id:'bands',n:'Resistance bands set',e:'💪',src:{CN:2.1},w:.35,v:.0015,p:19.99,d:80,mfn:.046,c301:.075,eu:.04,req:[],fee:3.9,cat:'Fitness'},
+ {id:'cork',n:'Cork yoga blocks (2)',e:'🟫',src:{PT:3.8,CN:2.2},w:.4,v:.003,p:18.99,d:35,mfn:0,c301:.25,eu:0,req:[],fee:4.4,cat:'Fitness'},
+ {id:'bottle',n:'Insulated steel bottle',e:'🥤',src:{CN:3.9,IN:4.6},w:.45,v:.003,p:24.99,d:70,mfn:.072,c301:.075,eu:.032,req:['P65'],fee:4.5,cat:'Outdoor'},
+ {id:'lamp',n:'LED desk lamp',e:'💡',src:{CN:7.5,VN:8.2},w:1.1,v:.008,p:39.99,d:35,mfn:.039,c301:.25,eu:.027,req:['FCC'],fee:6.5,cat:'Home office'},
+ {id:'stand',n:'Aluminum phone stand',e:'📱',src:{CN:2.6},w:.3,v:.001,p:16.99,d:90,mfn:0,c301:.25,eu:0,req:[],fee:3.6,cat:'Home office'},
+ {id:'mount',n:'Magnetic car phone mount',e:'🚗',src:{CN:1.8},w:.12,v:.0005,p:15.99,d:85,mfn:0,c301:.25,eu:0,req:[],fee:3.3,cat:'Auto'},
+ {id:'diffuser',n:'Essential oil diffuser',e:'🌫️',src:{CN:6.5},w:.5,v:.004,p:29.99,d:40,mfn:.04,c301:.25,eu:.022,req:['FCC'],fee:5.2,cat:'Home'},
+ {id:'glove',n:'Pet grooming glove',e:'🐶',src:{CN:1.2},w:.1,v:.0006,p:12.99,d:75,mfn:.03,c301:.075,eu:.03,req:[],fee:3.3,cat:'Pets'},
+ {id:'leash',n:'Leather dog leash',e:'🦮',src:{IN:4.8,CN:3.9},w:.25,v:.001,p:22.99,d:40,mfn:.024,c301:.075,eu:.027,req:[],fee:3.8,cat:'Pets'},
+ {id:'tote',n:'Cotton tote bags (5-pack)',e:'👜',src:{IN:3.4,CN:2.9},w:.5,v:.002,p:19.99,d:55,mfn:.063,c301:.075,eu:.08,req:[],fee:4.2,cat:'Fashion'},
+ {id:'wallet',n:'Leather bifold wallet',e:'👛',src:{IN:6.5,CN:5},w:.12,v:.0008,p:29.99,d:45,mfn:.08,c301:.25,eu:.03,req:[],fee:3.5,cat:'Fashion'},
+ {id:'wallet2',n:'Premium handmade leather wallet',e:'💼',src:{IT:16,RS:12},w:.14,v:.0009,p:69.99,d:18,mfn:.08,c301:0,eu:.03,req:[],fee:3.6,cat:'Fashion'},
+ {id:'claw',n:'Hair claw clips (6-pack)',e:'💇',src:{CN:.9,IN:1.2},w:.1,v:.0006,p:11.99,d:95,mfn:.11,c301:.075,eu:.027,req:[],fee:3.2,cat:'Beauty'},
+ {id:'soap',n:'Handmade natural soap (6 bars)',e:'🧼',src:{RS:7.5,PL:8.2,IN:5.2},w:.7,v:.002,p:27.99,d:35,mfn:0,c301:0,eu:0,req:['MOCRA'],fee:4.6,cat:'Beauty'},
+ {id:'toys',n:'Wooden toddler toy set',e:'🧸',src:{RS:9.8,PL:10.5,CN:6.2,VN:6.8},w:1,v:.006,p:34.99,d:30,mfn:0,c301:.075,eu:.047,req:['CPC'],fee:5.6,cat:'Kids'},
+ {id:'bibs',n:'Silicone baby bibs (2)',e:'🍼',src:{CN:1.6},w:.15,v:.0008,p:14.99,d:70,mfn:.03,c301:.075,eu:.065,req:['CPC','FOODC'],fee:3.4,cat:'Kids'},
+ {id:'jam',n:'Raspberry jam gift set (6 jars)',e:'🍓',src:{RS:9},w:2.4,v:.004,p:39.99,d:18,mfn:.045,c301:0,eu:.17,req:['FDAF'],fee:7.2,cat:'Food'},
+ {id:'linen',n:'Linen tablecloth',e:'🧺',src:{PT:11,PL:10,IN:7},w:.6,v:.002,p:44.99,d:22,mfn:.034,c301:0,eu:.12,req:[],fee:4.8,cat:'Home'},
+ {id:'throw',n:'Cotton throw blanket',e:'🛋️',src:{IN:8.5,MX:10,CN:7},w:1.2,v:.01,p:39.99,d:30,mfn:.085,c301:.075,eu:.12,req:[],fee:6.9,cat:'Home'},
+ {id:'planter',n:'Talavera ceramic planter',e:'🪴',src:{MX:7},w:1.5,v:.008,p:36.99,d:20,mfn:.06,c301:0,eu:.05,req:[],fee:6.6,cat:'Garden'},
+ {id:'shears',n:'Garden pruning shears',e:'✂️',src:{CN:3.1},w:.3,v:.001,p:21.99,d:40,mfn:.01,c301:.25,eu:.017,req:[],fee:3.8,cat:'Garden'},
+ {id:'beanie',n:'Knitted winter beanie',e:'🧶',src:{CN:1.4},w:.1,v:.0008,p:16.99,d:60,mfn:.16,c301:.075,eu:.12,req:[],fee:3.3,cat:'Fashion'},
+ {id:'drop',n:'Phone accessory bundle (US dropship supplier)',e:'📦',src:{US:9.5},w:.3,v:.001,p:24.99,d:50,mfn:0,c301:0,eu:0,req:[],fee:0,cat:'Dropship',drop:true}
+];
+const REQ={
+ CPC:{n:'CPC + lab test (kids products)',c:450,crit:true,t:'US children\'s products need a third-party lab test and a Children\'s Product Certificate (CPC).',sr:'Dečji proizvodi u SAD moraju imati laboratorijski test i CPC sertifikat.'},
+ FCC:{n:'FCC test (electronics)',c:600,crit:true,t:'Electronics sold in the US must meet FCC rules (declaration + lab report).',sr:'Elektronika u SAD mora ispuniti FCC pravila (deklaracija + izveštaj laboratorije).'},
+ FOODC:{n:'Food-contact test report',c:150,crit:false,t:'Items that touch food should have a food-contact safety test. Marketplaces may ask for it.',sr:'Proizvodi koji dodiruju hranu treba da imaju test za kontakt sa hranom.'},
+ FDAF:{n:'FDA registration + Prior Notice + English label',c:300,crit:true,t:'Food imports to the US need FDA facility registration, a Prior Notice before arrival and an English label.',sr:'Uvoz hrane u SAD traži FDA registraciju, Prior Notice pre dolaska i etiketu na engleskom.'},
+ MOCRA:{n:'Cosmetics listing + label (FDA)',c:300,crit:false,t:'Cosmetic soaps need FDA cosmetics registration/listing and correct labeling.',sr:'Kozmetički sapuni traže FDA prijavu i ispravnu etiketu.'},
+ P65:{n:'California Prop 65 warning',c:50,crit:false,t:'California requires a warning label if a product can contain listed chemicals.',sr:'Kalifornija traži upozorenje ako proizvod može sadržati navedene hemikalije.'},
+ CE:{n:'CE + EU responsible person (GPSR)',c:300,crit:true,t:'Non-EU goods sold in the EU need an EU responsible person and CE marking where it applies.',sr:'Roba van EU prodata u EU mora imati odgovorno lice u EU i CE oznaku gde je potrebno.'}
+};
+const TIPS={
+ start:['You are a small business: you find products abroad, ship them to the marketplace warehouse and sell online. Profit = price − (product + freight + duty + fees).','Vi ste mali biznis: nabavljate robu u inostranstvu, šaljete je u magacin prodajnog sajta i prodajete online. Profit = cena − (roba + prevoz + carina + takse).'],
+ supplier:['Verified factories cost more but have fewer defects. New suppliers are cheap but risky.','Proverene fabrike su skuplje ali imaju manje grešaka. Novi dobavljači su jeftini ali rizični.'],
+ nego:['Suppliers usually leave 5–12% room in the first quote. Ask too low and they walk away.','Dobavljači obično ostave 5–12% prostora u prvoj ponudi. Ako tražite previše nisko, odustanu.'],
+ pay:['Usual terms: 30% deposit now, 70% when production is done — before goods leave the factory.','Uobičajeno: 30% avans sada, 70% kad se završi proizvodnja — pre nego što roba krene.'],
+ freight:['Air is fast but priced per kg. Sea is cheap per unit but takes 4–6 weeks.','Avion je brz ali se plaća po kg. Brod je jeftin po komadu ali traje 4–6 nedelja.'],
+ rail:['From Europe you can use the China–Europe train (Xi\'an → Duisburg ~11–18 days): faster than sea, cheaper than air.','Iz Evrope možete koristiti voz Kina–Evropa (Xi\'an → Duisburg ~11–18 dana): brže od broda, jeftinije od aviona.'],
+ customs:['US duty = value × rate from the HTS code. There is no duty-free small-value limit anymore: every commercial import pays duty + fees.','Carina u SAD = vrednost × stopa po HTS kodu. Više nema bescarinskog praga: svaki komercijalni uvoz plaća carinu i takse.'],
+ drop:['Dropshipping is allowed on big marketplaces only if YOU are the seller of record: your name on all papers, no supplier branding, you handle returns.','Dropshipping je na velikim sajtovima dozvoljen samo ako ste VI prodavac: vaše ime na papirima, bez brenda dobavljača, vi rešavate povraćaje.'],
+ price:['The site takes a ~15% referral fee plus a fulfillment fee per unit. Too high → few sales; too low → no profit.','Sajt uzima ~15% provizije plus taksu za slanje po komadu. Previsoka cena → malo prodaje; preniska → nema zarade.']
+};
+const EUROPE=['Albania','Austria','Belgium','Bosnia and Herz.','Bulgaria','Belarus','Switzerland','Czech Rep.','Germany','Denmark','Spain','Estonia','Finland','France','United Kingdom','Greece','Croatia','Hungary','Ireland','Iceland','Italy','Lithuania','Luxembourg','Latvia','Moldova','Macedonia','Montenegro','Netherlands','Norway','Poland','Portugal','Romania','Serbia','Slovakia','Slovenia','Sweden','Ukraine','Cyprus'];
+const CC={'United States':[-98,39],'Canada':[-100,56],'Mexico':[-102,23],'Albania':[20,41],'Austria':[14.5,47.5],'Belgium':[4.5,50.6],'Bosnia and Herz.':[17.8,44.2],'Bulgaria':[25.5,42.7],'Croatia':[16,45.3],'Czech Rep.':[15.5,49.8],'Denmark':[9.5,56],'Estonia':[25,58.7],'Finland':[26,64],'France':[2.5,46.5],'Germany':[10.4,51.1],'Greece':[22,39.5],'Hungary':[19.5,47.2],'Ireland':[-8,53.3],'Italy':[12.5,42.8],'Latvia':[24.8,56.9],'Lithuania':[23.9,55.3],'Macedonia':[21.7,41.6],'Moldova':[28.5,47.2],'Montenegro':[19.3,42.8],'Netherlands':[5.3,52.2],'Norway':[9,61],'Poland':[19.4,52],'Portugal':[-8,39.6],'Romania':[25,45.9],'Serbia':[20.9,44.1],'Slovakia':[19.5,48.7],'Slovenia':[14.8,46.1],'Spain':[-3.7,40.3],'Sweden':[16,62],'Switzerland':[8.2,46.8],'Ukraine':[31,49],'United Kingdom':[-2,54],'China':[104,35],'India':[79,22],'Vietnam':[106,16],'Japan':[138,37],'Philippines':[122,12],'Indonesia':[118,-2],'Pakistan':[69,30],'Bangladesh':[90,24],'Thailand':[101,15],'Turkey':[35,39],'United Arab Emirates':[54,24],'Kazakhstan':[67,48],'Brazil':[-52,-10],'Argentina':[-64,-34],'Colombia':[-74,4],'Australia':[134,-25],'South Africa':[24,-29],'Nigeria':[8,9.5],'Egypt':[30,27],'Morocco':[-6,32]};
+const GROUPS=[['North America',['United States','Canada','Mexico']],['Europe',EUROPE.filter(c=>CC[c]).sort()],['Asia',['Bangladesh','China','India','Indonesia','Japan','Kazakhstan','Pakistan','Philippines','Thailand','Turkey','United Arab Emirates','Vietnam']],['Other',['Argentina','Australia','Brazil','Colombia','Egypt','Morocco','Nigeria','South Africa']]];
+const CITIES={US:[['New York, NY',-74,40.7],['Los Angeles, CA',-118.2,34],['Chicago, IL',-87.6,41.9],['Houston, TX',-95.4,29.8],['Phoenix, AZ',-112,33.4],['Philadelphia, PA',-75.2,40],['San Antonio, TX',-98.5,29.4],['San Diego, CA',-117.2,32.7],['Dallas, TX',-96.8,32.8],['Austin, TX',-97.7,30.3],['Jacksonville, FL',-81.7,30.3],['Columbus, OH',-83,40],['Charlotte, NC',-80.8,35.2],['Indianapolis, IN',-86.2,39.8],['San Francisco, CA',-122.4,37.8],['Seattle, WA',-122.3,47.6],['Denver, CO',-105,39.7],['Nashville, TN',-86.8,36.2],['Oklahoma City, OK',-97.5,35.5],['Boston, MA',-71.1,42.4],['Portland, OR',-122.7,45.5],['Las Vegas, NV',-115.1,36.2],['Detroit, MI',-83,42.3],['Memphis, TN',-90,35.1],['Louisville, KY',-85.8,38.3],['Baltimore, MD',-76.6,39.3],['Milwaukee, WI',-87.9,43],['Albuquerque, NM',-106.6,35.1],['Atlanta, GA',-84.4,33.7],['Kansas City, MO',-94.6,39.1],['Miami, FL',-80.2,25.8],['Minneapolis, MN',-93.3,45],['New Orleans, LA',-90.1,30],['Salt Lake City, UT',-111.9,40.8],['Boise, ID',-116.2,43.6],['Omaha, NE',-96,41.3],['Raleigh, NC',-78.6,35.8],['Tampa, FL',-82.5,28],['Pittsburgh, PA',-80,40.4],['St. Louis, MO',-90.2,38.6],['Birmingham, AL',-86.8,33.5],['Little Rock, AR',-92.3,34.7],['Des Moines, IA',-93.6,41.6],['Billings, MT',-108.5,45.8],['Fargo, ND',-96.8,46.9],['Sioux Falls, SD',-96.7,43.5],['Cheyenne, WY',-104.8,41.1],['Charleston, SC',-79.9,32.8],['Portland, ME',-70.3,43.7],['Richmond, VA',-77.4,37.5],['Jackson, MS',-90.2,32.3],['Spokane, WA',-117.4,47.7],['Tucson, AZ',-110.9,32.2],['Wichita, KS',-97.3,37.7],['Buffalo, NY',-78.9,42.9]],EU:[['Berlin',13.4,52.5],['Munich',11.6,48.1],['Hamburg',10,53.6],['Frankfurt',8.7,50.1],['Cologne',6.96,50.9],['Paris',2.35,48.86],['Lyon',4.8,45.8],['Vienna',16.4,48.2],['Amsterdam',4.9,52.4],['Brussels',4.35,50.85],['Milan',9.2,45.5],['Rome',12.5,41.9],['Madrid',-3.7,40.4],['Barcelona',2.2,41.4],['Lisbon',-9.1,38.7],['Warsaw',21,52.2],['Kraków',19.9,50.1],['Prague',14.4,50.1],['Budapest',19.04,47.5],['Copenhagen',12.6,55.7],['Stockholm',18.1,59.3],['Athens',23.7,38],['Bucharest',26.1,44.4],['Zagreb',16,45.8],['Dublin',-6.3,53.35]]};
+const STATES=[['Washington',-120.5,47.4],['Oregon',-120.6,43.9],['California',-119.6,37.2],['Nevada',-116.8,39.3],['Idaho',-114.6,44.4],['Montana',-109.6,47],['Wyoming',-107.5,43],['Utah',-111.7,39.3],['Arizona',-111.7,34.3],['Colorado',-105.5,39],['New Mexico',-106.1,34.4],['North Dakota',-100.5,47.5],['South Dakota',-100.2,44.4],['Nebraska',-99.8,41.5],['Kansas',-98.4,38.5],['Oklahoma',-97.5,35.6],['Texas',-99.3,31.3],['Minnesota',-94.3,46.3],['Iowa',-93.5,42],['Missouri',-92.5,38.4],['Arkansas',-92.4,34.9],['Louisiana',-92,31],['Wisconsin',-89.8,44.6],['Illinois',-89.2,40],['Michigan',-84.7,43.6],['Indiana',-86.3,39.9],['Ohio',-82.8,40.3],['Kentucky',-85.3,37.5],['Tennessee',-86.3,35.8],['Mississippi',-89.7,32.7],['Alabama',-86.8,32.8],['Georgia',-83.4,32.7],['Florida',-81.7,28.3],['South Carolina',-80.9,33.9],['North Carolina',-79.4,35.5],['Virginia',-78.8,37.5],['WV',-80.6,38.6],['Pennsylvania',-77.6,40.9],['New York',-75.5,42.9],['MD',-76.8,39.2],['DE',-75.4,38.8],['NJ',-74.6,40.1],['CT',-72.7,41.6],['RI',-71.4,41.6],['MA',-71.8,42.3],['VT',-72.7,44],['NH',-71.6,43.7],['Maine',-69.2,45.4]];
+const EUC=[['GERMANY',10.4,51.2],['FRANCE',2.5,46.6],['POLAND',19.4,52.1],['ITALY',12.5,42.8],['SPAIN',-3.7,40],['AUSTRIA',14.6,47.5],['NETHERLANDS',5.4,52.4],['BELGIUM',4.6,50.6],['CZECHIA',15.4,49.9],['HUNGARY',19.4,47.1],['ROMANIA',25,45.8],['PORTUGAL',-8,39.7],['DENMARK',9.4,56],['SWEDEN',15.5,62.5],['GREECE',22,39.3],['SERBIA',20.9,44]];
+
+/* ================= ROUTES ================= */
+const PAC=[[125,26],[145,32],[165,37],[180,39],[200,38],[220,36]];
+const IO_CN=[[112,15],[105.5,2.5],[103.8,1.2],[97,6],[80,5.8],[60,13]], IO_VN=[[108,7],[103.8,1.2],[97,6],[80,5.8],[60,13]];
+const SUEZ=[[51,12.5],[43.4,12.6],[38.5,20],[32.55,29.9],[32.3,31.6],[20,34],[11,37.4],[0,37],[-5.6,35.95]];
+const ATL_NY=[[-20,37],[-45,39],[-65,40]];
+const GIB_HH=[[-10,38],[-10,44],[-5,48.5],[1.5,50.8],[4,52.5],[8,54]];
+const RAIL=[[108.94,34.34],[103.8,36.06],[87.6,43.8],[80.4,44.2],[71.4,51.2],[49,53.2],[37.6,55.75],[27.56,53.9],[23.5,52.05],[13.4,52.5],[6.76,51.43]];
+const TRUCK_EU={RS:[[19.04,47.5],[16.37,48.2],[14.4,50.08]],IT:[[11.3,44.5],[11.5,47],[11.58,48.14]],PT:[[-3.7,40.4],[-0.58,44.84],[2.35,48.86],[8.68,50.1]],PL:[[17.03,51.1],[13.74,51.05]]};
+const SEA_EU_US={RS:[[14.5,44.5],[17,42],[18.5,40],[16,37.5],[11,37.4],[0,37],[-5.6,35.95],...ATL_NY],IT:[[9.5,41],[5,39],[0,37],[-5.6,35.95],...ATL_NY],PT:[[-20,40],[-45,41],[-65,40.5]],PL:[[14.5,55.2],[11,57.8],[7,57],[3,53],[1.5,51],[-5,49.5],[-30,45],[-55,42],[-68,40.5]]};
+const IC={truck:'🚚',sea:'🚢',air:'✈️',rail:'🚆'};
+function u(p,ref){return (ref>60&&p[0]<-30)?[p[0]+360,p[1]]:p} // unwrap eastward of Asia
+function buildRoute(o,mk,dk){
+ const O=ORIG[o],D=DEST[dk],L=[];const asia=['CN','VN','IN'].includes(o);
+ const W=(pts)=>pts.map(p=>p);
+ if(mk==='truck'){
+  if(o==='MX')L.push({k:'truck',pts:[O.fac,[-101,25],[-99.5,27.5],[-97.7,30.3],D.fc]});
+  else L.push({k:'truck',pts:[O.fac,...TRUCK_EU[o],D.fc]});
+ }else if(mk==='air'||mk==='exp'){
+  L.push({k:'truck',pts:[O.fac,O.air]});
+  let a=O.air,b=D.air,mid;
+  if(a[0]>60&&b[0]<-30){const bb=[b[0]+360,b[1]];L.push({k:'air',pts:[a,[150,46],[185,54],[215,54],[240,44],bb]})}
+  else{mid=[(a[0]+b[0])/2,Math.max(a[1],b[1])+10];L.push({k:'air',pts:[a,mid,b]})}
+  L.push({k:'truck',pts:[D.air,D.fc]});
+ }else if(mk==='rail'){
+  L.push({k:'truck',pts:[O.fac,[112,28],[108.94,34.34]]});
+  L.push({k:'rail',pts:RAIL});
+  if(dk==='DE')L.push({k:'truck',pts:[[6.76,51.43],[9,51.3],D.fc]});
+  else{L.push({k:'truck',pts:[[6.76,51.43],[4.1,51.95]]});L.push({k:'sea',pts:[[4.1,51.95],[3,52.3],[1.5,51],[-5,49.5],[-30,45],[-60,41],D.port]});L.push({k:'truck',pts:[D.port,D.fc]})}
+ }else{ // sea
+  L.push({k:'truck',pts:[O.fac,O.port]});
+  let s;
+  if(dk==='USW'){s=o==='VN'?[[108,9],[115,15],[122,22],...PAC]:PAC;s=[O.port,...s,[D.port[0]+360,D.port[1]]];L.push({k:'sea',pts:s});L.push({k:'truck',pts:[D.port,D.fc]});return L}
+  if(dk==='USE'){
+   if(o==='IN')s=[O.port,[60,14],...SUEZ,...ATL_NY,D.port];
+   else if(o==='MX')s=[O.port,[-88,23],[-81,24.5],[-78,30],D.port];
+   else s=[O.port,...SEA_EU_US[o],D.port];
+  }else{ // DE
+   if(o==='CN')s=[O.port,...IO_CN,...SUEZ,...GIB_HH,D.port];
+   else if(o==='VN')s=[O.port,...IO_VN,...SUEZ,...GIB_HH,D.port];
+   else if(o==='IN')s=[O.port,[60,14],...SUEZ,...GIB_HH,D.port];
+   else s=[O.port,[-88,23],[-80.5,24.5],[-75,30],[-40,40],[-10,46],[-5,48.5],[1.5,50.8],[4,52.5],[8,54],D.port];
+  }
+  L.push({k:'sea',pts:s});L.push({k:'truck',pts:[D.port,D.fc]});
+ }
+ return L;
+}
+const len=pts=>{let s=0;for(let i=1;i<pts.length;i++)s+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return s};
+const WF={truck:5,sea:1,rail:1.4,air:.12};
+function legFracs(L){const w=L.map(l=>Math.max(.5,len(l.pts))*WF[l.k]);const t=w.reduce((a,b)=>a+b,0);let c=0;return w.map(x=>(c+=x/t))}
+function along(pts,f){const T=len(pts)*f;let s=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(s+d>=T){const q=d?(T-s)/d:0;return {p:[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*q,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*q],i}}s+=d}return {p:pts[pts.length-1],i:pts.length-1}}
+function posAt(o,t){
+ const F=o.fr;let li=F.findIndex(x=>t<=x+1e-9);if(li<0)li=F.length-1;
+ const a=li?F[li-1]:0,f=Math.min(1,Math.max(0,(t-a)/(F[li]-a)));
+ const r=along(o.legs[li].pts,f);return {li,f,p:r.p,i:r.i};
+}
+const norm=l=>l>180?l-360:l;
+function splitWrap(pts){const out=[];let cur=[];pts.forEach((p,i)=>{if(i){const a=pts[i-1];if(a[0]<=180&&p[0]>180){const f=(180-a[0])/(p[0]-a[0]),lat=a[1]+f*(p[1]-a[1]);cur.push([180,lat]);out.push(cur);cur=[[-180,lat]]}}cur.push([norm(p[0]),p[1]])});out.push(cur);return out.filter(c=>c.length>1)}
+
+const TRK=["t_start", "t_supplier", "t_nego", "t_pay", "t_freight", "t_rail", "t_customs", "t_drop", "t_price", "d_pi", "d_dep", "d_ci", "d_pl", "d_miss", "d_isf", "d_bl", "d_awb", "d_rail", "d_isf2", "d_cmr", "d_eur1", "d_usmca", "d_exp", "d_hold", "d_arr", "d_entry", "d_eori", "r_CPC", "r_FCC", "r_FOODC", "r_FDAF", "r_MOCRA", "r_P65", "r_CE"];
+const TRD={"en":["You are a small business: buy products abroad, ship them to your warehouse and sell online. Profit = price − all costs.","Verified factories cost more but make fewer defects. New suppliers are cheap but risky.","Suppliers usually leave 5–12% room in the first price. Ask too low and they walk away.","Usual terms: 30% deposit now, 70% when production is finished.","A plane is fast but priced per kg. A ship is cheap per unit but takes 4–6 weeks.","From Europe you can use the China–Europe train: faster than a ship, cheaper than a plane.","Import duty = value × rate from the tariff code. Every commercial import pays duty and fees.","Dropshipping is allowed only if YOU are the seller: your name on all papers, no supplier branding, you handle returns.","The site takes about 15% plus a shipping fee per unit. Price too high = few sales, too low = no profit.","The supplier's offer with price, quantity and delivery terms.","The other 70% is paid when production is finished.","Shows the value of the goods. Customs calculates duty from it.","Number of cartons, weight and size of each.","Missing documents can stop your goods at customs.","US rule: filed at least 24 hours before the container is loaded.","The shipping line's receipt and contract. It stands for your goods.","The airline's transport document with a tracking number.","Transport document for the China–Europe train.","Filed before loading on the ship in Rotterdam.","Road transport document signed by the driver.","Export customs in Serbia and proof of origin for 0% EU duty.","Gives 0% US duty for qualifying goods from Mexico.","The supplier's forwarder clears export customs.","Rush testing costs double, plus storage at the port. Prepare documents before shipping!","Your customs broker is told the goods have arrived.","Your broker declares the goods with tariff codes and value.","Every importer in the EU needs an EORI number.","US children's products need a lab test and a Children's Product Certificate.","Electronics sold in the US must pass FCC rules.","Items that touch food need a food-safety test report.","Food imports need FDA registration, Prior Notice and an English label.","Cosmetic soaps need FDA registration and a correct label.","California requires a warning if a product may contain listed chemicals.","Non-EU goods sold in the EU need an EU responsible person and CE marking."],"sr":["Vi ste mali biznis: kupujete robu u inostranstvu, šaljete je u svoj magacin i prodajete online. Profit = cena − svi troškovi.","Proverene fabrike su skuplje ali prave manje grešaka. Novi dobavljači su jeftini ali rizični.","Dobavljači obično ostave 5–12% prostora u prvoj ceni. Ako tražite previše nisko, odustaju.","Uobičajeno: 30% avans sada, 70% kad se proizvodnja završi.","Avion je brz ali se plaća po kg. Brod je jeftin po komadu ali traje 4–6 nedelja.","Iz Evrope možete koristiti voz Kina–Evropa: brži od broda, jeftiniji od aviona.","Carina = vrednost × stopa iz tarifnog koda. Svaki komercijalni uvoz plaća carinu i takse.","Dropshipping je dozvoljen samo ako ste VI prodavac: vaše ime na svim papirima, bez brenda dobavljača, vi rešavate povraćaje.","Sajt uzima oko 15% plus taksu za slanje po komadu. Previsoka cena = malo prodaje, preniska = nema zarade.","Ponuda dobavljača sa cenom, količinom i uslovima isporuke.","Ostalih 70% plaćate kad se proizvodnja završi.","Pokazuje vrednost robe. Carina iz nje računa dažbine.","Broj kutija, težina i dimenzije svake.","Dokumenti koji fale mogu zaustaviti robu na carini.","Pravilo SAD: prijava najmanje 24 sata pre utovara kontejnera.","Potvrda brodara i ugovor o prevozu. Predstavlja vašu robu.","Avio prevozni dokument sa brojem za praćenje.","Prevozni dokument za voz Kina–Evropa.","Prijava pre utovara na brod u Roterdamu.","Dokument za drumski prevoz koji potpisuje vozač.","Izvozna carina u Srbiji i dokaz porekla za 0% carine u EU.","Daje 0% carine u SAD za kvalifikovanu robu iz Meksika.","Špediter dobavljača završava izvoznu carinu.","Hitno testiranje košta duplo, plus ležarina u luci. Pripremite dokumente pre slanja!","Vaš carinski posrednik dobija obaveštenje da je roba stigla.","Posrednik prijavljuje robu sa tarifnim kodovima i vrednošću.","Svaki uvoznik u EU mora imati EORI broj.","Dečji proizvodi u SAD traže laboratorijski test i CPC sertifikat.","Elektronika koja se prodaje u SAD mora proći FCC pravila.","Proizvodi koji dodiruju hranu traže izveštaj o testu bezbednosti.","Uvoz hrane traži FDA registraciju, Prior Notice i etiketu na engleskom.","Kozmetički sapuni traže FDA registraciju i ispravnu etiketu.","Kalifornija traži upozorenje ako proizvod može sadržati navedene hemikalije.","Roba van EU prodata u EU mora imati odgovorno lice u EU i CE oznaku."],"ru":["Вы малый бизнес: покупаете товар за рубежом, отправляете на свой склад и продаёте онлайн. Прибыль = цена − все расходы.","Проверенные фабрики дороже, но брака меньше. Новые поставщики дешёвые, но рискованные.","Поставщики обычно оставляют 5–12% запаса в первой цене. Попросите слишком мало — откажутся.","Обычные условия: 30% предоплата сейчас, 70% после окончания производства.","Самолёт быстрый, но оплата за кг. Судно дёшево за единицу, но идёт 4–6 недель.","Из Европы можно использовать поезд Китай–Европа: быстрее судна, дешевле самолёта.","Пошлина = стоимость × ставка по тарифному коду. Каждый коммерческий импорт платит пошлину и сборы.","Дропшиппинг разрешён, только если продавец — ВЫ: ваше имя на всех документах, без бренда поставщика, возвраты на вас.","Сайт берёт около 15% плюс плату за доставку за единицу. Цена высокая — мало продаж, низкая — нет прибыли.","Предложение поставщика с ценой, количеством и условиями поставки.","Остальные 70% оплачиваются после окончания производства.","Показывает стоимость товара. Таможня считает по нему пошлину.","Количество коробок, вес и размер каждой.","Без нужных документов товар могут задержать на таможне.","Правило США: подаётся минимум за 24 часа до погрузки контейнера.","Расписка и договор морской линии. Он представляет ваш товар.","Транспортный документ авиакомпании с номером отслеживания.","Транспортный документ для поезда Китай–Европа.","Подаётся до погрузки на судно в Роттердаме.","Документ автоперевозки, его подписывает водитель.","Экспортная таможня в Сербии и подтверждение происхождения для 0% пошлины в ЕС.","Даёт 0% пошлины США для подходящих товаров из Мексики.","Экспедитор поставщика оформляет экспортную таможню.","Срочное тестирование стоит вдвое дороже плюс хранение в порту. Готовьте документы заранее!","Ваш таможенный брокер получает уведомление о прибытии товара.","Брокер декларирует товар с тарифными кодами и стоимостью.","Каждому импортёру в ЕС нужен номер EORI.","Детские товары в США требуют лабораторного теста и сертификата CPC.","Электроника для продажи в США должна соответствовать правилам FCC.","Товарам, касающимся еды, нужен отчёт о тесте безопасности.","Импорт еды требует регистрации FDA, Prior Notice и этикетки на английском.","Косметическому мылу нужна регистрация FDA и правильная этикетка.","Калифорния требует предупреждение, если товар может содержать вещества из списка.","Товарам не из ЕС для продажи в ЕС нужно ответственное лицо в ЕС и маркировка CE."],"kk":["Сіз шағын бизнессіз: тауарды шетелден сатып алып, қоймаңызға жіберіп, онлайн сатасыз. Пайда = баға − барлық шығын.","Тексерілген зауыттар қымбатырақ, бірақ ақау аз. Жаңа жеткізушілер арзан, бірақ тәуекелді.","Жеткізушілер әдетте алғашқы бағада 5–12% қор қалдырады. Тым төмен сұрасаңыз, бас тартады.","Әдеттегі шарт: қазір 30% алдын ала төлем, өндіріс біткенде 70%.","Ұшақ жылдам, бірақ кг үшін төленеді. Кеме бір дана үшін арзан, бірақ 4–6 апта жүреді.","Еуропадан Қытай–Еуропа пойызын пайдалануға болады: кемеден жылдам, ұшақтан арзан.","Баж = құн × тарифтік код бойынша мөлшерлеме. Әр коммерциялық импорт баж бен алым төлейді.","Дропшиппингке тек сатушы СІЗ болсаңыз рұқсат: барлық құжатта сіздің атыңыз, жеткізуші бренді жоқ, қайтаруды сіз шешесіз.","Сайт шамамен 15% және әр данаға жеткізу ақысын алады. Баға жоғары — сату аз, төмен — пайда жоқ.","Жеткізушінің бағасы, саны және жеткізу шарттары бар ұсынысы.","Қалған 70% өндіріс біткенде төленеді.","Тауардың құнын көрсетеді. Кеден бажды осы бойынша есептейді.","Қораптар саны, әрқайсысының салмағы мен өлшемі.","Құжат жетпесе, тауар кеденде тоқтап қалуы мүмкін.","АҚШ ережесі: контейнер тиелуден кемінде 24 сағат бұрын беріледі.","Теңіз желісінің түбіртегі мен келісімі. Ол сіздің тауарыңызды білдіреді.","Әуе компаниясының бақылау нөмірі бар көлік құжаты.","Қытай–Еуропа пойызына арналған көлік құжаты.","Роттердамда кемеге тиеуден бұрын беріледі.","Жүргізуші қол қоятын автокөлік құжаты.","Сербиядағы экспорттық кеден және ЕО-да 0% баж үшін шығу тегі туралы дәлел.","Мексикадан келетін сәйкес тауарларға АҚШ-та 0% баж береді.","Жеткізушінің экспедиторы экспорттық кеденді рәсімдейді.","Шұғыл сынақ екі есе қымбат, оған қоса порттағы сақтау. Құжаттарды алдын ала дайындаңыз!","Кедендік брокеріңізге тауардың келгені хабарланады.","Брокер тауарды тарифтік кодтар мен құнымен декларациялайды.","ЕО-дағы әр импорттаушыға EORI нөмірі қажет.","АҚШ-тағы балалар тауарларына зертханалық сынақ пен CPC сертификаты қажет.","АҚШ-та сатылатын электроника FCC ережелеріне сай болуы керек.","Тамаққа тиетін заттарға қауіпсіздік сынағы туралы есеп керек.","Азық-түлік импортына FDA тіркеуі, Prior Notice және ағылшынша жапсырма керек.","Косметикалық сабынға FDA тіркеуі мен дұрыс жапсырма керек.","Тауарда тізімдегі химикаттар болуы мүмкін болса, Калифорния ескерту талап етеді.","ЕО-дан тыс тауарды ЕО-да сату үшін ЕО-дағы жауапты тұлға мен CE таңбасы керек."],"uk":["Ви малий бізнес: купуєте товар за кордоном, відправляєте на свій склад і продаєте онлайн. Прибуток = ціна − усі витрати.","Перевірені фабрики дорожчі, але браку менше. Нові постачальники дешеві, але ризиковані.","Постачальники зазвичай лишають 5–12% запасу в першій ціні. Попросите замало — відмовляться.","Звичайні умови: 30% передоплата зараз, 70% після завершення виробництва.","Літак швидкий, але оплата за кг. Судно дешеве за одиницю, але йде 4–6 тижнів.","З Європи можна використати потяг Китай–Європа: швидше за судно, дешевше за літак.","Мито = вартість × ставка за тарифним кодом. Кожен комерційний імпорт сплачує мито та збори.","Дропшипінг дозволено, лише якщо продавець — ВИ: ваше ім'я на всіх документах, без бренду постачальника, повернення на вас.","Сайт бере близько 15% плюс плату за доставку за одиницю. Ціна висока — мало продажів, низька — немає прибутку.","Пропозиція постачальника з ціною, кількістю та умовами поставки.","Решта 70% сплачується після завершення виробництва.","Показує вартість товару. Митниця рахує за ним мито.","Кількість коробок, вага і розмір кожної.","Без потрібних документів товар можуть затримати на митниці.","Правило США: подається щонайменше за 24 години до завантаження контейнера.","Квитанція і договір морської лінії. Він представляє ваш товар.","Транспортний документ авіакомпанії з номером відстеження.","Транспортний документ для потяга Китай–Європа.","Подається до завантаження на судно в Роттердамі.","Документ автоперевезення, його підписує водій.","Експортна митниця в Сербії та доказ походження для 0% мита в ЄС.","Дає 0% мита США для відповідних товарів із Мексики.","Експедитор постачальника оформлює експортну митницю.","Термінове тестування коштує вдвічі дорожче плюс зберігання в порту. Готуйте документи заздалегідь!","Ваш митний брокер отримує повідомлення про прибуття товару.","Брокер декларує товар з тарифними кодами та вартістю.","Кожному імпортеру в ЄС потрібен номер EORI.","Дитячі товари в США потребують лабораторного тесту і сертифіката CPC.","Електроніка для продажу в США має відповідати правилам FCC.","Товарам, що торкаються їжі, потрібен звіт про тест безпеки.","Імпорт їжі потребує реєстрації FDA, Prior Notice та етикетки англійською.","Косметичному милу потрібна реєстрація FDA і правильна етикетка.","Каліфорнія вимагає попередження, якщо товар може містити речовини зі списку.","Товарам не з ЄС для продажу в ЄС потрібна відповідальна особа в ЄС і маркування CE."],"uz":["Siz kichik biznessiz: tovarni chet eldan olib, omboringizga yuborasiz va onlayn sotasiz. Foyda = narx − barcha xarajatlar.","Tekshirilgan fabrikalar qimmatroq, lekin nuqson kam. Yangi yetkazib beruvchilar arzon, lekin xavfli.","Yetkazib beruvchilar odatda birinchi narxda 5–12% joy qoldiradi. Juda past so‘rasangiz, voz kechadi.","Odatiy shart: hozir 30% oldindan to‘lov, ishlab chiqarish tugaganda 70%.","Samolyot tez, lekin kg uchun to‘lanadi. Kema donasiga arzon, lekin 4–6 hafta yuradi.","Yevropadan Xitoy–Yevropa poyezdidan foydalanish mumkin: kemadan tez, samolyotdan arzon.","Boj = qiymat × tarif kodi bo‘yicha stavka. Har bir tijoriy import boj va yig‘im to‘laydi.","Dropshipping faqat sotuvchi SIZ bo‘lsangiz ruxsat: barcha hujjatda sizning ismingiz, yetkazib beruvchi brendi yo‘q, qaytarishni siz hal qilasiz.","Sayt taxminan 15% va har dona uchun yetkazish haqi oladi. Narx baland — savdo kam, past — foyda yo‘q.","Yetkazib beruvchining narx, miqdor va yetkazish shartlari bilan taklifi.","Qolgan 70% ishlab chiqarish tugaganda to‘lanadi.","Tovar qiymatini ko‘rsatadi. Bojxona bojni shunga qarab hisoblaydi.","Qutilar soni, har birining og‘irligi va o‘lchami.","Hujjat yetishmasa, tovar bojxonada to‘xtab qolishi mumkin.","AQSh qoidasi: konteyner yuklanishidan kamida 24 soat oldin topshiriladi.","Dengiz liniyasining kvitansiyasi va shartnomasi. U sizning tovaringizni bildiradi.","Aviakompaniyaning kuzatuv raqamli transport hujjati.","Xitoy–Yevropa poyezdi uchun transport hujjati.","Rotterdamda kemaga yuklashdan oldin topshiriladi.","Haydovchi imzolaydigan avtotransport hujjati.","Serbiyada eksport bojxonasi va YeIda 0% boj uchun kelib chiqish isboti.","Meksikadan mos tovarlarga AQShda 0% boj beradi.","Yetkazib beruvchining ekspeditori eksport bojxonasini rasmiylashtiradi.","Shoshilinch sinov ikki baravar qimmat, ustiga portda saqlash. Hujjatlarni oldindan tayyorlang!","Bojxona brokeringizga tovar kelgani haqida xabar beriladi.","Broker tovarni tarif kodlari va qiymati bilan deklaratsiya qiladi.","YeIdagi har bir importchiga EORI raqami kerak.","AQShda bolalar tovarlariga laboratoriya sinovi va CPC sertifikati kerak.","AQShda sotiladigan elektronika FCC qoidalaridan o‘tishi kerak.","Ovqatga tegadigan buyumlarga xavfsizlik sinovi hisoboti kerak.","Oziq-ovqat importiga FDA ro‘yxati, Prior Notice va inglizcha yorliq kerak.","Kosmetik sovunga FDA ro‘yxati va to‘g‘ri yorliq kerak.","Mahsulotda ro‘yxatdagi kimyoviy moddalar bo‘lishi mumkin bo‘lsa, Kaliforniya ogohlantirish talab qiladi.","YeIdan tashqari tovarni YeIda sotish uchun YeIdagi mas’ul shaxs va CE belgisi kerak."],"es":["Eres una pequeña empresa: compras productos en el extranjero, los envías a tu almacén y vendes en línea. Ganancia = precio − todos los costos.","Las fábricas verificadas cuestan más pero tienen menos defectos. Los proveedores nuevos son baratos pero arriesgados.","Los proveedores suelen dejar un 5–12% de margen en el primer precio. Si pides muy bajo, se retiran.","Condiciones habituales: 30% de anticipo ahora, 70% al terminar la producción.","El avión es rápido pero se paga por kg. El barco es barato por unidad pero tarda 4–6 semanas.","Desde Europa puedes usar el tren China–Europa: más rápido que el barco, más barato que el avión.","Arancel = valor × tasa del código arancelario. Toda importación comercial paga aranceles y tasas.","El dropshipping solo se permite si TÚ eres el vendedor: tu nombre en todos los papeles, sin marca del proveedor y tú gestionas las devoluciones.","El sitio cobra cerca del 15% más una tarifa de envío por unidad. Precio alto = pocas ventas, bajo = sin ganancia.","La oferta del proveedor con precio, cantidad y condiciones de entrega.","El otro 70% se paga al terminar la producción.","Muestra el valor de la mercancía. La aduana calcula el arancel con ella.","Número de cajas, peso y tamaño de cada una.","Si faltan documentos, la aduana puede retener tu mercancía.","Regla de EE. UU.: se presenta al menos 24 horas antes de cargar el contenedor.","Recibo y contrato de la naviera. Representa tu mercancía.","Documento de transporte de la aerolínea con número de seguimiento.","Documento de transporte para el tren China–Europa.","Se presenta antes de cargar el barco en Róterdam.","Documento de transporte por carretera firmado por el conductor.","Aduana de exportación en Serbia y prueba de origen para 0% de arancel en la UE.","Da 0% de arancel en EE. UU. a productos de México que califican.","El agente del proveedor tramita la aduana de exportación.","Las pruebas urgentes cuestan el doble, más el almacenaje en el puerto. ¡Prepara los documentos antes de enviar!","Tu agente de aduanas recibe el aviso de que llegó la mercancía.","Tu agente declara la mercancía con códigos arancelarios y valor.","Todo importador en la UE necesita un número EORI.","Los productos infantiles en EE. UU. necesitan prueba de laboratorio y certificado CPC.","La electrónica vendida en EE. UU. debe cumplir las normas FCC.","Lo que toca alimentos necesita un informe de prueba de seguridad.","Importar alimentos requiere registro FDA, Prior Notice y etiqueta en inglés.","Los jabones cosméticos necesitan registro FDA y etiqueta correcta.","California exige una advertencia si el producto puede contener químicos de la lista.","Los productos de fuera de la UE vendidos en la UE necesitan una persona responsable en la UE y marcado CE."],"pt":["Você é uma pequena empresa: compra produtos no exterior, envia ao seu armazém e vende online. Lucro = preço − todos os custos.","Fábricas verificadas custam mais, mas têm menos defeitos. Fornecedores novos são baratos, mas arriscados.","Fornecedores costumam deixar 5–12% de margem no primeiro preço. Pedindo baixo demais, eles desistem.","Condições comuns: 30% de entrada agora, 70% ao fim da produção.","O avião é rápido, mas cobra por kg. O navio é barato por unidade, mas leva 4–6 semanas.","Da Europa você pode usar o trem China–Europa: mais rápido que o navio, mais barato que o avião.","Imposto de importação = valor × alíquota do código tarifário. Toda importação comercial paga impostos e taxas.","Dropshipping só é permitido se VOCÊ for o vendedor: seu nome em todos os papéis, sem marca do fornecedor, e você cuida das devoluções.","O site cobra cerca de 15% mais uma taxa de envio por unidade. Preço alto = poucas vendas, baixo = sem lucro.","A oferta do fornecedor com preço, quantidade e condições de entrega.","Os outros 70% são pagos ao fim da produção.","Mostra o valor da mercadoria. A alfândega calcula o imposto com ela.","Número de caixas, peso e tamanho de cada uma.","Faltando documentos, a alfândega pode reter sua mercadoria.","Regra dos EUA: enviado pelo menos 24 horas antes de carregar o contêiner.","Recibo e contrato da linha marítima. Representa sua mercadoria.","Documento de transporte da companhia aérea com número de rastreio.","Documento de transporte para o trem China–Europa.","Enviado antes de carregar o navio em Roterdã.","Documento de transporte rodoviário assinado pelo motorista.","Alfândega de exportação na Sérvia e prova de origem para 0% de imposto na UE.","Dá 0% de imposto nos EUA para produtos qualificados do México.","O agente do fornecedor faz o desembaraço de exportação.","Testes urgentes custam o dobro, mais a armazenagem no porto. Prepare os documentos antes de enviar!","Seu despachante é avisado de que a mercadoria chegou.","Seu despachante declara a mercadoria com códigos tarifários e valor.","Todo importador na UE precisa de um número EORI.","Produtos infantis nos EUA precisam de teste de laboratório e certificado CPC.","Eletrônicos vendidos nos EUA devem cumprir as regras da FCC.","Itens que tocam alimentos precisam de relatório de teste de segurança.","Importar alimentos exige registro FDA, Prior Notice e rótulo em inglês.","Sabonetes cosméticos precisam de registro FDA e rótulo correto.","A Califórnia exige aviso se o produto puder conter químicos da lista.","Produtos de fora da UE vendidos na UE precisam de um responsável na UE e marcação CE."],"pl":["Jesteś małą firmą: kupujesz towar za granicą, wysyłasz do swojego magazynu i sprzedajesz online. Zysk = cena − wszystkie koszty.","Sprawdzone fabryki są droższe, ale mają mniej wad. Nowi dostawcy są tani, ale ryzykowni.","Dostawcy zwykle zostawiają 5–12% zapasu w pierwszej cenie. Zbyt niska oferta i odejdą.","Zwykłe warunki: 30% zaliczki teraz, 70% po zakończeniu produkcji.","Samolot jest szybki, ale płaci się za kg. Statek jest tani za sztukę, ale płynie 4–6 tygodni.","Z Europy możesz użyć pociągu Chiny–Europa: szybszy niż statek, tańszy niż samolot.","Cło = wartość × stawka z kodu taryfowego. Każdy import handlowy płaci cło i opłaty.","Dropshipping jest dozwolony tylko, gdy to TY jesteś sprzedawcą: twoja nazwa na wszystkich papierach, bez marki dostawcy, zwroty po twojej stronie.","Serwis pobiera ok. 15% plus opłatę za wysyłkę od sztuki. Za wysoka cena = mało sprzedaży, za niska = brak zysku.","Oferta dostawcy z ceną, ilością i warunkami dostawy.","Pozostałe 70% płacisz po zakończeniu produkcji.","Pokazuje wartość towaru. Urząd celny liczy z niej cło.","Liczba kartonów, waga i wymiary każdego.","Brak dokumentów może zatrzymać towar na cle.","Zasada USA: zgłoszenie najpóźniej 24 godziny przed załadunkiem kontenera.","Potwierdzenie i umowa armatora. Reprezentuje twój towar.","Dokument przewozowy linii lotniczej z numerem śledzenia.","Dokument przewozowy dla pociągu Chiny–Europa.","Składany przed załadunkiem na statek w Rotterdamie.","Dokument transportu drogowego podpisany przez kierowcę.","Odprawa eksportowa w Serbii i dowód pochodzenia dla 0% cła w UE.","Daje 0% cła w USA dla kwalifikujących się towarów z Meksyku.","Spedytor dostawcy załatwia odprawę eksportową.","Pilne testy kosztują podwójnie, plus składowanie w porcie. Przygotuj dokumenty przed wysyłką!","Twój agent celny dostaje informację, że towar dotarł.","Agent zgłasza towar z kodami taryfowymi i wartością.","Każdy importer w UE potrzebuje numeru EORI.","Produkty dziecięce w USA wymagają testu laboratoryjnego i certyfikatu CPC.","Elektronika sprzedawana w USA musi spełniać przepisy FCC.","Rzeczy dotykające żywności wymagają raportu z testu bezpieczeństwa.","Import żywności wymaga rejestracji FDA, Prior Notice i etykiety po angielsku.","Mydła kosmetyczne wymagają rejestracji FDA i poprawnej etykiety.","Kalifornia wymaga ostrzeżenia, jeśli produkt może zawierać chemikalia z listy.","Towary spoza UE sprzedawane w UE wymagają osoby odpowiedzialnej w UE i oznakowania CE."],"ro":["Ești o afacere mică: cumperi produse din străinătate, le trimiți în depozitul tău și vinzi online. Profit = preț − toate costurile.","Fabricile verificate costă mai mult, dar au mai puține defecte. Furnizorii noi sunt ieftini, dar riscanți.","Furnizorii lasă de obicei 5–12% marjă în primul preț. Dacă ceri prea puțin, renunță.","Condiții obișnuite: 30% avans acum, 70% la finalul producției.","Avionul e rapid, dar se plătește la kg. Vaporul e ieftin pe bucată, dar durează 4–6 săptămâni.","Din Europa poți folosi trenul China–Europa: mai rapid decât vaporul, mai ieftin decât avionul.","Taxa vamală = valoare × cota din codul tarifar. Orice import comercial plătește taxe vamale și comisioane.","Dropshippingul e permis doar dacă TU ești vânzătorul: numele tău pe toate actele, fără marca furnizorului, tu te ocupi de retururi.","Site-ul ia cam 15% plus o taxă de livrare pe bucată. Preț prea mare = vânzări puține, prea mic = fără profit.","Oferta furnizorului cu preț, cantitate și condiții de livrare.","Restul de 70% se plătește la finalul producției.","Arată valoarea mărfii. Vama calculează taxa după ea.","Numărul de cutii, greutatea și dimensiunea fiecăreia.","Actele lipsă pot opri marfa la vamă.","Regulă SUA: depusă cu cel puțin 24 de ore înainte de încărcarea containerului.","Chitanța și contractul liniei maritime. Reprezintă marfa ta.","Documentul de transport al companiei aeriene, cu număr de urmărire.","Document de transport pentru trenul China–Europa.","Depus înainte de încărcarea pe vapor la Rotterdam.","Document de transport rutier semnat de șofer.","Vamă de export în Serbia și dovada originii pentru 0% taxă în UE.","Oferă 0% taxă în SUA pentru mărfurile eligibile din Mexic.","Expeditorul furnizorului face vămuirea la export.","Testarea urgentă costă dublu, plus depozitarea în port. Pregătește actele înainte de expediere!","Comisionarul tău vamal e anunțat că marfa a sosit.","Comisionarul declară marfa cu coduri tarifare și valoare.","Orice importator din UE are nevoie de un număr EORI.","Produsele pentru copii în SUA au nevoie de test de laborator și certificat CPC.","Electronicele vândute în SUA trebuie să respecte regulile FCC.","Obiectele care ating alimente au nevoie de un raport de testare a siguranței.","Importul de alimente cere înregistrare FDA, Prior Notice și etichetă în engleză.","Săpunurile cosmetice au nevoie de înregistrare FDA și etichetă corectă.","California cere un avertisment dacă produsul poate conține substanțe de pe listă.","Mărfurile din afara UE vândute în UE au nevoie de o persoană responsabilă în UE și marcaj CE."],"de":["Du bist ein Kleinunternehmen: Du kaufst Waren im Ausland, schickst sie in dein Lager und verkaufst online. Gewinn = Preis − alle Kosten.","Geprüfte Fabriken kosten mehr, haben aber weniger Mängel. Neue Lieferanten sind billig, aber riskant.","Lieferanten lassen im ersten Preis meist 5–12% Spielraum. Bietest du zu wenig, steigen sie aus.","Übliche Bedingungen: 30% Anzahlung jetzt, 70% nach Ende der Produktion.","Das Flugzeug ist schnell, kostet aber pro kg. Das Schiff ist pro Stück günstig, braucht aber 4–6 Wochen.","Aus Europa kannst du den China–Europa-Zug nutzen: schneller als das Schiff, günstiger als das Flugzeug.","Zoll = Warenwert × Satz aus dem Zolltarif. Jeder gewerbliche Import zahlt Zoll und Gebühren.","Dropshipping ist nur erlaubt, wenn DU der Verkäufer bist: dein Name auf allen Papieren, keine Lieferantenmarke, Retouren übernimmst du.","Die Seite nimmt etwa 15% plus eine Versandgebühr pro Stück. Zu teuer = wenig Verkäufe, zu billig = kein Gewinn.","Das Angebot des Lieferanten mit Preis, Menge und Lieferbedingungen.","Die restlichen 70% zahlst du nach Ende der Produktion.","Zeigt den Warenwert. Der Zoll berechnet daraus die Abgaben.","Anzahl der Kartons, Gewicht und Maße jedes Kartons.","Fehlende Dokumente können deine Ware beim Zoll stoppen.","US-Regel: mindestens 24 Stunden vor dem Verladen des Containers einreichen.","Quittung und Vertrag der Reederei. Es steht für deine Ware.","Transportdokument der Fluggesellschaft mit Sendungsnummer.","Transportdokument für den China–Europa-Zug.","Wird vor dem Verladen aufs Schiff in Rotterdam eingereicht.","Straßentransportdokument, vom Fahrer unterschrieben.","Ausfuhrzoll in Serbien und Ursprungsnachweis für 0% Zoll in der EU.","Gibt 0% US-Zoll für berechtigte Waren aus Mexiko.","Der Spediteur des Lieferanten erledigt die Ausfuhrabfertigung.","Eiltests kosten das Doppelte, dazu Lagergeld im Hafen. Bereite Dokumente vor dem Versand vor!","Dein Zollagent wird benachrichtigt, dass die Ware angekommen ist.","Dein Agent meldet die Ware mit Zolltarifnummern und Wert an.","Jeder Importeur in der EU braucht eine EORI-Nummer.","Kinderprodukte in den USA brauchen einen Labortest und ein CPC-Zertifikat.","In den USA verkaufte Elektronik muss die FCC-Regeln erfüllen.","Artikel mit Lebensmittelkontakt brauchen einen Sicherheitstestbericht.","Lebensmittelimporte brauchen FDA-Registrierung, Prior Notice und ein englisches Etikett.","Kosmetische Seifen brauchen FDA-Registrierung und ein korrektes Etikett.","Kalifornien verlangt einen Warnhinweis, wenn ein Produkt gelistete Chemikalien enthalten kann.","Nicht-EU-Waren brauchen für den Verkauf in der EU eine verantwortliche Person in der EU und CE-Kennzeichnung."],"fr":["Vous êtes une petite entreprise : vous achetez à l'étranger, expédiez vers votre entrepôt et vendez en ligne. Profit = prix − tous les coûts.","Les usines vérifiées coûtent plus cher mais ont moins de défauts. Les nouveaux fournisseurs sont bon marché mais risqués.","Les fournisseurs laissent souvent 5–12 % de marge dans le premier prix. Demandez trop bas et ils partent.","Conditions habituelles : 30 % d'acompte maintenant, 70 % à la fin de la production.","L'avion est rapide mais facturé au kg. Le bateau est bon marché à l'unité mais prend 4–6 semaines.","Depuis l'Europe, vous pouvez prendre le train Chine–Europe : plus rapide que le bateau, moins cher que l'avion.","Droits de douane = valeur × taux du code tarifaire. Toute importation commerciale paie droits et frais.","Le dropshipping n'est permis que si VOUS êtes le vendeur : votre nom sur tous les papiers, pas de marque du fournisseur, vous gérez les retours.","Le site prend environ 15 % plus des frais d'expédition par unité. Trop cher = peu de ventes, trop bas = pas de profit.","L'offre du fournisseur avec prix, quantité et conditions de livraison.","Les 70 % restants sont payés à la fin de la production.","Indique la valeur des marchandises. La douane calcule les droits avec.","Nombre de cartons, poids et dimensions de chacun.","Des documents manquants peuvent bloquer vos marchandises en douane.","Règle américaine : déposé au moins 24 heures avant le chargement du conteneur.","Reçu et contrat de la compagnie maritime. Il représente vos marchandises.","Document de transport de la compagnie aérienne avec numéro de suivi.","Document de transport pour le train Chine–Europe.","Déposé avant le chargement sur le navire à Rotterdam.","Document de transport routier signé par le chauffeur.","Douane d'export en Serbie et preuve d'origine pour 0 % de droits dans l'UE.","Donne 0 % de droits aux États-Unis pour les produits mexicains éligibles.","Le transitaire du fournisseur fait le dédouanement export.","Les tests urgents coûtent le double, plus le stockage au port. Préparez les documents avant l'envoi !","Votre commissionnaire en douane est averti de l'arrivée des marchandises.","Votre commissionnaire déclare les marchandises avec codes tarifaires et valeur.","Tout importateur dans l'UE a besoin d'un numéro EORI.","Les produits pour enfants aux États-Unis exigent un test en laboratoire et un certificat CPC.","L'électronique vendue aux États-Unis doit respecter les règles FCC.","Les articles en contact avec les aliments exigent un rapport de test de sécurité.","Importer des aliments exige l'enregistrement FDA, le Prior Notice et une étiquette en anglais.","Les savons cosmétiques exigent l'enregistrement FDA et une étiquette correcte.","La Californie exige un avertissement si le produit peut contenir des produits chimiques listés.","Les produits hors UE vendus dans l'UE exigent une personne responsable dans l'UE et le marquage CE."],"it":["Sei una piccola impresa: compri prodotti all'estero, li spedisci al tuo magazzino e vendi online. Profitto = prezzo − tutti i costi.","Le fabbriche verificate costano di più ma hanno meno difetti. I fornitori nuovi sono economici ma rischiosi.","I fornitori di solito lasciano un margine del 5–12% nel primo prezzo. Se chiedi troppo poco, rinunciano.","Condizioni abituali: 30% di acconto ora, 70% a fine produzione.","L'aereo è veloce ma si paga al kg. La nave costa poco a pezzo ma impiega 4–6 settimane.","Dall'Europa puoi usare il treno Cina–Europa: più veloce della nave, più economico dell'aereo.","Dazio = valore × aliquota del codice doganale. Ogni import commerciale paga dazi e diritti.","Il dropshipping è permesso solo se il venditore sei TU: il tuo nome su tutti i documenti, niente marchio del fornitore, i resi li gestisci tu.","Il sito trattiene circa il 15% più una tariffa di spedizione a pezzo. Prezzo alto = poche vendite, basso = niente profitto.","L'offerta del fornitore con prezzo, quantità e condizioni di consegna.","Il restante 70% si paga a fine produzione.","Mostra il valore della merce. La dogana calcola il dazio da qui.","Numero di cartoni, peso e misure di ciascuno.","Documenti mancanti possono bloccare la merce in dogana.","Regola USA: va presentato almeno 24 ore prima del carico del container.","Ricevuta e contratto della compagnia marittima. Rappresenta la tua merce.","Documento di trasporto della compagnia aerea con numero di tracciamento.","Documento di trasporto per il treno Cina–Europa.","Presentato prima del carico sulla nave a Rotterdam.","Documento di trasporto stradale firmato dall'autista.","Dogana di esportazione in Serbia e prova d'origine per dazio 0% nell'UE.","Dà dazio 0% negli USA per le merci idonee dal Messico.","Lo spedizioniere del fornitore sbriga la dogana di esportazione.","I test urgenti costano il doppio, più la sosta in porto. Prepara i documenti prima di spedire!","Il tuo spedizioniere doganale riceve l'avviso di arrivo della merce.","Lo spedizioniere dichiara la merce con codici doganali e valore.","Ogni importatore nell'UE ha bisogno di un numero EORI.","I prodotti per bambini negli USA richiedono un test di laboratorio e il certificato CPC.","L'elettronica venduta negli USA deve rispettare le norme FCC.","Gli articoli a contatto con il cibo richiedono un rapporto di test di sicurezza.","Importare alimenti richiede registrazione FDA, Prior Notice ed etichetta in inglese.","I saponi cosmetici richiedono registrazione FDA ed etichetta corretta.","La California richiede un avviso se il prodotto può contenere sostanze chimiche elencate.","Le merci extra UE vendute nell'UE richiedono una persona responsabile nell'UE e la marcatura CE."],"tr":["Küçük bir işletmesiniz: ürünleri yurt dışından alır, deponuza gönderir ve online satarsınız. Kâr = fiyat − tüm maliyetler.","Onaylı fabrikalar daha pahalı ama daha az kusurlu. Yeni tedarikçiler ucuz ama riskli.","Tedarikçiler genelde ilk fiyatta %5–12 pay bırakır. Çok düşük isterseniz vazgeçerler.","Olağan şartlar: şimdi %30 peşinat, üretim bitince %70.","Uçak hızlıdır ama kg başına ödenir. Gemi adet başına ucuzdur ama 4–6 hafta sürer.","Avrupa'dan Çin–Avrupa trenini kullanabilirsiniz: gemiden hızlı, uçaktan ucuz.","Gümrük vergisi = değer × tarife koduna göre oran. Her ticari ithalat vergi ve harç öder.","Dropshipping yalnızca satıcı SİZSENİZ serbesttir: tüm belgelerde sizin adınız, tedarikçi markası yok, iadeleri siz yönetirsiniz.","Site yaklaşık %15 artı adet başına kargo ücreti alır. Fiyat yüksek = az satış, düşük = kâr yok.","Tedarikçinin fiyat, miktar ve teslim şartlarını içeren teklifi.","Kalan %70 üretim bitince ödenir.","Malın değerini gösterir. Gümrük vergiyi buna göre hesaplar.","Koli sayısı, her birinin ağırlığı ve ölçüsü.","Eksik belgeler malınızı gümrükte durdurabilir.","ABD kuralı: konteyner yüklenmeden en az 24 saat önce verilir.","Denizcilik firmasının makbuzu ve sözleşmesi. Malınızı temsil eder.","Havayolunun takip numaralı taşıma belgesi.","Çin–Avrupa treni için taşıma belgesi.","Rotterdam'da gemiye yüklemeden önce verilir.","Şoförün imzaladığı karayolu taşıma belgesi.","Sırbistan'da ihracat gümrüğü ve AB'de %0 vergi için menşe belgesi.","Meksika'dan uygun mallara ABD'de %0 vergi sağlar.","Tedarikçinin nakliyecisi ihracat gümrüğünü yapar.","Acil test iki kat pahalıdır, üstüne liman ardiyesi. Belgeleri göndermeden önce hazırlayın!","Gümrük müşaviriniz malın geldiğini öğrenir.","Müşavir malı tarife kodları ve değeriyle beyan eder.","AB'deki her ithalatçının EORI numarası olmalı.","ABD'de çocuk ürünleri laboratuvar testi ve CPC sertifikası ister.","ABD'de satılan elektronik FCC kurallarına uymalı.","Gıdaya temas eden ürünler güvenlik test raporu ister.","Gıda ithalatı FDA kaydı, Prior Notice ve İngilizce etiket ister.","Kozmetik sabunlar FDA kaydı ve doğru etiket ister.","Ürün listedeki kimyasalları içerebiliyorsa Kaliforniya uyarı ister.","AB dışı mallar AB'de satılmak için AB'de sorumlu kişi ve CE işareti ister."],"ar":["أنت مشروع صغير: تشتري المنتجات من الخارج، وتشحنها إلى مستودعك، وتبيع عبر الإنترنت. الربح = السعر − كل التكاليف.","المصانع الموثقة أغلى لكن عيوبها أقل. الموردون الجدد أرخص لكن فيهم مخاطرة.","يترك الموردون عادة هامشًا 5–12٪ في السعر الأول. إذا طلبت سعرًا منخفضًا جدًا ينسحبون.","الشروط المعتادة: 30٪ دفعة مقدمة الآن و70٪ عند انتهاء الإنتاج.","الطائرة سريعة لكن الدفع بالكيلوغرام. السفينة رخيصة للقطعة لكنها تستغرق 4–6 أسابيع.","من أوروبا يمكنك استخدام قطار الصين–أوروبا: أسرع من السفينة وأرخص من الطائرة.","الرسوم الجمركية = القيمة × النسبة من رمز التعريفة. كل استيراد تجاري يدفع رسومًا.","يُسمح بالدروبشيبينغ فقط إذا كنت أنت البائع: اسمك على كل الأوراق، بلا علامة المورد، وأنت تتولى المرتجعات.","يأخذ الموقع نحو 15٪ ورسوم شحن لكل قطعة. السعر المرتفع = مبيعات قليلة، والمنخفض = بلا ربح.","عرض المورد مع السعر والكمية وشروط التسليم.","تُدفع الـ70٪ الباقية عند انتهاء الإنتاج.","تبين قيمة البضاعة. تحسب الجمارك الرسوم منها.","عدد الكراتين ووزن وحجم كل منها.","نقص المستندات قد يوقف بضاعتك في الجمارك.","قاعدة أمريكية: يُقدَّم قبل تحميل الحاوية بـ24 ساعة على الأقل.","إيصال وعقد شركة الشحن البحري. وهو يمثل بضاعتك.","مستند نقل شركة الطيران مع رقم تتبع.","مستند نقل لقطار الصين–أوروبا.","يُقدَّم قبل التحميل على السفينة في روتردام.","مستند نقل بري يوقّعه السائق.","جمارك التصدير في صربيا وإثبات المنشأ لرسوم 0٪ في الاتحاد الأوروبي.","يمنح رسومًا 0٪ في أمريكا للبضائع المؤهلة من المكسيك.","وكيل شحن المورد ينجز جمارك التصدير.","الفحص العاجل يكلف الضعف مع رسوم التخزين في الميناء. جهّز المستندات قبل الشحن!","يُبلَّغ مخلّصك الجمركي بوصول البضاعة.","يصرّح المخلّص بالبضاعة مع رموز التعريفة والقيمة.","يحتاج كل مستورد في الاتحاد الأوروبي إلى رقم EORI.","منتجات الأطفال في أمريكا تحتاج فحصًا مخبريًا وشهادة CPC.","يجب أن تلتزم الإلكترونيات المباعة في أمريكا بقواعد FCC.","الأشياء الملامسة للطعام تحتاج تقرير فحص سلامة.","استيراد الغذاء يحتاج تسجيل FDA وإشعارًا مسبقًا وملصقًا بالإنجليزية.","الصابون التجميلي يحتاج تسجيل FDA وملصقًا صحيحًا.","تطلب كاليفورنيا تحذيرًا إذا كان المنتج قد يحتوي مواد كيميائية مدرجة.","البضائع من خارج الاتحاد الأوروبي تحتاج شخصًا مسؤولًا في الاتحاد وعلامة CE."],"hi":["आप एक छोटा व्यवसाय हैं: विदेश से सामान खरीदते हैं, अपने गोदाम भेजते हैं और ऑनलाइन बेचते हैं। मुनाफ़ा = कीमत − सभी खर्च।","जाँची हुई फ़ैक्टरियाँ महँगी हैं पर खराबी कम होती है। नए सप्लायर सस्ते हैं पर जोखिम भरे।","सप्लायर पहली कीमत में आमतौर पर 5–12% की गुंजाइश रखते हैं। बहुत कम माँगें तो वे मना कर देते हैं।","आम शर्तें: अभी 30% अग्रिम, उत्पादन पूरा होने पर 70%।","हवाई जहाज़ तेज़ है पर प्रति किलो भुगतान। जहाज़ प्रति पीस सस्ता है पर 4–6 हफ़्ते लगते हैं।","यूरोप से आप चीन–यूरोप ट्रेन ले सकते हैं: जहाज़ से तेज़, हवाई जहाज़ से सस्ती।","ड्यूटी = मूल्य × टैरिफ़ कोड की दर। हर व्यावसायिक आयात ड्यूटी और शुल्क देता है।","ड्रॉपशिपिंग तभी मान्य है जब विक्रेता आप हों: सभी कागज़ों पर आपका नाम, सप्लायर का ब्रांड नहीं, रिटर्न आप संभालें।","साइट लगभग 15% और प्रति पीस शिपिंग शुल्क लेती है। ज़्यादा कीमत = कम बिक्री, कम कीमत = मुनाफ़ा नहीं।","सप्लायर का प्रस्ताव जिसमें कीमत, मात्रा और डिलीवरी शर्तें हों।","बाकी 70% उत्पादन पूरा होने पर दिया जाता है।","सामान का मूल्य दिखाता है। कस्टम इसी से ड्यूटी गिनता है।","कार्टन की संख्या, हर एक का वज़न और आकार।","कागज़ कम हों तो सामान कस्टम पर रुक सकता है।","अमेरिकी नियम: कंटेनर लोड होने से कम से कम 24 घंटे पहले दाखिल।","शिपिंग लाइन की रसीद और अनुबंध। यह आपके सामान का प्रतीक है।","एयरलाइन का परिवहन दस्तावेज़, ट्रैकिंग नंबर के साथ।","चीन–यूरोप ट्रेन का परिवहन दस्तावेज़।","रॉटरडैम में जहाज़ पर लोड करने से पहले दाखिल।","सड़क परिवहन दस्तावेज़ जिस पर ड्राइवर हस्ताक्षर करता है।","सर्बिया में निर्यात कस्टम और EU में 0% ड्यूटी के लिए उत्पत्ति प्रमाण।","मेक्सिको के योग्य सामान को अमेरिका में 0% ड्यूटी देता है।","सप्लायर का फ़ॉरवर्डर निर्यात कस्टम पूरा करता है।","जल्दी की टेस्टिंग दोगुनी महँगी, ऊपर से बंदरगाह भंडारण। भेजने से पहले कागज़ तैयार रखें!","आपके कस्टम ब्रोकर को सामान पहुँचने की सूचना मिलती है।","ब्रोकर टैरिफ़ कोड और मूल्य के साथ सामान घोषित करता है।","EU के हर आयातक को EORI नंबर चाहिए।","अमेरिका में बच्चों के उत्पादों को लैब टेस्ट और CPC प्रमाणपत्र चाहिए।","अमेरिका में बिकने वाले इलेक्ट्रॉनिक्स को FCC नियम पूरे करने होंगे।","भोजन छूने वाली चीज़ों को सुरक्षा टेस्ट रिपोर्ट चाहिए।","खाद्य आयात के लिए FDA पंजीकरण, Prior Notice और अंग्रेज़ी लेबल चाहिए।","कॉस्मेटिक साबुन को FDA पंजीकरण और सही लेबल चाहिए।","अगर उत्पाद में सूचीबद्ध रसायन हो सकते हैं तो कैलिफ़ोर्निया चेतावनी माँगता है।","EU से बाहर का सामान EU में बेचने के लिए EU में ज़िम्मेदार व्यक्ति और CE चिह्न चाहिए।"],"ur":["آپ ایک چھوٹا کاروبار ہیں: بیرونِ ملک سے مال خریدتے، اپنے گودام بھیجتے اور آن لائن بیچتے ہیں۔ منافع = قیمت − تمام اخراجات۔","تصدیق شدہ فیکٹریاں مہنگی ہیں مگر نقص کم ہوتے ہیں۔ نئے سپلائر سستے مگر خطرناک ہیں۔","سپلائر عموماً پہلی قیمت میں 5–12٪ گنجائش رکھتے ہیں۔ بہت کم مانگیں تو وہ انکار کر دیتے ہیں۔","عام شرائط: ابھی 30٪ پیشگی، پیداوار مکمل ہونے پر 70٪۔","ہوائی جہاز تیز ہے مگر فی کلو ادائیگی۔ بحری جہاز فی پیس سستا مگر 4–6 ہفتے لیتا ہے۔","یورپ سے آپ چین–یورپ ٹرین استعمال کر سکتے ہیں: جہاز سے تیز، ہوائی جہاز سے سستی۔","ڈیوٹی = قیمت × ٹیرف کوڈ کی شرح۔ ہر تجارتی درآمد ڈیوٹی اور فیس دیتی ہے۔","ڈراپ شپنگ صرف تب جائز ہے جب بیچنے والے آپ ہوں: تمام کاغذات پر آپ کا نام، سپلائر کا برانڈ نہیں، واپسی آپ سنبھالیں۔","سائٹ تقریباً 15٪ اور فی پیس شپنگ فیس لیتی ہے۔ زیادہ قیمت = کم فروخت، کم قیمت = کوئی منافع نہیں۔","سپلائر کی پیشکش جس میں قیمت، مقدار اور ترسیل کی شرائط ہوں۔","باقی 70٪ پیداوار مکمل ہونے پر ادا ہوتا ہے۔","مال کی قیمت دکھاتی ہے۔ کسٹمز اسی سے ڈیوٹی لگاتا ہے۔","کارٹنوں کی تعداد، ہر ایک کا وزن اور سائز۔","کاغذات کی کمی سے مال کسٹمز پر رک سکتا ہے۔","امریکی قاعدہ: کنٹینر لوڈ ہونے سے کم از کم 24 گھنٹے پہلے جمع۔","شپنگ لائن کی رسید اور معاہدہ۔ یہ آپ کے مال کی نمائندگی کرتا ہے۔","ایئرلائن کی ترسیلی دستاویز، ٹریکنگ نمبر کے ساتھ۔","چین–یورپ ٹرین کی ترسیلی دستاویز۔","روٹرڈیم میں جہاز پر لوڈ سے پہلے جمع۔","سڑک کی ترسیلی دستاویز جس پر ڈرائیور دستخط کرتا ہے۔","سربیا میں برآمدی کسٹمز اور EU میں 0٪ ڈیوٹی کے لیے اصل کا ثبوت۔","میکسیکو کے اہل مال کو امریکا میں 0٪ ڈیوٹی دیتا ہے۔","سپلائر کا فارورڈر برآمدی کسٹمز مکمل کرتا ہے۔","فوری ٹیسٹ دوگنا مہنگا، اوپر سے بندرگاہ کا اسٹوریج۔ بھیجنے سے پہلے کاغذات تیار رکھیں!","آپ کے کسٹمز بروکر کو مال پہنچنے کی اطلاع ملتی ہے۔","بروکر ٹیرف کوڈ اور قیمت کے ساتھ مال ڈکلیئر کرتا ہے۔","EU میں ہر درآمد کنندہ کو EORI نمبر چاہیے۔","امریکا میں بچوں کی مصنوعات کو لیب ٹیسٹ اور CPC سرٹیفکیٹ چاہیے۔","امریکا میں بکنے والی الیکٹرانکس کو FCC قواعد پورے کرنے ہوں گے۔","کھانے کو چھونے والی اشیا کو حفاظتی ٹیسٹ رپورٹ چاہیے۔","خوراک کی درآمد کے لیے FDA رجسٹریشن، Prior Notice اور انگریزی لیبل چاہیے۔","کاسمیٹک صابن کو FDA رجسٹریشن اور درست لیبل چاہیے۔","اگر مصنوعات میں فہرست شدہ کیمیکل ہو سکتے ہوں تو کیلیفورنیا وارننگ مانگتا ہے۔","EU سے باہر کا مال EU میں بیچنے کے لیے EU میں ذمہ دار شخص اور CE نشان چاہیے۔"],"bn":["আপনি একটি ছোট ব্যবসা: বিদেশ থেকে পণ্য কেনেন, নিজের গুদামে পাঠান এবং অনলাইনে বেচেন। লাভ = দাম − সব খরচ।","যাচাই করা কারখানা দামি কিন্তু ত্রুটি কম। নতুন সরবরাহকারী সস্তা কিন্তু ঝুঁকিপূর্ণ।","সরবরাহকারীরা সাধারণত প্রথম দামে ৫–১২% ছাড়ের সুযোগ রাখে। খুব কম চাইলে তারা সরে যায়।","সাধারণ শর্ত: এখন ৩০% অগ্রিম, উৎপাদন শেষে ৭০%।","বিমান দ্রুত কিন্তু কেজি প্রতি দাম। জাহাজ প্রতি পিসে সস্তা কিন্তু ৪–৬ সপ্তাহ লাগে।","ইউরোপ থেকে চীন–ইউরোপ ট্রেন নিতে পারেন: জাহাজের চেয়ে দ্রুত, বিমানের চেয়ে সস্তা।","শুল্ক = মূল্য × ট্যারিফ কোডের হার। প্রতিটি বাণিজ্যিক আমদানি শুল্ক ও ফি দেয়।","ড্রপশিপিং কেবল তখনই অনুমোদিত যখন বিক্রেতা আপনি: সব কাগজে আপনার নাম, সরবরাহকারীর ব্র্যান্ড নয়, রিটার্ন আপনি সামলান।","সাইট প্রায় ১৫% আর প্রতি পিসে শিপিং ফি নেয়। দাম বেশি = বিক্রি কম, কম দাম = লাভ নেই।","দাম, পরিমাণ ও ডেলিভারির শর্তসহ সরবরাহকারীর প্রস্তাব।","বাকি ৭০% উৎপাদন শেষে দিতে হয়।","পণ্যের মূল্য দেখায়। কাস্টমস এ থেকে শুল্ক হিসাব করে।","কার্টনের সংখ্যা, প্রতিটির ওজন ও মাপ।","কাগজ কম থাকলে পণ্য কাস্টমসে আটকে যেতে পারে।","মার্কিন নিয়ম: কনটেইনার লোডের অন্তত ২৪ ঘণ্টা আগে জমা।","শিপিং লাইনের রসিদ ও চুক্তি। এটি আপনার পণ্যের প্রতিনিধিত্ব করে।","ট্র্যাকিং নম্বরসহ এয়ারলাইনের পরিবহন নথি।","চীন–ইউরোপ ট্রেনের পরিবহন নথি।","রটারডামে জাহাজে তোলার আগে জমা।","সড়ক পরিবহন নথি, চালক সই করেন।","সার্বিয়ায় রপ্তানি কাস্টমস এবং EU-তে ০% শুল্কের জন্য উৎসের প্রমাণ।","মেক্সিকোর যোগ্য পণ্যে যুক্তরাষ্ট্রে ০% শুল্ক দেয়।","সরবরাহকারীর ফরোয়ার্ডার রপ্তানি কাস্টমস সম্পন্ন করে।","জরুরি পরীক্ষা দ্বিগুণ খরচ, সাথে বন্দরের ভাড়া। পাঠানোর আগে কাগজ প্রস্তুত রাখুন!","আপনার কাস্টমস ব্রোকার পণ্য পৌঁছানোর খবর পান।","ব্রোকার ট্যারিফ কোড ও মূল্যসহ পণ্য ঘোষণা করেন।","EU-র প্রতিটি আমদানিকারকের EORI নম্বর লাগে।","যুক্তরাষ্ট্রে শিশুদের পণ্যে ল্যাব পরীক্ষা ও CPC সনদ লাগে।","যুক্তরাষ্ট্রে বিক্রিত ইলেকট্রনিক্সকে FCC নিয়ম মানতে হবে।","খাবার ছোঁয়া জিনিসে নিরাপত্তা পরীক্ষার রিপোর্ট লাগে।","খাদ্য আমদানিতে FDA নিবন্ধন, Prior Notice ও ইংরেজি লেবেল লাগে।","প্রসাধনী সাবানে FDA নিবন্ধন ও সঠিক লেবেল লাগে।","পণ্যে তালিকাভুক্ত রাসায়নিক থাকতে পারলে ক্যালিফোর্নিয়া সতর্কবার্তা চায়।","EU-র বাইরের পণ্য EU-তে বেচতে EU-তে দায়িত্বশীল ব্যক্তি ও CE চিহ্ন লাগে।"],"fil":["Isa kang maliit na negosyo: bumibili ka ng produkto sa ibang bansa, ipinapadala sa iyong bodega at nagbebenta online. Kita = presyo − lahat ng gastos.","Mas mahal ang beripikadong pabrika pero mas kaunti ang depekto. Mura ang bagong supplier pero delikado.","Kadalasang nag-iiwan ang supplier ng 5–12% na puwang sa unang presyo. Kapag sobrang baba ang hingi mo, aatras sila.","Karaniwang kondisyon: 30% paunang bayad ngayon, 70% kapag tapos na ang produksyon.","Mabilis ang eroplano pero bayad kada kg. Mura ang barko kada piraso pero 4–6 na linggo.","Mula sa Europa puwede mong gamitin ang tren China–Europe: mas mabilis sa barko, mas mura sa eroplano.","Buwis sa import = halaga × rate mula sa tariff code. Bawat komersiyal na import ay nagbabayad ng buwis at bayarin.","Pinapayagan ang dropshipping kung IKAW lang ang seller: pangalan mo sa lahat ng papeles, walang brand ng supplier, ikaw ang bahala sa returns.","Kumukuha ang site ng mga 15% at shipping fee kada piraso. Mataas na presyo = kaunting benta, mababa = walang kita.","Ang alok ng supplier na may presyo, dami at kondisyon ng paghahatid.","Ang natitirang 70% ay binabayaran kapag tapos na ang produksyon.","Ipinapakita ang halaga ng kalakal. Dito kinukuwenta ng customs ang buwis.","Bilang ng karton, bigat at sukat ng bawat isa.","Ang kulang na dokumento ay puwedeng magpahinto sa kalakal mo sa customs.","Tuntunin ng US: isinusumite nang hindi bababa sa 24 oras bago ikarga ang container.","Resibo at kontrata ng shipping line. Ito ang kumakatawan sa kalakal mo.","Dokumento ng airline na may tracking number.","Dokumento ng transportasyon para sa tren China–Europe.","Isinusumite bago ikarga sa barko sa Rotterdam.","Dokumento ng transportasyon sa kalsada na pinipirmahan ng drayber.","Export customs sa Serbia at patunay ng pinagmulan para sa 0% buwis sa EU.","Nagbibigay ng 0% buwis sa US sa kwalipikadong kalakal mula Mexico.","Ang forwarder ng supplier ang nag-aasikaso ng export customs.","Doble ang bayad sa madaliang testing, dagdag pa ang storage sa pantalan. Ihanda ang dokumento bago ipadala!","Inaabisuhan ang iyong customs broker na dumating na ang kalakal.","Idinedeklara ng broker ang kalakal kasama ang tariff code at halaga.","Kailangan ng bawat importer sa EU ang EORI number.","Ang mga produktong pambata sa US ay kailangan ng lab test at CPC certificate.","Ang electronics na ibinebenta sa US ay dapat pumasa sa FCC rules.","Ang mga gamit na dumidikit sa pagkain ay kailangan ng safety test report.","Ang pag-import ng pagkain ay kailangan ng FDA registration, Prior Notice at Ingles na label.","Ang cosmetic na sabon ay kailangan ng FDA registration at tamang label.","Humihingi ang California ng babala kung puwedeng may nakalistang kemikal ang produkto.","Ang kalakal mula labas ng EU na ibinebenta sa EU ay kailangan ng responsableng tao sa EU at CE marking."],"id":["Anda bisnis kecil: membeli produk dari luar negeri, mengirimnya ke gudang Anda, dan menjual online. Laba = harga − semua biaya.","Pabrik terverifikasi lebih mahal tapi cacatnya lebih sedikit. Pemasok baru murah tapi berisiko.","Pemasok biasanya menyisakan ruang 5–12% di harga pertama. Menawar terlalu rendah, mereka mundur.","Syarat biasa: uang muka 30% sekarang, 70% saat produksi selesai.","Pesawat cepat tapi dibayar per kg. Kapal murah per unit tapi butuh 4–6 minggu.","Dari Eropa Anda bisa memakai kereta Tiongkok–Eropa: lebih cepat dari kapal, lebih murah dari pesawat.","Bea masuk = nilai × tarif dari kode tarif. Setiap impor komersial membayar bea dan biaya.","Dropshipping hanya boleh jika ANDA penjualnya: nama Anda di semua dokumen, tanpa merek pemasok, Anda yang mengurus retur.","Situs mengambil sekitar 15% plus biaya kirim per unit. Harga tinggi = sedikit penjualan, rendah = tanpa laba.","Penawaran pemasok berisi harga, jumlah, dan syarat pengiriman.","Sisa 70% dibayar saat produksi selesai.","Menunjukkan nilai barang. Bea cukai menghitung bea darinya.","Jumlah karton, berat, dan ukuran masing-masing.","Dokumen yang kurang bisa menahan barang Anda di bea cukai.","Aturan AS: diajukan paling lambat 24 jam sebelum kontainer dimuat.","Tanda terima dan kontrak perusahaan pelayaran. Mewakili barang Anda.","Dokumen angkut maskapai dengan nomor pelacakan.","Dokumen angkut untuk kereta Tiongkok–Eropa.","Diajukan sebelum dimuat ke kapal di Rotterdam.","Dokumen angkutan darat yang ditandatangani sopir.","Bea cukai ekspor di Serbia dan bukti asal untuk bea 0% di UE.","Memberi bea 0% di AS untuk barang Meksiko yang memenuhi syarat.","Forwarder pemasok mengurus bea cukai ekspor.","Tes mendadak biayanya dua kali lipat, ditambah sewa gudang di pelabuhan. Siapkan dokumen sebelum kirim!","Agen bea cukai Anda diberi tahu bahwa barang sudah tiba.","Agen Anda mendeklarasikan barang dengan kode tarif dan nilai.","Setiap importir di UE memerlukan nomor EORI.","Produk anak di AS memerlukan uji lab dan sertifikat CPC.","Elektronik yang dijual di AS harus lolos aturan FCC.","Barang yang menyentuh makanan memerlukan laporan uji keamanan.","Impor makanan memerlukan registrasi FDA, Prior Notice, dan label berbahasa Inggris.","Sabun kosmetik memerlukan registrasi FDA dan label yang benar.","California mewajibkan peringatan jika produk mungkin mengandung bahan kimia yang terdaftar.","Barang non-UE yang dijual di UE memerlukan penanggung jawab di UE dan tanda CE."],"vi":["Bạn là doanh nghiệp nhỏ: mua hàng ở nước ngoài, gửi về kho của bạn và bán online. Lợi nhuận = giá bán − mọi chi phí.","Nhà máy đã xác minh đắt hơn nhưng ít lỗi hơn. Nhà cung cấp mới rẻ nhưng rủi ro.","Nhà cung cấp thường để 5–12% dư địa trong giá đầu. Trả quá thấp họ sẽ bỏ.","Điều kiện thường gặp: đặt cọc 30% ngay, 70% khi sản xuất xong.","Máy bay nhanh nhưng tính theo kg. Tàu biển rẻ mỗi sản phẩm nhưng mất 4–6 tuần.","Từ châu Âu bạn có thể dùng tàu hỏa Trung Quốc–châu Âu: nhanh hơn tàu biển, rẻ hơn máy bay.","Thuế nhập khẩu = giá trị × thuế suất theo mã HS. Mọi lô nhập khẩu thương mại đều chịu thuế và phí.","Dropshipping chỉ được phép nếu BẠN là người bán: tên bạn trên mọi giấy tờ, không có thương hiệu nhà cung cấp, bạn xử lý hàng trả lại.","Trang web thu khoảng 15% cộng phí giao hàng mỗi sản phẩm. Giá cao = bán ít, giá thấp = không có lãi.","Báo giá của nhà cung cấp gồm giá, số lượng và điều kiện giao hàng.","70% còn lại trả khi sản xuất xong.","Cho thấy giá trị hàng hóa. Hải quan tính thuế dựa vào đó.","Số thùng, trọng lượng và kích thước từng thùng.","Thiếu giấy tờ có thể khiến hàng bị giữ ở hải quan.","Quy định Mỹ: nộp ít nhất 24 giờ trước khi xếp container.","Biên nhận và hợp đồng của hãng tàu. Nó đại diện cho hàng của bạn.","Chứng từ vận chuyển của hãng bay kèm mã theo dõi.","Chứng từ vận chuyển cho tàu hỏa Trung Quốc–châu Âu.","Nộp trước khi xếp lên tàu ở Rotterdam.","Chứng từ vận tải đường bộ do tài xế ký.","Hải quan xuất khẩu ở Serbia và chứng nhận xuất xứ để hưởng thuế 0% tại EU.","Cho thuế 0% tại Mỹ với hàng Mexico đủ điều kiện.","Đơn vị giao nhận của nhà cung cấp làm thủ tục hải quan xuất khẩu.","Kiểm tra gấp tốn gấp đôi, thêm phí lưu kho ở cảng. Hãy chuẩn bị giấy tờ trước khi gửi!","Đại lý hải quan của bạn được báo hàng đã đến.","Đại lý khai báo hàng với mã thuế và giá trị.","Mọi nhà nhập khẩu tại EU cần số EORI.","Hàng trẻ em ở Mỹ cần thử nghiệm phòng lab và chứng nhận CPC.","Đồ điện tử bán ở Mỹ phải đạt quy định FCC.","Đồ tiếp xúc thực phẩm cần báo cáo kiểm tra an toàn.","Nhập khẩu thực phẩm cần đăng ký FDA, Prior Notice và nhãn tiếng Anh.","Xà phòng mỹ phẩm cần đăng ký FDA và nhãn đúng quy định.","California yêu cầu cảnh báo nếu sản phẩm có thể chứa hóa chất trong danh sách.","Hàng ngoài EU bán tại EU cần người chịu trách nhiệm tại EU và dấu CE."],"th":["คุณคือธุรกิจขนาดเล็ก: ซื้อสินค้าจากต่างประเทศ ส่งเข้าคลังของคุณ แล้วขายออนไลน์ กำไร = ราคา − ต้นทุนทั้งหมด","โรงงานที่ผ่านการตรวจสอบแพงกว่าแต่ของเสียน้อยกว่า ซัพพลายเออร์รายใหม่ถูกแต่เสี่ยง","ซัพพลายเออร์มักเผื่อ 5–12% ในราคาแรก ถ้าต่อรองต่ำเกินไปเขาจะถอนตัว","เงื่อนไขทั่วไป: มัดจำ 30% ตอนนี้ อีก 70% เมื่อผลิตเสร็จ","เครื่องบินเร็วแต่คิดตามกิโลกรัม เรือถูกต่อชิ้นแต่ใช้เวลา 4–6 สัปดาห์","จากยุโรปคุณใช้รถไฟจีน–ยุโรปได้: เร็วกว่าเรือ ถูกกว่าเครื่องบิน","อากรขาเข้า = มูลค่า × อัตราตามพิกัดศุลกากร การนำเข้าเชิงพาณิชย์ทุกครั้งต้องเสียอากรและค่าธรรมเนียม","ดรอปชิปทำได้เฉพาะเมื่อคุณเป็นผู้ขาย: ชื่อคุณบนเอกสารทั้งหมด ไม่มีแบรนด์ซัพพลายเออร์ และคุณจัดการการคืนสินค้า","เว็บไซต์เก็บราว 15% บวกค่าส่งต่อชิ้น ราคาสูงไป = ขายได้น้อย ต่ำไป = ไม่มีกำไร","ใบเสนอของซัพพลายเออร์ที่มีราคา จำนวน และเงื่อนไขการส่งมอบ","อีก 70% จ่ายเมื่อผลิตเสร็จ","แสดงมูลค่าสินค้า ศุลกากรใช้คำนวณอากร","จำนวนกล่อง น้ำหนัก และขนาดของแต่ละกล่อง","เอกสารไม่ครบอาจทำให้สินค้าถูกกักที่ศุลกากร","กฎของสหรัฐฯ: ต้องยื่นอย่างน้อย 24 ชั่วโมงก่อนบรรทุกตู้","ใบรับและสัญญาของสายเรือ ใช้แทนสินค้าของคุณ","เอกสารขนส่งของสายการบินพร้อมเลขติดตาม","เอกสารขนส่งสำหรับรถไฟจีน–ยุโรป","ยื่นก่อนบรรทุกขึ้นเรือที่รอตเทอร์ดัม","เอกสารขนส่งทางถนนที่คนขับลงนาม","พิธีการส่งออกที่เซอร์เบียและหลักฐานถิ่นกำเนิดเพื่ออากร 0% ใน EU","ให้อากร 0% ในสหรัฐฯ สำหรับสินค้าเม็กซิโกที่เข้าเงื่อนไข","ตัวแทนขนส่งของซัพพลายเออร์ทำพิธีการส่งออก","การทดสอบด่วนแพงสองเท่า บวกค่าฝากที่ท่าเรือ เตรียมเอกสารก่อนส่ง!","ตัวแทนออกของได้รับแจ้งว่าสินค้ามาถึงแล้ว","ตัวแทนสำแดงสินค้าพร้อมพิกัดและมูลค่า","ผู้นำเข้าทุกรายใน EU ต้องมีเลข EORI","สินค้าเด็กในสหรัฐฯ ต้องผ่านการทดสอบแล็บและมีใบรับรอง CPC","อุปกรณ์อิเล็กทรอนิกส์ที่ขายในสหรัฐฯ ต้องผ่านกฎ FCC","ของที่สัมผัสอาหารต้องมีรายงานผลทดสอบความปลอดภัย","การนำเข้าอาหารต้องมีการจดทะเบียน FDA, Prior Notice และฉลากภาษาอังกฤษ","สบู่เครื่องสำอางต้องจดทะเบียน FDA และมีฉลากถูกต้อง","แคลิฟอร์เนียกำหนดให้มีคำเตือนหากสินค้าอาจมีสารเคมีในรายชื่อ","สินค้านอก EU ที่ขายใน EU ต้องมีผู้รับผิดชอบใน EU และเครื่องหมาย CE"],"zh":["你是一家小企业：在国外采购商品，运到你的仓库，再在网上销售。利润 = 售价 − 所有成本。","认证工厂价格更高但次品更少。新供应商便宜但有风险。","供应商的首次报价通常留有5–12%的空间。压价太低，他们就不做了。","常见条款：现在付30%定金，生产完成后付70%。","空运快但按公斤计费。海运每件便宜，但要4–6周。","在欧洲可以走中欧班列：比海运快，比空运便宜。","关税 = 货值 × 税则编码对应的税率。每笔商业进口都要缴关税和费用。","只有你是卖家时才允许代发货：所有单据上是你的名字，不出现供应商品牌，退货由你处理。","平台约收15%佣金，外加每件配送费。定价太高 = 卖得少，太低 = 没利润。","供应商的报价单，包含价格、数量和交货条件。","剩下的70%在生产完成后支付。","显示货物价值。海关据此计算关税。","箱数以及每箱的重量和尺寸。","缺少文件可能导致货物在海关被扣。","美国规定：至少在装柜前24小时申报。","船公司的收据和运输合同，代表你的货物。","航空公司的运输单据，附追踪号。","中欧班列的运输单据。","在鹿特丹装船前申报。","由司机签字的公路运输单据。","塞尔维亚出口报关，以及享受欧盟0%关税的原产地证明。","符合条件的墨西哥货物在美国享受0%关税。","供应商的货代负责出口报关。","加急检测费用翻倍，还要付港口仓储费。发货前准备好文件！","你的报关行收到货物到港通知。","报关行用税则编码和货值申报货物。","欧盟的每个进口商都需要EORI号码。","美国儿童产品需要实验室检测和CPC证书。","在美国销售的电子产品必须符合FCC规定。","接触食品的物品需要安全检测报告。","进口食品需要FDA注册、预先通知和英文标签。","化妆品香皂需要FDA注册和正确标签。","如果产品可能含有清单中的化学物质，加州要求加警示。","在欧盟销售的非欧盟商品需要欧盟负责人和CE标志。"],"ja":["あなたは小さなビジネス：海外で商品を仕入れ、自分の倉庫へ送り、オンラインで販売します。利益 = 価格 − すべての費用。","認証済み工場は高いが不良が少ない。新しい仕入先は安いがリスクがある。","仕入先は最初の価格に5〜12%の余地を残すことが多い。安すぎる要求には応じてくれない。","一般的な条件：今30%の前払い、生産完了時に70%。","飛行機は速いがkg単位で課金。船は1個あたり安いが4〜6週間かかる。","ヨーロッパからは中欧鉄道が使える：船より速く、飛行機より安い。","関税 = 価格 × 関税コードの税率。商用輸入はすべて関税と手数料を払う。","ドロップシッピングはあなたが販売者である場合のみ可：書類はすべてあなたの名前、仕入先のブランドなし、返品はあなたが対応。","サイトは約15%と1個ごとの配送料を取る。高すぎると売れず、安すぎると利益なし。","価格・数量・納品条件を記した仕入先の見積書。","残りの70%は生産完了時に支払う。","商品の価格を示す。税関はこれで関税を計算する。","箱の数、各箱の重さとサイズ。","書類が足りないと税関で荷物が止まることがある。","米国のルール：コンテナ積み込みの24時間前までに提出。","船会社の受取証兼契約書。あなたの貨物を表す。","追跡番号付きの航空会社の輸送書類。","中欧鉄道の輸送書類。","ロッテルダムで船積み前に提出。","運転手が署名する道路輸送書類。","セルビアでの輸出通関と、EUで関税0%にする原産地証明。","条件を満たすメキシコ製品は米国で関税0%。","仕入先の運送業者が輸出通関を行う。","急ぎの検査は2倍の費用、さらに港の保管料。出荷前に書類を準備しよう！","通関業者に貨物到着の通知が届く。","通関業者が関税コードと価格で申告する。","EUの輸入者は全員EORI番号が必要。","米国の子供向け製品には試験所の検査とCPC証明書が必要。","米国で売る電子機器はFCC規則を満たす必要がある。","食品に触れる物には安全試験の報告書が必要。","食品の輸入にはFDA登録、事前通知、英語ラベルが必要。","化粧用石けんにはFDA登録と正しいラベルが必要。","指定化学物質を含む可能性がある製品にはカリフォルニア州が警告表示を求める。","EU外の商品をEUで売るにはEU域内の責任者とCEマークが必要。"],"ko":["당신은 소규모 사업자입니다: 해외에서 상품을 사서 창고로 보내고 온라인으로 판매합니다. 이익 = 판매가 − 모든 비용.","인증된 공장은 더 비싸지만 불량이 적습니다. 새 공급업체는 싸지만 위험합니다.","공급업체는 보통 첫 가격에 5–12% 여유를 둡니다. 너무 낮게 부르면 거절합니다.","일반 조건: 지금 계약금 30%, 생산 완료 시 70%.","항공은 빠르지만 kg당 요금입니다. 해운은 개당 저렴하지만 4–6주 걸립니다.","유럽에서는 중국–유럽 화물열차를 쓸 수 있습니다: 배보다 빠르고 비행기보다 쌉니다.","관세 = 가격 × 관세 코드의 세율. 모든 상업 수입은 관세와 수수료를 냅니다.","드롭쉬핑은 당신이 판매자일 때만 허용됩니다: 모든 서류에 당신 이름, 공급업체 브랜드 없음, 반품은 당신이 처리.","사이트는 약 15%와 개당 배송비를 가져갑니다. 너무 비싸면 안 팔리고, 너무 싸면 이익이 없습니다.","가격, 수량, 납품 조건이 담긴 공급업체 견적서.","나머지 70%는 생산이 끝나면 지불합니다.","상품 가격을 보여 줍니다. 세관은 이것으로 관세를 계산합니다.","상자 수와 각 상자의 무게와 크기.","서류가 빠지면 세관에서 상품이 멈출 수 있습니다.","미국 규정: 컨테이너 선적 최소 24시간 전에 제출.","선사의 영수증이자 계약서. 당신의 화물을 대표합니다.","추적 번호가 있는 항공사 운송 서류.","중국–유럽 화물열차용 운송 서류.","로테르담에서 선적 전에 제출.","운전기사가 서명하는 도로 운송 서류.","세르비아 수출 통관과 EU 관세 0%를 위한 원산지 증명.","조건을 갖춘 멕시코 상품은 미국 관세 0%.","공급업체의 포워더가 수출 통관을 처리합니다.","급한 검사는 두 배 비용에 항구 보관료까지. 발송 전에 서류를 준비하세요!","관세사에게 화물 도착 통지가 갑니다.","관세사가 관세 코드와 가격으로 신고합니다.","EU의 모든 수입업자는 EORI 번호가 필요합니다.","미국 어린이 제품은 실험실 검사와 CPC 인증서가 필요합니다.","미국에서 파는 전자제품은 FCC 규정을 통과해야 합니다.","음식에 닿는 제품은 안전 검사 보고서가 필요합니다.","식품 수입에는 FDA 등록, 사전 통지, 영어 라벨이 필요합니다.","화장품 비누는 FDA 등록과 올바른 라벨이 필요합니다.","목록의 화학물질이 들어 있을 수 있으면 캘리포니아는 경고 문구를 요구합니다.","EU 밖의 상품을 EU에서 팔려면 EU 내 책임자와 CE 마크가 필요합니다."],"sw":["Wewe ni biashara ndogo: unanunua bidhaa nje ya nchi, unazituma ghalani kwako na kuuza mtandaoni. Faida = bei − gharama zote.","Viwanda vilivyothibitishwa ni ghali zaidi lakini kasoro chache. Wasambazaji wapya ni nafuu lakini ni hatari.","Wasambazaji kwa kawaida huacha nafasi ya 5–12% katika bei ya kwanza. Ukiomba chini sana, wanaondoka.","Masharti ya kawaida: amana 30% sasa, 70% uzalishaji ukimalizika.","Ndege ni ya haraka lakini hulipiwa kwa kilo. Meli ni nafuu kwa kipande lakini huchukua wiki 4–6.","Kutoka Ulaya unaweza kutumia treni ya China–Ulaya: haraka kuliko meli, nafuu kuliko ndege.","Ushuru = thamani × kiwango cha msimbo wa ushuru. Kila uagizaji wa kibiashara hulipa ushuru na ada.","Dropshipping inaruhusiwa tu kama WEWE ndiye muuzaji: jina lako kwenye karatasi zote, bila chapa ya msambazaji, wewe unashughulikia marejesho.","Tovuti huchukua takriban 15% pamoja na ada ya usafirishaji kwa kila kipande. Bei juu = mauzo machache, chini = hakuna faida.","Ofa ya msambazaji yenye bei, idadi na masharti ya uwasilishaji.","70% iliyobaki hulipwa uzalishaji ukimalizika.","Inaonyesha thamani ya bidhaa. Forodha hukokotoa ushuru kwa hiyo.","Idadi ya katoni, uzito na ukubwa wa kila moja.","Hati zinazokosekana zinaweza kuzuia bidhaa zako forodhani.","Kanuni ya Marekani: huwasilishwa angalau saa 24 kabla ya kupakia kontena.","Risiti na mkataba wa kampuni ya meli. Inawakilisha bidhaa zako.","Hati ya usafiri ya shirika la ndege yenye namba ya ufuatiliaji.","Hati ya usafiri kwa treni ya China–Ulaya.","Huwasilishwa kabla ya kupakia melini Rotterdam.","Hati ya usafiri wa barabarani inayosainiwa na dereva.","Forodha ya kusafirisha nje Serbia na uthibitisho wa asili kwa ushuru 0% EU.","Hutoa ushuru 0% Marekani kwa bidhaa zinazostahili kutoka Mexico.","Wakala wa msambazaji hushughulikia forodha ya kusafirisha nje.","Majaribio ya dharura hugharimu mara mbili, pamoja na ada ya bandari. Andaa hati kabla ya kutuma!","Wakala wako wa forodha anaarifiwa bidhaa zimefika.","Wakala anatangaza bidhaa kwa misimbo ya ushuru na thamani.","Kila mwagizaji katika EU anahitaji namba ya EORI.","Bidhaa za watoto Marekani zinahitaji jaribio la maabara na cheti cha CPC.","Vifaa vya kielektroniki vinavyouzwa Marekani lazima vipitishe kanuni za FCC.","Vitu vinavyogusa chakula vinahitaji ripoti ya jaribio la usalama.","Uagizaji wa chakula unahitaji usajili wa FDA, Prior Notice na lebo ya Kiingereza.","Sabuni za urembo zinahitaji usajili wa FDA na lebo sahihi.","California inahitaji onyo ikiwa bidhaa inaweza kuwa na kemikali zilizoorodheshwa.","Bidhaa kutoka nje ya EU zinazouzwa EU zinahitaji mtu anayewajibika ndani ya EU na alama ya CE."],"hu":["Kisvállalkozás vagy: külföldön veszel árut, a raktáradba szállítod és online árulod. Haszon = ár − minden költség.","Az ellenőrzött gyárak drágábbak, de kevesebb a hiba. Az új beszállítók olcsók, de kockázatosak.","A beszállítók az első árban általában 5–12% mozgásteret hagynak. Ha túl keveset kérsz, visszalépnek.","Szokásos feltételek: most 30% előleg, a gyártás végén 70%.","A repülő gyors, de kilóra fizetsz. A hajó darabra olcsó, de 4–6 hétig tart.","Európából használhatod a Kína–Európa vonatot: gyorsabb a hajónál, olcsóbb a repülőnél.","Vám = érték × a vámtarifaszám kulcsa. Minden kereskedelmi import vámot és díjakat fizet.","A dropshipping csak akkor engedélyezett, ha TE vagy az eladó: a neved minden papíron, nincs beszállítói márka, a visszaküldést te intézed.","Az oldal kb. 15%-ot és darabonkénti szállítási díjat von le. Túl magas ár = kevés eladás, túl alacsony = nincs haszon.","A beszállító ajánlata árral, mennyiséggel és szállítási feltételekkel.","A maradék 70%-ot a gyártás végén fizeted.","Mutatja az áru értékét. A vám ebből számol.","A kartonok száma, mindegyik súlya és mérete.","A hiányzó papírok megállíthatják az árut a vámon.","Amerikai szabály: legalább 24 órával a konténer berakodása előtt kell beadni.","A hajózási társaság átvételi elismervénye és szerződése. Az árudat jelképezi.","A légitársaság fuvarokmánya követési számmal.","Fuvarokmány a Kína–Európa vonathoz.","Rotterdamban a hajóra rakodás előtt adják be.","Közúti fuvarokmány, a sofőr írja alá.","Kiviteli vámkezelés Szerbiában és származási igazolás a 0% uniós vámhoz.","0% amerikai vámot ad a feltételeknek megfelelő mexikói árura.","A beszállító szállítmányozója intézi a kiviteli vámkezelést.","A sürgős vizsgálat dupla áru, plusz kikötői tárolás. Készítsd elő a papírokat szállítás előtt!","A vámügynöködet értesítik, hogy megérkezett az áru.","Az ügynök vámtarifaszámmal és értékkel jelenti be az árut.","Minden uniós importőrnek EORI-szám kell.","Az USA-ban a gyerektermékekhez laborvizsgálat és CPC-tanúsítvány kell.","Az USA-ban eladott elektronikának meg kell felelnie az FCC-szabályoknak.","Az élelmiszerrel érintkező termékekhez biztonsági vizsgálati jelentés kell.","Élelmiszer behozatalához FDA-regisztráció, Prior Notice és angol címke kell.","A kozmetikai szappanhoz FDA-regisztráció és helyes címke kell.","Kalifornia figyelmeztetést ír elő, ha a termék listás vegyszert tartalmazhat.","Az EU-n kívüli áruhoz az EU-ban felelős személy és CE-jelölés kell."],"el":["Είστε μια μικρή επιχείρηση: αγοράζετε προϊόντα στο εξωτερικό, τα στέλνετε στην αποθήκη σας και πουλάτε online. Κέρδος = τιμή − όλα τα κόστη.","Τα πιστοποιημένα εργοστάσια κοστίζουν περισσότερο αλλά έχουν λιγότερα ελαττώματα. Οι νέοι προμηθευτές είναι φθηνοί αλλά ριψοκίνδυνοι.","Οι προμηθευτές συνήθως αφήνουν περιθώριο 5–12% στην πρώτη τιμή. Αν ζητήσετε πολύ χαμηλά, αποχωρούν.","Συνήθεις όροι: 30% προκαταβολή τώρα, 70% όταν τελειώσει η παραγωγή.","Το αεροπλάνο είναι γρήγορο αλλά χρεώνει ανά κιλό. Το πλοίο είναι φθηνό ανά τεμάχιο αλλά θέλει 4–6 εβδομάδες.","Από την Ευρώπη μπορείτε να χρησιμοποιήσετε το τρένο Κίνας–Ευρώπης: πιο γρήγορο από το πλοίο, φθηνότερο από το αεροπλάνο.","Δασμός = αξία × συντελεστής από τον δασμολογικό κωδικό. Κάθε εμπορική εισαγωγή πληρώνει δασμούς και τέλη.","Το dropshipping επιτρέπεται μόνο αν ΕΣΕΙΣ είστε ο πωλητής: το όνομά σας σε όλα τα χαρτιά, χωρίς μάρκα προμηθευτή, εσείς χειρίζεστε τις επιστροφές.","Η σελίδα παίρνει περίπου 15% και τέλος αποστολής ανά τεμάχιο. Υψηλή τιμή = λίγες πωλήσεις, χαμηλή = κανένα κέρδος.","Η προσφορά του προμηθευτή με τιμή, ποσότητα και όρους παράδοσης.","Το υπόλοιπο 70% πληρώνεται στο τέλος της παραγωγής.","Δείχνει την αξία των εμπορευμάτων. Το τελωνείο υπολογίζει τον δασμό από αυτό.","Αριθμός κιβωτίων, βάρος και διαστάσεις του καθενός.","Τα ελλιπή έγγραφα μπορεί να σταματήσουν τα εμπορεύματα στο τελωνείο.","Κανόνας ΗΠΑ: υποβάλλεται τουλάχιστον 24 ώρες πριν τη φόρτωση του κοντέινερ.","Απόδειξη και σύμβαση της ναυτιλιακής. Αντιπροσωπεύει τα εμπορεύματά σας.","Έγγραφο μεταφοράς της αεροπορικής με αριθμό παρακολούθησης.","Έγγραφο μεταφοράς για το τρένο Κίνας–Ευρώπης.","Υποβάλλεται πριν τη φόρτωση στο πλοίο στο Ρότερνταμ.","Έγγραφο οδικής μεταφοράς που υπογράφει ο οδηγός.","Τελωνείο εξαγωγής στη Σερβία και απόδειξη καταγωγής για 0% δασμό στην ΕΕ.","Δίνει 0% δασμό στις ΗΠΑ για επιλέξιμα προϊόντα από το Μεξικό.","Ο διαμεταφορέας του προμηθευτή κάνει τον εκτελωνισμό εξαγωγής.","Ο επείγων έλεγχος κοστίζει διπλά, συν αποθήκευση στο λιμάνι. Ετοιμάστε τα έγγραφα πριν την αποστολή!","Ο εκτελωνιστής σας ενημερώνεται ότι έφτασαν τα εμπορεύματα.","Ο εκτελωνιστής δηλώνει τα εμπορεύματα με δασμολογικούς κωδικούς και αξία.","Κάθε εισαγωγέας στην ΕΕ χρειάζεται αριθμό EORI.","Τα παιδικά προϊόντα στις ΗΠΑ χρειάζονται εργαστηριακό έλεγχο και πιστοποιητικό CPC.","Τα ηλεκτρονικά που πωλούνται στις ΗΠΑ πρέπει να περνούν τους κανόνες FCC.","Τα είδη που ακουμπούν τρόφιμα χρειάζονται έκθεση ελέγχου ασφάλειας.","Η εισαγωγή τροφίμων θέλει εγγραφή στο FDA, Prior Notice και αγγλική ετικέτα.","Τα καλλυντικά σαπούνια θέλουν εγγραφή στο FDA και σωστή ετικέτα.","Η Καλιφόρνια απαιτεί προειδοποίηση αν το προϊόν μπορεί να περιέχει χημικά της λίστας.","Τα προϊόντα εκτός ΕΕ που πωλούνται στην ΕΕ χρειάζονται υπεύθυνο πρόσωπο στην ΕΕ και σήμανση CE."],"bg":["Вие сте малък бизнес: купувате стоки в чужбина, пращате ги в склада си и продавате онлайн. Печалба = цена − всички разходи.","Проверените фабрики са по-скъпи, но имат по-малко дефекти. Новите доставчици са евтини, но рискови.","Доставчиците обикновено оставят 5–12% резерв в първата цена. Поискате ли твърде ниско, се отказват.","Обичайни условия: 30% капаро сега, 70% след края на производството.","Самолетът е бърз, но се плаща на кг. Корабът е евтин на брой, но пътува 4–6 седмици.","От Европа можете да ползвате влака Китай–Европа: по-бърз от кораба, по-евтин от самолета.","Мито = стойност × ставка от митническия код. Всеки търговски внос плаща мито и такси.","Дропшипингът е разрешен само ако ВИЕ сте продавачът: вашето име на всички документи, без марка на доставчика, връщанията са ваши.","Сайтът взима около 15% плюс такса за доставка на брой. Висока цена = малко продажби, ниска = без печалба.","Офертата на доставчика с цена, количество и условия на доставка.","Останалите 70% се плащат след края на производството.","Показва стойността на стоката. Митницата смята митото по нея.","Брой кашони, тегло и размер на всеки.","Липсващи документи могат да спрат стоката на митницата.","Правило на САЩ: подава се поне 24 часа преди товаренето на контейнера.","Разписка и договор на корабната линия. Тя представя вашата стока.","Превозен документ на авиокомпанията с номер за проследяване.","Превозен документ за влака Китай–Европа.","Подава се преди товарене на кораба в Ротердам.","Документ за пътен превоз, подписан от шофьора.","Износна митница в Сърбия и доказ за произход за 0% мито в ЕС.","Дава 0% мито в САЩ за отговарящи стоки от Мексико.","Спедиторът на доставчика оформя износната митница.","Спешните тестове струват двойно, плюс складиране в пристанището. Пригответе документите преди изпращане!","Вашият митнически агент получава известие, че стоката е пристигнала.","Агентът декларира стоката с митнически кодове и стойност.","Всеки вносител в ЕС има нужда от EORI номер.","Детските стоки в САЩ изискват лабораторен тест и сертификат CPC.","Електрониката, продавана в САЩ, трябва да отговаря на правилата на FCC.","Предметите в контакт с храна изискват доклад от тест за безопасност.","Вносът на храни изисква регистрация във FDA, Prior Notice и етикет на английски.","Козметичните сапуни изискват регистрация във FDA и правилен етикет.","Калифорния изисква предупреждение, ако продуктът може да съдържа химикали от списъка.","Стоки извън ЕС, продавани в ЕС, изискват отговорно лице в ЕС и маркировка CE."],"mk":["Вие сте мал бизнис: купувате стока од странство, ја праќате во вашиот магацин и продавате онлајн. Профит = цена − сите трошоци.","Проверените фабрики се поскапи, но имаат помалку грешки. Новите добавувачи се евтини, но ризични.","Добавувачите обично оставаат 5–12% простор во првата цена. Ако барате премногу ниско, се откажуваат.","Вообичаени услови: 30% аванс сега, 70% кога ќе заврши производството.","Авионот е брз, но се плаќа по кг. Бродот е евтин по парче, но патува 4–6 недели.","Од Европа можете да го користите возот Кина–Европа: побрз од брод, поевтин од авион.","Царина = вредност × стапка од тарифниот код. Секој комерцијален увоз плаќа царина и такси.","Дропшипингот е дозволен само ако ВИЕ сте продавачот: вашето име на сите документи, без бренд на добавувачот, вие ги решавате враќањата.","Сајтот зема околу 15% плус такса за испорака по парче. Висока цена = малку продажба, ниска = нема профит.","Понудата на добавувачот со цена, количина и услови на испорака.","Останатите 70% се плаќаат кога ќе заврши производството.","Ја покажува вредноста на стоката. Царината од неа ја пресметува давачката.","Број на кутии, тежина и големина на секоја.","Документите што недостасуваат може да ја запрат стоката на царина.","Правило на САД: се поднесува најмалку 24 часа пред товарање на контејнерот.","Потврда и договор на бродската линија. Ја претставува вашата стока.","Превозен документ на авиокомпанијата со број за следење.","Превозен документ за возот Кина–Европа.","Се поднесува пред товарање на бродот во Ротердам.","Документ за патен превоз што го потпишува возачот.","Извозна царина во Србија и доказ за потекло за 0% царина во ЕУ.","Дава 0% царина во САД за соодветна стока од Мексико.","Шпедитерот на добавувачот ја завршува извозната царина.","Итното тестирање чини двојно, плус лежарина во пристаништето. Подгответе ги документите пред испраќање!","Вашиот царински застапник добива известување дека стоката пристигнала.","Застапникот ја пријавува стоката со тарифни кодови и вредност.","Секој увозник во ЕУ треба EORI број.","Детските производи во САД бараат лабораториски тест и CPC сертификат.","Електрониката што се продава во САД мора да ги исполни правилата на FCC.","Предметите што допираат храна бараат извештај од тест за безбедност.","Увозот на храна бара FDA регистрација, Prior Notice и етикета на англиски.","Козметичките сапуни бараат FDA регистрација и точна етикета.","Калифорнија бара предупредување ако производот може да содржи хемикалии од листата.","Стоката надвор од ЕУ што се продава во ЕУ бара одговорно лице во ЕУ и CE ознака."],"sq":["Ju jeni një biznes i vogël: blini mallra jashtë vendit, i dërgoni në magazinën tuaj dhe i shisni online. Fitimi = çmimi − të gjitha kostot.","Fabrikat e verifikuara kushtojnë më shumë, por kanë më pak defekte. Furnizuesit e rinj janë të lirë, por të rrezikshëm.","Furnizuesit zakonisht lënë 5–12% hapësirë në çmimin e parë. Nëse kërkoni shumë ulët, tërhiqen.","Kushtet e zakonshme: 30% paradhënie tani, 70% kur mbaron prodhimi.","Avioni është i shpejtë, por paguhet për kg. Anija është e lirë për copë, por zgjat 4–6 javë.","Nga Evropa mund të përdorni trenin Kinë–Evropë: më i shpejtë se anija, më i lirë se avioni.","Dogana = vlera × norma nga kodi tarifor. Çdo import tregtar paguan doganë dhe tarifa.","Dropshipping lejohet vetëm nëse JU jeni shitësi: emri juaj në të gjitha letrat, pa markën e furnizuesit, kthimet i trajtoni ju.","Faqja merr rreth 15% plus tarifë dërgese për copë. Çmim i lartë = pak shitje, i ulët = pa fitim.","Oferta e furnizuesit me çmim, sasi dhe kushte dorëzimi.","70% e mbetur paguhet kur mbaron prodhimi.","Tregon vlerën e mallit. Dogana llogarit detyrimin prej saj.","Numri i kartonëve, pesha dhe madhësia e secilit.","Dokumentet që mungojnë mund ta ndalojnë mallin në doganë.","Rregull i SHBA: dorëzohet të paktën 24 orë para ngarkimit të kontejnerit.","Fatura dhe kontrata e linjës detare. Përfaqëson mallin tuaj.","Dokumenti i transportit të linjës ajrore me numër gjurmimi.","Dokument transporti për trenin Kinë–Evropë.","Dorëzohet para ngarkimit në anije në Roterdam.","Dokument transporti rrugor i nënshkruar nga shoferi.","Dogana e eksportit në Serbi dhe dëshmi origjine për 0% doganë në BE.","Jep 0% doganë në SHBA për mallrat e kualifikuara nga Meksika.","Spedicioni i furnizuesit kryen doganën e eksportit.","Testimi urgjent kushton dyfish, plus magazinimi në port. Përgatitni dokumentet para dërgimit!","Agjenti juaj doganor njoftohet se malli ka mbërritur.","Agjenti e deklaron mallin me kode tarifore dhe vlerë.","Çdo importues në BE ka nevojë për numër EORI.","Produktet për fëmijë në SHBA kërkojnë test laboratorik dhe certifikatë CPC.","Elektronika që shitet në SHBA duhet të kalojë rregullat e FCC.","Sendet që prekin ushqimin kërkojnë raport testi sigurie.","Importi i ushqimit kërkon regjistrim në FDA, Prior Notice dhe etiketë në anglisht.","Sapunët kozmetikë kërkojnë regjistrim në FDA dhe etiketë të saktë.","Kalifornia kërkon paralajmërim nëse produkti mund të përmbajë kimikate të listuara.","Mallrat jashtë BE që shiten në BE kërkojnë person përgjegjës në BE dhe shenjën CE."]};
+const LANGS=[["en", "English only", "No translation"], ["sr", "Srpski", "Serbian"], ["ru", "Русский", "Russian"], ["kk", "Қазақша", "Kazakh"], ["uk", "Українська", "Ukrainian"], ["uz", "O‘zbekcha", "Uzbek"], ["es", "Español", "Spanish"], ["pt", "Português", "Portuguese"], ["pl", "Polski", "Polish"], ["ro", "Română", "Romanian"], ["de", "Deutsch", "German"], ["fr", "Français", "French"], ["it", "Italiano", "Italian"], ["tr", "Türkçe", "Turkish"], ["ar", "العربية", "Arabic"], ["hi", "हिन्दी", "Hindi"], ["ur", "اردو", "Urdu"], ["bn", "বাংলা", "Bengali"], ["fil", "Filipino", "Filipino"], ["id", "Bahasa Indonesia", "Indonesian"], ["vi", "Tiếng Việt", "Vietnamese"], ["th", "ไทย", "Thai"], ["zh", "中文", "Chinese"], ["ja", "日本語", "Japanese"], ["ko", "한국어", "Korean"], ["sw", "Kiswahili", "Swahili"], ["hu", "Magyar", "Hungarian"], ["el", "Ελληνικά", "Greek"], ["bg", "Български", "Bulgarian"], ["mk", "Македонски", "Macedonian"], ["sq", "Shqip", "Albanian"]];
+const LMAP={hr:'sr',bs:'sr',cnr:'sr',me:'sr',sh:'sr',be:'ru',tl:'fil',ms:'id',in:'id',iw:'en'};
+let LANG=(()=>{try{const v=localStorage.getItem('ia-lang');if(v&&(v==='en'||TRD[v]))return v}catch(e){}const n=String(navigator.language||'en').toLowerCase().split('-')[0];const c=LMAP[n]||n;return TRD[c]?c:'en'})();
+function trk(id){const i=TRK.indexOf(id),en=TRD.en[i];if(LANG==='en'||!TRD[LANG])return en;const rtl=['ar','ur'].includes(LANG);return en+`<div class="sr"${rtl?' dir="rtl"':''}>${TRD[LANG][i]}</div>`}
+/* ================= STATE ================= */
+let S=null,view='home',draft=null,speed=1,Q=[],busy=false,customers=[];
+const KEY='importAcademy_v4';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)S=JSON.parse(s)}catch(e){}}
+
+/* ================= LEVELS / PURCHASES ================= */
+// Free: 2 imports. Level 2 (pd_level2): FCL, kids & food, ads, +$10k capital, Europe & rail. Level 3 (pd_level3): own brand.
+const FREE_IMPORTS=2;
+const LVL={l2:{id:'pd_level2',price:'$2.99',name:'Level 2 · Scale Up'},l3:{id:'pd_level3',price:'$3.99',name:'Level 3 · Own Brand'}};
+let OWN=(()=>{try{return JSON.parse(localStorage.getItem('pd-owned')||'{}')}catch(e){return {}}})();
+function saveOwn(){try{localStorage.setItem('pd-owned',JSON.stringify(OWN))}catch(e){}}
+const has=k=>!!OWN[k];
+const native=()=>window.PDStore&&typeof window.PDStore.buy==='function';
+function priceOf(k){try{const p=native()&&window.PDStore.prices&&window.PDStore.prices[LVL[k].id];if(p)return p}catch(e){}return LVL[k].price}
+function importsUsed(){return S?S.orders.length:0}
+function lockTag(k){return `<span class="lock">🔒 ${k==='l3'?'Level 3':'Level 2'}</span>`}
+function grant(k,silent){if(OWN[k])return;OWN[k]=true;if(k==='l3')OWN.l2=OWN.l2||false;saveOwn();
+ if(k==='l2'&&S&&!S.l2cap){S.l2cap=true;S.cash+=10000;S.goal=(S.goal||15000)+20000;log('⭐ Level 2: +$10,000 extra capital');save()}
+ if(!silent){toast('⭐ '+LVL[k].name+' unlocked!');levels()}
+ if(S&&!titleOn())render()}
+// Called by the native app after a purchase or restore succeeds.
+window.PDUnlock=function(productId){for(const k in LVL)if(LVL[k].id===productId)grant(k)};
+function buy(k){
+ if(native()){window.PDStore.buy(LVL[k].id);return}
+ modal(`<h2>🧪 Test version</h2><p class="mut">This is the web test version — no real payment. In the App Store / Google Play app the price is charged by Apple or Google.</p>
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.grant('${k}')">Unlock ${LVL[k].name} for testing</button>
+ <button style="width:100%;margin-top:8px" onclick="IA.levels()">Back</button>`)}
+function restore(){if(native()&&window.PDStore.restore){window.PDStore.restore();toast('Restoring purchases…');return}
+ toast(Object.keys(OWN).some(k=>OWN[k])?'✅ Purchases are active on this device':'No purchases found on this device')}
+// Native app (Capacitor): Apple / Google in-app purchases through @capgo/native-purchases.
+const CAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C:null}catch(e){return null}})();
+const PLATFORM=CAP?CAP.getPlatform():'web';
+(function nativeStore(){if(!CAP)return;
+ const NP=(CAP.Plugins&&CAP.Plugins.NativePurchases)||(CAP.registerPlugin&&CAP.registerPlugin('NativePurchases'));if(!NP)return;
+ const ids=Object.values(LVL).map(x=>x.id);
+ const ownedIds=r=>(r&&r.purchases||[]).filter(p=>!p.revocationDate&&(p.purchaseState==null||p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1')).map(p=>p.productIdentifier);
+ async function sync(show){try{const r=await NP.getPurchases({productType:'inapp'});const got=ownedIds(r).filter(i=>ids.includes(i));got.forEach(i=>window.PDUnlock(i));if(show)toast(got.length?'✅ Purchases restored':'No purchases found on this account')}catch(e){if(show)toast('Could not check purchases. Try again.')}}
+ window.PDStore={prices:{},
+  async buy(id){toast('Opening '+(PLATFORM==='ios'?'the App Store':'Google Play')+'…');try{await NP.purchaseProduct({productIdentifier:id,productType:'inapp',quantity:1});window.PDUnlock(id)}catch(e){toast('Purchase not completed.')}},
+  async restore(){try{await NP.restorePurchases()}catch(e){}sync(true)}};
+ (async()=>{try{const r=await NP.getProducts({productIdentifiers:ids,productType:'inapp'});(r&&r.products||[]).forEach(p=>{if(p.priceString)window.PDStore.prices[p.identifier]=p.priceString})}catch(e){}sync(false)})();
+})();
+function levels(why){
+ const fromTitle=titleOn();
+ const L1=`<div class="lvl own"><h3><span>Level 1 · Free</span><span class="good">✓</span></h3><ul><li>Whole import flow: factory → transport → customs → sales</li><li>${FREE_IMPORTS} imports · $5,000 start · selling in the USA</li></ul></div>`;
+ const card=(k,items)=>`<div class="lvl ${has(k)?'own':''}"><h3><span>${LVL[k].name}</span>${has(k)?'<span class="good">✓ Unlocked</span>':`<span class="pr">${priceOf(k)}</span>`}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+ ${has(k)?'':`<button class="pri" style="width:100%" onclick="IA.buy('${k}')">Unlock for ${priceOf(k)}</button>`}</div>`;
+ modal(`<div class="row sp"><h2>⭐ Levels</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
+ ${why?`<p style="margin:6px 0">${why}</p>`:''}
+ ${L1}
+ ${card('l2',['Unlimited imports','Own 20ft container (FCL)','Kids products & food — CPC and FDA rules','Ads for your listings','+$10,000 extra capital','🇪🇺 Sell in Europe + 🚆 China–Europe train'])}
+ ${card('l3',['Your own brand: logo, packaging, trademark','Brand Registry protection','Brand products sell better and at higher prices'])}
+ <p class="mut" style="font-size:12px">One-time purchases, no subscription. Prices are shown in your local currency in the store. The game teaches how importing works — it does not promise any earnings.</p>
+ <button style="width:100%;margin-top:6px" onclick="IA.restore()">↻ Restore purchases</button>`);
+ $('#modal').style.zIndex=fromTitle?50:20;
+}
+const $=s=>document.querySelector(s);
+const m=(x,d=0)=>(x<0?'−$':'$')+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const r2=x=>Math.round(x*100)/100,rnd=(a,b)=>a+Math.random()*(b-a);
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const isEU=()=>S&&S.group==='EU';
+function tip(k){return `<div class="tip">💡 ${trk('t_'+k)}</div>`}
+function dateStr(d){const t=new Date(2027,0,4);t.setDate(t.getDate()+d);return t.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function month(d){const t=new Date(2027,0,4);t.setDate(t.getDate()+d);return t.getMonth()}
+function log(t){S.log.unshift(`<b>${dateStr(S.day)}</b> — ${t}`);S.log=S.log.slice(0,60)}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').style.display='flex';$('#mbox').scrollTop=0}
+function closeM(){$('#modal').style.display='none';setTimeout(nextQ,150)}
+function open(){return $('#modal').style.display==='flex'}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),2700)}
+
+/* ================= MAP (hand-made SVG, Jetsetique-style movement) ================= */
+const K=4,FW=1440,FH=568,PJ=(lon,lat)=>[(lon+180)*K,(84-lat)*K];
+const COL={sea:'#ffffff',air:'#f2c230',rail:'#e07a5f',truck:'#0b1630'};
+let mapEl=null,WPATH='',vb={x:330,y:40,w:560,h:520},mW=390,mH=380,ambObj=[],dispT={},lastF=0,ptrs=new Map(),last=null,pinch=null,moved=false,anim=0;
+const OCEANS=[[-42,30,'Atlantic Ocean',20],[-150,18,'Pacific Ocean',24],[170,25,'Pacific Ocean',20],[78,-16,'Indian Ocean',20],[-25,-32,'South Atlantic',15],[17.5,34.2,'Mediterranean Sea',8],[3,56.5,'North Sea',7],[38,20.5,'Red Sea',6],[-80,24,'Gulf of Mexico',7],[115,15,'South China Sea',8]];
+const CONTS=[[-100,47,'NORTH AMERICA',17],[-58,-8,'SOUTH AMERICA',14],[15,50,'EUROPE',11],[18,3,'AFRICA',19],[95,52,'ASIA',24],[134,-25,'AUSTRALIA',14]];
+const CITY=[['New York',-74,40.7,'r'],['Los Angeles',-118.2,34,'r'],['Chicago',-87.6,41.9,'l'],['Houston',-95.4,29.8,'r'],['London',-0.1,51.5,'l'],['Amsterdam',4.9,52.4,'r'],['Madrid',-3.7,40.4,'l'],['Belgrade',20.46,44.81,'r'],['Istanbul',29,41,'r'],['Dubai',55.3,25.2,'l'],['Mumbai',72.9,19.1,'l'],['Shenzhen',114.1,22.5,'l'],['Shanghai',121.5,31.2,'r'],['Tokyo',139.7,35.7,'r'],['Ho Chi Minh',106.7,10.8,'l'],['São Paulo',-46.6,-23.5,'r'],['Mexico City',-99.1,19.4,'l']];
+const AMBR=[
+ ['sea',[[121.8,31.2],[124,27],[120,18],[112,10],[105,3],[103.8,1.2],[97,6],[80,5.8],[60,13],[51,12.5],[43.4,12.6],[38.5,20],[32.55,29.9],[32.3,31.6],[20,34],[11,37.4],[0,37],[-5.6,35.95],[-10,40],[-9.5,45],[-5,48.5],[1.5,50.8],[4.1,51.95]],.9],
+ ['sea',[[4.1,51.95],[-5,49.5],[-30,45],[-55,42],[-74,40.5]],.9],
+ ['sea',[[-118.2,33.75],[-125,35],[-150,38],[-179.9,40]],.8],
+ ['sea',[[-46.3,-23.9],[-35,-8],[-25,10],[-15,30],[-9.3,38.6]],.8],
+ ['sea',[[114.2,22.3],[125,30],[135,34],[139.7,35.3]],.7],
+ ['air',[[8.6,50],[-20,55],[-50,52],[-73.8,40.6]],2.2],
+ ['air',[[55.4,25.2],[35,38],[10,48],[-0.45,51.47]],2.2],
+ ['air',[[-118.4,33.9],[-95,40],[-73.8,40.6]],2],
+ ['air',[[113.8,22.3],[103.99,1.36]],1.6],
+ ['air',[[77.1,28.6],[55.4,25.2]],1.6],
+ ['rail',[[108.94,34.34],[103.8,36.06],[87.6,43.8],[80.4,44.2],[71.4,51.2],[49,53.2],[37.6,55.75],[27.56,53.9],[23.5,52.05],[13.4,52.5],[6.76,51.43]],1],
+ ['rail',[[-87.6,41.9],[-95,40.5],[-104.9,39.7],[-112,36],[-118.2,34]],1]
+];
+function decodeWorld(){
+ const G=window.__WORLD;if(!G)return null;const sc=G.UTF8Scale||1024;
+ const dec=(c,o)=>{if(typeof c!=='string')return c;const r=[];let px=o[0],py=o[1];for(let i=0;i<c.length;i+=2){let x=c.charCodeAt(i)-64,y=c.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;r.push([x/sc,y/sc])}return r};
+ const out=[];
+ G.features.forEach(f=>{const n=f.properties.name;if(n==='Antarctica')return;const g=f.geometry;const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates,offs=g.type==='Polygon'?[g.encodeOffsets]:g.encodeOffsets;let d='';
+  polys.forEach((poly,pi)=>poly.forEach((ring,ri)=>{const pts=dec(ring,offs&&offs[pi]?offs[pi][ri]:[0,0]);if(pts.length<3)return;d+='M'+pts.map(p=>{const q=PJ(p[0],p[1]);return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z'}));
+  if(d)out.push([n,d])});
+ return out;
+}
+const T=(lon,lat,txt,attr)=>{const p=PJ(lon,lat);return `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" ${attr}>${txt}</text>`};
+function staticLabels(){
+ return OCEANS.map(o=>T(o[0],o[1],o[2],`font-family="'DM Serif Display',serif" font-style="italic" font-size="${o[3]}" fill="#fff" fill-opacity=".72" text-anchor="middle"`)).join('')+
+ CONTS.map(c=>T(c[0],c[1],c[2],`font-family="Montserrat,sans-serif" font-weight="800" font-size="${c[3]}" letter-spacing="${c[3]*.28}" fill="#b8913f" fill-opacity=".5" text-anchor="middle"`)).join('');
+}
+function mapDefs(){return `<defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2463b8"/><stop offset=".5" stop-color="#1452a3"/><stop offset="1" stop-color="#0c3570"/></linearGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#efe5cf"/></linearGradient>
+<pattern id="wv" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M6 18q6-5 12 0t12 0" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.6" stroke-linecap="round"/></pattern></defs>`}
+function initMap(){
+ mapEl=$('#map');const W=decodeWorld();
+ if(!W){$('#mapNote').textContent='Map could not load (needs internet). The game still works.';return}
+ WPATH=W.map(x=>x[1]).join('');
+ mapEl.innerHTML=mapDefs()+`<rect x="-3000" y="-800" width="${FW+6000}" height="${FH+1600}" fill="url(#og)"/><rect x="-3000" y="-800" width="${FW+6000}" height="${FH+1600}" fill="url(#wv)"/>
+ <path d="${WPATH}" transform="translate(0,2.5)" fill="#061f4a" fill-opacity=".35"/>
+ <g id="ctys">${W.map(([n,d])=>`<path class="cty" data-n="${n.replace(/"/g,'')}" d="${d}"/>`).join('')}</g>
+ <g id="lbls" style="pointer-events:none">${staticLabels()}</g><g id="stl" style="pointer-events:none;opacity:0;transition:opacity .5s">${STATES.map(s=>T(s[1],s[2],s[0],`font-family="Montserrat,sans-serif" font-weight="800" font-size="${s[0].length<4?3.6:4.4}" letter-spacing=".5" fill="#9a7a3a" fill-opacity=".8" text-anchor="middle"`)).join('')}${EUC.map(s=>T(s[1],s[2],s[0],`font-family="Montserrat,sans-serif" font-weight="800" font-size="4.2" letter-spacing="1.2" fill="#9a7a3a" fill-opacity=".75" text-anchor="middle"`)).join('')}</g><g id="sales" style="pointer-events:none"></g><g id="rts" style="pointer-events:none"></g><g id="amb" style="pointer-events:none"></g><g id="ovl" style="pointer-events:none"></g>`;
+ // ambient objects
+ const ICON={air:'<path d="M14 0L4-2-2-12H-6L-2-2-10-1-13-5H-15L-13 0-15 5H-13L-10 1-2 2-6 12H-2L4 2Z" fill="#fff" stroke="#0b1630" stroke-width="1.2" stroke-linejoin="round"/>',
+  sea:'<path d="M-12-4H9L14 0 9 4H-12Z" fill="#0b1630"/><rect x="-9" y="-3" width="4" height="6" fill="#e07a5f"/><rect x="-4" y="-3" width="4" height="6" fill="#f2c230"/><rect x="1" y="-3" width="4" height="6" fill="#2ecc8f"/>',
+  rail:'<rect x="-14" y="-3" width="8" height="6" rx="1" fill="#e07a5f"/><rect x="-5" y="-3" width="8" height="6" rx="1" fill="#0b1630"/><rect x="4" y="-3" width="9" height="6" rx="2" fill="#0b1630"/>'};
+ ambObj=AMBR.map(([k,pts,sp],i)=>{const P2=pts.map(p=>PJ(p[0],p[1]));return {k,P:P2,L:len(P2),sp,t:(i*.37)%1,ic:ICON[k]}});
+ $('#amb').innerHTML=ambObj.map((a,i)=>`<path d="M${a.P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${COL[a.k]}" stroke-opacity="${a.k==='sea'?.25:.3}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="${a.k==='air'?'2 5':a.k==='rail'?'1 3':'4 5'}"/><g id="am${i}" opacity=".9">${a.ic}</g>`).join('');
+ // interaction
+ mapEl.addEventListener('pointerdown',e=>{mapEl.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);moved=false;cancelAnimationFrame(anim);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}else last=[e.clientX,e.clientY];mapEl.classList.add('drag')});
+ mapEl.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;moved=true;return}
+  if(last){const dx=e.clientX-last[0],dy=e.clientY-last[1];if(moved||Math.abs(dx)+Math.abs(dy)>6){const u=vb.w/mW;vb.x-=dx*u;vb.y-=dy*u;setVB();last=[e.clientX,e.clientY];moved=true}}});
+ const up=e=>{const wasTap=!moved&&ptrs.size===1;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===1)last=[...ptrs.values()][0];else if(!ptrs.size){last=null;mapEl.classList.remove('drag')}
+  if(wasTap&&e.type==='pointerup'&&!S){const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('.cty');if(c){const r=mapEl.getBoundingClientRect(),u=vb.w/mW,x=vb.x+(e.clientX-r.left)*u,y=vb.y+(e.clientY-r.top)*u;pickCountry(c.dataset.n,CC[c.dataset.n]||[x/K-180,84-y/K])}}};
+ mapEl.addEventListener('pointerup',up);mapEl.addEventListener('pointercancel',up);
+ mapEl.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+ new ResizeObserver(()=>{mW=mapEl.clientWidth||390;mH=mapEl.clientHeight||380;setVB()}).observe(mapEl);
+ requestAnimationFrame(frame);
+}
+function setVB(){
+ if(!mapEl)return;const asp=mH/mW,maxW=Math.min(FW+240,(FH+180)/asp);
+ vb.w=Math.max(90,Math.min(maxW,vb.w));vb.h=vb.w*asp;
+ vb.x=vb.w>=FW?(FW-vb.w)/2:Math.max(-80,Math.min(FW+80-vb.w,vb.x));
+ vb.y=vb.h>=FH+120?(FH-vb.h)/2:Math.max(-60,Math.min(FH+60-vb.h,vb.y));
+ mapEl.setAttribute('viewBox',`${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+ drawOverlay();const sl=$('#stl');if(sl)sl.style.opacity=vb.w<430?1:0;const lb=$('#lbls');if(lb)lb.style.opacity=vb.w<430?.3:1;
+}
+function zoomAt(f,px,py){const r=mapEl.getBoundingClientRect(),u=vb.w/mW,ox=vb.x+(px-r.left)*u,oy=vb.y+(py-r.top)*u,nw=vb.w/f,q=nw/vb.w;vb.x=ox-(ox-vb.x)*q;vb.y=oy-(oy-vb.y)*q;vb.w=nw;setVB()}
+function goTo(cx,cy,w,ms){if(!mapEl)return;cancelAnimationFrame(anim);const a={...vb},asp=mH/mW,b={w,x:cx-w/2,y:cy-w*asp/2},t0=performance.now(),D=ms||900;
+ const st=()=>{const t=Math.min(1,(performance.now()-t0)/D),e=1-(1-t)**3;vb.x=a.x+(b.x-a.x)*e;vb.y=a.y+(b.y-a.y)*e;vb.w=a.w+(b.w-a.w)*e;setVB();if(t<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+function goLL(lon,lat,w,ms){const p=PJ(lon,lat);goTo(p[0],p[1],w,ms)}
+function zoom(f){if(!mapEl)return;if(!f){const h=S?S.home:[10,40];goLL(h[0],h[1],320);return}const r=mapEl.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)}
+function fit(pts){
+ if(!pts.length)return;if(pts.some(p=>p[0]>180)){goLL(160,25,1250);return}
+ const P2=pts.map(p=>PJ(p[0],p[1])),xs=P2.map(p=>p[0]),ys=P2.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const w=Math.max(220,(x1-x0)*1.35,(y1-y0)*1.45*mW/mH);goTo((x0+x1)/2,(y0+y1)/2,w);
+}
+const plen=P=>{let s=0;for(let i=1;i<P.length;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s};
+function alongP(P,f){const T2=plen(P)*f;let s=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(s+d>=T2){const q=d?(T2-s)/d:0;return {p:[P[i-1][0]+(P[i][0]-P[i-1][0])*q,P[i-1][1]+(P[i][1]-P[i-1][1])*q],a:Math.atan2(P[i][1]-P[i-1][1],P[i][0]-P[i-1][0])*180/Math.PI}}s+=d}const n=P.length;return {p:P[n-1],a:Math.atan2(P[n-1][1]-P[n-2][1],P[n-1][0]-P[n-2][0])*180/Math.PI}}
+function frame(ts){
+ const dt=Math.min(.1,(ts-(lastF||ts))/1000);lastF=ts;const u=vb.w/mW;
+ ambObj.forEach((a,i)=>{a.t+=dt*a.sp*K/a.L;if(a.t>1)a.t-=1;const r=alongP(a.P,a.t),el=document.getElementById('am'+i);if(el){el.setAttribute('transform',`translate(${r.p[0].toFixed(1)},${r.p[1].toFixed(1)}) rotate(${r.a.toFixed(1)}) scale(${(u*.85).toFixed(3)})`)}});
+ if(S)S.orders.forEach(o=>{if(!o.legs||!['transit','held','arrived'].includes(o.stage))return;const tg=Math.min(1,o.el/o.days);let d=dispT[o.id];if(d==null)d=tg;d+=(tg-d)*Math.min(1,dt*2.2);dispT[o.id]=d;const el=document.getElementById('vh'+o.id);if(!el)return;const r=posAt(o,d),q=PJ(norm(r.p[0]),r.p[1]);el.setAttribute('transform',`translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) scale(${u.toFixed(3)})`)});
+ requestAnimationFrame(frame);
+}
+function pinSVG(x,y,col,txt,side,u){const w=txt.length*6.9+16,lx=side==='l'?-14-w:side==='b'?-w/2:14,ly=side==='b'?16:-30;return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${u.toFixed(3)})"><path d="M0 0C-6-8-11-13-11-19A11 11 0 1 1 11-19C11-13 6-8 0 0Z" fill="${col}" stroke="#fff" stroke-width="2.5"/><circle cy="-19" r="4.5" fill="#fff"/><g transform="translate(${lx},${ly})"><rect width="${w}" height="22" y="-11" rx="11" fill="#0b1630" stroke="${col}" stroke-width="2"/><text x="${w/2}" y="4.5" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="12" fill="#fff">${esc(txt)}</text></g></g>`}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pinsList(){
+ const L=[];if(!S)return L;const seen=new Set();
+ S.orders.filter(o=>o.legs&&o.stage!=='done').forEach(o=>{const f='f'+o.origin,w='w'+o.dest;if(!seen.has(f)){seen.add(f);L.push([ORIG[o.origin].fac,'#e07a5f','Factory · '+ORIG[o.origin].n,'l'])}if(!seen.has(w)){seen.add(w);L.push([DEST[o.dest].fc,'#2ecc8f','Warehouse · '+DEST[o.dest].n.split('— ')[1],'r'])}});
+ Object.keys(S.list).forEach(id=>{const w=S.list[id].wh;if(w&&!seen.has('w'+w)){seen.add('w'+w);L.push([w,'#2ecc8f','Warehouse','r'])}});
+ L.push([S.home,'#f2c230','Seller · You',L.some(p=>Math.hypot(p[0][0]-S.home[0],p[0][1]-S.home[1])<6)?'b':'r']);return L;
+}
+function drawOverlay(){
+ if(!mapEl||!$('#ovl'))return;const u=vb.w/mW;let h='';const pins=pinsList();
+ if(u<1.25&&!document.body.classList.contains('big'))CITY.forEach(c=>{if(pins.some(p=>Math.hypot(p[0][0]-c[1],p[0][1]-c[2])<2.5))return;const p=PJ(c[1],c[2]),l=c[3]==='l';h+=`<g transform="translate(${p[0].toFixed(1)},${p[1].toFixed(1)}) scale(${u.toFixed(3)})"><circle r="3" fill="#0b1630" stroke="#fff" stroke-width="1.2"/><text x="${l?-6:6}" y="4" text-anchor="${l?'end':'start'}" font-family="Poppins,sans-serif" font-weight="700" font-size="11" fill="#0b1630" paint-order="stroke" stroke="#fbf7ee" stroke-width="3.5">${c[0]}</text></g>`});
+ pins.forEach(p=>{const q=PJ(norm(p[0][0]),p[0][1]);h+=pinSVG(q[0],q[1],p[1],p[2],p[3],u)});
+ if(S)S.orders.filter(o=>o.legs&&!['done'].includes(o.stage)).forEach(o=>{
+  if(['prod','ready','wait'].includes(o.stage)){const q=PJ(...ORIG[o.origin].fac);h+=`<g transform="translate(${q[0]},${q[1]}) scale(${u.toFixed(3)})"><circle class="pulse" r="14" fill="#f2c230" style="animation-iteration-count:infinite"/><text y="-30" text-anchor="middle" font-size="20">🏭</text></g>`;return}
+  const d=dispT[o.id]!=null?dispT[o.id]:Math.min(1,o.el/o.days),r=posAt(o,d),q=PJ(norm(r.p[0]),r.p[1]),ic=o.stage==='held'?'🛑':IC[o.legs[r.li].k];
+  h+=`<g id="vh${o.id}" transform="translate(${q[0].toFixed(1)},${q[1].toFixed(1)}) scale(${u.toFixed(3)})"><circle r="17" fill="#f2c230" fill-opacity=".25" stroke="#f2c230" stroke-width="2"/><text y="8" text-anchor="middle" font-size="22">${ic}</text></g>`});
+ $('#ovl').innerHTML=h;
+}
+function drawRoutes(){
+ if(!mapEl||!$('#rts'))return;let h='';
+ S.orders.filter(o=>o.legs&&o.stage!=='done').forEach(o=>{
+  const moving=!['prod','ready','wait'].includes(o.stage),t=Math.min(1,o.el/o.days),cur=moving?posAt(o,t):null;
+  o.legs.forEach((L,li)=>{const col=COL[L.k];let pre=[],post=L.pts;
+   if(cur){if(li<cur.li){pre=L.pts;post=[]}else if(li===cur.li){pre=[...L.pts.slice(0,cur.i),cur.p];post=[cur.p,...L.pts.slice(cur.i)]}}
+   const line=(pts,solid)=>splitWrap(pts).map(c=>`<path d="M${c.map(p=>PJ(p[0],p[1]).map(v=>v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${col}" stroke-width="${solid?3.6:2.2}" ${solid?'':'stroke-dasharray="7 7"'} stroke-opacity="${solid?1:.85}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('');
+   h+=line(post,0)+line(pre,1)});
+ });
+ $('#rts').innerHTML=h;
+}
+function drawSales(){
+ const g=$('#sales');if(!g||!customers.length)return;const u=vb.w/mW;
+ customers.forEach(c=>{
+  const a=PJ(c.from[0],c.from[1]),b=PJ(c.value[0],c.value[1]),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,mx=(a[0]+b[0])/2-dy/L*L*.18,my=(a[1]+b[1])/2+dx/L*L*.18-L*.12;
+  const d=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+  const el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','sale');
+  el.innerHTML=`<path class="arc" d="${d}" pathLength="1" fill="none" stroke="#2ecc8f" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  <g><circle r="${(5*u).toFixed(2)}" fill="#fff" stroke="#2ecc8f" stroke-width="${(2*u).toFixed(2)}"/><text y="${(4*u).toFixed(2)}" text-anchor="middle" font-size="${(9*u).toFixed(2)}">📦</text><animateMotion dur="1.3s" begin="indefinite" fill="freeze" path="${d}"/></g>
+  <g transform="translate(${b[0].toFixed(1)},${b[1].toFixed(1)})"><circle class="pulse" r="${(10*u).toFixed(2)}" fill="#2ecc8f" style="animation-delay:1.2s;animation-fill-mode:both"/><circle class="dot" r="${(3.5*u).toFixed(2)}" fill="#2ecc8f" stroke="#fff" stroke-width="${(1.2*u).toFixed(2)}"/>
+  <text class="cash" y="${(-9*u).toFixed(2)}" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="${(12*u).toFixed(2)}" fill="#2ecc8f" paint-order="stroke" stroke="#0b1630" stroke-width="${(3*u).toFixed(2)}" style="animation-delay:1.2s">${esc(c.name)}</text>
+  <text class="cash" y="${(16*u).toFixed(2)}" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="${(9*u).toFixed(2)}" fill="#0b1630" paint-order="stroke" stroke="#fbf7ee" stroke-width="${(3*u).toFixed(2)}" style="animation-delay:1.3s">${esc(c.city||'')}</text></g>`;
+  g.appendChild(el);const am=el.querySelector('animateMotion');try{am.beginElement()}catch(e){}
+  setTimeout(()=>el.remove(),5200);
+ });
+ while(g.children.length>40)g.firstChild.remove();
+}
+function salesView(on){
+ document.body.classList.toggle('big',!!on);const b=$('#sbn');
+ if(on){b.style.display='flex';setTimeout(()=>{mW=mapEl.clientWidth;mH=mapEl.clientHeight;setVB();S.market==='US'?goLL(-96,38.5,Math.max(250,240*mW/Math.max(mH,1)),1400):goLL(11,50,Math.max(170,190*mW/Math.max(mH,1)),1400)},90)}
+ else{b.style.display='none';setTimeout(()=>{mW=mapEl.clientWidth;mH=mapEl.clientHeight;setVB()},60)}
+ salesBanner();
+}
+function salesBanner(){const b=$('#sbn');if(!b||!S||b.style.display==='none')return;b.querySelector('span').innerHTML=`🛒 Live on <b>${S.mkName}</b> · today ${S.today||0} orders · <b style="color:#2ecc8f">${m(S.todayProfit||0)}</b>`}
+function drawStartMap(keep){
+ if(!mapEl||!$('#ctys'))return;mapEl.classList.add('pick');
+ document.querySelectorAll('#ctys .cty').forEach(p=>{p.classList.toggle('sel',p.dataset.n===st.country);p.classList.remove('home')});
+ $('#rts').innerHTML='';drawOverlay();if(!keep)goLL(5,38,760,10);
+}
+function drawGeo(){if(!mapEl||!$('#ctys')||!S)return;mapEl.classList.remove('pick');document.querySelectorAll('#ctys .cty').forEach(p=>{p.classList.remove('sel');p.classList.toggle('home',p.dataset.n===S.country)})}
+function drawGame(){if(!mapEl||!S)return;drawRoutes();drawOverlay()}
+function vehicleOf(o){
+ if(o.stage==='prod'||o.stage==='ready'||o.stage==='wait')return {p:ORIG[o.origin].fac,ic:'🏭'};
+ const t=Math.min(1,o.el/o.days),r=posAt(o,t);return {p:r.p,ic:o.stage==='held'?'🛑':IC[o.legs[r.li].k],r};
+}
+function mapNote(){
+ const n=$('#mapNote');if(!S){n.innerHTML='👆 Tap the country where you live and work from';return}
+ const o=S.orders.find(x=>!['done','live'].includes(x.stage));
+ if(o){const p=P(o.pid);let t='';
+  if(o.stage==='prod')t=`🏭 Producing ${o.qty} × ${p.n} — day ${S.day-o.start}/${o.prodEnd-o.start}`;
+  else if(o.stage==='wait'||o.stage==='ready')t=`✅ ${p.n} ready — check documents`;
+  else if(o.stage==='held')t=`🛑 ${p.n} held at customs — open Desk to fix`;
+  else{const v=vehicleOf(o);t=`${v.ic} ${p.n} on the way — ${Math.max(0,o.days-o.el)} days to warehouse`}
+  n.innerHTML=t;return}
+ const live=Object.keys(S.list).length;
+ n.innerHTML=live?`🛒 Selling on ${S.mkName} — today: ${S.today||0} sold, ${m(S.todayProfit||0)} profit`:'🔎 Tap “Order a product” to start';
+}
+/* ================= CINEMATIC SCENES (factory + transport) ================= */
+const PORTN={CN:'Shenzhen port',VN:'Ho Chi Minh port',IN:'Mumbai port',RS:'Rijeka port',IT:'Livorno port',PT:'Leixões port',PL:'Gdańsk port',MX:'Veracruz port'};
+const AIRN={CN:'Shenzhen airport',VN:'Ho Chi Minh airport',IN:'Mumbai airport',RS:'Belgrade airport',IT:'Milan airport',PT:'Porto airport',PL:'Warsaw airport',MX:'Guadalajara airport'};
+let fxDone=null,fxTimer=0;
+function fxOn(){return $('#fx').classList.contains('on')}
+function fxEnd(){clearTimeout(fxTimer);const f=$('#fx');f.classList.remove('on');f.innerHTML='';const d=fxDone;fxDone=null;if(d)d()}
+function playFX(svg,title,sub,chips,dur,done){
+ const f=$('#fx');fxDone=done;
+ f.innerHTML=`<div class="fxtop"><div class="fxt">${title}</div><div class="fxs">${sub}</div>${chips?`<div class="fxc">${chips}</div>`:''}</div>
+ <svg class="fxsvg" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg>
+ <div class="fxbot"><div class="fxbar"><i style="animation-duration:${dur}ms"></i></div><button onclick="IA.fxEnd()">Skip ›</button></div>`;
+ f.classList.add('on');clearTimeout(fxTimer);fxTimer=setTimeout(fxEnd,dur);
+}
+const SKY=(a,b)=>`<defs><linearGradient id="fsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="600" fill="url(#fsk)"/>`;
+const CLOUD=(x,y,s,cls)=>`<g class="${cls||''}" style="--x:${x}px"><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="14" fill="#fff" fill-opacity=".92"/><ellipse cx="-16" cy="-8" rx="18" ry="13" fill="#fff" fill-opacity=".92"/><ellipse cx="12" cy="-12" rx="20" ry="16" fill="#fff" fill-opacity=".92"/></g></g>`;
+const BOXC=['#e07a5f','#f2c230','#2ecc8f','#2f7fe0','#fbf7ee','#b8864f'];
+function sceneFactory(p,o){
+ const boxes=[0,1,2,3,4].map(i=>`<g class="fbox" style="animation-delay:${i*.55}s"><rect x="-16" y="-30" width="32" height="28" rx="3" fill="#c9965b" stroke="#8a6238" stroke-width="2"/><rect x="-3" y="-30" width="6" height="28" fill="#e7c48f"/><text y="-9" text-anchor="middle" font-size="14">${p.e}</text></g>`).join('');
+ const pal=[0,1,2,3,4,5].map(i=>`<rect class="pbox" style="animation-delay:${.9+i*.45}s" x="${262+(i%3)*26}" y="${452-Math.floor(i/3)*24}" width="24" height="22" rx="2" fill="#c9965b" stroke="#8a6238" stroke-width="2"/>`).join('');
+ return `${SKY('#1b3166','#0b1630')}
+ <path d="M0 200 L60 160 V200 L120 160 V200 L180 160 V200 L240 160 V200 L300 160 V200 L360 160 V200 L400 175 V600 H0Z" fill="#132554"/>
+ ${[20,80,140,200,260,320].map(x=>`<path d="M${x} ${x%120===20?192:192} l40 -26 v26z" fill="#f2c230" fill-opacity=".18"/>`).join('')}
+ <rect x="0" y="200" width="400" height="10" fill="#d9a441" fill-opacity=".5"/>
+ <text x="200" y="250" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="16" fill="#f2c230" letter-spacing="3">FACTORY · ${esc(ORIG[o.origin].n.toUpperCase())}</text>
+ <rect x="0" y="480" width="400" height="120" fill="#0b1630"/>
+ <g><rect x="-10" y="400" width="420" height="22" rx="11" fill="#2a4378"/><rect class="belt" x="-10" y="404" width="440" height="14" fill="url(#bp)"/>
+ <defs><pattern id="bp" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#1b3166"/><rect width="4" height="14" fill="#3b5aa0"/></pattern></defs>
+ ${[20,80,140,200,260,320,380].map(x=>`<circle cx="${x}" cy="422" r="9" fill="#0b1630" stroke="#d9a441" stroke-width="2"/>`).join('')}
+ <rect x="20" y="430" width="10" height="50" fill="#2a4378"/><rect x="370" y="430" width="10" height="50" fill="#2a4378"/></g>
+ <g transform="translate(0 400)">${boxes}</g>
+ <g><rect x="176" y="280" width="48" height="40" rx="6" fill="#2a4378" stroke="#d9a441" stroke-width="2"/><g class="stamp"><rect x="190" y="320" width="20" height="34" fill="#d9a441"/><rect x="180" y="352" width="40" height="14" rx="3" fill="#f2c230"/></g></g>
+ <g class="qc"><circle cx="200" cy="335" r="34" fill="none" stroke="#2ecc8f" stroke-width="4"/><text x="200" y="331" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="#2ecc8f">QC</text><text x="200" y="347" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#2ecc8f">PASSED</text></g>
+ <rect x="256" y="474" width="86" height="10" fill="#8a6238"/>${pal}
+ `;
+}
+function sceneShip(){
+ const box=(x,y,c)=>`<rect x="${x}" y="${y}" width="22" height="14" fill="${c}" stroke="#0b1630" stroke-width="1"/>`;
+ let cont='';for(let r=0;r<3;r++)for(let c=0;c<8-r;c++)cont+=box(50+c*23,-16-r*15,BOXC[(r*3+c)%6]);
+ return `${SKY('#7ec3f2','#cfe8fb')}<circle cx="320" cy="110" r="34" fill="#ffe08a"/>
+ ${CLOUD(90,120,1,'cl1')}${CLOUD(260,170,.8,'cl2')}
+ <path d="M0 330 L40 300 L80 318 L130 290 L190 320 L250 296 L320 322 L400 300 V360 H0Z" fill="#2463b8" fill-opacity=".35"/>
+ <rect x="0" y="350" width="400" height="250" fill="#1452a3"/>
+ <g class="wv1">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M${i*50-50} 380q12-8 25 0t25 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`).join('')}</g>
+ <g class="wv2">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M${i*50-40} 440q12-8 25 0t25 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>`).join('')}</g>
+ <rect x="0" y="300" width="112" height="56" fill="#132554"/><rect x="0" y="296" width="112" height="6" fill="#d9a441"/>
+ <g><rect x="88" y="150" width="9" height="150" fill="#f2c230"/><rect x="70" y="150" width="170" height="8" fill="#f2c230"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${74+i*24} 150 l12 8 l12 -8" fill="none" stroke="#d9a441" stroke-width="2"/>`).join('')}
+ <g class="crane"><line x1="180" y1="158" x2="180" y2="200" stroke="#0b1630" stroke-width="2"/><rect x="169" y="200" width="22" height="14" fill="#e07a5f" stroke="#0b1630"/></g></g>
+ <g class="ship"><g class="bob2"><g transform="translate(60 360)">
+  <path d="M0 0H260L238 36H20Z" fill="#0b1630"/><path d="M8 24H250L242 36H20Z" fill="#c0392b"/>
+  ${cont}<rect x="14" y="-58" width="30" height="58" fill="#fbf7ee" stroke="#0b1630" stroke-width="1.5"/>${[0,1,2].map(i=>`<rect x="18" y="${-52+i*14}" width="22" height="7" fill="#2f7fe0"/>`).join('')}<rect x="24" y="-76" width="10" height="18" fill="#f2c230"/>
+  <text x="140" y="16" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" fill="#f2c230" letter-spacing="2">PANONIA LINE</text></g></g>
+  <path class="wake" d="M40 392 q-30 4 -60 0" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/></g>`;
+}
+function scenePlane(){
+ return `${SKY('#5aa8ee','#d6ecfb')}
+ ${CLOUD(80,110,1.1,'cl1')}${CLOUD(300,190,.9,'cl2')}${CLOUD(180,260,.7,'cl1')}
+ <path d="M0 420 L60 395 L120 410 L200 385 L280 405 L400 390 V470 H0Z" fill="#2463b8" fill-opacity=".3"/>
+ <rect x="0" y="440" width="400" height="160" fill="#3b4a66"/><rect x="0" y="440" width="400" height="6" fill="#d9a441"/>
+ <g class="rwy">${[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(i=>`<rect x="${i*50}" y="500" width="28" height="6" fill="#fff"/>`).join('')}</g>
+ <rect x="20" y="380" width="60" height="60" fill="#132554"/><rect x="34" y="350" width="22" height="30" fill="#132554"/><rect x="28" y="340" width="34" height="12" rx="3" fill="#2f7fe0"/>
+ <g class="plane"><g transform="translate(0 0)">
+  <path d="M-4 26 L-12 -6 H6 L30 30 Z" fill="#1452a3"/>
+  <path d="M20 22 H170 Q205 22 214 36 Q205 50 170 50 H30 Q12 50 6 42 L-4 26 Z" fill="#fbf7ee" stroke="#0b1630" stroke-width="2"/>
+  <rect x="24" y="38" width="160" height="4" fill="#f2c230"/>
+  ${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${48+i*13}" cy="31" r="2.6" fill="#2f7fe0"/>`).join('')}<path d="M192 28 Q204 28 208 34 H194Z" fill="#2f7fe0"/>
+  <path d="M84 40 H126 L76 78 H58 Z" fill="#dfe6f3" stroke="#0b1630" stroke-width="2"/><ellipse cx="100" cy="56" rx="14" ry="6" fill="#132554"/>
+  <text x="110" y="47" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="7" fill="#0b1630" letter-spacing="1">PANONIA AIR CARGO</text></g></g>`;
+}
+function sceneTrain(){
+ const car=(x,c1,c2)=>`<g transform="translate(${x} 0)"><rect x="0" y="-8" width="92" height="8" fill="#0b1630"/><rect x="2" y="-38" width="42" height="30" fill="${c1}" stroke="#0b1630" stroke-width="1.5"/><rect x="48" y="-38" width="42" height="30" fill="${c2}" stroke="#0b1630" stroke-width="1.5"/>${[12,32,60,80].map(w=>`<g class="wh"><circle cx="${w}" cy="2" r="7" fill="#0b1630" stroke="#d9a441" stroke-width="2"/><line x1="${w-6}" y1="2" x2="${w+6}" y2="2" stroke="#d9a441" stroke-width="1.5"/></g>`).join('')}</g>`;
+ return `${SKY('#f7c59f','#fbe7cf')}<circle cx="300" cy="150" r="40" fill="#ffd27a"/>
+ <g class="mtn1"><path d="M-200 380 L-120 260 L-60 330 L20 230 L100 330 L170 270 L240 340 L320 250 L400 330 L480 260 L560 350 L640 270 L720 380Z" fill="#9ba6c0"/></g>
+ <g class="mtn2"><path d="M-200 400 L-100 320 L0 380 L90 310 L180 390 L280 320 L380 390 L470 330 L560 400 L660 330 L760 400Z" fill="#6f7fa3"/></g>
+ <rect x="0" y="400" width="400" height="200" fill="#c7b38a"/>
+ <rect x="0" y="452" width="400" height="6" fill="#5b4a3a"/><g class="slp">${Array.from({length:30},(_,i)=>`<rect x="${i*20}" y="456" width="8" height="10" fill="#5b4a3a"/>`).join('')}</g>
+ <g class="train"><g transform="translate(0 446)">
+  <g><rect x="0" y="-44" width="70" height="36" rx="4" fill="#e07a5f" stroke="#0b1630" stroke-width="1.5"/><path d="M70 -44 L88 -26 V-8 H70Z" fill="#e07a5f" stroke="#0b1630" stroke-width="1.5"/><rect x="56" y="-38" width="14" height="12" fill="#cfe8fb"/><rect x="0" y="-8" width="90" height="8" fill="#0b1630"/><text x="30" y="-20" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="8" fill="#fff">PANONIA</text>${[14,40,66].map(w=>`<g class="wh"><circle cx="${w}" cy="2" r="7" fill="#0b1630" stroke="#d9a441" stroke-width="2"/><line x1="${w-6}" y1="2" x2="${w+6}" y2="2" stroke="#d9a441" stroke-width="1.5"/></g>`).join('')}</g>
+  ${car(-96,'#2f7fe0','#f2c230')}${car(-192,'#2ecc8f','#fbf7ee')}${car(-288,'#e07a5f','#2f7fe0')}${car(-384,'#f2c230','#2ecc8f')}${car(-480,'#fbf7ee','#e07a5f')}
+ </g></g>`;
+}
+function sceneTruck(){
+ return `${SKY('#8cc8f5','#e1f1fc')}${CLOUD(100,120,1,'cl1')}${CLOUD(300,180,.8,'cl2')}
+ <g class="hill"><path d="M-200 400 Q-100 330 0 380 T200 370 T400 380 T600 370 T800 400Z" fill="#8fcf7a"/></g>
+ <g class="trees">${Array.from({length:14},(_,i)=>`<g transform="translate(${i*70-20} 400)"><rect x="-3" y="-18" width="6" height="18" fill="#6b4a2a"/><circle cy="-30" r="16" fill="#3f9e5a"/></g>`).join('')}</g>
+ <rect x="0" y="410" width="400" height="190" fill="#3b4a66"/><rect x="0" y="410" width="400" height="5" fill="#d9a441"/>
+ <g class="rwy">${Array.from({length:16},(_,i)=>`<rect x="${i*50}" y="500" width="28" height="6" fill="#fff"/>`).join('')}</g>
+ <g class="truck"><g transform="translate(0 480)">
+  <rect x="0" y="-74" width="190" height="66" rx="4" fill="#fbf7ee" stroke="#0b1630" stroke-width="2"/>
+  <text x="95" y="-36" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="18" fill="#1452a3">PANONIA</text><rect x="20" y="-26" width="150" height="4" fill="#f2c230"/>
+  <path d="M194 -60 H232 L254 -34 V-8 H194Z" fill="#132554" stroke="#0b1630" stroke-width="2"/><path d="M226 -54 L244 -34 H226Z" fill="#cfe8fb"/>
+  <rect x="0" y="-8" width="256" height="8" fill="#0b1630"/>
+  ${[24,52,150,178,232].map(w=>`<g class="wh"><circle cx="${w}" cy="4" r="11" fill="#0b1630" stroke="#d9a441" stroke-width="2.5"/><line x1="${w-9}" y1="4" x2="${w+9}" y2="4" stroke="#d9a441" stroke-width="2"/></g>`).join('')}
+ </g></g>`;
+}
+function fxFactory(o,done){
+ const p=P(o.pid);
+ playFX(sceneFactory(p,o),'🏭 Production finished',`${o.qty} × ${esc(p.n)} · ${ORIG[o.origin].f} ${ORIG[o.origin].n}`,`<span>📦 Packed</span><span>🔍 Quality check</span><span>📄 Invoice + packing list</span>`,4800,done);
+}
+function fxShip(o,done){
+ const k=o.mode.k,d=DEST[o.dest].n.split('— ')[1],sea=['lcl','fcl'].includes(k),air=['air','exp'].includes(k);
+ const svg=sea?sceneShip():air?scenePlane():k==='rail'?sceneTrain():sceneTruck();
+ const from=sea?PORTN[o.origin]:air?AIRN[o.origin]:k==='rail'?"Xi'an rail terminal":ORIG[o.origin].n;
+ const title=sea?'🚢 Leaving port':air?'✈️ Take-off':k==='rail'?'🚆 Train departs':'🚚 On the road';
+ const chips=shipDocs(o).map(x=>`<span>✅ ${x[0].split(' (')[0]}</span>`).join('');
+ playFX(svg,title,`${from} → ${d} · about ${o.days} days`,chips,sea?6200:5400,done);
+}
+/* ================= TITLE / EXIT / LANGUAGE ================= */
+function titleOn(){return $('#title').style.display==='flex'}
+function langName(){const l=LANGS.find(x=>x[0]===LANG);return l?l[1]:'English'}
+function titleMap(){
+ const route=[[11.25,43.77],[10.3,43.55],[9.5,41],[5,39],[0,37],[-5.6,35.95],[-20,37],[-45,39],[-65,40],[-74.15,40.67]].map(p=>PJ(p[0],p[1]).map(v=>v.toFixed(1)).join(' '));
+ const fly=[[-73.8,40.6],[-50,52],[-20,55],[8.6,50],[20.3,44.8]].map(p=>PJ(p[0],p[1]).map(v=>v.toFixed(1)).join(' '));
+ const pin=(lon,lat,c,t,s)=>{const q=PJ(lon,lat);return pinSVG(q[0],q[1],c,t,s,.95)};
+ return `<svg viewBox="372 52 516 492" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${mapDefs()}
+ <rect x="300" y="0" width="700" height="620" fill="url(#og)"/><rect x="300" y="0" width="700" height="620" fill="url(#wv)"/>
+ ${WPATH?`<path d="${WPATH}" transform="translate(0,2.5)" fill="#061f4a" fill-opacity=".35"/><path d="${WPATH}" fill="url(#lg)" stroke="#d9a441" stroke-width=".8" stroke-linejoin="round"/>`:''}
+ ${staticLabels()}
+ <path id="tr1" d="M${route.join('L')}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+ <path id="tr2" d="M${fly.join('L')}" fill="none" stroke="#f2c230" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 5"/>
+ <g><path d="M-12-4H9L14 0 9 4H-12Z" fill="#0b1630" transform="scale(1.5)"/><rect x="-13" y="-5" width="6" height="9" fill="#e07a5f"/><rect x="-6" y="-5" width="6" height="9" fill="#f2c230"/><rect x="1" y="-5" width="6" height="9" fill="#2ecc8f"/><animateMotion dur="18s" repeatCount="indefinite" rotate="auto-reverse"><mpath href="#tr1"/></animateMotion></g>
+ <g><path d="M14 0L4-2-2-12H-6L-2-2-10-1-13-5H-15L-13 0-15 5H-13L-10 1-2 2-6 12H-2L4 2Z" fill="#fff" stroke="#0b1630" stroke-width="1.2" transform="scale(1.1)"/><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#tr2"/></animateMotion></g>
+ ${pin(11.25,43.77,'#e07a5f','Factory · Italy','l')}${pin(-74.5,40.3,'#2ecc8f','Warehouse · New York','r')}${pin(20.46,44.81,'#f2c230','Seller · You','r')}
+ </svg>`;
+}
+function showTitle(mode){
+ const t=$('#title');t.style.display='flex';$('#modal').style.display='none';
+ t.innerHTML=`<div class="tb">
+  <h1>PANONIA<br><span>DROPSHIPPING</span></h1>
+  <div class="tag">🎓 Learn Dropshipping</div>
+  <div class="mc">${titleMap()}</div>
+  <div class="btns">
+  ${mode==='bye'?`<p style="text-align:center;font-weight:700">💾 Progress saved. See you soon!</p><button class="pri" onclick="IA.titleGo('play')">▶ Play again</button>`:
+  S?`<button class="pri" onclick="IA.titleGo('play')">▶ Continue — ${esc(S.brand)}</button><button class="ghost" onclick="IA.titleGo('new')">New game</button>`:`<button class="pri" onclick="IA.titleGo('new')">▶ Start</button>`}
+  <button class="ghost" onclick="IA.levels()">⭐ Levels</button>
+  <button class="ghost" onclick="IA.langSheet()">🌐 Language: ${langName()}</button>
+  <p class="disc" style="text-align:center;color:#c9d6f2">Panonia Games · Play the game. Learn the job.</p></div>
+ </div>`;
+}
+function hideTitle(){$('#title').style.display='none'}
+function titleGo(a){
+ if(a==='play'){hideTitle();render();setVB();return}
+ if(S){modal(`<h2>Start a new game?</h2><p class="mut">Your current progress will be deleted.</p><div class="row" style="margin-top:12px"><button onclick="IA.closeM();IA.showTitle()">Cancel</button><button class="pri" onclick="IA.wipe()">New game</button></div>`);$('#title').style.display='none';return}
+ hideTitle();render();setVB();
+}
+function exitMenu(){
+ modal(`<h2>Leave the desk?</h2><p class="mut">Your progress is saved automatically.</p>
+ <button class="pri" style="width:100%;margin-top:12px" onclick="IA.showTitle('start')">🏠 Back to title screen</button>
+ ${PLATFORM==='ios'?'':`<button style="width:100%;margin-top:8px;background:#3a1d24;color:#ffb3a8" onclick="IA.exitGame()">⏻ Exit game</button>`}
+ <button style="width:100%;margin-top:8px" onclick="IA.closeM()">Cancel</button>`);
+}
+function exitGame(){save();try{const A=CAP&&CAP.Plugins&&CAP.Plugins.App;if(A&&A.exitApp){A.exitApp();return}}catch(e){}showTitle('bye');try{window.close()}catch(e){}}
+function langSheet(){
+ const fromTitle=titleOn();
+ const list=q=>LANGS.filter(l=>!q||(l[1]+' '+l[2]).toLowerCase().includes(q.toLowerCase())).map(l=>`<div class="lrow ${l[0]===LANG?'sel':''}" onclick="IA.setLang('${l[0]}')"><div><b>${l[1]}</b><span>${l[2]}</span></div>${l[0]===LANG?'<span class="ck">✓</span>':''}</div>`).join('');
+ modal(`<div class="row sp"><h2>Your language</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
+ <p class="mut">The game stays in English. Your language shows under tips and documents.</p>
+ <input id="lq" placeholder="🔍 Search ${LANGS.length-1} languages…" style="margin:8px 0">
+ <div id="ll">${list('')}</div>`);
+ $('#lq').oninput=e=>{$('#ll').innerHTML=list(e.target.value)};
+ $('#modal').style.zIndex=fromTitle?50:20;
+}
+function setLang(l){LANG=l;try{localStorage.setItem('ia-lang',l)}catch(e){}$('#modal').style.display='none';$('#modal').style.zIndex=20;if(titleOn())showTitle('start');else render();toast('🌐 '+langName())}
+/* ================= CLOCK ================= */
+let timer=null;
+function setSpeed(s){speed=s;clock()}
+function clock(){
+ $('#clock').innerHTML=S?[['⏸',0],['▶',1],['⏩',2]].map(([l,v])=>`<button class="${speed===v?'on':''}" onclick="IA.setSpeed(${v})">${l}</button>`).join(''):'';
+ clearInterval(timer);if(S&&speed)timer=setInterval(tick,speed===1?650:280);
+ $('#dateTag').textContent=S?`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`:'';
+}
+function anyActivity(){return S.orders.some(o=>['prod','transit'].includes(o.stage))||Object.keys(S.list).some(k=>S.list[k].drop||((S.stock[k]||{}).qty>0))}
+function tick(){
+ if(!S||open()||busy||titleOn()||fxOn()||!anyActivity())return;
+ S.day++;
+ S.orders.forEach(o=>{
+  if(o.stage==='prod'){if(S.day>=o.prodEnd){o.stage='ready';Q.push(()=>fxFactory(o,()=>readyPopup(o)))}}
+  else if(o.stage==='transit'){
+   o.el++;const t=o.el/o.days;
+   if(!o.cust&&t>=o.custAt){o.cust=true;Q.push(()=>customsPopup(o));o.el=Math.ceil(o.custAt*o.days)}
+   if(o.el>=o.days&&o.cust){o.stage='arrived';Q.push(()=>arrivePopup(o))}
+  }
+ });
+ daySales();
+ save();refresh();nextQ();
+}
+function nextQ(){if(open()||fxOn()||!Q.length)return;Q.shift()()}
+function refresh(){header();drawGame();drawSales();salesBanner();mapNote();$('#dateTag').textContent=`📅 ${dateStr(S.day)} · Week ${Math.floor(S.day/7)+1}`;if(view==='home')renderHome();if(view==='store'&&!document.activeElement.matches('input'))renderStore()}
+
+/* ================= START ================= */
+let st={lang:'en',country:null,coord:null,market:null,brand:''};
+function pickCountry(name,c){st.country=name;st.coord=c||CC[name]||[0,0];st.market=EUROPE.includes(name)&&has('l2')?null:'US';drawStartMap(true);renderStart();setTimeout(()=>{const e=$('#step2');e&&e.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+function renderStart(){
+ const eu=st.country&&EUROPE.includes(st.country);
+ $('#app').innerHTML=`<div class="hero"><h1 style="font:400 24px 'Tenor Sans',serif;letter-spacing:2px;text-transform:uppercase">Panonia <span>Dropshipping</span></h1><p class="mut">Source. Ship. Sell. — learn how small businesses import goods and sell online.</p></div>
+ <div class="card"><h2>1. Where do you live and work from?</h2><p class="mut">Tap your country on the map above — or choose from the list:</p>
+ <select onchange="this.value&&IA.pickCountry(this.value)"><option value="">Choose country…</option>${GROUPS.map(([g,l])=>`<optgroup label="${g}">${l.map(c=>`<option ${st.country===c?'selected':''}>${c}</option>`).join('')}</optgroup>`).join('')}</select>
+ ${st.country?`<p style="margin-top:8px">📍 <b>${st.country}</b> <span class="mut">· ${eu?'Europe':st.country==='United States'?'USA':'works remotely'}</span></p>`:''}</div>
+ ${st.country?`<div class="card" id="step2"><h2>2. Where do you sell?</h2>
+  <div class="opt ${st.market==='US'?'sel':''}" onclick="IA.st.market='US';IA.renderStart()"><b>🇺🇸 ${SITE} USA</b><div class="mut">Biggest market. US customs and tariffs apply.</div></div>
+  ${eu?`<div class="opt ${st.market==='EU'?'sel':''} ${has('l2')?'':'optl'}" onclick="${has('l2')?"IA.st.market='EU';IA.renderStart()":"IA.levels('🔒 Selling in Europe (with the China–Europe train) is in Level 2. You can start free in the USA.')"}"><b>🇪🇺 ${SITE} Europe (warehouse in Germany)</b> ${has('l2')?'':lockTag('l2')}<div class="mut">China–Europe train available. EU customs, VAT and product-safety rules.</div></div>`:'<p class="mut">Living outside Europe you sell to US customers.</p>'}</div>
+ <div class="card"><h2>3. Your brand</h2>
+ <input placeholder="Your brand name (e.g. Panonia Home)" maxlength="28" value="${st.brand}" oninput="IA.st.brand=this.value">
+ <button class="sm" style="margin-top:8px" onclick="IA.langSheet()">🌐 Translation: ${langName()}</button></div>
+ <button class="pri" style="width:100%;padding:14px" ${st.market?'':'disabled'} onclick="IA.start()">Start with ${has('l2')?'$15,000':'$5,000'} →</button>`:''}
+ <p class="disc">Educational game by Panonia Games. Panonia is the in-game shop of Panonia Games, not a real store. Prices, freight and duty rates are simplified examples (status Dec 2026) — before a real import check hts.usitc.gov and a licensed customs broker. No earnings are promised.</p>`;
+}
+function start(){
+ S={country:st.country,home:st.coord,group:EUROPE.includes(st.country)?'EU':st.country==='United States'?'US':'OT',market:st.market,mkName:SITE+(st.market==='US'?' USA':' Europe'),lang:st.lang,brand:st.brand||'My Brand',cash:has('l2')?15000:5000,goal:has('l2')?35000:15000,l2cap:has('l2'),day:0,orders:[],stock:{},list:{},log:[],sales:0,profit:0,warn:0,rev:{},dropQuiz:false};
+ save();view='home';speed=1;render();goLL(S.home[0],S.home[1],420);
+ modal(`<h2>👋 Welcome, ${S.brand}!</h2>${tip('start')}
+ <ol class="mut" style="margin:8px 18px"><li>Pick a product and a factory</li><li>Watch it being produced 🏭</li><li>Choose transport and follow it on the map ${isEU()?'🚢✈️🚆🚚':'🚢✈️🚚'}</li><li>Pass customs with the right documents 📄</li><li>Publish it on ${SITE} and watch it sell 🛒</li></ol>
+ <p>Goal: grow <b>${m(S.cash)}</b> to <b>${m(S.goal)}</b>.</p>${has('l2')?'':`<p class="mut">Level 1 is free: ${FREE_IMPORTS} imports. ⭐ Levels unlock more.</p>`}
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM();IA.go('source')">Find my first product →</button>`);
+}
+
+/* ================= RENDER ================= */
+function header(){
+ if(!S){$('#hstat').innerHTML='';return}
+ $('#hstat').innerHTML=`<button class="sm" style="min-height:28px;padding:3px 8px" onclick="IA.langSheet()">🌐</button><span>💵 <b class="${S.cash<0?'badc':''}">${m(S.cash)}</b></span><span>📈 <b class="${S.profit<0?'badc':'good'}">${m(S.profit)}</b></span>`;
+}
+function nav(){
+ if(!S){$('#nav').innerHTML='';return}
+ $('#nav').innerHTML=[['home','🗺️','Desk'],['source','🔎','Source'],['store','🛒',SITE],['learn','📘','Learn']].map(t=>`<button class="${view===t[0]?'on':''}" onclick="IA.go('${t[0]}')"><i>${t[1]}</i>${t[2]}</button>`).join('')+`<button class="ex" onclick="IA.exitMenu()"><i>⏻</i>Exit</button>`;
+}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){
+ header();nav();clock();mapNote();
+ if(!S){drawStartMap();return renderStart()}
+ drawGeo();drawGame();
+ ({home:renderHome,source:renderSource,store:renderStore,learn:renderLearn})[view]();
+}
+function invValue(){let v=0;for(const id in S.stock)v+=S.stock[id].qty*S.stock[id].unit;S.orders.forEach(o=>{if(!['done','live'].includes(o.stage))v+=o.qty*o.landed});return v}
+function stageTxt(o){
+ return {prod:`🏭 In production — ready ${dateStr(o.prodEnd)}`,ready:'✅ Ready — check documents',wait:`⏸ Waiting for 70% balance ${m(o.balance)}`,transit:`${vehicleOf(o).ic} On the way — ${Math.max(0,o.days-o.el)} days left`,held:`🛑 Held at customs: ${o.holdWhy}`,arrived:'🏬 Arrived — publish it',live:'🛒 Dropship listing live',done:'✅ Delivered'}[o.stage];
+}
+function pct(o){if(o.stage==='prod')return (S.day-o.start)/(o.prodEnd-o.start)*35;if(['ready','wait'].includes(o.stage))return 35;if(['transit','held'].includes(o.stage))return 35+o.el/o.days*65;return 100}
+function oRow(o){const p=P(o.pid);
+ return `<div style="margin:8px 0"><div class="row sp"><b>${p.e} ${p.n}</b><span class="mut">${o.qty} pcs</span></div><div class="mut">${ORIG[o.origin].f} ${ORIG[o.origin].n} → ${o.dest?DEST[o.dest].n:'customers'} · ${stageTxt(o)}</div>
+ ${o.stage==='held'?`<button class="sm pri" onclick="IA.fixHold(${o.id})">Fix documents: ${m(o.fixCost)}</button>`:''}${['wait','ready'].includes(o.stage)?`<button class="sm pri" onclick="IA.readyPopup(IA.ord(${o.id}))">Pay balance & ship</button>`:''}${o.stage==='arrived'?`<button class="sm pri" onclick="IA.arrivePopup(IA.ord(${o.id}))">Publish on ${SITE}</button>`:''}
+ <div class="bar"><i style="width:${Math.min(100,pct(o))}%"></i></div></div>`}
+function renderHome(){
+ const nw=S.cash+invValue(),act=S.orders.filter(o=>!['done','live'].includes(o.stage));
+ const live=Object.keys(S.list);
+ $('#app').innerHTML=`
+ <div class="card"><div class="row sp"><div><div class="mut">Net worth (cash + goods)</div><div class="big">${m(nw)}</div></div><div style="text-align:right"><div class="mut">Goal</div><b>${m(15000)}</b></div></div>
+ <div class="bar"><i style="width:${Math.min(100,Math.max(0,(nw-5000)/100))}%"></i></div>
+ <button class="pri" style="width:100%;margin-top:12px" onclick="IA.go('source')">➕ Order a product</button></div>
+ ${act.length?`<div class="card"><h3>📦 Your shipments</h3>${act.map(oRow).join('')}</div>`:''}
+ ${live.length?`<div class="card"><h3>🛒 Selling on ${S.mkName}</h3>${live.map(id=>{const p=P(id),L=S.list[id],q=(S.stock[id]||{}).qty;return `<div class="row sp" style="padding:4px 0"><span>${p.e} ${p.n}</span><span class="mut">${L.drop?'dropship':q+' left'} · sold ${L.sold||0} · <b class="${(L.prof||0)<0?'badc':'good'}">${m(L.prof||0)}</b></span></div>`}).join('')}</div>`:''}
+ <div class="card"><h3>Activity</h3><div class="log">${S.log.slice(0,10).map(l=>`<div>${l}</div>`).join('')||'<p class="mut">—</p>'}</div></div>
+ <button class="sm" onclick="IA.reset()">↺ Restart game</button>`;
+}
+function reset(){modal(`<h2>Restart?</h2><p class="mut">Progress will be deleted.</p><div class="row" style="margin-top:12px"><button onclick="IA.closeM()">Cancel</button><button class="pri" onclick="IA.wipe()">Restart</button></div>`)}
+function wipe(){hideTitle();S=null;Q=[];try{localStorage.removeItem(KEY)}catch(e){}$('#modal').style.display='none';st={lang:'en',country:null,coord:null,market:null,brand:''};render()}
+
+/* ================= SOURCE ================= */
+let filt='hot';
+function hotPicks(){
+ if(S.market==='EU')return ['yoga','stand','mount','glove','claw','bands','tote','linen','wallet2'];
+ if(S.country==='Serbia')return ['wallet2','soap','toys','jam','glove','stand','linen'];
+ if(isEU())return ['wallet2','linen','mug','cork','soap','stand','glove'];
+ return ['bands','stand','mount','glove','claw','bottle','utensil','throw','drop'];
+}
+function needL2(p){return !has('l2')&&['Kids','Food'].includes(p.cat)}
+function reqsFor(p,mk,o){let r=[...p.req];if(mk==='EU'){r=r.filter(x=>!['P65','MOCRA','FDAF'].includes(x));if(!EU_ORIG.includes(o))r.push('CE')}return r}
+function renderSource(){
+ const cats=['hot','all',...new Set(PRODUCTS.map(p=>p.cat))],hot=hotPicks();
+ const list=PRODUCTS.filter(p=>!(p.drop&&S.market==='EU')&&(filt==='all'||p.cat===filt||(filt==='hot'&&hot.includes(p.id))));
+ $('#app').innerHTML=`<div class="row sp"><h2>🔎 Choose a product</h2>${has('l2')?'':`<button class="sm" onclick="IA.levels()">Free imports: ${Math.max(0,FREE_IMPORTS-importsUsed())}/${FREE_IMPORTS}</button>`}</div>
+ <div class="row" style="margin:8px 0;overflow-x:auto;flex-wrap:nowrap">${cats.map(c=>`<button class="sm ${filt===c?'pri':''}" style="flex:none" onclick="IA.filt('${c}')">${c==='hot'?'🔥 For you':c==='all'?'All':c}</button>`).join('')}</div>
+ <div class="grid">${list.map(p=>{const rq=reqsFor(p,S.market,Object.keys(p.src)[0]);
+  return `<div class="card" style="margin:0;cursor:pointer" onclick="IA.startOrder('${p.id}')"><b>${p.e} ${p.n}</b>
+  <div class="mut">Sells ~${m(p.p,2)} · buy from ${Object.entries(p.src).map(([k,v])=>ORIG[k].f+' '+m(v,2)).join('  ')}</div>
+  <div>${needL2(p)?lockTag('l2'):''}${hot.includes(p.id)?'<span class="pill hot">🔥 for you</span>':''}${p.drop?'<span class="pill okp">no inventory</span>':''}${rq.map(r=>`<span class="pill req">needs ${r==='FOODC'?'food test':r==='P65'?'Prop 65':r}</span>`).join('')}</div></div>`}).join('')}</div>`;
+}
+function startOrder(pid){
+ const p=P(pid),os=Object.keys(p.src);
+ if(needL2(p))return levels(`🔒 <b>${p.e} ${p.n}</b> is in Level 2 — kids products and food have extra US rules (CPC, FDA).`);
+ if(!has('l2')&&importsUsed()>=FREE_IMPORTS)return levels(`🎉 You finished your <b>${FREE_IMPORTS} free imports</b>. Unlock Level 2 to keep importing.`);
+ draft={pid,origin:os.length===1?os[0]:null,step:os.length===1?'supplier':'origin'};
+ if(p.drop&&!S.dropQuiz)return dropQuiz(pid);
+ orderModal();
+}
+function dropQuiz(pid){
+ modal(`<h2>📦 Dropshipping rule check</h2>${tip('drop')}<p style="margin:8px 0"><b>Your US supplier says:</b> "We'll ship in our own branded box with our invoice inside."</p>
+ <div class="opt" onclick="IA.dropAns(false,'${pid}')">"OK, sounds good."</div>
+ <div class="opt" onclick="IA.dropAns(true,'${pid}')">"No — remove your branding, put my business as seller on all papers. I handle returns."</div>`);
+}
+function dropAns(ok,pid){
+ if(ok){S.dropQuiz=true;save();modal(`<h2 class="good">✅ Correct</h2><p>You are the <b>seller of record</b>. That is the rule.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.startOrder('${pid}')">Continue</button>`)}
+ else{S.warn++;save();modal(`<h2 class="badc">⚠️ Policy violation</h2><p>The customer would see another company's branding. Repeated violations can close a seller account.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.dropQuiz('${pid}')">Try again</button>`)}
+}
+function destFor(o,mk){if(mk==='EU')return 'DE';if(mk==='rail')return 'USE';if(o==='MX')return 'UST';if(['CN','VN'].includes(o))return 'USW';return 'USE'}
+function modesFor(o,mkt,vol,kg){
+ const M=[],eu=mkt==='EU',asia=['CN','VN','IN'].includes(o),euro=['RS','IT','PT','PL'].includes(o);
+ M.push({k:'exp',n:'Express courier',ic:'✈️',days:Math.round(rnd(5,7)),cost:Math.max(90,kg*9.5)});
+ if(!(eu&&euro)&&o!=='MX')M.push({k:'air',n:'Air freight',ic:'✈️',days:Math.round(rnd(8,11)),cost:Math.max(250,kg*5.6)+180});
+ if(eu&&euro)M.push({k:'truck',n:'Truck',ic:'🚚',days:o==='RS'?Math.round(rnd(5,7)):Math.round(rnd(3,5)),cost:Math.max(180,kg*.38)+120,note:o==='RS'?'Serbia → EU: customs at the border':'Inside the EU: no customs'});
+ if(o==='MX'&&!eu)M.push({k:'truck',n:'Truck across the border (Laredo)',ic:'🚚',days:Math.round(rnd(5,7)),cost:Math.max(350,kg*1.1)+150,note:'USMCA: 0% duty with certificate of origin'});
+ if(o==='CN'&&(eu||isEU()))M.push({k:'rail',n:eu?'Train: China → Germany':'Train to Germany + ship to New York',ic:'🚆',days:eu?Math.round(rnd(16,20)):Math.round(rnd(32,38)),cost:Math.max(400,vol*165)+(eu?300:650),note:'China–Europe Railway Express'});
+ if(!(eu&&euro)&&!(o==='MX'&&!eu)){
+  const b=asia?(eu?rnd(40,48):(o==='IN'?rnd(38,45):rnd(30,38))):rnd(24,30);
+  M.push({k:'lcl',n:'Ship — shared container (LCL)',ic:'🚢',days:Math.round(b),cost:Math.max(1,vol)*95+420});
+  if(vol>=10)M.push({k:'fcl',n:'Ship — own 20ft container (FCL)',ic:'🚢',days:Math.round(b-4),cost:(asia?2900:2400)+500});
+ }
+ return M;
+}
+function dutyCalc(p,o,mkt,val,mk){
+ const L=[];if(o==='US')return {L:[['No import — US supplier',0]],t:0};
+ if(mkt==='US'){
+  let rate=p.mfn,ex=0,exN='';
+  if(o==='CN'){ex=p.c301+.125;exN=`Extra China duties (Sec. 301 ${+(p.c301*100).toFixed(1)}% + 12.5%)`}
+  else if(EU_ORIG.includes(o)&&rate<.1){ex=.1-rate;exN='EU goods: top-up to 10%'}
+  if(o==='MX'){rate=0;exN=''}
+  L.push([`Duty ${(rate*100).toFixed(1)}%${o==='MX'?' (USMCA)':''}`,val*rate]);if(ex)L.push([exN,val*ex]);
+  const formal=val>2500;L.push([formal?'Processing fee MPF 0.3464%':'Processing fee MPF (small entry)',formal?Math.min(651.5,Math.max(33.58,val*.003464)):2.69]);
+  if(['lcl','fcl','rail'].includes(mk)){L.push(['Harbor fee HMF 0.125%',val*.00125]);L.push(['ISF 10+2 filing',35])}
+  L.push(['Customs broker',formal?150:60]);if(formal)L.push(['Customs bond',75]);
+ }else{
+  if(EU_ORIG.includes(o))L.push(['Inside the EU — no customs',0]);
+  else{let rate=p.eu;if(o==='RS'){rate=p.id==='jam'?p.eu*.5:0;L.push(['EU–Serbia trade agreement (EUR.1)',0])}L.push([`EU duty ${(rate*100).toFixed(1)}%`,val*rate]);L.push(['Customs broker',120]);L.push(['Import VAT 19% (refunded later)',0])}
+ }
+ return {L,t:L.reduce((a,x)=>a+x[1],0)};
+}
+function suppliersFor(p,o){
+ const b=p.src[o];if(o==='US')return [{n:'US wholesale dropshipper',tag:'Ships under your name',mult:1,q:.93,moq:1,ver:true,price:b}];
+ const nm={CN:['Shenzhen','Yiwu','Ningbo'],VN:['Saigon','Binh Duong','Hanoi'],IN:['Jaipur','Mumbai','Kanpur'],RS:['Novi Sad','Kula','Čačak'],IT:['Firenze','Bologna','Napoli'],PT:['Porto','Braga','Aveiro'],PL:['Łódź','Poznań','Kraków'],MX:['Jalisco','Puebla','Monterrey']}[o];
+ return [{n:`${nm[0]} ${p.cat} Factory`,tag:'Verified · 8 yrs',mult:1,q:.96,moq:o==='CN'?300:200,ver:true},{n:`${nm[1]} Trading Co.`,tag:'Trading company · 4 yrs',mult:1.09,q:.91,moq:100},{n:`${nm[2]} New Workshop`,tag:'New · no reviews',mult:.86,q:.74,moq:o==='CN'?500:300}].map(s=>({...s,price:r2(b*s.mult)}));
+}
+function dutyHint(p,k){if(S.market==='EU')return EU_ORIG.includes(k)?'no customs (EU)':k==='RS'?'0% duty (EU–Serbia deal)':`EU duty ~${Math.round(p.eu*100)}%`;if(k==='MX')return '0% duty (USMCA)';if(k==='CN')return `US duty ~${Math.round((p.mfn+p.c301+.125)*100)}%`;if(EU_ORIG.includes(k))return `US duty ~${Math.round(Math.max(p.mfn,.1)*100)}%`;return `US duty ~${Math.round(p.mfn*100)}%`}
+function orderModal(){
+ const p=P(draft.pid),d=draft;let h=`<div class="row sp"><h2>${p.e} ${p.n}</h2><button class="sm" onclick="IA.closeM()">✕</button></div>`;
+ if(d.step==='origin')h+=`<p class="mut">Where do you buy it?</p>`+Object.entries(p.src).map(([k,v])=>`<div class="opt" onclick="IA.d('origin','${k}','supplier')"><b>${ORIG[k].f} ${ORIG[k].n}</b> — from ${m(v,2)}/unit<div class="mut">Production ~${ORIG[k].prod} days · ${dutyHint(p,k)}</div></div>`).join('');
+ if(d.step==='supplier')h+=tip('supplier')+suppliersFor(p,d.origin).map((s,i)=>`<div class="opt" onclick="IA.pickSup(${i})"><div class="row sp"><b>${s.n}</b><b>${m(s.price,2)}</b></div><div class="mut">${s.tag} · minimum ${s.moq} pcs</div></div>`).join('');
+ if(d.step==='nego')h+=tip('nego')+`<p>Quote from <b>${d.sup.n}</b>: <b>${m(d.price,2)}</b> per unit</p><p class="mut" style="margin:6px 0">${d.msg||'Accept or send a counter-offer.'}</p>
+  ${d.round<2&&!d.done?`<div class="row"><input id="cnt" type="number" step="0.01" placeholder="Your price $" style="flex:1"><button onclick="IA.counter()">Counter-offer</button></div>`:''}
+  ${d.sup.ver?'':`<label class="row" style="margin-top:10px"><input type="checkbox" style="width:auto" ${d.sample?'checked':''} onchange="IA.draft.sample=this.checked"> Order a sample first ($95, +7 days, fewer defects)</label>`}
+  <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','qty')">Accept ${m(d.price,2)} →</button>`;
+ if(d.step==='qty'){d.qty=d.qty||d.sup.moq;
+  h+=`<p class="mut">Price ${m(d.price,2)} · minimum ${d.sup.moq} pcs</p><input type="number" value="${d.qty}" min="${d.sup.moq}" step="50" oninput="IA.draft.qty=Math.max(${d.sup.moq},+this.value||${d.sup.moq});IA.qtyInfo()"><div id="qinfo"></div>${p.drop?'':tip('pay')}
+  <button class="pri" style="width:100%;margin-top:10px" onclick="IA.d('step','${p.drop?'review':'freight'}')">Next →</button>`}
+ if(d.step==='freight'){
+  const kg=d.qty*p.w,vol=d.qty*p.v;d.modes=d.modes||modesFor(d.origin,S.market,vol,kg);
+  h+=`<p class="mut">${d.qty} pcs · ${kg.toFixed(0)} kg · ${vol.toFixed(2)} m³ · ${ORIG[d.origin].n} → your ${SITE} warehouse</p>${tip(d.modes.some(x=>x.k==='rail')?'rail':'freight')}`+
+  d.modes.map((x,i)=>{const lk=!has('l2')&&['fcl','rail'].includes(x.k);return `<div class="opt ${d.mi===i?'sel':''} ${lk?'optl':''}" onclick="${lk?`IA.levels('🔒 ${x.k==='fcl'?'Your own container (FCL)':'The China–Europe train'} is in Level 2.')`:`IA.d('mi',${i})`}"><div class="row sp"><b>${x.ic} ${x.n}</b><b>${lk?lockTag('l2'):m(x.cost)}</b></div><div class="mut">~${x.days} days · ${m(x.cost/d.qty,2)} per unit${x.note?' · '+x.note:''}</div></div>`}).join('')+
+  `<button class="pri" style="width:100%;margin-top:10px" ${d.mi==null?'disabled':''} onclick="IA.d('step','review')">Next: costs & documents →</button>`}
+ if(d.step==='review'){
+  const mode=p.drop?{k:'drop',n:'Supplier ships to customer',ic:'📦',days:0,cost:0}:d.modes[d.mi];
+  const goods=d.qty*d.price,rq=p.drop?[]:reqsFor(p,S.market,d.origin);d.certs=d.certs||Object.fromEntries(rq.map(r=>[r,true]));
+  const du=dutyCalc(p,d.origin,S.market,goods,mode.k),cert=rq.reduce((a,r)=>a+(d.certs[r]?REQ[r].c:0),0),insp=d.insp?300:0,samp=d.sample?95:0;
+  const total=goods+mode.cost+du.t+cert+insp+samp,landed=total/Math.max(1,d.qty),fee=p.p*.15+(p.drop?0:p.fee),est=p.p-landed-fee;
+  d.calc={goods,mode,du,cert,total,landed};
+  h+=(p.drop?'':tip('customs'))+`<table><tr><td>Goods ${d.qty} × ${m(d.price,2)}</td><td>${m(goods)}</td></tr>${p.drop?'':`<tr><td>${mode.ic} ${mode.n}</td><td>${m(mode.cost)}</td></tr>`}
+  ${du.L.map(x=>`<tr><td class="mut">${x[0]}</td><td>${m(x[1])}</td></tr>`).join('')}${samp?`<tr><td>Sample</td><td>${m(samp)}</td></tr>`:''}
+  ${rq.length?`<tr><td colspan=2><b>Documents & tests</b></td></tr>`+rq.map(r=>`<tr><td><label class="row" style="flex-wrap:nowrap"><input type="checkbox" style="width:auto" ${d.certs[r]?'checked':''} onchange="IA.draft.certs['${r}']=this.checked;IA.orderModal()"> ${REQ[r].n}${REQ[r].crit?' <span class="pill req">required</span>':''}</label><div class="mut">${trk('r_'+r)}</div></td><td>${m(REQ[r].c)}</td></tr>`).join(''):''}
+  ${p.drop?'':`<tr><td><label class="row" style="flex-wrap:nowrap"><input type="checkbox" style="width:auto" ${d.insp?'checked':''} onchange="IA.draft.insp=this.checked;IA.orderModal()"> Quality inspection before shipping</label></td><td>${m(300)}</td></tr>`}
+  <tr class="tot"><td>Total cost to your warehouse</td><td>${m(total)}</td></tr><tr><td><b>Your cost per unit</b></td><td><b>${m(landed,2)}</b></td></tr>
+  <tr><td class="mut">${SITE} fees at ${m(p.p,2)} (15%${p.drop?'':' + shipping '+m(p.fee,2)})</td><td>${m(fee,2)}</td></tr>
+  <tr><td>Profit per unit (estimate)</td><td class="${est>0?'good':'badc'}"><b>${m(est,2)}</b></td></tr></table>
+  <p class="mut" style="margin-top:6px">Pay now: <b>${p.drop?'$0 — you pay the supplier per sale':m(goods*.3+samp+cert+insp)+' (30% deposit + documents)'}</b></p>
+  <button class="ok" style="width:100%;margin-top:10px" onclick="IA.placeOrder()">✅ Place order</button>`;
+ }
+ modal(h);if(d.step==='qty')qtyInfo();
+}
+function dset(k,v,nx){draft[k]=v;if(nx)draft.step=nx;orderModal()}
+function pickSup(i){const s=suppliersFor(P(draft.pid),draft.origin)[i];Object.assign(draft,{sup:s,price:s.price,floor:r2(s.price*rnd(.88,.95)),round:0,step:P(draft.pid).drop?'qty':'nego'});orderModal()}
+function counter(){const v=+$('#cnt').value;if(!v)return;const d=draft;d.round++;
+ if(v>=d.floor){d.price=r2(v);d.msg=`✅ "Deal — ${m(d.price,2)}."`;d.done=true}
+ else if(v<d.floor*.9){d.msg=`😠 "Too low, that's below our cost." Price stays ${m(d.price,2)}.`;d.done=true}
+ else{d.price=r2((d.price+d.floor)/2);d.msg=`🤝 "We can meet you at ${m(d.price,2)}."`}orderModal()}
+function qtyInfo(){const p=P(draft.pid);$('#qinfo').innerHTML=`<p class="mut" style="margin-top:6px">Goods ${m(draft.qty*draft.price)} · ${(draft.qty*p.w).toFixed(0)} kg · ${(draft.qty*p.v).toFixed(2)} m³ · about ${Math.max(1,Math.round(draft.qty/p.d))} weeks of sales</p>`}
+function placeOrder(){
+ const d=draft,p=P(d.pid),c=d.calc;
+ if(p.drop){S.list[d.pid]=S.list[d.pid]||{price:p.p,ads:0,drop:true,unit:d.price,sold:0,prof:0};S.orders.push({id:Date.now(),pid:d.pid,origin:'US',qty:0,stage:'live'});log(`Dropship listing live: ${p.n}`);$('#modal').style.display='none';save();toast('🛒 Listing is live!');go('home');return}
+ const now=c.goods*.3+(d.sample?95:0)+c.cert+(d.insp?300:0);
+ if(now>S.cash){alert('Not enough cash for the deposit — order fewer units.');return}
+ S.cash-=now;
+ const dk=c.mode.k==='rail'&&S.market==='US'?'USE':destFor(d.origin,S.market);
+ const legs=buildRoute(d.origin,c.mode.k,dk),fr=legFracs(legs);
+ const prodDays=ORIG[d.origin].prod+(d.sample?7:0);
+ const o={id:Date.now(),pid:d.pid,origin:d.origin,dest:dk,qty:d.qty,price:d.price,mode:c.mode,legs,fr,custAt:fr[fr.length-2]||.9,start:S.day,prodEnd:S.day+prodDays,stage:'prod',balance:r2(c.goods*.7),freight:c.mode.cost,duty:c.du.t,dutyL:c.du.L,missing:Object.entries(d.certs||{}).filter(([k,v])=>!v).map(([k])=>k),certs:Object.entries(d.certs||{}).filter(([k,v])=>v).map(([k])=>k),insp:!!d.insp,sample:!!d.sample,quality:Math.min(.99,d.sup.q+(d.sample?.03:0)+(d.insp?.04:0)),landed:r2(c.landed),days:c.mode.days,el:0};
+ S.orders.push(o);log(`Order: ${d.qty} × ${p.n} from ${ORIG[d.origin].n}. Deposit ${m(now)} paid.`);
+ $('#modal').style.display='none';save();view='home';speed=speed||1;render();fit([ORIG[d.origin].fac,...legs.flatMap(l=>l.pts)]);
+ modal(`<div class="factory">🏭</div><h2 style="text-align:center">Production started!</h2>
+ <ul class="docs"><li>✅ Proforma invoice (PI) signed<small>${trk('d_pi')}</small></li><li>✅ Deposit 30% paid — ${m(c.goods*.3)}<small>${trk('d_dep')}</small></li></ul>
+ <p class="mut">Production takes about ${prodDays} days. Watch the clock — the game runs faster than real time. ⏩ speeds it up.</p>
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Watch it on the map →</button>`);
+}
+const ord=id=>S.orders.find(x=>x.id===id);
+
+/* ================= MILESTONES ================= */
+function readyPopup(o){
+ const p=P(o.pid),miss=o.missing.length;o.stage='ready';
+ if(o.good==null){const df=o.quality>.9?0:o.quality>.8?.04:rnd(.1,.2);o.good=Math.round(o.qty*(1-df))}const defect=1-o.good/o.qty;
+ const canPay=S.cash>=o.balance+o.freight;
+ modal(`<h2>✅ ${p.e} Production finished!</h2><p class="mut">${o.qty} × ${p.n} · ${ORIG[o.origin].f} ${ORIG[o.origin].n}</p>
+ <h3 style="margin-top:10px">Quality check</h3>
+ <p>${o.insp?`🔍 Independent inspector checked the goods: <b class="good">passed</b>${defect?` (${o.qty-o.good} units replaced)`:''}.`:defect?`⚠️ Factory self-check only. <b class="badc">${o.qty-o.good} defective units</b> will be found later.`:'✅ Factory check passed.'}</p>
+ <h3 style="margin-top:10px">Documents ready for shipping</h3>
+ <ul class="docs"><li>✅ Commercial invoice<small>${trk('d_ci')}</small></li>
+ <li>✅ Packing list<small>${trk('d_pl')}</small></li>
+ ${o.certs.map(r=>`<li>✅ ${REQ[r].n}</li>`).join('')}${o.missing.map(r=>`<li class="badc">❌ ${REQ[r].n} — missing${REQ[r].crit?' (required!)':''}</li>`).join('')}</ul>
+ ${miss?`<p class="mut">${trk('d_miss')}</p>`:''}
+ <table style="margin-top:8px"><tr><td>70% balance to supplier</td><td>${m(o.balance)}</td></tr><tr><td>${o.mode.ic} ${o.mode.n}</td><td>${m(o.freight)}</td></tr><tr class="tot"><td>Pay now</td><td>${m(o.balance+o.freight)}</td></tr></table>
+ ${canPay?`<button class="ok" style="width:100%;margin-top:10px" onclick="IA.ship(${o.id})">💸 Pay & send it on the road ${o.mode.ic}</button>`:`<p class="badc" style="margin-top:8px">Not enough cash yet. Sales will bring money — the goods wait at the factory.</p><button style="width:100%;margin-top:8px" onclick="IA.ord(${o.id}).stage='wait';IA.closeM()">OK</button>`}`);
+}
+function shipDocs(o){
+ const k=o.mode.k,us=S.market==='US',D=[];
+ if(['lcl','fcl'].includes(k)){if(us)D.push(['ISF 10+2 filed by your broker','d_isf']);D.push(['Bill of Lading (B/L)','d_bl'])}
+ if(['air','exp'].includes(k))D.push(['Air Waybill (AWB)','d_awb']);
+ if(k==='rail'){D.push(['Rail waybill (CIM/SMGS)','d_rail']);if(us)D.push(['ISF 10+2 for the sea leg','d_isf2'])}
+ if(k==='truck'){D.push([o.origin==='MX'?'Bill of lading':'CMR consignment note','d_cmr']);if(o.origin==='RS')D.push(['Export declaration + EUR.1','d_eur1']);if(o.origin==='MX')D.push(['USMCA certification of origin','d_usmca'])}
+ if(['CN','VN','IN','MX'].includes(o.origin)&&k!=='truck')D.push(['Export clearance at origin','d_exp']);
+ return D;
+}
+function ship(id){
+ const o=ord(id),p=P(o.pid);S.cash-=o.balance+o.freight;o.stage='transit';o.ship=S.day;o.el=0;
+ if(['lcl','fcl'].includes(o.mode.k)&&Math.random()<.25){o.days+=5;o.delay=true}
+ log(`${o.mode.ic} ${p.n} left the factory. Paid ${m(o.balance+o.freight)}.`);save();
+ $('#modal').style.display='none';refresh();fxShip(o,()=>modal(`<h2>${o.mode.ic} On the road!</h2><p class="mut">${p.n} → ${DEST[o.dest].n} · about ${o.days} days</p>
+ <ul class="docs">${shipDocs(o).map(x=>`<li>✅ ${x[0]}<small>${trk(x[1])}</small></li>`).join('')}</ul>
+ ${o.delay?'<p class="mut">⚓ Port is congested — +5 days expected.</p>':''}
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Follow it on the map →</button>`));
+}
+function customsPopup(o){
+ const p=P(o.pid),us=S.market==='US',intra=!us&&EU_ORIG.includes(o.origin);
+ const crit=o.missing.filter(r=>REQ[r].crit);
+ if(crit.length){o.stage='held';o.holdWhy=crit.map(r=>REQ[r].n).join(', ')+' missing';o.fixCost=crit.reduce((a,r)=>a+REQ[r].c*2,0)+250;log(`🛑 ${p.n} held at customs.`);save();
+  modal(`<h2 class="badc">🛑 Held at customs</h2><p>${p.e} ${p.n} cannot be released: <b>${o.holdWhy}</b>.</p><p class="mut" style="margin:8px 0">${trk('d_hold')}</p><button class="pri" style="width:100%" onclick="IA.fixHold(${o.id})">Fix it: pay ${m(o.fixCost)}</button><button style="width:100%;margin-top:8px" onclick="IA.closeM()">Later</button>`);return}
+ if(intra){modal(`<h2>🇪🇺 No customs inside the EU</h2><p>${p.n} moves freely from ${ORIG[o.origin].n} to Germany. Only the CMR and invoice travel with the truck.</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Continue →</button>`);return}
+ const exam=Math.random()<.12?300:0;S.cash-=o.duty+exam;o.dutyPaid=o.duty;o.duty=0;
+ log(`🛃 ${p.n} cleared customs. Paid ${m(o.dutyPaid+exam)}.`);save();
+ modal(`<h2>🛃 Customs ${us?'(US CBP)':'(EU — Germany)'}</h2><p class="mut">${p.n} arrived at the ${['air','exp'].includes(o.mode.k)?'airport':o.mode.k==='truck'?'border':'port'}.</p>
+ <ul class="docs">${us?`<li>✅ Arrival notice<small>${trk('d_arr')}</small></li><li>✅ Customs entry (CBP Form 7501)<small>${trk('d_entry')}</small></li>`:`<li>✅ Import declaration with your EORI number<small>${trk('d_eori')}</small></li>`}
+ ${exam?`<li>🔍 Random inspection — ${m(exam)}</li>`:''}<li>✅ Duties & fees paid — <b>${m(o.dutyPaid)}</b><small>${o.dutyL.map(x=>x[0]+': '+m(x[1])).join(' · ')}</small></li><li>✅ <b>Released</b> — goods go to your warehouse 🚚</li></ul>
+ <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Continue →</button>`);
+}
+function fixHold(id){const o=ord(id);if(S.cash<o.fixCost){alert('Not enough cash yet.');return}S.cash-=o.fixCost;o.missing=o.missing.filter(r=>!REQ[r].crit);o.stage='transit';o.days+=8;o.cust=false;o.el=Math.max(0,o.el-1);log(`Documents fixed for ${P(o.pid).n}.`);$('#modal').style.display='none';save();refresh();setTimeout(nextQ,100)}
+function arrivePopup(o){
+ const p=P(o.pid);o.stage='arrived';const good=o.good||o.qty;
+ const L=S.list[o.pid];let price=L?L.price:p.p;
+ const pub=pr=>{const fee=pr*.15+p.fee,pu=pr-o.landed-fee;return {fee,pu,tot:pu*good}};
+ const draw=()=>{const x=pub(price);$('#pp').textContent=m(price,2);$('#lp').textContent=m(price,2);$('#pf').textContent=m(x.fee,2);$('#pu').innerHTML=`<b class="${x.pu>0?'good':'badc'}">${m(x.pu,2)}</b>`;$('#pt').innerHTML=`<b class="${x.tot>0?'good':'badc'}">${m(x.tot)}</b>`};
+ modal(`<h2>🏬 Arrived at your warehouse!</h2><p class="mut">${good} × ${p.n} checked in at ${DEST[o.dest].n}.${good<o.qty?` ${o.qty-good} defective units thrown out.`:''}</p>
+ <div class="listing"><div class="site">PANONIA <span>shop</span></div><div class="pe">${p.e}</div><b>${p.n}</b><div style="font-size:12px;color:#555">by ${S.brand} · ⭐ New</div><div class="pr" id="lp"></div><div class="cart">Add to cart</div></div>
+ <h3>See the difference 👇</h3>
+ <table><tr><td>Your cost per unit (product + freight + duty)</td><td>${m(o.landed,2)}</td></tr><tr><td>Similar products sell for</td><td>${m(p.p,2)}</td></tr><tr><td>Your price</td><td id="pp"></td></tr><tr><td class="mut">${SITE} fees (15% + shipping ${m(p.fee,2)})</td><td id="pf"></td></tr><tr><td>You keep per unit</td><td id="pu"></td></tr><tr class="tot"><td>If all ${good} sell</td><td id="pt"></td></tr></table>
+ <input type="range" id="prs" min="${r2(p.p*.7)}" max="${r2(p.p*1.3)}" step="0.5" value="${price}" style="margin-top:10px">
+ ${tip('price')}
+ <button class="ok" style="width:100%;margin-top:6px" id="pubb">🚀 Publish on ${SITE}</button>`);
+ draw();$('#prs').oninput=e=>{price=+e.target.value;draw()};
+ $('#pubb').onclick=()=>{
+  const stv=S.stock[o.pid]||{qty:0,unit:0};stv.unit=r2((stv.unit*stv.qty+o.landed*good)/(stv.qty+good));stv.qty+=good;S.stock[o.pid]=stv;
+  S.list[o.pid]=Object.assign(S.list[o.pid]||{ads:0,sold:0,prof:0},{price,wh:DEST[o.dest].fc});S.rev[o.pid]=S.rev[o.pid]||{n:0,r:0,q:o.quality};
+  o.stage='done';log(`🚀 ${p.n} published at ${m(price,2)}.`);save();$('#modal').style.display='none';toast('🚀 Live on '+SITE+'!');if(speed===0)setSpeed(1);refresh();salesView(true);setTimeout(nextQ,200);
+ };
+}
+
+/* ================= SALES ================= */
+function daySales(){
+ let tu=0,tp=0;const mo=month(S.day),cs=CITIES[S.market==='US'?'US':'EU'];customers=[];
+ for(const id in S.list){
+  const L=S.list[id],p=P(id),stv=S.stock[id]||{qty:0,unit:0};
+  if(!L.drop&&stv.qty<=0){if(!L.oos&&L.sold){L.oos=true;log(`⚠️ ${p.n} is out of stock — reorder!`)}continue}
+  L.oos=false;const rv=S.rev[id]||(S.rev[id]={n:0,r:0,q:.93});
+  let season=1;if(p.id==='beanie')season=[0,1,10,11].includes(mo)?1.5:.35;if(p.id==='shears')season=[2,3,4,5].includes(mo)?1.5:.5;if([10,11].includes(mo))season*=1.3;
+  const revF=.85+Math.min(.4,rv.n/80)*(rv.r>=4.2?1:.4);
+  const ads=has('l2')?L.ads:0,br=!!(S.own&&has('l3'));
+  const exp=(p.d/7)*Math.pow(p.p/Math.max(1,L.price),br?1.9:2.3)*revF*season*(br?1.25:1)*(S.market==='EU'?.8:1)+(ads/7)/0.95*.1;
+  let u=Math.floor(exp)+(Math.random()<exp%1?1:0);u=Math.max(0,Math.round(u*rnd(.7,1.3)));
+  if(!L.drop)u=Math.min(u,stv.qty);
+  const adsDay=ads/7,stor=L.drop?0:stv.qty*p.v*35.3*.78/30;
+  let pr=-adsDay-stor;
+  if(u>0){const unit=L.drop?L.unit:stv.unit,fee=L.price*.15+(L.drop?6.2:p.fee);
+   S.cash+=u*(L.price-fee)-(L.drop?u*unit:0);pr+=u*(L.price-fee-unit);
+   if(Math.random()<.04){S.cash-=L.price*.3;pr-=L.price*.3}
+   if(!L.drop)stv.qty-=u;L.sold=(L.sold||0)+u;rv.n+=Math.random()<u*.04?1:0;rv.r=Math.round((4+rv.q)*10)/10;
+   for(let i=0;i<Math.min(u,4);i++){const c=cs[Math.floor(Math.random()*cs.length)];customers.push({name:'+$'+Math.round(L.price-fee-unit),city:c[0],value:[c[1]+rnd(-.3,.3),c[2]+rnd(-.2,.2)],from:L.wh||S.home,e:p.e})}
+   if(Math.random()<.5)toast(`🛒 ${p.e} ${u} sold · +${m(u*(L.price-fee-unit))}`);
+  }
+  S.cash-=adsDay+stor;L.prof=(L.prof||0)+pr;tu+=u;tp+=pr;
+ }
+ S.today=tu;S.todayProfit=tp;S.sales+=tu;S.profit+=tp;
+ const nw=S.cash+invValue();
+ if(nw>=(S.goal||15000)&&!S.won){S.won=true;Q.push(()=>modal(`<h2>🏆 Goal reached!</h2><p>${S.brand} reached ${m(nw)} in ${Math.floor(S.day/7)+1} weeks.</p><p class="mut">${has('l3')?'Try a new product line or a bigger container next.':'Next step: ⭐ Levels — bigger containers, Europe and your own brand.'}</p><button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM()">Keep playing</button>`))}
+}
+
+/* ================= STORE / LEARN ================= */
+function brandCard(){
+ if(!has('l3'))return `<div class="card" style="cursor:pointer" onclick="IA.levels('🏷️ Your own brand is Level 3.')"><div class="row sp"><b>🏷️ Your own brand</b>${lockTag('l3')}</div><div class="mut">Your logo on the product, a trademark, and protection from copycat sellers.</div></div>`;
+ if(S.own)return `<div class="card"><div class="row sp"><b>🏷️ ${esc(S.brand)}™</b><span class="pill okp">Brand Registry active</span></div><div class="mut">Trademark application filed ${dateStr(S.own.day)}. Your listings sell about 25% better and keep selling at higher prices.</div></div>`;
+ return `<div class="card"><b>🏷️ Create your own brand</b><div class="mut">Same product, but with your logo and packaging — buyers trust it more and copycats can't use your name.</div><button class="pri" style="width:100%;margin-top:8px" onclick="IA.brandFlow()">Start →</button></div>`;
+}
+function brandFlow(step){
+ const us=S.market==='US',tm=us?350:900,des=400;
+ if(step==='go'){if(S.cash<tm+des){alert('Not enough cash yet.');return}S.cash-=tm+des;S.own={day:S.day};log(`🏷️ Brand ${S.brand}: trademark filed, packaging designed (${m(tm+des)})`);save();
+  modal(`<h2 class="good">🏷️ ${esc(S.brand)} is a brand!</h2><ul class="docs"><li>✅ Logo & packaging design<small>Your logo is on the product and the box — this is called private label.</small></li><li>✅ Trademark application ${us?'(USPTO)':'(EUIPO)'}<small>${us?'The USPTO fee is $350 per class. Full registration takes about a year, but many marketplaces already accept a filed application for brand protection.':'An EU trademark covers all EU countries. The EUIPO fee starts at €850 for one class.'}</small></li><li>✅ ${SITE} Brand Registry<small>Only you can edit your product pages, and copycats get reported.</small></li></ul>
+  <button class="pri" style="width:100%;margin-top:10px" onclick="IA.closeM();IA.go('store')">See my store →</button>`);return}
+ modal(`<div class="row sp"><h2>🏷️ Your own brand</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
+ <p class="mut">The factory puts <b>${esc(S.brand)}</b> on the product and the packaging. Then you protect the name:</p>
+ <table><tr><td>Logo & packaging design</td><td>${m(des)}</td></tr><tr><td>Trademark application ${us?'(USPTO, 1 class)':'(EUIPO, 1 class)'}</td><td>${m(tm)}</td></tr><tr class="tot"><td>Total</td><td>${m(tm+des)}</td></tr></table>
+ <p class="mut" style="margin-top:6px">💡 First check that nobody already uses the name: ${us?'tmsearch.uspto.gov':'euipo.europa.eu'}. In real life a trademark lawyer can help.</p>
+ <button class="ok" style="width:100%;margin-top:10px" onclick="IA.brandFlow('go')">✅ Create brand — ${m(tm+des)}</button>`);
+}
+function renderStore(){
+ const ids=Object.keys(S.list);
+ $('#app').innerHTML=`<h2>🛒 ${S.mkName} — ${S.brand}</h2>
+ <div class="card row sp"><div><div class="mut">Units sold</div><b>${S.sales}</b></div><div><div class="mut">Total profit</div><b class="${S.profit<0?'badc':'good'}">${m(S.profit)}</b></div><div><div class="mut">Today</div><b>${S.today||0} sold</b></div></div>${brandCard()}
+ ${ids.length?ids.map(id=>{const p=P(id),L=S.list[id],stv=S.stock[id]||{qty:0,unit:L.unit||0},rv=S.rev[id]||{n:0,r:0};const unit=L.drop?L.unit:stv.unit,fee=L.price*.15+(L.drop?6.2:p.fee),mar=L.price-unit-fee;
+  return `<div class="card"><div class="row sp"><b>${p.e} ${p.n}</b><span class="mut">${L.drop?'dropship':stv.qty+' in stock'}</span></div>
+  <div class="mut">⭐ ${rv.r||'new'} (${rv.n} reviews) · sold ${L.sold||0} · profit <b class="${(L.prof||0)<0?'badc':'good'}">${m(L.prof||0)}</b></div>
+  <div class="mut">Cost ${m(unit,2)} · fees ${m(fee,2)} · <span class="${mar>0?'good':'badc'}">you keep ${m(mar,2)}/unit</span></div>
+  <div class="row" style="margin-top:8px;flex-wrap:nowrap"><label style="flex:1" class="mut">Price $<input type="number" step="0.5" value="${L.price}" onchange="IA.S.list['${id}'].price=+this.value;IA.save()"></label>${has('l2')?`<label style="flex:1" class="mut">Ads $/week<input type="number" step="10" value="${L.ads}" onchange="IA.S.list['${id}'].ads=Math.max(0,+this.value);IA.save()"></label>`:`<label style="flex:1" class="mut" onclick="IA.levels('🔒 Ads are in Level 2. They bring more buyers to your listing.')">Ads $/week<div class="opt optl" style="margin:2px 0;padding:8px">${lockTag('l2')}</div></label>`}</div>
+  ${L.drop?'':`<button class="sm" style="margin-top:8px" onclick="IA.startOrder('${id}')">🔁 Reorder</button>`}</div>`}).join(''):`<p class="mut">Nothing for sale yet — goods appear here after they arrive at your warehouse.</p>`}`;
+}
+function renderLearn(){
+ const G=[['Proforma invoice','Supplier\'s offer you confirm and pay the deposit on.'],['Commercial invoice','Final invoice with the value of goods — customs uses it.'],['Packing list','Cartons, weights and sizes.'],['Bill of Lading','Sea transport document — it stands for your goods.'],['Air Waybill','Air transport document.'],['CMR','Road transport document in Europe.'],['ISF 10+2','US filing for sea cargo, at least 24 h before loading.'],['Customs entry (7501)','US import declaration filed by your broker.'],['HTS code','10-digit tariff code that sets your duty rate.'],['MPF / HMF','US processing fee (0.3464%) / harbor fee on sea cargo (0.125%).'],['EORI','Number every EU importer needs.'],['FOB','Supplier delivers to the export port; you pay the main freight.'],['LCL / FCL','Shared container / your own container.'],['Landed cost','Product + freight + duty + fees = real cost per unit.'],['Seller of record','The business named as seller on every order.'],['CPC','Children\'s Product Certificate (US).'],['GPSR','EU product-safety rule: needs an EU responsible person.'],['De minimis','Duty-free small-value limit. Suspended in the US for all countries since Aug 29, 2025; EU charges €3 per item from July 1, 2026.']];
+ $('#app').innerHTML=`<div class="row sp"><h2>📘 Learn</h2><button class="sm" onclick="IA.langSheet()">🌐 ${langName()}</button></div>${Object.keys(TIPS).map(tip).join('')}<div class="card"><h3>Glossary</h3><table>${G.map(g=>`<tr><td style="width:34%"><b>${g[0]}</b></td><td style="text-align:left;white-space:normal">${g[1]}</td></tr>`).join('')}</table></div>
+ <p class="disc">Panonia is the in-game shop of Panonia Games. Simplified for learning (Dec 2026). US tariffs change often — check hts.usitc.gov, cbp.gov and a licensed customs broker.</p>`;
+}
+
+/* ================= BOOT ================= */
+window.IA={levels,buy,restore,grant,brandFlow,salesView,fxEnd,fxShip,fxFactory,zoom,showTitle,titleGo,exitMenu,exitGame,langSheet,setLang,setSpeed,pickCountry,renderStart,start,go,closeM,startOrder,dropQuiz,dropAns,orderModal,pickSup,counter,qtyInfo,placeOrder,readyPopup,ship,fixHold,arrivePopup,ord,reset,wipe,save,
+ d:(k,v,nx)=>dset(k,v,nx),filt:c=>{filt=c;renderSource()},get S(){return S},get st(){return st},get draft(){return draft}};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#pubb')&&!$('.factory'))closeM()});
+load();initMap();render();showTitle('start');
+let firstRun=true;try{firstRun=!localStorage.getItem('ia-lang')}catch(e){}
+if(firstRun){try{localStorage.setItem('ia-lang',LANG)}catch(e){}setTimeout(()=>langSheet(true),400)}if(S){const a=S.orders.find(o=>o.legs&&o.stage!=='done');if(a)fit([ORIG[a.origin].fac,...a.legs.flatMap(l=>l.pts)]);else goLL(S.home[0],S.home[1],420,10)}
+if(S)S.orders.forEach(o=>{if(o.stage==='ready')Q.push(()=>readyPopup(o));if(o.stage==='arrived')Q.push(()=>arrivePopup(o))}),nextQ();
+}
+</script>
+</body>
+</html>

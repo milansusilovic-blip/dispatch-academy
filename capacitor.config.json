@@ -1,0 +1,8 @@
+{
+  "appId": "com.milansusilovic.panoniadropshipping",
+  "appName": "Panonia Dropshipping",
+  "webDir": "www",
+  "android": { "backgroundColor": "#15315c" },
+  "ios": { "backgroundColor": "#15315c" },
+  "plugins": { "SystemBars": { "insetsHandling": "css" } }
+}
