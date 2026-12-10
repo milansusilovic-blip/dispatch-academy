@@ -57,6 +57,12 @@ jobs:
           for wt in 400 600 800; do cp node_modules/@fontsource/archivo/files/archivo-latin-$wt-normal.woff2 www/fonts/; done
           cp node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2 www/fonts/
 
+      - name: Add Firebase config
+        env:
+          FIREBASE_ANDROID_JSON: ${{ secrets.FIREBASE_ANDROID_JSON }}
+        run: |
+          if [ -n "$FIREBASE_ANDROID_JSON" ]; then printf '%s' "$FIREBASE_ANDROID_JSON" > android/app/google-services.json; echo added; else echo "::warning::FIREBASE_ANDROID_JSON secret missing"; fi
+
       - name: Copy game into Android project
         run: npx cap sync android
 

@@ -66,6 +66,8 @@ jobs:
 
       - name: Create iOS project
         if: env.HAS_KEY == 'true'
+        env:
+          FIREBASE_IOS_PLIST: ${{ secrets.FIREBASE_IOS_PLIST }}
         run: |
           rm -rf ios
           npx cap add ios
@@ -74,6 +76,16 @@ jobs:
           PL=ios/App/App/Info.plist
           plutil -replace CFBundleDisplayName -string "Dispatch Academy" "$PL"
           plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$PL"
+          plutil -replace FIREBASE_ANALYTICS_COLLECTION_ENABLED -bool NO "$PL"
+          plutil -replace GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED -bool NO "$PL"
+          if [ -n "$FIREBASE_IOS_PLIST" ]; then
+            printf '%s' "$FIREBASE_IOS_PLIST" > ios/App/App/GoogleService-Info.plist
+            gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj --no-document
+            ruby -e 'require "xcodeproj"; p=Xcodeproj::Project.open("ios/App/App.xcodeproj"); t=p.targets.find{|x| x.name=="App"}; g=p.main_group.find_subpath("App"); unless g.files.any?{|f| f.path=="GoogleService-Info.plist"}; f=g.new_file("GoogleService-Info.plist"); t.add_resources([f]); end; p.save'
+            echo "Firebase config added"
+          else
+            echo "::warning::FIREBASE_IOS_PLIST secret missing - Firebase not configured"
+          fi
           npx cap sync ios
           ls ios/App
 
