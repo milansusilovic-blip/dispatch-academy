@@ -1,4 +1,4 @@
-package com.milansusilovic.panoniadropshipping;
+package com.panoniagames.jetsetique;
 
 import com.getcapacitor.BridgeActivity;
 

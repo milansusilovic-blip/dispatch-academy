@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.milansusilovic.panoniadropshipping"
+    namespace = "com.panoniagames.jetsetique"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.milansusilovic.panoniadropshipping"
+        applicationId "com.panoniagames.jetsetique"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")

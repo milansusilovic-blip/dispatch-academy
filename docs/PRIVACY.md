@@ -1,24 +1,22 @@
-# Privacy Policy – Panonia Dropshipping
+# Privacy Policy – Jetsetique
 
-Last updated: December 9, 2026
+Last updated: December 10, 2026
 
-Panonia Dropshipping ("the app") is a game published by Milan Šušilović (Panonia Games).
+Jetsetique ("the app") is a game published by Milan Šušilović (Panonia Games).
 
-**The app does not collect, store on any server, or share any personal data.** The only exception is an optional email you decide to send us yourself (see below).
+**The app does not collect, store on any server, or share any personal data.**
 
 - No account or sign-in is needed.
-- No analytics, advertising or tracking tools are used.
-- Your game progress, your chosen language and your unlocked levels are saved only on your own device (local app storage). Uninstalling the app deletes them.
-- Purchases (Level 2, Level 3 and Level 4) are processed entirely by Apple (App Store) or Google (Google Play). The app only asks the store which levels were bought on your account; it never receives your payment details.
-- **Product suggestions (Level 4, optional):** if you choose to send a suggestion, the app opens your own email app with a message addressed to office@panonia-games.com. Nothing is sent unless you press send in your email app. We receive your message and the email address you send it from, and use them only to decide which products to add, to improve the game and to reply to you. We do not share them or use them for advertising, and you can ask us to delete them at any time by writing to the same address. The app itself does not collect or store your message.
-- The "choose your city" option (Level 4) uses a list of cities built into the app. It does not use your device location.
-- The app does not request access to your location, contacts, camera, microphone, photos or files.
-
-"Panonia" in the game is a fictional online shop of Panonia Games, not a real store. All companies, suppliers, customers, prices and numbers in the game are fictional or simplified examples.
+- No analytics, advertising or tracking tools are used. The app shows no ads.
+- Your game progress (money, outfits, visited cities, postcards) is saved only on your own device (local app storage). Uninstalling the app deletes it.
+- **Optional selfie:** if you tap "Add your selfie", the app asks your phone for one photo from your photo library or camera. The photo is made smaller and saved only in the app's storage on your device, so it can appear in your in-game travel photos. It is never uploaded, sent to us or shared with anyone. You can change it at any time, and uninstalling the app deletes it. Please only use a photo of yourself.
+- Purchases (premium trips and Coco the travel puppy) are processed entirely by Apple (App Store) or Google (Google Play). The app only asks the store which items were bought on your account; it never receives your payment details.
+- The app does not request access to your location, contacts or microphone.
+- Glimmer, Wander magazine and all boutiques and brands in the game are fictional. "Likes", followers and money in the game are not real and cannot be withdrawn.
 
 ## Children
 
-The app is a business learning game for a general audience. It does not collect personal data from anyone, including children.
+Jetsetique is a game for a general audience aged 13 and up. It does not collect personal data from anyone, including children. Purchases on family accounts need a parent's approval through Apple or Google.
 
 ## Changes
 

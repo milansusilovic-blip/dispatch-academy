@@ -1,8 +1,8 @@
 {
-  "appId": "com.milansusilovic.panoniadropshipping",
-  "appName": "Panonia Dropshipping",
+  "appId": "com.panoniagames.jetsetique",
+  "appName": "Jetsetique",
   "webDir": "www",
-  "android": { "backgroundColor": "#15315c" },
-  "ios": { "backgroundColor": "#15315c" },
+  "android": { "backgroundColor": "#FF5D9E" },
+  "ios": { "backgroundColor": "#FF5D9E", "contentInset": "never" },
   "plugins": { "SystemBars": { "insetsHandling": "css" } }
 }

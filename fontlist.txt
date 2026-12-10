@@ -1,0 +1,22 @@
+dm-serif-display|DM Serif Display|400|normal
+dm-serif-display|DM Serif Display|400|italic
+pacifico|Pacifico|400|normal
+nunito|Nunito|400|normal
+nunito|Nunito|600|normal
+nunito|Nunito|800|normal
+reem-kufi|Reem Kufi|500|normal
+reem-kufi|Reem Kufi|700|normal
+bodoni-moda|Bodoni Moda|600|normal
+bodoni-moda|Bodoni Moda|500|italic
+righteous|Righteous|400|normal
+cinzel|Cinzel|600|normal
+cinzel|Cinzel|700|normal
+playfair-display-sc|Playfair Display SC|700|normal
+bebas-neue|Bebas Neue|400|normal
+montserrat|Montserrat|600|normal
+montserrat|Montserrat|800|normal
+fredoka|Fredoka|600|normal
+dm-sans|DM Sans|500|normal
+dm-sans|DM Sans|700|normal
+dm-sans|DM Sans|800|normal
+bagel-fat-one|Bagel Fat One|400|normal

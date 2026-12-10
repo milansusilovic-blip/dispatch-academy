@@ -1,23 +1,18 @@
-name: Panonia Dropshipping - Build iOS (TestFlight)
+name: Jetsetique - Build iOS (TestFlight)
 
 # Builds the iPhone version on a GitHub macOS machine (no Mac needed),
 # signs it in the cloud with the App Store Connect API key and uploads
 # it to App Store Connect / TestFlight.
 # Needs one repository secret: ASC_KEY_P8 = full text of AuthKey_DZ2J4SQ77C.p8
 
+# Run it by hand (Actions -> Run workflow) once the app "Jetsetique" exists in App Store Connect.
 on:
-  push:
-    branches: [pd-main]
-    paths-ignore:
-      - "docs/**"
-      - "store/**"
-      - "*.md"
   workflow_dispatch:
     inputs:
       version_name:
         description: "Version shown in the App Store (e.g. 1.2.1)"
         required: true
-        default: "1.0.0"
+        default: "1.2.0"
 
 permissions:
   contents: read
@@ -26,7 +21,7 @@ jobs:
   build:
     runs-on: macos-15-intel
     env:
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.0.0' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.2.0' }}
       BUILD_NUMBER: ${{ github.run_number }}
       TEAM_ID: LN3FG2FZ8S
       ASC_KEY_ID: DZ2J4SQ77C
@@ -56,7 +51,7 @@ jobs:
         if: env.HAS_KEY == 'true'
         run: npm install --legacy-peer-deps
 
-      - name: Prepare game (offline map + fonts)
+      - name: Prepare game (offline pictures + fonts)
         if: env.HAS_KEY == 'true'
         run: ./prepare-www.sh
 
@@ -68,7 +63,9 @@ jobs:
           ICONDIR=ios/App/App/Assets.xcassets/AppIcon.appiconset
           for f in "$ICONDIR"/*.png; do cp resources/ios/AppIcon-1024.png "$f"; done
           PL=ios/App/App/Info.plist
-          plutil -replace CFBundleDisplayName -string "Panonia Dropshipping" "$PL"
+          plutil -replace CFBundleDisplayName -string "Jetsetique" "$PL"
+          plutil -replace NSPhotoLibraryUsageDescription -string "Jetsetique lets you pick a selfie for your travel photos. The photo stays on your phone and is never uploaded." "$PL"
+          plutil -replace NSCameraUsageDescription -string "Jetsetique lets you take a selfie for your travel photos. The photo stays on your phone and is never uploaded." "$PL"
           plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$PL"
           npx cap sync ios
           ls ios/App
@@ -98,7 +95,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
             DEVELOPMENT_TEAM=$TEAM_ID \
-            PRODUCT_BUNDLE_IDENTIFIER=com.milansusilovic.panoniadropshipping \
+            PRODUCT_BUNDLE_IDENTIFIER=com.panoniagames.jetsetique \
             MARKETING_VERSION=$VERSION_NAME CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
             TARGETED_DEVICE_FAMILY=1 \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO

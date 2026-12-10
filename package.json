@@ -1,19 +1,32 @@
 {
-  "name": "panonia-dropshipping",
-  "version": "1.0.0",
+  "name": "jetsetique",
+  "version": "1.2.0",
   "private": true,
-  "description": "Panonia Dropshipping - learn to import and sell: factory, ship, plane, train, truck, customs, online shop.",
-  "scripts": { "sync": "cap sync" },
+  "description": "Jetsetique - fly, shop, style. A fashion travel game by Panonia Games.",
+  "scripts": {
+    "sync": "cap sync"
+  },
   "dependencies": {
     "@capacitor/android": "^8.6.0",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.0",
     "@capacitor/ios": "^8.6.0",
     "@capgo/native-purchases": "^8.0.0",
-    "@fontsource/montserrat": "^5.2.5",
-    "@fontsource/poppins": "^5.2.5",
+    "@fontsource/bagel-fat-one": "^5.2.5",
+    "@fontsource/bebas-neue": "^5.2.5",
+    "@fontsource/bodoni-moda": "^5.2.5",
+    "@fontsource/cinzel": "^5.2.5",
+    "@fontsource/dm-sans": "^5.2.5",
     "@fontsource/dm-serif-display": "^5.2.5",
-    "echarts": "4.9.0"
+    "@fontsource/fredoka": "^5.2.5",
+    "@fontsource/montserrat": "^5.2.5",
+    "@fontsource/nunito": "^5.2.5",
+    "@fontsource/pacifico": "^5.2.5",
+    "@fontsource/playfair-display-sc": "^5.2.5",
+    "@fontsource/reem-kufi": "^5.2.5",
+    "@fontsource/righteous": "^5.2.5"
   },
-  "devDependencies": { "@capacitor/cli": "^8.6.0" }
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.0"
+  }
 }
