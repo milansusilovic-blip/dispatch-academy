@@ -367,12 +367,12 @@ function genLoads(){const o=G.city;const near=CN.filter(c=>c!==o&&miles(o,c)<=14
 const sheet=h=>{$('#sheet').innerHTML=h;$('#sheet').scrollTop=0};
 let EVR=null;const decide=(h,opts)=>new Promise(r=>{EVR=r;sheet(h+`<div class="dacts">${opts.map(([k,t],i)=>`<button ${i?'class="alt"':''} data-d="ev:${k}">${t}</button>`).join('')}</div>`)});
 const weekHtml=()=>`<div class="week"><div><b class="pos">${money(G.wk.net)}</b><span>Your earnings</span></div><div><b>${money(G.wk.rev)}</b><span>Truck gross</span></div><div><b id="wkClk">${clk(G.clock)}</b><span>Clock · ${G.wk.loads} loads</span></div></div>`;
-async function pickScreen(){if(locked())return paywall();dealOff();
+async function pickScreen(){if(locked())return paywall();if(PAID()&&(!PRO.name||!(FULL?(FL||[]).every(t=>t.nm):ID.tn)||(FULL&&!ID.co)))return setupScreen();truckSvgText();dealOff();
  showT=true;bubbleTxt='';RT=null;place();labels([[G.city,'o']]);$('#route').innerHTML='';$('#hud').innerHTML='';
  if(!G.loads.length)genLoads();
  RT=arc(G.city,G.city);RT.len=0;RT.t=0;place();
  await zoomTo(boxFor([G.city,...G.loads.map(l=>l.d)],30));place();
- sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck ${T().id} (${esc(EQ[G.eq].s)}) is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${FULL?'':` <b>${DONE<FREE_LOADS?`Free loads left: ${FREE_LOADS-DONE}`:'Free plan: 1 load per day'}</b>`}</p>
+ sheet(`${weekHtml()}<h1>Pick a load</h1><p class="sub">Truck ${esc(TN())} (${esc(EQ[G.eq].s)}) is empty in <b>${esc(G.city)}</b>. Search the load board like a real dispatcher, or try a quick pick.${PAID()?(()=>{const L=LIFE();return ` <b>🏅 ${LEVEL(L.n)} · ${L.n} loads · ${money(L.net)} earned</b>`})():` <b>${DONE<FREE_LOADS?`Free loads left: ${FREE_LOADS-DONE}`:'Free plan: 1 load per day'}</b>`}</p>
  <button class="y" data-lb="1" style="width:100%;margin-bottom:14px">🔎 Open the load board</button>
  ${fleetHtml()}<button data-qmenu="1" style="width:100%;margin-bottom:8px">🗺️ Learn the states — map quiz</button><button data-gl="1" style="width:100%;margin-bottom:8px">📖 Dispatcher cheat sheet — terms & messages</button><button data-how="1" style="width:100%;margin-bottom:14px">▶️ How it works — 20 s video</button><h2 style="font-size:17px">Quick picks</h2>
  ${G.loads.map((l,i)=>{const dh=miles(G.city,l.o);return`<button class="load ${G.sel===i?'on':''}" data-l="${i}"><div class="lrow" style="margin:0"><span class="lane">${esc(short(l.o))} <i>→</i> ${esc(short(l.d))}</span><span class="price">${money(l.posted)}</span></div><div class="lrow"><span>${l.mi} mi loaded${dh?` · ${dh} mi deadhead`:''}</span><span>${rpm(l.posted,l.mi)}/mi</span></div><div class="lrow"><span>${esc(l.b.n)}</span><span>${l.wt.toLocaleString('en-US')} lb · ${esc(l.com[0])}</span></div></button>`}).join('')}
@@ -446,7 +446,7 @@ function rCall(){const l=G.L,C=CALL,dh=miles(G.city,l.o);let ctl='';
  const last=$('#sheet .big');if(last&&innerWidth<=760)setTimeout(()=>last.scrollIntoView({behavior:RM?'auto':'smooth',block:'end'}),60);
 }
 function callOpt(k){if(CALL&&CALL.pro&&k!=='pass'&&k!=='rc')return proOpt(k);const l=G.L,C=CALL,say=(w,x)=>C.log.push({w,x});
- if(k==='hi'){const dh=miles(G.city,l.o);say('me',`Hi ${l.b.r}, VIP Logistics, MC 1234567. Calling on ${short(l.o)} to ${short(l.d)} — still available?`);say('b',`Yes it is. Where's your truck?`);say('me',dh?`Empty in ${short(G.city)}, ${dh} miles out.`:`Empty right here in ${short(G.city)}.`);
+ if(k==='hi'){const dh=miles(G.city,l.o);say('me',`Hi ${l.b.r}, ${COs()}, MC ${MCN}. Calling on ${short(l.o)} to ${short(l.d)} — still available?`);say('b',`Yes it is. Where's your truck?`);say('me',dh?`Empty in ${short(G.city)}, ${dh} miles out.`:`Empty right here in ${short(G.city)}.`);
   say('b',`Works for me. Pickup today, FCFS until 15:00. Delivery is an appointment, ${l.mi<500?'tomorrow':'in '+Math.ceil(l.mi/550)+' days'} at 08:00.`);say('b',`${l.pal} pallets, ${l.wt.toLocaleString('en-US')} lb ${l.com[0].toLowerCase()}. No-touch, shipper loads.`);C.step='ask'}
  if(k==='rate'){say('me','What are you paying on it?');say('b',`I've got ${money(l.posted)} on it.`);C.step='rate'}
  if(k&&k.startsWith('up')){const x=r25(C.bo*(1+ +k.slice(2)/100));say('me',`Can you do ${money(x)}?`);
@@ -462,7 +462,7 @@ function book(){sfx('deal');CALL.step='booked';G.L.rate=CALL.rate;bubbleTxt=mone
 const doc=h=>{const d=$('#doc');d.innerHTML=`<div class="paper">${h}</div>`;d.classList.add('on');d.scrollTop=0};
 const closeDoc=()=>$('#doc').classList.remove('on');
 function rcDoc(){const l=G.L;doc(`<div class="hdr"><div><h3>RATE CONFIRMATION</h3>${esc(l.b.n)} · Load ${l.id}</div><div style="text-align:right">Date: ${dateOf(G.clock)}<br>Rep: ${esc(l.b.r)}</div></div>
- <div class="grid2"><div><span class="lbl">CARRIER</span>VIP Logistics LLC<br>MC 1234567 · Truck ${T().id} · Trl ${l.trl}</div><div><span class="lbl">EQUIPMENT</span>${EQ[l.eq||'V'].n}${l.temp!=null?` · <b>${l.temp}°F continuous</b>, pre-cool`:''}${l.tarp?' · <b>4′ tarps required</b>':''}${l.h?` · cargo height ${fmtH(l.h)}`:''}</div>
+ <div class="grid2"><div><span class="lbl">CARRIER</span>${esc(CO())}<br>MC ${MCN} · USDOT ${DOTN} · Truck ${T().id} · Trl ${l.trl}</div><div><span class="lbl">EQUIPMENT</span>${EQ[l.eq||'V'].n}${l.temp!=null?` · <b>${l.temp}°F continuous</b>, pre-cool`:''}${l.tarp?' · <b>4′ tarps required</b>':''}${l.h?` · cargo height ${fmtH(l.h)}`:''}</div>
  <div><span class="lbl">PICKUP · ${dateOf(G.clock)} · FCFS to 15:00</span>${esc(l.shp)}<br>${esc(l.o)}<br>PU# <b>${l.pu}</b></div><div><span class="lbl">DELIVERY · APPT 08:00</span>${esc(l.rcv)}<br>${esc(l.d)}</div>
  <div><span class="lbl">COMMODITY</span>${esc(l.com[0])} · ${l.pal} pallets · ${l.wt.toLocaleString('en-US')} lb</div><div><span class="lbl">LINE HAUL (ALL-IN)</span><b style="font-size:18px">${money(l.rate)}</b></div></div>
  <p style="font-size:11.5px;margin:8px 0">Detention $50/hr after 2 free hrs. TONU $150. Late delivery without notice: $100. Lumper only with prior approval + receipt. Driver must call/email in & out times. Signed BOL/POD required for payment. Quick pay 3%.</p>
@@ -471,7 +471,7 @@ function rcDoc(){const l=G.L;doc(`<div class="hdr"><div><h3>RATE CONFIRMATION</h
 function bolDoc(stage){const l=G.L,sealed=stage!=='check',pod=stage==='pod',qty=l.short&&!l.fixed?l.pal-2:l.pal;
  doc(`<div class="hdr"><div><h3>STRAIGHT BILL OF LADING</h3>Short form · Not negotiable</div><div style="text-align:right">BOL # <b>${l.bol}</b><br>Date: ${dateOf(l.puClock)}</div></div>
  <div class="grid2"><div><span class="lbl">SHIP FROM</span>${esc(l.shp)}<br>${esc(l.o)}</div><div><span class="lbl">SHIP TO</span>${esc(l.rcv)}<br>${esc(l.d)}</div>
- <div><span class="lbl">CARRIER</span>VIP Logistics LLC · MC 1234567</div><div><span class="lbl">TRAILER # / SEAL #</span>${l.trl} / ${sealed?`<b>${l.seal}</b>`:'<span class="hl">— not sealed —</span>'}</div>
+ <div><span class="lbl">CARRIER</span>${esc(CO())} · MC ${MCN} · USDOT ${DOTN}</div><div><span class="lbl">TRAILER # / SEAL #</span>${l.trl} / ${sealed?`<b>${l.seal}</b>`:'<span class="hl">— not sealed —</span>'}</div>
  <div><span class="lbl">THIRD PARTY BILL TO</span>${esc(l.b.n)}</div><div><span class="lbl">CUSTOMER REF / PU #</span>${l.pu} · Load ${l.id}</div></div>
  <table><thead><tr><th>Handling units</th><th>Type</th><th>Weight (lb)</th><th>HM</th><th>Description</th><th>NMFC</th><th>Class</th></tr></thead><tbody><tr><td>${qty}</td><td>${l.ut||'PLT'}</td><td>${l.wt.toLocaleString('en-US')}</td><td></td><td>${esc(l.com[0])}</td><td>${l.com[1]}</td><td>${l.com[2]}</td></tr></tbody></table>
  <p style="font-size:11px;margin:4px 0">Trailer loaded: ☑ By shipper · Freight counted: ☑ By shipper ☐ By driver — Received, subject to individually determined rates or contracts agreed upon in writing between carrier and shipper.</p>
@@ -550,7 +550,7 @@ async function roll(){const l=G.L;closeDoc();
 function summary(){const l=G.L;closeDoc();
  const days=Math.max(1,Math.ceil((l.delClock-l.start)/24)),tm=l.mi+l.dh,claim=l.claim?r25(l.rate/l.pal*2):0,det=l.detPay||0,ad=(l.adj||[]).reduce((s,a)=>s+a[1],0),gross=l.rate-claim+det+ad,fee=Math.max(0,Math.round(gross*FEE));setTimeout(()=>{if(fee)cashFx(fee)},250);
  if(!FULL&&DONE>=FREE_LOADS){const t=today(),x=store.get('haul-day',{});store.set('haul-day',{d:t,n:x.d===t?x.n+1:1})}
- G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;DONE++;store.set('haul-done',DONE);
+ G.wk.rev+=gross;G.wk.net+=fee;G.wk.loaded+=l.mi;G.wk.dh+=l.dh;G.wk.loads++;DONE++;store.set('haul-done',DONE);if(PAID()){const L=LIFE();L.n++;L.net+=fee;store.set('haul-life',L)}
  const o=outRpm(l.d),weak=C[l.d][2]<.6;
  bubbleTxt='+'+money(fee);place();
  sheet(`${weekHtml()}<h1>You earned <span class="pos">${money(fee)}</span></h1><p class="sub">${esc(short(l.o))} → ${esc(short(l.d))} · ${days} day${days>1?'s':''} · POD sent to ${esc(l.b.n)}</p>
@@ -703,54 +703,60 @@ function rGL(q){q=(q||'').toLowerCase();let n=0;
 }
 
 /* ---------- FREE / FULL ACCESS (Google Play one-time purchase) ---------- */
-const PID='full_access',FREE_LOADS=5,DAILY=1;
+const PID='full_access',PID_D='dispatcher_access',PID_U='fleet_upgrade',FREE_LOADS=5,DAILY=1;
 /* TESTING: during closed testing PRO unlocks for free. Set to false for the paid launch. */
 const TESTING=(()=>{try{return window.Capacitor.getPlatform()!=='ios'}catch(e){return true}})(); /* iOS = paid PRO (store launch); Android/web = free PRO while closed testing runs */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const STORE_NAME=(()=>{try{return window.Capacitor.getPlatform()==='ios'?'the App Store':'Google Play'}catch(e){return 'Google Play'}})();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let FULL=store.get('haul-full',false),DONE=store.get('haul-done',0),PRICE='$9.99';
+let FULL=store.get('haul-full',false),DISP=store.get('haul-disp',false),DONE=store.get('haul-done',0),PRICE='$9.99',PRICE_D='$3.99',PRICE_U='$5.99';
+const PAID=()=>FULL||DISP;const fullPid=()=>DISP&&!FULL?PID_U:PID;const fullPrice=()=>DISP&&!FULL?PRICE_U:PRICE;
 const NP=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return(C.Plugins&&C.Plugins.NativePurchases)||(C.registerPlugin&&C.registerPlugin('NativePurchases'))}catch(e){}return null})();
-const owned=r=>(r&&r.purchases||[]).some(p=>p.productIdentifier===PID&&!p.revocationDate&&(p.purchaseState==null||p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1'));
+const ownedId=(r,id)=>(r&&r.purchases||[]).some(p=>p.productIdentifier===id&&!p.revocationDate&&(p.purchaseState==null||p.purchaseState==='PURCHASED'||String(p.purchaseState)==='1'));
+const owned=r=>ownedId(r,PID)||ownedId(r,PID_U);
 async function billingInit(){if(!NP)return;
- try{const{product}=await NP.getProduct({productIdentifier:PID,productType:'inapp'});if(product&&product.priceString)PRICE=product.priceString}catch(e){}
- try{const r=await NP.getPurchases({productType:'inapp'});if(owned(r)&&!FULL){FULL=true;store.set('haul-full',true);proSync();genLoads();pickScreen()}}catch(e){}}
+ for(const[id,f]of[[PID,v=>PRICE=v],[PID_D,v=>PRICE_D=v],[PID_U,v=>PRICE_U=v]]){try{const{product}=await NP.getProduct({productIdentifier:id,productType:'inapp'});if(product&&product.priceString)f(product.priceString)}catch(e){}}
+ try{const r=await NP.getPurchases({productType:'inapp'});if(owned(r)&&!FULL){FULL=true;store.set('haul-full',true);proSync();genLoads();pickScreen()}else if(ownedId(r,PID_D)&&!DISP){DISP=true;store.set('haul-disp',true);if(!FULL)pickScreen()}}catch(e){}}
 const UNLIMITED=false;
-const locked=()=>{if(FULL||DONE<FREE_LOADS)return false;const x=store.get('haul-day',{});return x.d===today()&&x.n>=DAILY};
+const locked=()=>{if(PAID()||DONE<FREE_LOADS)return false;const x=store.get('haul-day',{});return x.d===today()&&x.n>=DAILY};
+function unlockDisp(m,msg){DISP=true;store.set('haul-disp',true);if(m)m.textContent=msg;setTimeout(()=>{closeProOffer();pickScreen()},900)}
 function unlock(m,msg){FULL=true;store.set('haul-full',true);{const t=$('#proTop');if(t)t.remove()}if(m)m.textContent=msg;proSync();setTimeout(()=>{closeProOffer();genLoads();pickScreen()},900)}
 function paywall(msg){CALL=null;closeLB();closeDoc();dealOff();
  sheet(`<h1>See you tomorrow, dispatcher!</h1><p class="sub">${msg||`You've used today's free load. The free plan gives you 1 new load every day.`}</p>
- <div class="tip"><b>⭐ PRO — one-time ${esc(PRICE)}</b><br>No subscription. Pay once, keep it forever.</div>
- <ul class="perks"><li>Unlimited loads, every day</li><li>All equipment: reefer, flatbed, step deck, box trucks, sprinter, hotshot, power only</li><li>Real problems, real negotiation, broker emails</li><li>Run 3–5 trucks · invoices & factoring</li><li>US rules academy, final exam & certificate</li></ul>
- <button class="y" data-buy="1" style="width:100%">⭐ Unlock PRO for ${esc(PRICE)}</button>
+ <div class="tip"><b>🚛 Dispatcher — one-time ${esc(PRICE_D)}</b><br>Keep dispatching today. No subscription.</div>
+ <ul class="perks"><li>Unlimited loads, every day</li><li>Name your truck</li><li>Your name in broker calls and on your certificate</li><li>Your total earnings and dispatcher level are saved</li></ul>
+ <button class="y" data-buyd="1" style="width:100%">🚛 Keep dispatching — ${esc(PRICE_D)}</button>
+ <button data-buy="1" style="width:100%;margin-top:10px">⭐ Get the full fleet (PRO) — ${esc(fullPrice())}</button>
+ <p class="sub" style="margin:6px 0 0">PRO adds every truck and trailer, a fleet of up to 5 trucks, your company decal, real problems, negotiation, broker emails, invoices and the US rules academy.</p>
  <p id="payMsg" class="sub" aria-live="polite" style="margin-top:8px"></p>
  <button data-restore="1" style="width:100%;margin-top:4px">Restore purchase</button>
  <p class="sub" style="margin:14px 0 6px">Always free:</p><button data-qmenu="1" style="width:100%">🗺️ States quiz</button><button data-gl="1" style="width:100%;margin-top:8px">📖 Dispatcher cheat sheet</button>`)}
-async function buy(){const m=$('#payMsg')||$('#proMsg');
- if(TESTING||!NP)return unlock(m,'PRO unlocked — free during testing. Thank you for testing!');
+async function buy(pid){pid=pid||fullPid();const m=$('#payMsg')||$('#proMsg');const isD=pid===PID_D;
+ const ok=t=>isD?unlockDisp(m,t||'Dispatcher unlocked! Thank you.'):unlock(m,t||'PRO unlocked! Thank you.');
+ if(TESTING||!NP)return ok(isD?'Dispatcher unlocked — free during testing.':'PRO unlocked — free during testing. Thank you for testing!');
  m.textContent='Opening '+STORE_NAME+'…';
- try{await NP.purchaseProduct({productIdentifier:PID,productType:'inapp',quantity:1});unlock(m,'PRO unlocked! Thank you.')}
+ try{await NP.purchaseProduct({productIdentifier:pid,productType:'inapp',quantity:1});ok()}
  catch(e){m.textContent='Purchase not completed. '+(e&&e.message?e.message:'')}}
 async function restore(){const m=$('#payMsg')||$('#proMsg');if(!NP){m.textContent='Restore works in the mobile app.';return}
  m.textContent='Checking your purchases…';
- try{await NP.restorePurchases();const r=await NP.getPurchases({productType:'inapp'});if(owned(r))unlock(m,'Restored!');else m.textContent='No purchase found on this account.'}catch(e){m.textContent='Could not check purchases. Try again.'}}
+ try{await NP.restorePurchases();const r=await NP.getPurchases({productType:'inapp'});if(owned(r))unlock(m,'Restored!');else if(ownedId(r,PID_D))unlockDisp(m,'Restored!');else m.textContent='No purchase found on this account.'}catch(e){m.textContent='Could not check purchases. Try again.'}}
 
 
 /* ---------- PRO offer ---------- */
 const PRO_UI=true;
 const EQUIP=[['🚛','Dry Van 53′',1],['❄️','Reefer 53′',0],['🪵','Flatbed 48′',0],['📐','Step Deck',0],['📦','Box Truck 26′',0],['📦','Box Truck 22′',0],['🚐','Sprinter / Cargo Van',0],['🛻','Hotshot',0],['⚡','Power Only',0]];
-const PRO_ITEMS=[['♾️','Unlimited loads','No daily limit — dispatch as much as you want'],['🚚','Every truck and trailer','Reefer, Flatbed, Step Deck, Box Truck 26′ and 22′, Sprinter, Hotshot, Power Only'],['⚠️','Real dispatcher problems','Detention, short pallets, TONU, breakdowns, late pickups'],['💬','Real negotiation','Type your own rate — the broker reacts like the real market'],['📧','Broker emails','Carrier packet, check calls, questions about the rate con'],['🚛','Run 3–5 trucks','Plan reloads and the whole week'],['💵','Get paid like a pro','Invoices, factoring and quick pay'],['🎓','US rules academy + certificate','Hours of service, weight, CDL, insurance, securement, fraud — final exam and your PRO certificate']];
+const PRO_ITEMS=[['♾️','Unlimited loads','No daily limit — dispatch as much as you want'],['🚚','Every truck and trailer','Reefer, Flatbed, Step Deck, Box Truck 26′ and 22′, Sprinter, Hotshot, Power Only'],['⚠️','Real dispatcher problems','Detention, short pallets, TONU, breakdowns, late pickups'],['💬','Real negotiation','Type your own rate — the broker reacts like the real market'],['📧','Broker emails','Carrier packet, check calls, questions about the rate con'],['🚛','Run 3–5 trucks','Plan reloads and the whole week'],['🪪','Your company on the doors','Name your company and trucks — with a USDOT decal, like real US trucks'],['💵','Get paid like a pro','Invoices, factoring and quick pay'],['🎓','US rules academy + certificate','Hours of service, weight, CDL, insurance, securement, fraud — final exam and your PRO certificate']];
 let proTimer=null;
 function proOffer(timed){if(FULL)return;closeProOffer();const o=document.createElement('div');o.id='pro';o.setAttribute('role','dialog');o.setAttribute('aria-label','Dispatch Academy PRO');
  o.innerHTML=`<div class="pbox"><div class="ptop"><span class="pbadge">PRO</span><h2>Become a real dispatcher</h2><p>You learned the basics. Real dispatchers solve problems every day — practice them before your first real truck.</p></div>
  <ul>${PRO_ITEMS.map(([i,t,d])=>`<li><span class="pi">${i}</span><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ul>
- <div class="pbot"><div class="pprice"><b>${PRICE}</b> <span>one-time · no subscription · yours forever</span></div>
- <button class="go pbuy" data-probuy="1">⭐ Unlock PRO for ${PRICE}</button>${TESTING?'<div class="pmsg">🧪 Testing version: PRO unlocks for free.</div>':''}<div id="proMsg" class="pmsg" role="status"></div>
+ <div class="pbot"><div class="pprice"><b>${fullPrice()}</b> <span>${DISP?'upgrade from Dispatcher · ':''}one-time · no subscription · yours forever</span></div>
+ <button class="go pbuy" data-probuy="1">⭐ ${DISP?'Upgrade to PRO':'Unlock PRO'} for ${fullPrice()}</button>${DISP?'':`<button class="pfree" data-buyd="1" style="margin-top:10px;width:100%;border:2px solid #0b1630;border-radius:12px;padding:10px;text-decoration:none">🚛 Or just keep dispatching — ${PRICE_D} (unlimited loads, 1 truck you name)</button>`}${TESTING?'<div class="pmsg">🧪 Testing version: PRO unlocks for free.</div>':''}<div id="proMsg" class="pmsg" role="status"></div>
  <div class="prow"><button class="pfree" id="proClose" data-proclose="1" ${timed?'disabled':''}>${timed?'Continue with the free version in <span id="proSec">10</span> s':'Continue with the free version'}</button><button class="plink" data-restore="1">Restore purchase</button></div></div></div>`;
  document.body.appendChild(o);
  if(timed){let n=10;proTimer=setInterval(()=>{n--;const sp=$('#proSec');if(sp)sp.textContent=n;if(n<=0){clearInterval(proTimer);proTimer=null;const b=$('#proClose');if(b){b.disabled=false;b.textContent='✕ Continue with the free version'}}},1000)}}
 function closeProOffer(){if(proTimer){clearInterval(proTimer);proTimer=null}const o=$('#pro');if(o)o.remove()}
-async function proBuy(){return buy()}
+async function proBuy(){return buy(fullPid())}
 /* ---------- LOAD BOARD (DAT-style, fictional) ---------- */
 const LBRK=['Northline Logistics','BlueRiver Freight','Apex Load Partners','Keystone Brokerage','Summit Freight Solutions','Ironbridge Logistics','Prairie Wind Transport Brokers','Crossroads Freight Co.','Harbor Point Logistics','Redline Brokerage','Evergreen Freight Group','Trident Shipping Services'];
 const CONT=['Jenna','Tom','Maria','Derek','Ashley','Kevin','Brianna','Luis','Megan','Tyler','Nicole','Andre'];
@@ -832,6 +838,31 @@ const EQK=Object.keys(EQ);
 const DRV=['Mike Johnson','Carlos Rivera','Dana Brooks','Andre Lewis','Tom Novak'];
 const PRO=store.get('haul-pro',{loads:0,sum:0,eqs:[],les:[],exam:0,name:''});
 const proSave=()=>store.set('haul-pro',PRO);
+const ID=store.get('haul-id',{tn:'',co:'',quiz:0});const idSave=()=>store.set('haul-id',ID);
+const CO=()=>FULL&&ID.co?ID.co:'VIP Logistics LLC';const COs=()=>FULL&&ID.co?ID.co:'VIP Logistics';const MCN='000000',DOTN='0000000';
+const TN=()=>{const t=T();return(FULL&&FL&&t.nm)||(!FULL&&DISP&&ID.tn)||t.id};
+const LIFE=()=>store.get('haul-life',{n:0,net:0});
+const LEVEL=n=>n>=100?'Senior dispatcher':n>=40?'Dispatcher':n>=10?'Junior dispatcher':'Rookie dispatcher';
+function truckSvgText(){const tx=document.querySelectorAll('#truck svg text');if(tx.length<2)return;const a=PAID()?TN():'VIP',b=FULL&&ID.co?ID.co:'LOGISTICS';tx[0].textContent=String(a).toUpperCase().slice(0,12);tx[0].setAttribute('textLength','40');tx[0].setAttribute('lengthAdjust','spacingAndGlyphs');tx[1].textContent=String(b).toUpperCase().slice(0,18)}
+async function setupScreen(){CALL=null;dealOff();
+ if(!PRO.name||!(FULL?(FL||[]).every(t=>t.nm):ID.tn)){
+  await new Promise(r=>{EVR=r;sheet(`<h1>${FULL?'⭐ Welcome to PRO':'🚛 Welcome, dispatcher'}</h1><p class="sub">Make it yours. Brokers will hear your name, and your truck${FULL?'s':''} will carry the name you choose.</p>
+  <label class="ofl">Your name<input id="suN" type="text" maxlength="30" autocomplete="name" value="${esc(PRO.name||'')}"></label>
+  ${FULL?(FL||[]).map((t,i)=>`<label class="ofl">Name for truck ${t.id} (${esc(EQ[t.eq].s)})<input id="suT${i}" type="text" maxlength="16" value="${esc(t.nm||'')}" placeholder="e.g. Big Blue"></label>`).join(''):`<label class="ofl">Name your truck (${esc(EQ.V.s)})<input id="suT" type="text" maxlength="16" value="${esc(ID.tn||'')}" placeholder="e.g. Big Blue"></label>`}
+  <p class="sub">Names stay on this phone only.</p><div class="dacts"><button class="go" data-d="ev:ok">Save</button></div>`)});
+  const v=id=>(($(id)||{}).value||'').trim();PRO.name=v('#suN')||PRO.name||'Dispatcher';proSave();ME=PRO.name.split(/\s+/)[0]||'Alex';
+  if(FULL){(FL||[]).forEach((t,i)=>{t.nm=v('#suT'+i)||t.nm||t.id});fleetSave()}else{ID.tn=v('#suT')||ID.tn||'T101';idSave()}}
+ if(FULL&&!ID.co){
+  await new Promise(r=>{EVR=r;sheet(`<h1>🪪 Your trucks need a door decal</h1><p class="sub">In the US every interstate truck must show the <b>carrier's name</b> and its <b>USDOT number</b> on <b>both sides</b> of the power unit, in a color that contrasts with the background, readable from <b>50 feet</b> in daylight (FMCSA, 49 CFR 390.21). Without it, the truck can't haul.</p>
+  <label class="ofl">Your company name<input id="suC" type="text" maxlength="28" value="" placeholder="e.g. Blue Line Freight LLC"></label>
+  <div style="border:3px solid #0b1630;border-radius:12px;padding:14px;background:#1d3a8f;color:#fff;text-align:center;margin:8px 0"><div id="suPrev" style="font:900 20px Archivo,system-ui,sans-serif">YOUR COMPANY LLC</div><div style="font:800 15px Archivo,system-ui,sans-serif;margin-top:4px">USDOT ${DOTN} 🔒</div><div style="font:600 11px system-ui,sans-serif;opacity:.8;margin-top:4px">TRAINING · fictional number</div></div>
+  <p class="sub">The USDOT and MC numbers in this game are fictional and locked. Your MC number (MC ${MCN}) is not on the door — it goes in the carrier packet you send to brokers.</p><div class="dacts"><button class="go" data-d="ev:ok">Put the decal on</button></div>`);
+  const i=$('#suC');if(i)i.oninput=()=>{const p=$('#suPrev');if(p)p.textContent=(i.value||'YOUR COMPANY LLC').toUpperCase()}});
+  ID.co=(($('#suC')||{}).value||'').trim()||'Blue Line Freight LLC';idSave();
+  let ans='';while(ans!=='a'){ans=await decide(`<h1>Quick check</h1><p class="sub">What must be on both doors of your truck?</p>`,[['a','Company name + USDOT number'],['b','Only the MC number'],['c','The driver’s name']]);
+   if(ans!=='a')await decide(`<h1>Not quite</h1><p class="sub">The rule asks for the carrier's legal or trade name and the USDOT number. The MC number is your operating authority — brokers see it in your carrier packet.</p>`,[['ok','Try again']])}
+  ID.quiz=1;idSave();await decide(`<h1>✅ Decal on!</h1><p class="sub"><b>${esc(ID.co)}</b> · USDOT ${DOTN}. Your trucks are ready to roll.</p>`,[['ok','Start dispatching']])}
+ truckSvgText();return pickScreen()}
 let FL=store.get('haul-fleet',null);
 const fleetSave=()=>store.set('haul-fleet',FL);
 function fleetInit(){if(FL&&FL.length)return;FL=[
@@ -876,7 +907,7 @@ const mailH=(from,subj,body)=>`<div class="mail"><div class="mh"><span class="ma
 function proCall(){dealOff();sfx('ring');const l=G.loads[G.sel];G.L=l;l.rows=l.rows||[];l.adj=l.adj||[];
  CALL={log:[{w:'b',x:`${l.b.n}, this is ${l.b.r}.`}],step:'p_open',bo:l.posted,round:0,pro:1};rCall()}
 function proCtl(){const l=G.L,C=CALL,E=EQ[l.eq],dh=miles(G.city,l.o);
- if(C.step==='p_open')return`<p class="sub">How do you open the call?</p><div class="big"><button class="go" data-o="p_hi">👋 “Hi ${esc(l.b.r)}, ${esc(ME)} with VIP Logistics, MC 1234567. Calling on your ${esc(short(l.o))} to ${esc(short(l.d))}, load ${l.id}. Still available?”</button><button data-o="p_yo">💬 “Yo, how much you paying for that load?”</button></div>`;
+ if(C.step==='p_open')return`<p class="sub">How do you open the call?</p><div class="big"><button class="go" data-o="p_hi">👋 “Hi ${esc(l.b.r)}, ${esc(ME)} with ${COs()}, MC ${MCN}. Calling on your ${esc(short(l.o))} to ${esc(short(l.d))}, load ${l.id}. Still available?”</button><button data-o="p_yo">💬 “Yo, how much you paying for that load?”</button></div>`;
  if(C.step==='p_eq')return`<p class="sub">${esc(l.b.r)} asks about your truck. What do you answer?</p><div class="big"><button class="go" data-o="p_eqok">🚚 “${esc(E.s)}, ${dh?`empty in ${esc(short(G.city))}, ${dh} mi out`:`empty in ${esc(short(G.city))}`}. Driver has ${Math.max(0,G.hos).toFixed(0)} hours left today.”</button><button data-o="p_eqlie">🙊 “Yes, we have everything you need, just book it.”</button></div>`;
  if(C.step==='p_rate'||C.step==='p_counter'){const lo=r25(l.market*.9),hi=r25(l.market*1.12),cnt=C.step==='p_counter';
   return`<div class="rv"><div><span>Posted</span><b>${l.show===false?'Call':money(l.posted)}</b></div><div><span>Lane avg (RateView)</span><b>${money(l.market)}</b><small>${money(lo)}–${money(hi)} · ${rpm(l.market,l.mi)}/mi</small></div><div><span>All-in miles</span><b>${l.mi+dh}</b><small>${dh} deadhead</small></div></div>
@@ -886,9 +917,9 @@ function proCtl(){const l=G.L,C=CALL,E=EQ[l.eq],dh=miles(G.city,l.o);
  if(C.step==='final')return`<div class="big"><button class="y" data-o="p_acc">✅ Book it at ${money(C.bo)}</button><button data-o="pass">Pass</button></div>`;
  if(C.step==='booked')return`<div class="tip">Booked at <b>${money(C.rate)}</b> — ${rpm(C.rate,l.mi)}/mi loaded, ${rpm(C.rate,l.mi+dh)}/mi all-in. Lane avg ≈ ${money(l.market)}.</div><div class="big"><button class="go" data-o="p_packet">📧 Next: the broker's emails</button></div>`;
  return''}
-const ME='Alex';
+let ME=(PAID()&&(PRO.name||'').trim().split(/\s+/)[0])||'Alex';
 async function proOpt(k){const l=G.L,C=CALL,say=(w,x)=>C.log.push({w,x}),E=EQ[l.eq],dh=miles(G.city,l.o);
- if(k==='p_hi'||k==='p_yo'){say('me',k==='p_hi'?`Hi ${l.b.r}, ${ME} with VIP Logistics, MC 1234567. Calling on your ${short(l.o)} to ${short(l.d)}, load ${l.id}. Still available?`:`Yo, how much you paying for that load?`);
+ if(k==='p_hi'||k==='p_yo'){say('me',k==='p_hi'?`Hi ${l.b.r}, ${ME} with ${COs()}, MC ${MCN}. Calling on your ${short(l.o)} to ${short(l.d)}, load ${l.id}. Still available?`:`Yo, how much you paying for that load?`);
   if(k==='p_yo'){say('b',`Uh… who is this? I need your company name and MC first.`);row(l,false,0,5,'Professional call opening','Brokers first check who you are: company name, MC number, load number. Start every call like that.')}else row(l,true,5,5,'Professional call opening','Name, company, MC and load number — the broker can look you up at once.');
   say('b',`${k==='p_yo'?'Ok. ':''}It's still open. What equipment do you have and where is the truck?`);C.step='p_eq'}
  else if(k==='p_eqok'||k==='p_eqlie'){say('me',k==='p_eqok'?`${E.s[0].toUpperCase()+E.s.slice(1)}, ${dh?`empty in ${short(G.city)}, ${dh} miles out`:`empty in ${short(G.city)}`}. Driver has ${Math.max(0,G.hos).toFixed(0)} hours today.`:`Yes, we have everything you need, just book it.`);
@@ -975,7 +1006,7 @@ function tonuEnd(l,ok){l.evDet=false;l.evChk=false;const fee=ok?Math.round(150*F
 /* ---------- invoice & getting paid ---------- */
 async function invoice(l){closeDoc();const tot=l.rate+(l.adj||[]).filter(a=>a[1]>0).reduce((s,a)=>s+a[1],0);const inv='INV-'+ri(1000,9999);
  const lines=[['Line haul',l.rate],...(l.adj||[]).filter(a=>a[1]>0)];l.inv=inv;
- doc(`<div class="hdr"><div><h3>INVOICE ${inv}</h3>VIP Logistics LLC · MC 1234567</div><div style="text-align:right">Date: ${dateOf(G.clock)}<br>Terms: Net ${l.dtp||30}</div></div>
+ doc(`<div class="hdr"><div><h3>INVOICE ${inv}</h3>${esc(CO())} · MC ${MCN} · USDOT ${DOTN}</div><div style="text-align:right">Date: ${dateOf(G.clock)}<br>Terms: Net ${l.dtp||30}</div></div>
  <div class="grid2"><div><span class="lbl">BILL TO</span>${esc(l.b.n)}</div><div><span class="lbl">LOAD / PO</span>${l.id} · PU# ${l.pu}</div><div><span class="lbl">ROUTE</span>${esc(l.o)} → ${esc(l.d)}</div><div><span class="lbl">ATTACHED</span>Signed rate con · BOL/POD${(l.adj||[]).some(a=>/Lumper/.test(a[0])&&a[1]>0)?' · lumper receipt':''}</div></div>
  <table><thead><tr><th>Item</th><th style="text-align:right">Amount</th></tr></thead><tbody>${lines.map(([t,a])=>`<tr><td>${esc(t)}</td><td style="text-align:right">${money(a)}</td></tr>`).join('')}<tr><td><b>TOTAL DUE</b></td><td style="text-align:right"><b>${money(tot)}</b></td></tr></tbody></table>
  <p style="font-size:12px">Broker: <b>${esc(l.b.n)}</b> · credit score <b>${l.cs||90}</b> · average days to pay <b>${l.dtp||30}</b></p><div class="dacts"><button data-d="ev:go">💵 Choose how to get paid</button></div>`);
@@ -1131,7 +1162,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.eqx)eqClose();
  else if(d.eqi){eqClose();eqInfo(d.eqi)}
  else if(d.eqg){eqClose();eqGuide()}
- else if(d.buy)buy();
+ else if(d.buy)buy(fullPid());
+ else if(d.buyd)buy(PID_D);
  else if(d.pro){eqClose();proOffer(false)}
  else if(d.xstay){const x=$('#exitAsk');if(x)x.remove()}
  else if(d.xexit)exitApp();
@@ -1227,7 +1259,7 @@ function howVideo(){if($('#howv'))return;const o=document.createElement('div');o
  o.querySelector('video').addEventListener('ended',closeHow);
  document.body.appendChild(o)}
 proSync();genLoads();pickScreen();billingInit();showIntro();
-{const tryOffer=()=>{if(FULL||$('#pro')||DONE<1)return;if($('#intro')||$('#howv')||$('#doc.on')||CALL){setTimeout(tryOffer,4000);return}proOffer(true)};setTimeout(tryOffer,RM?0:10000)}
+{const tryOffer=()=>{if(PAID()||$('#pro')||DONE<1)return;if($('#intro')||$('#howv')||$('#doc.on')||CALL){setTimeout(tryOffer,4000);return}proOffer(true)};setTimeout(tryOffer,RM?0:10000)}
 }
 </script>
 </body></html>
