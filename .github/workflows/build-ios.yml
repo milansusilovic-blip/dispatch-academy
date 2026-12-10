@@ -119,6 +119,14 @@ jobs:
             TARGETED_DEVICE_FAMILY=1 \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
 
+      - name: Strip vendor signatures (export re-signs everything)
+        if: env.HAS_KEY == 'true'
+        run: |
+          for f in "$RUNNER_TEMP"/App.xcarchive/Products/Applications/App.app/Frameworks/*.framework; do
+            codesign --remove-signature "$f" 2>/dev/null || true
+            rm -rf "$f/_CodeSignature"
+          done
+
       - name: Upload to App Store Connect (TestFlight)
         if: env.HAS_KEY == 'true'
         run: |
