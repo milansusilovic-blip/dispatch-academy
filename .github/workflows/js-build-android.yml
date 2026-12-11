@@ -38,11 +38,12 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew bundleRelease --no-daemon
+          ./gradlew bundleRelease assembleDebug --no-daemon
       - name: Publish AAB to the builds-js branch
         run: |
           OUT="$RUNNER_TEMP/out"; mkdir -p "$OUT"
           cp android/app/build/outputs/bundle/release/app-release.aab "$OUT/jetsetique-${VERSION_NAME}-build${VERSION_CODE}-unsigned.aab"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$OUT/jetsetique-${VERSION_NAME}-build${VERSION_CODE}-test.apk"
           cd "$OUT"
           printf 'Version %s, build %s, from commit %s\n' "$VERSION_NAME" "$VERSION_CODE" "$GITHUB_SHA" > BUILD.txt
           git init -q -b builds-js
