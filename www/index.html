@@ -1314,7 +1314,7 @@ function coachDef(d,id){coachClose();const el=d.t?coachTarget(d.t):null;if(el)el
   o.innerHTML=(r?`<div class="cx-hole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+2*pad}px;height:${r.height+2*pad}px"></div><div class="cx-tap" style="left:${r.left+r.width*.78}px;top:${r.top+r.height*.5}px">👆</div>`:'<div class="cx-dim"></div>')+card;
   document.body.appendChild(o);const c=o.querySelector('.cx-card');
   const pos=()=>{if(r){const up=d.dir?d.dir==='up':r.top+r.height/2<innerHeight/2;c.classList.toggle('up',up);c.classList.toggle('down',!up);
-   if(up)c.style.top=Math.max(8,Math.min(innerHeight-c.offsetHeight-8,r.bottom+20))+'px';else c.style.top=Math.max(8,r.top-20-c.offsetHeight)+'px';
+   if(up)c.style.top=Math.max(8,Math.min(innerHeight-c.offsetHeight-8,r.bottom+20))+'px';else{c.style.top=Math.max(8,Math.min(innerHeight-c.offsetHeight-8,r.top+r.height*.5+46-c.offsetHeight))+'px';const tp=o.querySelector('.cx-tap');if(tp)tp.style.display='none'}
    c.style.setProperty('--ax',Math.max(20,Math.min(innerWidth-50,r.left+r.width/2-23))+'px')}
   else c.style.top=Math.max(12,(innerHeight-c.offsetHeight)/2)+'px'};pos();setTimeout(pos,90);setTimeout(pos,400);
   const done=()=>{coachClose();if(el){el.classList.add('cx-pulse');setTimeout(()=>el.classList.remove('cx-pulse'),4500)}};
