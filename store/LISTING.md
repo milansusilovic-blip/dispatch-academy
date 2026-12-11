@@ -53,7 +53,7 @@ HOW IT WORKS
 • Post your photo on Glimmer (the in-game photo app) for likes and followers – or sell it to Wander magazine for cash.
 • Followers bring brand deals every morning, so you can afford the next trip.
 • Collect a postcard from every city you visit.
-• Add your own selfie (optional) and pick the city view for your travel photos. Your selfie stays on your phone.
+• Take a selfie (optional) and pick the city view for your travel photos. Your selfie stays on your phone.
 
 23 CITIES FREE
 Paris, Milan, Rome, Florence, Venice, Lake Como, Capri, Portofino, Porto Cervo, Taormina, Barcelona, Ibiza, Marbella, Lisbon, Saint-Tropez, Monaco, London, Amsterdam, Copenhagen, Vienna, Dubrovnik, Mykonos and Santorini.
@@ -68,7 +68,7 @@ All boutiques, apps, magazines and brands in the game are fictional. City photos
 
 ## Review notes (App Store / Google Play)
 - No account or sign-in. No ads, no analytics, no tracking, no data leaves the device.
-- The optional selfie is picked from the photo library or camera only when the player taps "Add your selfie"; it is resized and stored only in the app's local storage and is never uploaded.
+- The optional selfie is taken with the front camera (or picked from the photo library) only when the player taps "Take a selfie"; it is resized and stored only in the app's local storage and is never uploaded.
 - In-app purchases: all 15 products are non-consumable. "Restore purchases" is on the title screen.
 - Purchase offers always show the price, say the purchase is optional, and have a "Maybe later"/"Not now" button of the same size.
 

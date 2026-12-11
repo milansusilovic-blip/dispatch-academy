@@ -41,4 +41,7 @@
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Optional selfie: the photo stays on the phone and is never uploaded. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 </manifest>
