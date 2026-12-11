@@ -14,6 +14,8 @@
 | pd_level2 | Level 2 – Scale Up | $2.99 (Tier 3) | Unlimited imports, your own container, kids products & food, ads, extra capital, Europe and the China–Europe train. |
 | pd_level3 | Level 3 – Own Brand | $3.99 (Tier 4) | Create your own brand: logo, packaging, trademark and brand protection. |
 | pd_level4 | Level 4 – Big Store | $5.99 | Includes Level 2. Start from any city, 45+ big products (appliances, pools, fitness, furniture, tools, e-bikes) with product search, +$15,000 capital. |
+| pd_level5 | Level 5 – Pro Seller | $4.99 | Pro Sales Coach on every product (green tips, red mistakes), real US selling rules, tricky-offer lessons, real-world starter kit. Educational only. |
+| pd_bundle | All levels bundle | $12.99 | Levels 2, 3, 4 and 5 in one purchase. |
 
 ## Google Play short description (≤80)
 Import goods from factories worldwide, follow the ship on the map and sell online.
