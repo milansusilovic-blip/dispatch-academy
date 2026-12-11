@@ -9,7 +9,7 @@ jobs:
     env:
       ASC_KEY_ID: DZ2J4SQ77C
       ASC_ISSUER_ID: a84b8062-0dda-4694-a77c-d9f8e1e1361c
-      VERSION: "1.4.1"
+      VERSION: "1.4.2"
     steps:
       - uses: actions/checkout@v4
       - name: Write key
@@ -25,4 +25,4 @@ jobs:
           open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
           PY
       - run: pip install pyjwt cryptography requests
-      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/submit_version.py
+      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/swap_to_142.py
