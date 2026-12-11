@@ -26,7 +26,7 @@ jobs:
   build:
     runs-on: macos-15-intel
     env:
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.4.1' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.4.2' }}
       BUILD_NUMBER: ${{ github.run_number }}
       TEAM_ID: LN3FG2FZ8S
       ASC_KEY_ID: DZ2J4SQ77C
@@ -88,6 +88,40 @@ jobs:
           fi
           npx cap sync ios
           ls ios/App
+
+      - name: Add Meta SDK (app install ads measurement) + tracking question
+        if: env.HAS_KEY == 'true'
+        env:
+          FB_CLIENT_TOKEN: ${{ secrets.FB_CLIENT_TOKEN }}
+        run: |
+          if [ -z "$FB_CLIENT_TOKEN" ]; then echo "::error::FB_CLIENT_TOKEN secret missing"; exit 1; fi
+          python3 tools/ios/add_meta_sdk.py ios/App
+          PL=ios/App/App/Info.plist
+          plutil -replace FacebookAppID -string "2341592469963000" "$PL"
+          plutil -replace FacebookClientToken -string "$FB_CLIENT_TOKEN" "$PL"
+          plutil -replace FacebookDisplayName -string "Dispatch Academy" "$PL"
+          plutil -replace FacebookAutoLogAppEventsEnabled -bool YES "$PL"
+          plutil -replace FacebookAdvertiserIDCollectionEnabled -bool YES "$PL"
+          plutil -replace NSUserTrackingUsageDescription -string "This lets us see which of our ads brought you to Dispatch Academy, so we can show the game to the right people." "$PL"
+          plutil -replace SKAdNetworkItems -json '[{"SKAdNetworkIdentifier":"v9wttpbfk9.skadnetwork"},{"SKAdNetworkIdentifier":"n38lu8286q.skadnetwork"}]' "$PL"
+          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj --no-document
+          LOCS="$(cat ios/App/att_locales.txt)" ruby -e '
+            require "xcodeproj"
+            p = Xcodeproj::Project.open("ios/App/App.xcodeproj")
+            t = p.targets.find { |x| x.name == "App" }
+            g = p.main_group.find_subpath("App")
+            vg = g.children.find { |c| c.display_name == "InfoPlist.strings" } || g.new_variant_group("InfoPlist.strings")
+            ENV["LOCS"].split.each do |l|
+              next if vg.children.any? { |c| c.name == l }
+              f = vg.new_reference("#{l}.lproj/InfoPlist.strings")
+              f.name = l
+              p.root_object.known_regions << l unless p.root_object.known_regions.include?(l)
+            end
+            t.resources_build_phase.add_file_reference(vg, true)
+            p.save
+            puts "InfoPlist.strings variant group: #{vg.children.size} locales"'
+          plutil -lint "$PL"
+          cat ios/App/CapApp-SPM/Package.swift
 
       - name: Write App Store Connect key
         if: env.HAS_KEY == 'true'
