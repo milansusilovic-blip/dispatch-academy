@@ -75,6 +75,7 @@ All boutiques, apps, magazines and brands in the game are fictional. City photos
 - The optional selfie is taken with the front camera (or picked from the photo library) only when the player taps "Take a selfie"; it is resized and stored only in the app's local storage and is never uploaded.
 - In-app purchases: all 16 products are non-consumable. "Restore purchases" is on the title screen.
 - Purchase offers always show the price, say the purchase is optional, and have a "Maybe later"/"Not now" button of the same size.
+- Every real-money item shows a lock icon and a "real money" label. Before the App Store / Google Play purchase sheet opens, a "Real-money purchase" screen states the price in USD, explains it is not game money, and has a Cancel button of the same size.
 
 ## Google Play – Target audience & content
 - Target age groups: 13–15, 16–17, 18+ (the game is not designed for children under 13; no Teacher Approved / Families program).
