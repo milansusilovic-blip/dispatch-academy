@@ -386,6 +386,13 @@ h2{font:26px/1.1 "DM Serif Display",serif;margin:2px 0 4px;color:var(--plum)}
 .rc .rclock{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:#5b2a57;color:#f2c14e;display:grid;place-items:center}#modal .rc .rclock svg{width:28px;height:28px;margin:0}
 .rc .rcp{margin:0 0 4px;font-size:15px}.rc .rcpr{color:var(--pink);font-size:18px}
 .lock .lk1{width:12px;height:12px;margin-right:3px}
+#camov{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;justify-content:space-between}#camov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#camov .camtop,#camov .cambtm{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;color:#fff;font:800 15px 'DM Sans',sans-serif;background:linear-gradient(#0008,#0000)}
+#camov .cambtm{padding:18px 22px calc(26px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#0009)}
+#camov .camx{width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:20px;cursor:pointer}
+#camov .camgal{width:64px;height:44px;border-radius:12px;border:2px solid #fff;background:#0004;color:#fff;font:800 13px 'DM Sans',sans-serif;cursor:pointer}
+#camov .camshot{width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:#ff5d9e;cursor:pointer;display:grid;place-items:center}#camov .camshot i{width:56px;height:56px;border-radius:50%;background:#fff}
+#camov.flash::after{content:'';position:absolute;inset:0;background:#fff;z-index:2}
 .plist{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}.plist button{display:flex;justify-content:space-between;align-items:center;background:#fff6f9;border:1.5px solid #f3c6d8;border-radius:14px;padding:9px 12px;font:700 14px Nunito,sans-serif;color:var(--plum);text-align:left;cursor:pointer}.plist small{display:block;font-weight:600;font-size:11px;color:var(--mute)}.plist b{color:var(--pink);white-space:nowrap}
 #splash>*{position:relative}
 .shd small{display:block;font:800 11px Nunito,sans-serif;letter-spacing:5px;color:#b48a6a}
@@ -877,9 +884,16 @@ async function selfieShot(bg){const W=800,H=1000,c=document.createElement('canva
  x.drawImage(L,0,0);
  x.fillStyle='rgba(255,255,255,.92)';x.beginPath();const tx=`📍 ${CM[S.city].name}`;x.font='800 34px Nunito,sans-serif';const tw=x.measureText(tx).width;const px=W-tw-68,py=H-96;x.roundRect?x.roundRect(px,py,tw+40,58,29):x.rect(px,py,tw+40,58);x.fill();x.fillStyle='#3b1f3a';x.fillText(tx,px+20,py+40);
  return c.toDataURL('image/jpeg',.86)}
-function pickSelfie(cam){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(cam)inp.setAttribute('capture','user');inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
+function setSelfie(c){S.selfie=c.toDataURL('image/jpeg',.85);save();sfx('claim');toast('Selfie added! It stays only on this phone.');if($('splash').style.display==='flex'&&window.__drawLook)window.__drawLook();render()}
+async function openCam(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return false;let st;try{st=await md.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false})}catch(e){return false}
+ const ov=document.createElement('div');ov.id='camov';ov.innerHTML=`<video autoplay playsinline muted></video><div class="camtop"><button class="camx" aria-label="Close camera">✕</button><span>Smile! Your travel selfie</span></div><div class="cambtm"><button class="camgal">Photos</button><button class="camshot" aria-label="Take the selfie"><i></i></button><span style="width:64px"></span></div>`;
+ document.body.appendChild(ov);const v=ov.querySelector('video');v.srcObject=st;const stop=()=>{st.getTracks().forEach(t=>t.stop());ov.remove()};
+ ov.querySelector('.camx').onclick=stop;ov.querySelector('.camgal').onclick=()=>{stop();pickSelfie(false)};
+ ov.querySelector('.camshot').onclick=()=>{const w=v.videoWidth,h=v.videoHeight;if(!w)return;const m=720,k=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0,c.width,c.height);
+  ov.classList.add('flash');sfx('tap');setTimeout(()=>{stop();setSelfie(c)},180)};return true}
+async function pickSelfie(cam){if(cam&&await openCam())return;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(cam)inp.setAttribute('capture','user');inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
  try{const url=URL.createObjectURL(f),im=await loadImg(url),m=720,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
- S.selfie=c.toDataURL('image/jpeg',.85);save();sfx('claim');toast('Selfie added! It stays only on this phone.');if($('splash').style.display==='flex'&&window.__drawLook)window.__drawLook();render()}catch(e){toast('That photo could not be opened. Try another one.')}};inp.click()}
+ setSelfie(c)}catch(e){toast('That photo could not be opened. Try another one.')}};inp.click()}
 function selfieCard(){return`<div class="ecard"><div class="eh"><span class="ei">🤳</span><b class="tt">Your selfie</b></div>
  ${S.selfie?`<div class="selfcard"><img src="${S.selfie}" alt="Your selfie"><div><p style="margin:0">Your photo shoots become selfies in every city. You pick the view, and selfies sell for 25% more.</p><div class="bb"><button class="b2" data-a="selfie">Change</button><button class="b2" data-a="noselfie">Remove</button></div></div></div>`
  :`<p>Add a selfie and you will appear in front of Paris, Miami, Santorini… Selfies sell for 25% more.</p><button class="b1" data-a="selfie">📸 Add your selfie</button>`}
