@@ -1448,6 +1448,7 @@ function fitAll(){if(!mapEl)return;stopFollow();window.__nnFit=true;goTo(FW/2,FH
 {const _z=zoom;zoom=function(f){window.__nnFit=false;return _z(f)}}
 
 /* ---- hooks: re-check the mentor after every screen change ---- */
+{const _st=start;start=function(...a){NNst={on:true,max:0};nnSave();return _st(...a)}}
 {const _mo=modal;modal=function(h){_mo(h);ninaTick()}}
 {const _cl=closeM;closeM=function(){_cl();ninaTick()}}
 {const _re=render;render=function(){_re();nnInit();ninaTick()}}
