@@ -987,7 +987,7 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-a]
  else if(a==='claim'){const g=goals().find(x=>x[0]===b.dataset.g);S.money+=g[4];S.claimed.push(g[0]);sfx('claim');confetti(60);toast(`Reward collected: ${eur(g[4])}`);render()}
  else if(a==='reset'){const u=S.unlocked;S=fresh();S.unlocked=u;render();splash()}});
 if(location.protocol==='file:')window.__t={get S(){return S},set S(v){S=v},render};
-render();if(!S.started)splash();
+render();splash();
 {const p=pos(CM[S.city]);vb={x:p[0]-750,y:p[1]-750*FH/FW,w:1500,h:1500*FH/FW};setVB();}
 }
 </script>
