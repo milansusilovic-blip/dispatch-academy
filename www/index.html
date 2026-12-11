@@ -1328,7 +1328,7 @@ function coachDef(d,id){coachClose();const el=d.t?coachTarget(d.t):null;if(el)el
    if(r&&!e.target.closest('.cx-card')){const x=e.clientX,y=e.clientY;if(x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad){if(d.next&&coachShow(d.next))return;coachClose();el.click()}}},true);
   addEventListener('resize',coachClose)},el?260:0)}
 function tutHook(w){setTimeout(()=>tutRun(w),RM?60:450)}
-function tutRun(w){if($('#cx')||$('#trMenu')||$('#pro')||$('#intro')||$('#exitAsk'))return;
+function tutRun(w){if(w==='home'&&($('#trMenu')||$('#intro')||$('#exitAsk'))){setTimeout(()=>tutRun(w),900);return}if($('#cx')||$('#trMenu')||$('#pro')||$('#intro')||$('#exitAsk'))return;
  const T=id=>!TU.seen[id]&&coachShow(id);
  if(w==='home'){if(FULL&&!TU.seen.p_welcome){TU.seen.p_welcome=1;tuSave();return coachDef(TUS.p_welcome,'p_welcome')}
   if(!TU.asked){TU.asked=1;tuSave();if(!TU.on)return coachDef(TUS.ask,'ask')}
@@ -1395,7 +1395,7 @@ if(!FULL&&PRO_UI){const pb=document.createElement('button');pb.id='proTop';pb.da
 /* ---------- first-launch intro and "How it works" video ---------- */
 let INTRO_T=null;
 function endIntro(){clearTimeout(INTRO_T);const o=$('#intro');if(!o)return;store.set('haul-intro',1);o.classList.add('out');setTimeout(()=>o.remove(),460)}
-function showIntro(){if(store.get('haul-intro',0))return;const o=document.createElement('div');o.id='intro';o.setAttribute('role','dialog');o.setAttribute('aria-label','Welcome to Dispatch Academy');
+function showIntro(){store.set('haul-intro',1);return;const o=document.createElement('div');o.id='intro';o.setAttribute('role','dialog');o.setAttribute('aria-label','Welcome to Dispatch Academy');
  o.innerHTML=`<button class="skip" data-skip="1">Skip ›</button><svg viewBox="0 0 108 80" aria-hidden="true"><path class="arc" d="M30 34 Q54 18 78 34" fill="none" stroke="#ffcc2e" stroke-width="3.2" stroke-linecap="round"/><circle cx="30" cy="34" r="4.2" fill="#fff"/><circle class="pin2" cx="78" cy="34" r="4.2" fill="#d81f2a" stroke="#fff" stroke-width="1.6"/><g class="trk" transform="translate(25 46)"><rect width="38" height="19" rx="2" fill="#fff" stroke="#0b1630" stroke-width="2"/><path d="M41 5h9l7 7v7H41z" fill="#0b1630"/><path d="M44 7h5l4.5 5H44z" fill="#bfe0ff"/><rect x="38" y="16" width="20" height="4" fill="#0b1630"/><circle cx="8" cy="23" r="4" fill="#0b1630"/><circle cx="16" cy="23" r="4" fill="#0b1630"/><circle cx="46" cy="23" r="4" fill="#0b1630"/><circle cx="54" cy="23" r="4" fill="#0b1630"/></g></svg>
  <h1>Dispatch Academy</h1><p>Learn US truck dispatching — step by step</p><div class="steps"><span>🔎 Find a load</span><span>📞 Deal with the broker</span><span>🚚 Deliver &amp; get paid</span></div><div class="bar"></div>`;
  o.addEventListener('click',e=>{if(e.target.closest('[data-skip]'))endIntro()});
