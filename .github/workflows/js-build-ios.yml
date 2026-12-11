@@ -5,8 +5,10 @@ name: Jetsetique - Build iOS (TestFlight)
 # it to App Store Connect / TestFlight.
 # Needs one repository secret: ASC_KEY_P8 = full text of AuthKey_DZ2J4SQ77C.p8
 
-# Run it by hand (Actions -> Run workflow) once the app "Jetsetique" exists in App Store Connect.
+# Runs when the js-main code is pushed to the "js-ios" branch (git push origin js-main:js-ios).
 on:
+  push:
+    branches: [js-ios]
   workflow_dispatch:
     inputs:
       version_name:
