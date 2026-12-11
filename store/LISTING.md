@@ -8,7 +8,7 @@
 **Age rating:** 4+ (Apple) / Everyone (IARC) – no violence, no gambling, no ads, no chat, no user-generated content shared with others, no alcohol.
 **Price:** Free, with optional in-app purchases (one-time, non-consumable)
 **Privacy:** Data Not Collected (App Store) · No data collected or shared (Google Play Data safety)
-**Privacy policy URL:** https://panonia-games.com/privacy/jetsetique/ (text in docs/PRIVACY.md)
+**Privacy policy URL:** https://github.com/milansusilovic-blip/dispatch-academy/blob/js-main/docs/PRIVACY.md (move to panonia-games.com later)
 **Support URL:** https://panonia-games.com/  ·  **Contact:** office@panonia-games.com
 **Copyright:** 2026 Panonia Games
 
