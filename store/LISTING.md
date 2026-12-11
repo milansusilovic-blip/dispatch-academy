@@ -30,6 +30,7 @@ Product IDs are prefixed with `com.panoniagames.jetsetique.`
 | ski_kitzbuhel | Kitzbühel Ski Resort | $2.49 | Unlock the Austrian ski resort Kitzbühel: ski boutique, 4 snow moments, postcard and falling snow. |
 | ski_courchevel | Courchevel Ski Resort | $2.49 | Unlock the French ski resort Courchevel: ski boutique, 4 snow moments, postcard and falling snow. |
 | ski_stmoritz | St. Moritz Ski Resort | $2.49 | Unlock the Swiss ski resort St. Moritz: ski boutique, 4 snow moments, postcard and falling snow. |
+| gala_looks | Gala Collection | $0.99 | Your personal stylist designs 20 evening looks and you keep the 6 you love: gown, clutch, shoes and jewelry in each. |
 | pet_dog | Coco the Travel Puppy | $0.99 | Adopt Coco, a puppy who travels with you to every city, poses next to you in every photo shoot and brings 15% more followers on photos. |
 
 ## Google Play short description (≤80)
@@ -61,6 +62,9 @@ Paris, Milan, Rome, Florence, Venice, Lake Como, Capri, Portofino, Porto Cervo, 
 OPTIONAL PREMIUM TRIPS
 New York, Los Angeles, Miami, Dubai, Abu Dhabi, Moscow, Hong Kong, Zurich, Royal Madrid, three ski resorts (Kitzbühel, Courchevel, St. Moritz) and the Paris Christmas market. Each is a one-time purchase – no subscriptions, no random rewards, no ads.
 
+GALA COLLECTION
+Your personal stylist sketches 20 elegant evening looks – you pick the 6 you love (optional, one-time).
+
 COCO THE TRAVEL PUPPY
 After a few trips you can adopt Coco (optional, one-time): she travels with you and poses next to you in every photo.
 
@@ -69,7 +73,7 @@ All boutiques, apps, magazines and brands in the game are fictional. City photos
 ## Review notes (App Store / Google Play)
 - No account or sign-in. No ads, no analytics, no tracking, no data leaves the device.
 - The optional selfie is taken with the front camera (or picked from the photo library) only when the player taps "Take a selfie"; it is resized and stored only in the app's local storage and is never uploaded.
-- In-app purchases: all 15 products are non-consumable. "Restore purchases" is on the title screen.
+- In-app purchases: all 16 products are non-consumable. "Restore purchases" is on the title screen.
 - Purchase offers always show the price, say the purchase is optional, and have a "Maybe later"/"Not now" button of the same size.
 
 ## Google Play – Target audience & content
