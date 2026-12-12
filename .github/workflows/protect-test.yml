@@ -1,0 +1,22 @@
+name: Protect code (test build)
+on:
+  push:
+    branches: [da-144]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "HTML file to protect"
+        default: "www/index.html"
+permissions:
+  contents: read
+jobs:
+  protect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save --no-package-lock javascript-obfuscator@4
+      - run: node tools/protect/obfuscate.cjs "${{ github.event.inputs.file || 'www/index.html' }}" protected.html
+      - uses: actions/upload-artifact@v4
+        with: { name: protected, path: protected.html }

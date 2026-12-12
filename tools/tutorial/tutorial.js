@@ -66,7 +66,7 @@ function coachDef(d,id){coachClose();const el=d.t?coachTarget(d.t):null;if(el)el
     if(d.next&&coachShow(d.next))return;coachClose();if(el)el.click();return}
    if(r&&!e.target.closest('.cx-card')){const x=e.clientX,y=e.clientY;if(x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad){if(d.next&&coachShow(d.next))return;coachClose();el.click()}}},true);
   addEventListener('resize',coachClose)},el?260:0)}
-function tutHook(w){setTimeout(()=>tutRun(w),RM?60:450)}
+function tutHook(w){RAYW=w;setTimeout(()=>tutRun(w),RM?60:450)}
 function tutRun(w){if(w==='home'&&($('#trMenu')||$('#intro')||$('#exitAsk'))){setTimeout(()=>tutRun(w),900);return}if($('#cx')||$('#trMenu')||$('#pro')||$('#intro')||$('#exitAsk'))return;
  const T=id=>!TU.seen[id]&&coachShow(id);
  if(w==='home'){if(FULL&&!TU.seen.p_welcome){TU.seen.p_welcome=1;tuSave();return coachDef(TUS.p_welcome,'p_welcome')}
