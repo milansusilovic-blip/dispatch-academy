@@ -7,6 +7,8 @@ KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
 HERE = os.path.dirname(os.path.abspath(__file__))
+REVIEW_NOTE_C = ("Consumable: one purchase gives 3 sunset yacht cruises, one per visit to Monaco. Fly to Monaco (a free city) > Shop tab > 'Yachts in Monaco' > Rent. "
+               "A 'Real-money purchase' screen with the USD price and a Cancel button appears before the App Store sheet.")
 REVIEW_NOTE = ("One-time non-consumable unlock. Open the title screen > Premium (or the Fly tab) and tap the item. "
                "A 'Real-money purchase' screen with the USD price and a Cancel button appears before the App Store sheet. "
                "Restore purchases is on the title screen.")
@@ -41,14 +43,17 @@ territories = [t["id"] for t in get_all("/v1/territories", {"limit": 200}) if t[
 print("territories:", len(territories), "existing IAPs:", len(existing))
 shot = open(os.path.join(HERE, "review.png"), "rb").read()
 
-for pid, name, price, desc in products:
+for pid, name, price, desc, *rest in products:
+    kind = rest[0] if rest else "NON_CONSUMABLE"
+    shotp = os.path.join(HERE, "shots", pid + ".png")
+    shot = open(shotp if os.path.exists(shotp) else os.path.join(HERE, "review.png"), "rb").read()
     full = PREFIX + pid
     if full in existing:
         iid = existing[full]; print("exists", full, iid)
     else:
         d = call("POST", "/v2/inAppPurchases", {"data": {"type": "inAppPurchases",
-            "attributes": {"name": name, "productId": full, "inAppPurchaseType": "NON_CONSUMABLE",
-                           "reviewNote": REVIEW_NOTE, "familySharable": False},
+            "attributes": {"name": name, "productId": full, "inAppPurchaseType": kind,
+                           "reviewNote": REVIEW_NOTE_C if kind == "CONSUMABLE" else REVIEW_NOTE, "familySharable": False},
             "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
         iid = d["data"]["id"]; print("created", full, iid)
 
@@ -86,7 +91,7 @@ for pid, name, price, desc in products:
     rs = call("GET", f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot", ok=(200, 404))
     if not rs.get("data"):
         d = call("POST", "/v1/inAppPurchaseAppStoreReviewScreenshots", {"data": {"type": "inAppPurchaseAppStoreReviewScreenshots",
-            "attributes": {"fileName": "review.png", "fileSize": len(shot)},
+            "attributes": {"fileName": pid + ".png", "fileSize": len(shot)},
             "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}})
         sid = d["data"]["id"]
         for op in d["data"]["attributes"]["uploadOperations"]:
