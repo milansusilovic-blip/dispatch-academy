@@ -26,7 +26,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.4.3' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.4.4' }}
       VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +56,11 @@ jobs:
           cp node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2 www/fonts/
           for wt in 400 600 800; do cp node_modules/@fontsource/archivo/files/archivo-latin-$wt-normal.woff2 www/fonts/; done
           cp node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2 www/fonts/
+
+      - name: Protect game code
+        run: |
+          npm i --no-save --no-package-lock javascript-obfuscator@4
+          node tools/protect/obfuscate.cjs www/index.html
 
       - name: Add Firebase config
         env:

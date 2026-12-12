@@ -26,7 +26,7 @@ jobs:
   build:
     runs-on: macos-15-intel
     env:
-      VERSION_NAME: ${{ github.event.inputs.version_name || '1.4.3' }}
+      VERSION_NAME: ${{ github.event.inputs.version_name || '1.4.4' }}
       BUILD_NUMBER: ${{ github.run_number }}
       TEAM_ID: LN3FG2FZ8S
       ASC_KEY_ID: DZ2J4SQ77C
@@ -63,6 +63,12 @@ jobs:
           cp node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2 www/fonts/
           for wt in 400 600 800; do cp node_modules/@fontsource/archivo/files/archivo-latin-$wt-normal.woff2 www/fonts/; done
           cp node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2 www/fonts/
+
+      - name: Protect game code
+        if: env.HAS_KEY == 'true'
+        run: |
+          npm i --no-save --no-package-lock javascript-obfuscator@4
+          node tools/protect/obfuscate.cjs www/index.html
 
       - name: Create iOS project
         if: env.HAS_KEY == 'true'
