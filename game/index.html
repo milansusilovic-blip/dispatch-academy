@@ -205,8 +205,6 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #shfx .ch small{opacity:.8}
 #shfx .ch button{min-height:52px;border-radius:14px;border:0;font:800 15px Nunito,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
 #shfx .ch button span{font-weight:600;font-size:12px;opacity:.85}
-#shfx .gpost{background:linear-gradient(135deg,#ff5d9e,#ff8a5b);color:#fff}
-#shfx .gsell{background:#fff;color:#3b1f3a}
 #shfx .ph{width:min(92%,360px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 40px #0008;color:#2b1b2e;animation:fin .3s}
 #shfx .ph .gbar{display:flex;align-items:center;gap:8px;padding:10px 12px;font:800 14px Nunito,sans-serif}
 #shfx .ph .logo{font:22px Pacifico,cursive;background:linear-gradient(90deg,#ff5d9e,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
@@ -270,8 +268,21 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ecard b.tt{font-size:16px;color:var(--plum)}
 .ecard p{margin:4px 0 8px;font-size:14px;line-height:1.4;color:var(--ink)}
 .ecard .opts{display:flex;gap:8px;margin:6px 0 8px}
-.ecard .opts div{flex:1;border:1.5px solid #f1d6e2;border-radius:12px;padding:7px 8px;font-size:12.5px;line-height:1.35}
-.ecard .opts div b{display:block;font-size:14px;color:var(--plum)}
+.ecard .opts div{flex:1;position:relative;overflow:hidden;border:3px solid transparent;border-radius:14px;padding:8px 9px;font-size:12.5px;line-height:1.35;background-size:100% 100%,300% 100%;background-origin:padding-box,border-box;background-clip:padding-box,border-box;animation:gbor 2.4s linear infinite,gpul 1.8s ease-in-out infinite}
+.ecard .opts div.og{background-image:linear-gradient(160deg,#fff,#ffe6f1),linear-gradient(90deg,#ff5d9e,#ffd54a,#fff,#ff5d9e,#ffd54a,#fff);--gc:#ff5d9ecc}
+.ecard .opts div.ow{background-image:linear-gradient(160deg,#fff,#fff5d6),linear-gradient(90deg,#c9a227,#fff3b0,#ffd54a,#c9a227,#fff3b0,#ffd54a);--gc:#e0b43acc;animation-delay:0s,.9s}
+.ecard .opts div::after{content:'';position:absolute;top:-20%;bottom:-20%;width:40%;left:-70%;background:linear-gradient(100deg,transparent,#ffffffd0,transparent);transform:skewX(-18deg);animation:gshine 2.8s ease-in-out infinite;pointer-events:none}
+.ecard .opts div.ow::after{animation-delay:1.4s}
+.ecard .opts div b{display:block;font-size:15px;color:#d6246e;margin-bottom:2px}
+.ecard .opts div.ow b{color:#8a6200}
+.gbtn{border:3px solid transparent!important;background-size:100% 100%,300% 100%;background-origin:padding-box,border-box;background-clip:padding-box,border-box;animation:gbor 2.4s linear infinite,gpul 1.8s ease-in-out infinite;position:relative;overflow:hidden}
+.gbtn.gp{color:#fff;background-image:linear-gradient(135deg,#ff4f93,#ff8a5b),linear-gradient(90deg,#ffd54a,#fff6c9,#ff5d9e,#ffd54a,#fff6c9,#ff5d9e);--gc:#ff5d9e}
+.gbtn.gw{color:#3b1f3a;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,#c9a227,#fff3b0,#c9a227,#ffe27a,#fff3b0,#c9a227);--gc:#e0b43a}
+.gbtn::after{content:'';position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffb0,transparent);transform:skewX(-18deg);animation:gshine 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes gbor{to{background-position:0 0,300% 0}}
+@keyframes gpul{0%,100%{box-shadow:0 0 5px 0 var(--gc)}50%{box-shadow:0 0 16px 3px var(--gc)}}
+@keyframes gshine{0%,55%{left:-70%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.ecard .opts div,.gbtn{animation:none;box-shadow:0 0 10px 2px var(--gc)}.ecard .opts div::after,.gbtn::after{display:none}}
 .ecard .tip{font-size:12.5px;color:var(--mute);margin:0}
 .ecard>button{width:100%}.ecard .li .t{flex:1}
 .etips{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink)}
@@ -813,7 +824,7 @@ function earn(){const c=CM[S.city],k=calcShot(),shot=S.shots[S.city]===S.day,pay
  ${shot?`<p>You already posted a photo in ${c.name} today. Fly to a new city or wait for tomorrow for another shoot.</p>`:
  !k.eq.length?`<p>Wear at least one piece first. Buy something in the Shop and you wear it right away.</p><button class="b2" data-a="tutgo" data-t="shop">Go to the Shop</button>`:
  `<p>Strike a pose, then choose what to do with the photo:</p>
- <div class="opts"><div><b>Post on Glimmer</b>+${num(k.gain)} followers<br>and about ${eur(k.cash)} from likes</div><div><b>Sell to Wander</b>${eur(k.sell)} cash now<br>price grows with your fame</div></div>
+ <div class="opts"><div class="og"><b>💗 Post on Glimmer</b>+${num(k.gain)} followers<br>and about ${eur(k.cash)} from likes</div><div class="ow"><b>📰 Sell to Wander</b>${eur(k.sell)} cash now<br>price grows with your fame</div></div>
  <button class="b1" data-a="shoot" style="min-height:48px;font-size:16px">${S.selfie?'🤳 Take a selfie here':'📸 Take the photo'}</button>
  <p class="tip" style="margin-top:6px">${k.m} of ${k.eq.length} ${k.eq.length===1?'piece fits':'pieces fit'} the ${VN(c.vibe)} vibe${k.first?' · first visit bonus':''}${k.tr?' · trend bonus':''}. Today's trend is ${trend()}.</p>`}</div>
 
@@ -955,8 +966,8 @@ async function shootFx(o){const RM=matchMedia('(prefers-reduced-motion:reduce)')
   cd.innerHTML='';el.querySelector('.fl').classList.add('on');sfx('shutter');vf.querySelectorAll('.cn,.rec').forEach(x=>x.remove());vf.classList.add('snap');await W(600);
   const cash=Math.max(20,Math.round(o.gain*.15/5)*5),sell=Math.max(40,Math.round(o.gain*.5*(1+S.fol/25000)*(o.sell?1.25:1)/10)*10);/* same as calcShot */
   ch.innerHTML=`<h3>Perfect shot!</h3><small>${o.m} of ${o.n} ${o.n===1?'piece fits':'pieces fit'} the ${VN(c.vibe)} vibe${o.first?' · first visit bonus':''}${o.tr?' · trend bonus':''}</small>
-  <button class="gpost">Post it on Glimmer<span>+${num(o.gain)} followers and about ${eur(cash)} from likes and views</span></button>
-  <button class="gsell">Sell it to Wander magazine<span>${eur(sell)} cash now · the more famous you are, the more it pays</span></button>`;
+  <button class="gpost gbtn gp">💗 Post it on Glimmer<span>+${num(o.gain)} followers and about ${eur(cash)} from likes and views</span></button>
+  <button class="gsell gbtn gw">📰 Sell it to Wander magazine<span>${eur(sell)} cash now · the more famous you are, the more it pays</span></button>`;
   ch.querySelector('.gpost').onclick=()=>post(cash);ch.querySelector('.gsell').onclick=()=>sellIt(sell)})();
  async function post(cash){sfx('tap');const likes=Math.round(o.gain*2.4+137),views=Math.round(o.gain*7.3+512);
   el.innerHTML=`<div class="ph"><div class="gbar"><span class="logo">Glimmer</span><span>♡ ✉</span></div><div class="me"><i></i>you · ${c.name}</div><div class="pic">${ph}${av}</div>
