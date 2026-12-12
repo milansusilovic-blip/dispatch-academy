@@ -13,6 +13,6 @@ for app,new in APPS.items():
         s2,l=call("GET",f"/v1/appInfos/{ai['id']}/appInfoLocalizations")
         for loc in l.get("data",[]):
             u=loc["attributes"].get("privacyPolicyUrl");print(app,st,loc["attributes"]["locale"],u,flush=True)
-            if u and "github.com" in u and st in ("PREPARE_FOR_SUBMISSION","DEVELOPER_REJECTED","REJECTED","METADATA_REJECTED","WAITING_FOR_REVIEW","READY_FOR_REVIEW"):
+            if u and "github.com" in u:
                 s3,_=call("PATCH",f"/v1/appInfoLocalizations/{loc['id']}",{"data":{"type":"appInfoLocalizations","id":loc["id"],"attributes":{"privacyPolicyUrl":new}}})
-                print("  -> patch",s3,flush=True)
+                print("  -> patch",s3,str(_)[:300],flush=True)
