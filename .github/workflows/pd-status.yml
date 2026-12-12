@@ -1,7 +1,9 @@
-name: Panonia Dropshipping - Submit App Store version
+name: Panonia Dropshipping - ASC status
 on:
   push:
-    branches: [pd-submit]
+    branches: [pd-status]
+permissions:
+  contents: write
 jobs:
   submit:
     runs-on: ubuntu-latest
@@ -25,4 +27,7 @@ jobs:
           open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
           PY
       - run: pip install pyjwt cryptography requests
-      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/pd_submit.py
+      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/pd_status.py
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add status.txt; git commit -qm status; git push -q origin HEAD:pd-status
