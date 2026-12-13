@@ -3,7 +3,7 @@ import os, time
 import jwt, requests
 
 APP_ID = "6845933174"
-NEW_V = "1.2.2"; MIN_BUILD = int(os.environ.get("MIN_BUILD","4"))
+NEW_V = "1.2.2"; MIN_BUILD = int(os.environ.get("MIN_BUILD","7"))
 KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
@@ -44,9 +44,12 @@ def version_state(vid):
     return a.get("appStoreState"), a.get("versionString")
 
 
-WHATS_NEW = """A new look and a little upgrade:
+WHATS_NEW = """Two new dream destinations and more:
+• Maldives: overwater villas, a lagoon boutique and snorkeling (premium)
+• Aspen: a ski resort in the Rocky Mountains (premium)
+• Daily gift: come back every day for a bigger reward
+• Dress up Coco with a bow, a sweater, sunglasses or a tiara
 • Beautiful new start screen in Paris
-• Smoother performance and small fixes
 • Better measurement of which of our ads people liked (you choose whether to allow tracking)"""
 
 # 1) wait for processed build
