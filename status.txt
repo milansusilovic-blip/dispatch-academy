@@ -1,0 +1,61 @@
+iap created da_kit
+  ready da_kit 2.99 NON_CONSUMABLE
+iap created da_agency
+  ready da_agency 1.99 NON_CONSUMABLE
+iap created da_ag6
+  ready da_ag6 0.99 NON_CONSUMABLE
+iap created da_ag10
+  ready da_ag10 1.99 NON_CONSUMABLE
+iap created da_ag15
+  ready da_ag15 2.99 NON_CONSUMABLE
+iap created da_roads
+  ready da_roads 1.99 NON_CONSUMABLE
+iap created da_tz
+  ready da_tz 0.99 NON_CONSUMABLE
+iap created da_lanes
+  ready da_lanes 1.49 NON_CONSUMABLE
+iap created da_cert
+  ready da_cert 1.99 NON_CONSUMABLE
+iap created da_ray
+  ready da_ray 0.99 NON_CONSUMABLE
+iap created da_themes
+  ready da_themes 1.49 NON_CONSUMABLE
+iap created da_horn
+  ready da_horn 1.49 NON_CONSUMABLE
+iap created da_starter
+  ready da_starter 1.99 NON_CONSUMABLE
+iap created da_plus5
+  ready da_plus5 0.99 CONSUMABLE
+iap created da_sc
+  ready da_sc 0.99 CONSUMABLE
+iap created da_sc5
+  ready da_sc5 2.99 CONSUMABLE
+iap created da_dp
+  ready da_dp 0.99 CONSUMABLE
+build 30
+version 1.4.4 READY_FOR_SALE
+version 1.4.3 READY_FOR_SALE
+version 1.4.2 READY_FOR_SALE
+version 1.4.0 READY_FOR_SALE
+version 1.3.2 READY_FOR_SALE
+version 1.3.1 READY_FOR_SALE
+version 1.3.0 READY_FOR_SALE
+version created 1.4.5
+SUBMITTED: WAITING_FOR_REVIEW · version state: WAITING_FOR_REVIEW
+iap da_kit MISSING_METADATA
+iap da_agency MISSING_METADATA
+iap da_ag6 MISSING_METADATA
+iap da_ag10 MISSING_METADATA
+iap da_ag15 MISSING_METADATA
+iap da_roads MISSING_METADATA
+iap da_tz MISSING_METADATA
+iap da_lanes MISSING_METADATA
+iap da_cert MISSING_METADATA
+iap da_ray MISSING_METADATA
+iap da_themes MISSING_METADATA
+iap da_horn MISSING_METADATA
+iap da_starter MISSING_METADATA
+iap da_plus5 MISSING_METADATA
+iap da_sc MISSING_METADATA
+iap da_sc5 MISSING_METADATA
+iap da_dp MISSING_METADATA
