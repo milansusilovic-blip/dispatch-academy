@@ -1,35 +1,38 @@
-iap pd_big_warehouse READY_TO_SUBMIT
-iap pd_boost24 READY_TO_SUBMIT
-iap pd_bundle APPROVED
-iap pd_capital READY_TO_SUBMIT
-iap pd_fleet_gold READY_TO_SUBMIT
-iap pd_l5_upgrade READY_TO_SUBMIT
-iap pd_level2 APPROVED
-iap pd_level3 APPROVED
-iap pd_level4 APPROVED
-iap pd_level5 APPROVED
-iap pd_level5_usa READY_TO_SUBMIT
-iap pd_mk_all READY_TO_SUBMIT
-iap pd_mk_brazil READY_TO_SUBMIT
-iap pd_mk_japan READY_TO_SUBMIT
-iap pd_mk_korea READY_TO_SUBMIT
-iap pd_office_bigwh READY_TO_SUBMIT
-iap pd_office_modern READY_TO_SUBMIT
-iap pd_photos READY_TO_SUBMIT
-iap pd_starter READY_TO_SUBMIT
-iap pd_tip_big READY_TO_SUBMIT
-iap pd_tip_huge READY_TO_SUBMIT
-iap pd_tip_small READY_TO_SUBMIT
-iap pd_trend1 READY_TO_SUBMIT
-iap pd_trend5 READY_TO_SUBMIT
-iap pd_warehouse2 READY_TO_SUBMIT
-builds: []
-builds: [('12', 'VALID')]
-version 1.3.0 2a1593d9-d18c-46f1-b616-dccd8bf2aece build 12
-iap submitted pd_big_warehouse
+version state before WAITING_FOR_REVIEW
+submission aeb99f15-05fb-469f-8932-36030d23515e WAITING_FOR_REVIEW
+cancel aeb99f15-05fb-469f-8932-36030d23515e CANCELING
+submission d4202adb-e644-4e06-8a79-cb91ece7f1a9 WAITING_FOR_REVIEW
+cancel d4202adb-e644-4e06-8a79-cb91ece7f1a9 CANCELING
+submission 27ada772-95b4-4e39-aa0b-164625c373bb COMPLETE
+submission 9a9f207f-bde7-43f8-bf21-91c64231acc0 COMPLETE
+submission ab05b912-60ba-4b4a-85b7-6fe6f14d9839 COMPLETE
+submission bd01b13a-bd32-434a-b91a-1dd36c145101 COMPLETE
+wait 0 WAITING_FOR_REVIEW ['CANCELING', 'CANCELING', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+wait 1 DEVELOPER_REJECTED ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
+new submission fd6e12a2-2db6-4771-8092-91adbd59541b
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "d2a9e68a-4f6a-4e54-a517-5c46ea01f225",
+    "id" : "56dfd4db-80ab-477b-b41d-2a462685be65",
+    "status" : "409",
+    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
+    "title" : "This in-app purchase is not in a valid state.",
+    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
+    "meta" : {
+      "associatedErrors" : {
+        "/v2/inAppPurchases/6846781313" : [ {
+          "id" : "6d36b9fa-1198-4010-a927-c7b724220033",
+          "status" : "409",
+          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
+          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
+        } ]
+      }
+    }
+  } ]
+}
+iap submit FAILED pd_capital
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "04a133a9-a1b9-445c-b1d1-2f3a323179b2",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -37,7 +40,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846781478" : [ {
-          "id" : "5d8b916d-2e29-44f3-b4f6-0ace3c8c4e79",
+          "id" : "dee9db57-bdab-4d8f-a8b3-18b5034a56e8",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -49,36 +52,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
 iap submit FAILED pd_boost24
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "a054d463-c1b8-42d2-94e5-2189ababed77",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846781313" : [ {
-          "id" : "e5dbcd0f-3ac0-4d3e-b878-cc36afd51644",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_capital
-iap submitted pd_fleet_gold
-iap submitted pd_l5_upgrade
-iap submitted pd_level5_usa
-iap submitted pd_mk_all
-iap submitted pd_mk_brazil
-iap submitted pd_mk_japan
-iap submitted pd_mk_korea
-iap submitted pd_office_bigwh
-iap submitted pd_office_modern
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "636fd5cd-0ce6-43e2-979a-44f5ec0e6a7e",
+    "id" : "1d4fb08e-3c7d-44c6-90fe-16ab4e4e3cab",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -86,7 +60,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846781738" : [ {
-          "id" : "95f9e3be-39fa-4040-b0e8-b444b8a9dde5",
+          "id" : "bed457f8-6596-4c2f-b54a-9dc7b80020f8",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -96,10 +70,9 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
   } ]
 }
 iap submit FAILED pd_photos
-iap submitted pd_starter
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "52ca8d21-d788-4d9e-b473-8bc81e41d16c",
+    "id" : "9d31e8d6-23e1-41a7-a236-901d88ef42cf",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -107,7 +80,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846782166" : [ {
-          "id" : "81f384ef-4c76-4e79-a037-c564e7a8580b",
+          "id" : "d5f65df6-1064-4b88-abf4-2108f0fc059b",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -119,7 +92,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
 iap submit FAILED pd_tip_big
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "39e4af19-63c0-4604-9118-7e182a3814cb",
+    "id" : "cd04c366-83da-4311-b179-b9e21ebec8ab",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -127,7 +100,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846782164" : [ {
-          "id" : "7694aac1-12a4-4061-a5f5-c077b26a9b80",
+          "id" : "501db72a-770e-4872-8bcf-806770dce081",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -139,7 +112,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
 iap submit FAILED pd_tip_huge
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "0057a742-9370-4665-ac35-30bddd240698",
+    "id" : "e595f3e3-323e-41ec-8067-3533afe2a50f",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -147,7 +120,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846782049" : [ {
-          "id" : "a5d39c3b-7c00-4bef-8a09-74b6e7b31135",
+          "id" : "e0f2a93e-d10b-4029-8b96-af42979b8f7e",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -159,7 +132,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
 iap submit FAILED pd_tip_small
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "cbbbd2e2-51e4-47e0-8117-95bac9a4fbee",
+    "id" : "f243522d-cd1e-49cf-8a01-04e0e4506d4b",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -167,7 +140,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846781813" : [ {
-          "id" : "1537b141-01a4-4f0a-b3a4-f77bc9e4c5b4",
+          "id" : "4c1d0402-b375-4a2e-8332-1de5d931f781",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -179,7 +152,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
 iap submit FAILED pd_trend1
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "553733b5-9b76-467f-ba95-8d7d1d560dc2",
+    "id" : "6443e2e6-135d-485d-a752-13092b53002d",
     "status" : "409",
     "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
     "title" : "This in-app purchase is not in a valid state.",
@@ -187,7 +160,7 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
     "meta" : {
       "associatedErrors" : {
         "/v2/inAppPurchases/6846781898" : [ {
-          "id" : "c2d8863d-c996-4e77-80db-2b33ca8971b5",
+          "id" : "9ba6c407-5138-48a7-bf34-d3cb202ecd39",
           "status" : "409",
           "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
           "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
@@ -197,7 +170,6 @@ ERR POST /v1/inAppPurchaseSubmissions 409 {
   } ]
 }
 iap submit FAILED pd_trend5
-iap submitted pd_warehouse2
 SUBMITTED: WAITING_FOR_REVIEW
 after pd_big_warehouse WAITING_FOR_REVIEW
 after pd_boost24 READY_TO_SUBMIT
@@ -224,3 +196,4 @@ after pd_tip_small READY_TO_SUBMIT
 after pd_trend1 READY_TO_SUBMIT
 after pd_trend5 READY_TO_SUBMIT
 after pd_warehouse2 WAITING_FOR_REVIEW
+version state after WAITING_FOR_REVIEW
