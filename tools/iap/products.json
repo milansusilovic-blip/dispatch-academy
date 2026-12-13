@@ -1,51 +1,16 @@
 [
 [
-"city_marrakech",
-"Marrakech",
+"city_maldives",
+"Maldives",
 "2.99",
-"Unlock Marrakech: riad boutique and postcard.",
+"Unlock the Maldives: lagoon boutique and postcard.",
 "NON_CONSUMABLE"
 ],
 [
-"ny_sleigh",
-"New Year Sleigh Ride",
-"0.99",
-"A sleigh ride through a snowy Swiss village.",
-"NON_CONSUMABLE"
-],
-[
-"monaco_vip",
-"VIP Race Weekend",
-"0.49",
-"VIP race seat in Monaco and a yacht party.",
-"NON_CONSUMABLE"
-],
-[
-"yacht_rental",
-"Yacht Rental (3 Visits)",
-"0.49",
-"Sunset yacht cruise on 3 visits to Monaco.",
-"CONSUMABLE"
-],
-[
-"yacht_riviera",
-"Yacht Riviera",
-"4.99",
-"Your own motor yacht to sail the seas.",
-"NON_CONSUMABLE"
-],
-[
-"yacht_seabreeze",
-"Yacht Sea Breeze",
-"4.99",
-"Your own sailing yacht to sail the seas.",
-"NON_CONSUMABLE"
-],
-[
-"yacht_diamond",
-"Yacht Ocean Diamond",
-"4.99",
-"Your own superyacht to sail the seas.",
+"ski_aspen",
+"Aspen",
+"2.49",
+"Unlock Aspen: Rocky Mountain ski resort.",
 "NON_CONSUMABLE"
 ]
 ]
