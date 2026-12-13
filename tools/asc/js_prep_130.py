@@ -3,7 +3,7 @@ import os, time
 import jwt, requests
 
 APP_ID = "6845933174"
-NEW_V = "1.3.0"; MIN_BUILD = int(os.environ.get("MIN_BUILD","1"))
+NEW_V = "1.3.0"; MIN_BUILD = int(os.environ.get("MIN_BUILD","6"))
 KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
