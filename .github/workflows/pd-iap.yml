@@ -1,4 +1,4 @@
-name: Panonia Dropshipping - IAP 1.3.0
+name: Panonia Dropshipping - Submit 1.3.0
 on:
   push:
     branches: [pd-iap]
@@ -27,7 +27,7 @@ jobs:
           open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
           PY
       - run: pip install pyjwt cryptography requests
-      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/pd_iap130.py || true
+      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/pd_submit130.py || true
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add iap_log.txt; git commit -m "iap log [skip ci]" || true; git push || true
