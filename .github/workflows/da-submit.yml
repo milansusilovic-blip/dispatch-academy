@@ -1,15 +1,17 @@
 name: Dispatch Academy - Submit App Store version
+permissions:
+  contents: write
 on:
   push:
     branches: [da-submit]
 jobs:
   submit:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       ASC_KEY_ID: DZ2J4SQ77C
       ASC_ISSUER_ID: a84b8062-0dda-4694-a77c-d9f8e1e1361c
-      VERSION: "1.4.4"
+      VERSION: "1.4.5"
     steps:
       - uses: actions/checkout@v4
       - name: Write key
@@ -25,4 +27,9 @@ jobs:
           open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
           PY
       - run: pip install pyjwt cryptography requests
-      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/submit_144.py
+      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/iap145/da_145.py
+        continue-on-error: true
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan da-status-145
+          git rm -rfq --cached . ; git add status.txt; git commit -qm status; git push -fq origin HEAD:da-status-145
