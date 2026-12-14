@@ -76,9 +76,12 @@ for loc in call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations
     print("whats new:", loc["attributes"]["locale"])
 
 # 4. submit
-rs = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
-          "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
-rid = rs["data"]["id"]
+ex = call("GET", "/v1/reviewSubmissions", params={"filter[app]": APP_ID, "filter[state]": "READY_FOR_REVIEW", "filter[platform]": "IOS"})["data"]
+if ex:
+    rid = ex[0]["id"]; print("reusing draft submission", rid)
+else:
+    rid = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+          "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})["data"]["id"]
 call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
           "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rid}},
           "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
