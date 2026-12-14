@@ -36,7 +36,10 @@ jobs:
       - run: npx cap sync android
       - name: Build release AAB (unsigned)
         working-directory: android
+        env:
+          FB_CLIENT_TOKEN: ${{ secrets.PD_FB_CLIENT_TOKEN }}
         run: |
+          if [ -z "$FB_CLIENT_TOKEN" ]; then echo "::error::PD_FB_CLIENT_TOKEN secret missing"; exit 1; fi
           chmod +x gradlew
           ./gradlew bundleRelease --no-daemon
       - uses: actions/upload-artifact@v4
