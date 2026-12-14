@@ -7,13 +7,14 @@ VERSION = os.environ.get("VERSION", "1.2.1")
 KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
-WHATS_NEW = ("New in 1.2.1:\n"
- "- The Pro Sales Coach is now an add-on that works with any level, even the free game.\n"
- "- The bundle is now called All levels + Pro Coach (Levels 2, 3, 4 + Pro Sales Coach).\n"
- "- Clearer names in the Levels screen, in every language.\n\n"
+WHATS_NEW = ("New in 1.3.1:\n"
+ "- New Bright world map style in the Shop: blue sea and warm, colorful countries.\n"
+ "- Country names on the map grow as you zoom in.\n"
+ "- Bigger, full-screen map with a smart bottom panel that moves out of the way.\n"
+ "- Nina's helper card no longer covers titles when minimized.\n\n"
  "A learning game. Game money only. No income guaranteed.")
-IAP = {"6846195600": ("Pro Sales Coach", "Add-on for any level: pro listing coach, US rules"),
-       "6846196361": ("All levels + Pro Coach", "Levels 2, 3, 4 + Pro Sales Coach in one purchase")}
+IAP = {}
+NEW_IAP = "6846949028"
 def tok():
     now = int(time.time())
     return jwt.encode({"iss": ISS, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}, PEM,
@@ -87,4 +88,10 @@ print("SUBMITTED for review:", r["data"]["attributes"].get("state"))
 for iid in IAP:
     call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
           "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}}, soft=True)
+st = call("GET", f"/v2/inAppPurchases/{NEW_IAP}", soft=True)
+print("pd_map_bright state before:", st and st["data"]["attributes"].get("state"))
+call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
+      "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": NEW_IAP}}}}}, soft=True)
+st = call("GET", f"/v2/inAppPurchases/{NEW_IAP}", soft=True)
+print("pd_map_bright state after:", st and st["data"]["attributes"].get("state"))
 print("done")
