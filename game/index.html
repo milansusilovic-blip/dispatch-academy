@@ -1970,6 +1970,8 @@ const NTR={"en":["Real-money purchase","{n} for {p}. You confirm the payment in 
 const NCAP=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()?C:null}catch(e){return null}})();
 const NPLAT=NCAP?NCAP.getPlatform():'web';
 const STP='com.panoniagames.mistandmiles.';
+/* Google Play limits subscription IDs to 40 characters, so Android subscriptions use the short id */
+const FID=i=>(NPLAT==='android'&&/^club_/.test(i))?i:STP+i;
 const PRIV_URL='https://panonia-games.com/privacy';
 const EULA_URL='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 /* game purchase key -> store product id (PRO owners get separate, cheaper products) */
@@ -1996,7 +1998,7 @@ if(NCAP){
  const NP=(NCAP.Plugins&&NCAP.Plugins.NativePurchases)||(NCAP.registerPlugin&&NCAP.registerPlugin('NativePurchases'));
  const ids=()=>{const s=new Set();const I=iap(),was=I.pro;allKeys().forEach(k=>{I.pro=0;const a=storeId(k);I.pro=1;const b=storeId(k);if(a)s.add(a);if(b)s.add(b)});I.pro=was;return [...s]};
  async function loadPrices(){if(!NP)return;try{const all=ids();
-   for(const [list,type] of [[all.filter(i=>!/^club_/.test(i)),'inapp'],[all.filter(i=>/^club_/.test(i)),'subs']]){const r=await NP.getProducts({productIdentifiers:list.map(i=>STP+i),productType:type});
+   for(const [list,type] of [[all.filter(i=>!/^club_/.test(i)),'inapp'],[all.filter(i=>/^club_/.test(i)),'subs']]){const r=await NP.getProducts({productIdentifiers:list.map(FID),productType:type});
     (r&&r.products||[]).forEach(p=>{if(!p.priceString)return;const id=p.identifier.replace(STP,'');MMP['id:'+id]=p.priceString;const b=basePrice(id);if(b!=null)window.__MMP[b.toFixed(2)]=p.priceString})}
    try{renderShop()}catch(e){}}catch(e){}}
  function grantPid(pid,silent){const k=keyOf(pid);if(!k)return;if(CONS.includes(k)){grant(k);return}
@@ -2011,7 +2013,7 @@ if(NCAP){
   save();coins();if(show)msgToast(n?t('restored'):t('noBuys'));try{renderShop()}catch(e){}}
  window.MMStore={async buy(k,name,after){const pid=storeId(k);if(!NP||!pid){msgToast(t('buyFail'));return}
    const sub=SUBS.includes(k),cons=CONS.includes(k);
-   try{const o={productIdentifier:STP+pid,productType:sub?'subs':'inapp',quantity:1};if(sub&&NPLAT==='android')o.planIdentifier=k==='clubY'?'yearly':'monthly';if(cons)o.isConsumable=true;
+   try{const o={productIdentifier:FID(pid),productType:sub?'subs':'inapp',quantity:1};if(sub&&NPLAT==='android')o.planIdentifier=k==='clubY'?'yearly':'monthly';if(cons)o.isConsumable=true;
     const r=await NP.purchaseProduct(o);
     if(cons){grant(k);if(NPLAT==='android'&&r&&r.purchaseToken){try{await NP.consumePurchase({purchaseToken:r.purchaseToken})}catch(e){}}}
     else if(sub){const until=Date.now()+(k==='clubY'?365:31)*864e5;grant(k);iap().club={until,plan:k,store:1};save()}
