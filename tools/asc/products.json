@@ -1,0 +1,359 @@
+[
+[
+"r_transfagarasan",
+"Transfagarasan",
+"0.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_stelvio",
+"Stelvio Pass",
+"0.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_andalusia",
+"Andalusia",
+"0.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_dragon",
+"Tail of the Dragon",
+"0.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_norway",
+"Atlantic Road",
+"0.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_iceland",
+"Iceland Ring Road",
+"0.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_grandesalpes",
+"Route des Grandes Alpes",
+"1.49",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_ruta40",
+"Ruta 40",
+"1.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_pamir",
+"Pamir Highway",
+"1.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"r_manali",
+"Manali-Leh",
+"1.99",
+"Unlocks this route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"pk_alps",
+"Alps Pack",
+"1.99",
+"Unlocks all routes in this pack.",
+"NON_CONSUMABLE"
+],
+[
+"pk_south",
+"South Pack",
+"1.99",
+"Unlocks all routes in this pack.",
+"NON_CONSUMABLE"
+],
+[
+"pk_north",
+"North Pack",
+"1.49",
+"Unlocks all routes in this pack.",
+"NON_CONSUMABLE"
+],
+[
+"pk_big",
+"Big Adventure Pack",
+"3.99",
+"Unlocks all routes in this pack.",
+"NON_CONSUMABLE"
+],
+[
+"cp_br",
+"Brazil Pack",
+"2.99",
+"Unlocks all Brazil routes in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_br_pro",
+"Brazil Pack (PRO)",
+"1.99",
+"PRO Rider price: unlocks all routes here.",
+"NON_CONSUMABLE"
+],
+[
+"cp_au",
+"Australia Pack",
+"2.99",
+"Unlocks all Australia routes in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_au_pro",
+"Australia Pack (PRO)",
+"1.99",
+"PRO Rider price: unlocks all routes here.",
+"NON_CONSUMABLE"
+],
+[
+"cp_cn",
+"China Pack",
+"2.99",
+"Unlocks all China routes in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_cn_pro",
+"China Pack (PRO)",
+"1.99",
+"PRO Rider price: unlocks all routes here.",
+"NON_CONSUMABLE"
+],
+[
+"cp_ru",
+"Russia Pack",
+"2.99",
+"Unlocks all Russia routes in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_ru_pro",
+"Russia Pack (PRO)",
+"1.99",
+"PRO Rider price: unlocks all routes here.",
+"NON_CONSUMABLE"
+],
+[
+"cp_bo",
+"Bolivia",
+"0.99",
+"Unlocks the Bolivia route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_pe",
+"Peru",
+"0.99",
+"Unlocks the Peru route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_co",
+"Colombia",
+"0.99",
+"Unlocks the Colombia route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_mx",
+"Mexico",
+"0.99",
+"Unlocks the Mexico route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_cl",
+"Chile",
+"0.99",
+"Unlocks the Chile route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"cp_ec",
+"Ecuador",
+"0.99",
+"Unlocks the Ecuador route in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_transeuro",
+"Trans-Europa Express",
+"3.99",
+"Unlocks this Grand Tour in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_transeuro_pro",
+"Trans-Europa Express (PRO)",
+"2.99",
+"PRO Rider price for this Grand Tour.",
+"NON_CONSUMABLE"
+],
+[
+"gt_nordkapp",
+"Nordkapp Run",
+"3.99",
+"Unlocks this Grand Tour in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_nordkapp_pro",
+"Nordkapp Run (PRO)",
+"2.99",
+"PRO Rider price for this Grand Tour.",
+"NON_CONSUMABLE"
+],
+[
+"gt_alps",
+"Alps Grand Tour",
+"3.99",
+"Unlocks this Grand Tour in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_alps_pro",
+"Alps Grand Tour (PRO)",
+"2.99",
+"PRO Rider price for this Grand Tour.",
+"NON_CONSUMABLE"
+],
+[
+"gt_adriatic",
+"Adriatic & Balkans",
+"3.99",
+"Unlocks this Grand Tour in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_adriatic_pro",
+"Adriatic & Balkans (PRO)",
+"2.99",
+"PRO Rider price for this Grand Tour.",
+"NON_CONSUMABLE"
+],
+[
+"gt_route66full",
+"Route 66 Whole Way",
+"3.99",
+"Unlocks this Grand Tour in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_route66full_pro",
+"Route 66 Whole Way (PRO)",
+"2.99",
+"PRO Rider price for this Grand Tour.",
+"NON_CONSUMABLE"
+],
+[
+"gt_carpathian",
+"Carpathian Run",
+"3.99",
+"Unlocks this Grand Tour in the game.",
+"NON_CONSUMABLE"
+],
+[
+"gt_carpathian_pro",
+"Carpathian Run (PRO)",
+"2.99",
+"PRO Rider price for this Grand Tour.",
+"NON_CONSUMABLE"
+],
+[
+"gt_all",
+"All 6 Grand Tours",
+"14.99",
+"Unlocks all six Grand Tours.",
+"NON_CONSUMABLE"
+],
+[
+"gt_all_pro",
+"All 6 Grand Tours (PRO)",
+"9.99",
+"PRO Rider price for all six Grand Tours.",
+"NON_CONSUMABLE"
+],
+[
+"africa",
+"Africa",
+"4.99",
+"Unlocks all African routes in the game.",
+"NON_CONSUMABLE"
+],
+[
+"africa_pro",
+"Africa (PRO)",
+"3.49",
+"PRO Rider price for all African routes.",
+"NON_CONSUMABLE"
+],
+[
+"pro",
+"PRO Rider",
+"9.99",
+"Classic routes, kit, Max and 5,000 coins.",
+"NON_CONSUMABLE"
+],
+[
+"legend",
+"Legend",
+"49.99",
+"All routes, packs, tours and 20,000 coins.",
+"NON_CONSUMABLE"
+],
+[
+"kit",
+"Rider Survival Kit",
+"2.99",
+"Checklist, emergency numbers, crash steps.",
+"NON_CONSUMABLE"
+],
+[
+"maxp",
+"Max Unlimited",
+"0.99",
+"Ask Max without the daily limit.",
+"NON_CONSUMABLE"
+],
+[
+"coins_5k",
+"5,000 Coins",
+"0.99",
+"Game coins for the garage. Game money only.",
+"CONSUMABLE"
+],
+[
+"coins_15k",
+"15,000 Coins",
+"1.99",
+"Game coins for the garage. Game money only.",
+"CONSUMABLE"
+],
+[
+"coins_50k",
+"50,000 Coins",
+"4.99",
+"Game coins for the garage. Game money only.",
+"CONSUMABLE"
+]
+]
