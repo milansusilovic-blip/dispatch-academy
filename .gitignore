@@ -8,3 +8,4 @@ android/capacitor-cordova-android-plugins/
 *.p8
 www/index.html
 www/fonts/
+www/v/
