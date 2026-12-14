@@ -76,12 +76,11 @@ jobs:
       - name: Add Meta SDK (app install ads measurement) + tracking question
         env:
           FB_CLIENT_TOKEN: ${{ secrets.PD_FB_CLIENT_TOKEN }}
-          FB_APP_ID: ${{ vars.PD_FB_APP_ID }}
         run: |
-          if [ -z "$FB_CLIENT_TOKEN" ] || [ -z "$FB_APP_ID" ]; then echo "::error::PD_FB_CLIENT_TOKEN secret or PD_FB_APP_ID variable missing"; exit 1; fi
+          if [ -z "$FB_CLIENT_TOKEN" ]; then echo "::error::PD_FB_CLIENT_TOKEN secret missing"; exit 1; fi
           python3 tools/ios/add_meta_sdk.py ios/App
           PL=ios/App/App/Info.plist
-          plutil -replace FacebookAppID -string "$FB_APP_ID" "$PL"
+          plutil -replace FacebookAppID -string "1157937823621748" "$PL"
           plutil -replace FacebookClientToken -string "$FB_CLIENT_TOKEN" "$PL"
           plutil -replace FacebookDisplayName -string "Panonia Dropshipping" "$PL"
           plutil -replace FacebookAutoLogAppEventsEnabled -bool YES "$PL"
