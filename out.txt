@@ -1,0 +1,7 @@
+availability exists: False
+availability set 175
+version READY_FOR_REVIEW
+items 55
+SUBMITTED: WAITING_FOR_REVIEW
+version WAITING_FOR_REVIEW
+iaps Counter({'WAITING_FOR_REVIEW': 51})
