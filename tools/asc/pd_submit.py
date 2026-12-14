@@ -3,18 +3,20 @@ attach the newest processed build, set What's New and submit for App Review."""
 import os, time
 import jwt, requests
 APP_ID = "6845047880"
-VERSION = os.environ.get("VERSION", "1.2.1")
+VERSION = os.environ.get("VERSION", "1.4.0")
 KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
-WHATS_NEW = ("New in 1.3.1:\n"
- "- New Bright world map style in the Shop: blue sea and warm, colorful countries.\n"
- "- Country names on the map grow as you zoom in.\n"
- "- Bigger, full-screen map with a smart bottom panel that moves out of the way.\n"
- "- Nina's helper card no longer covers titles when minimized.\n\n"
- "A learning game. Game money only. No income guaranteed.")
+WHATS_NEW = ("New in 1.4.0:\n"
+ "- Country Pro packs: China Sourcing Pro (factories, trade fair, Hong Kong, your own brand), UK Business Pro, "
+ "Australia Business Pro, Dubai Business Pro and Swiss Banking Pro - open a company and learn the real rules step by step.\n"
+ "- Furniture & Home pack for China.\n"
+ "- Korea, Japan and Brazil markets with new pictures.\n"
+ "- Country flags on the world map - tap one to see the pack.\n"
+ "- Smoother Shop and offer windows, easier map zoom and a bottom panel you can slide.\n\n"
+ "A learning game. Game money only. No income guaranteed. Not legal, tax or financial advice.")
 IAP = {}
-NEW_IAP = "6846949028"
+NEW_PIDS = ["pd_level_china","pd_cn_furniture","pd_level_uk","pd_level_au","pd_level_uae","pd_level_swiss"]
 def tok():
     now = int(time.time())
     return jwt.encode({"iss": ISS, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}, PEM,
@@ -91,10 +93,20 @@ print("SUBMITTED for review:", r["data"]["attributes"].get("state"))
 for iid in IAP:
     call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
           "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}}, soft=True)
-st = call("GET", f"/v2/inAppPurchases/{NEW_IAP}", soft=True)
-print("pd_map_bright state before:", st and st["data"]["attributes"].get("state"))
-call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
-      "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": NEW_IAP}}}}}, soft=True)
-st = call("GET", f"/v2/inAppPurchases/{NEW_IAP}", soft=True)
-print("pd_map_bright state after:", st and st["data"]["attributes"].get("state"))
+# new country packs + any purchase still waiting to be submitted go to review with this version
+allp = {}
+nxt = f"/v1/apps/{APP_ID}/inAppPurchasesV2"; params = {"limit": 200}
+while nxt:
+    d = call("GET", nxt, params=params); params = None
+    for x in d["data"]: allp[x["attributes"]["productId"]] = x
+    nxt = d.get("links", {}).get("next")
+for pid, x in sorted(allp.items()):
+    st = x["attributes"].get("state")
+    if pid in NEW_PIDS or st in ("READY_TO_SUBMIT",):
+        call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
+              "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": x["id"]}}}}}, soft=True)
+        st2 = call("GET", f"/v2/inAppPurchases/{x['id']}", soft=True)
+        print("iap", pid, st, "->", st2 and st2["data"]["attributes"].get("state"))
+    else:
+        print("iap", pid, st)
 print("done")
