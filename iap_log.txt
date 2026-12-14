@@ -1,199 +1,44 @@
-version state before WAITING_FOR_REVIEW
-submission aeb99f15-05fb-469f-8932-36030d23515e WAITING_FOR_REVIEW
-cancel aeb99f15-05fb-469f-8932-36030d23515e CANCELING
-submission d4202adb-e644-4e06-8a79-cb91ece7f1a9 WAITING_FOR_REVIEW
-cancel d4202adb-e644-4e06-8a79-cb91ece7f1a9 CANCELING
-submission 27ada772-95b4-4e39-aa0b-164625c373bb COMPLETE
-submission 9a9f207f-bde7-43f8-bf21-91c64231acc0 COMPLETE
-submission ab05b912-60ba-4b4a-85b7-6fe6f14d9839 COMPLETE
-submission bd01b13a-bd32-434a-b91a-1dd36c145101 COMPLETE
-wait 0 WAITING_FOR_REVIEW ['CANCELING', 'CANCELING', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
-wait 1 DEVELOPER_REJECTED ['COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE', 'COMPLETE']
-new submission fd6e12a2-2db6-4771-8092-91adbd59541b
-ERR POST /v1/inAppPurchaseSubmissions 409 {
+version 1.3.0 READY_FOR_SALE
+version 1.2.1 READY_FOR_SALE
+version 1.2.0 READY_FOR_SALE
+version 1.1.0 READY_FOR_SALE
+existing: ['pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_fleet_gold', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_japan', 'pd_mk_korea', 'pd_office_bigwh', 'pd_office_modern', 'pd_photos', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_warehouse2']
+territories 175
+pd_map_bright created 6846949028
+  loc en-US
+ERR GET /v2/inAppPurchases/6846949028/iapPriceSchedule 404 {
   "errors" : [ {
-    "id" : "56dfd4db-80ab-477b-b41d-2a462685be65",
+    "id" : "e02465c0-f1db-4fa9-b365-d92504e82aad",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6846949028'"
+  } ]
+}
+  price 0.99
+ERR GET /v2/inAppPurchases/6846949028/inAppPurchaseAvailability 404 {
+  "errors" : [ {
+    "id" : "9d70b578-ddf8-4408-8327-68cb1039eff8",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6846949028'"
+  } ]
+}
+  availability
+  screenshot
+  state MISSING_METADATA
+  price 14.99
+ERR PATCH /v1/inAppPurchaseLocalizations/b5799148-6660-4f52-a2ab-a97a0dd37275 409 {
+  "errors" : [ {
+    "id" : "aa3030c6-d288-47b7-bf75-e9ea231279b4",
     "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846781313" : [ {
-          "id" : "6d36b9fa-1198-4010-a927-c7b724220033",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
+    "title" : "The provided entity contains a field that can not be modified in the current state",
+    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
+    "source" : {
+      "pointer" : "/data/attributes/state"
     }
   } ]
 }
-iap submit FAILED pd_capital
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "04a133a9-a1b9-445c-b1d1-2f3a323179b2",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846781478" : [ {
-          "id" : "dee9db57-bdab-4d8f-a8b3-18b5034a56e8",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_boost24
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "1d4fb08e-3c7d-44c6-90fe-16ab4e4e3cab",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846781738" : [ {
-          "id" : "bed457f8-6596-4c2f-b54a-9dc7b80020f8",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_photos
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "9d31e8d6-23e1-41a7-a236-901d88ef42cf",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846782166" : [ {
-          "id" : "d5f65df6-1064-4b88-abf4-2108f0fc059b",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_tip_big
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "cd04c366-83da-4311-b179-b9e21ebec8ab",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846782164" : [ {
-          "id" : "501db72a-770e-4872-8bcf-806770dce081",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_tip_huge
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "e595f3e3-323e-41ec-8067-3533afe2a50f",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846782049" : [ {
-          "id" : "e0f2a93e-d10b-4029-8b96-af42979b8f7e",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_tip_small
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "f243522d-cd1e-49cf-8a01-04e0e4506d4b",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846781813" : [ {
-          "id" : "4c1d0402-b375-4a2e-8332-1de5d931f781",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_trend1
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "6443e2e6-135d-485d-a752-13092b53002d",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6846781898" : [ {
-          "id" : "9ba6c407-5138-48a7-bf34-d3cb202ecd39",
-          "status" : "409",
-          "code" : "STATE_ERROR.FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION",
-          "title" : "The first Consumable In-App Purchase for this app must be submitted for review at the same time that you submit an app version."
-        } ]
-      }
-    }
-  } ]
-}
-iap submit FAILED pd_trend5
-SUBMITTED: WAITING_FOR_REVIEW
-after pd_big_warehouse WAITING_FOR_REVIEW
-after pd_boost24 READY_TO_SUBMIT
-after pd_bundle APPROVED
-after pd_capital READY_TO_SUBMIT
-after pd_fleet_gold WAITING_FOR_REVIEW
-after pd_l5_upgrade WAITING_FOR_REVIEW
-after pd_level2 APPROVED
-after pd_level3 APPROVED
-after pd_level4 APPROVED
-after pd_level5 APPROVED
-after pd_level5_usa WAITING_FOR_REVIEW
-after pd_mk_all WAITING_FOR_REVIEW
-after pd_mk_brazil WAITING_FOR_REVIEW
-after pd_mk_japan WAITING_FOR_REVIEW
-after pd_mk_korea WAITING_FOR_REVIEW
-after pd_office_bigwh WAITING_FOR_REVIEW
-after pd_office_modern WAITING_FOR_REVIEW
-after pd_photos READY_TO_SUBMIT
-after pd_starter WAITING_FOR_REVIEW
-after pd_tip_big READY_TO_SUBMIT
-after pd_tip_huge READY_TO_SUBMIT
-after pd_tip_small READY_TO_SUBMIT
-after pd_trend1 READY_TO_SUBMIT
-after pd_trend5 READY_TO_SUBMIT
-after pd_warehouse2 WAITING_FOR_REVIEW
-version state after WAITING_FOR_REVIEW
+bundle updated
