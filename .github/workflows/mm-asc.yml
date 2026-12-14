@@ -1,0 +1,34 @@
+name: Mist & Miles - App Store Connect tools
+on:
+  push:
+    branches: [mm-asc]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: DZ2J4SQ77C
+      ASC_ISSUER_ID: a84b8062-0dda-4694-a77c-d9f8e1e1361c
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write key
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 - <<'PY'
+          import os, re, textwrap
+          s = os.environ["P8"]
+          body = re.sub(r"-----[^-]*-----", "", s)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(body, 64)) + "\n-----END PRIVATE KEY-----\n"
+          open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
+          PY
+      - run: pip install pyjwt cryptography requests
+      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc/$(cat tools/asc/RUN) 2>&1 | tee out.txt
+      - name: Save log to branch mm-asc-log
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/o" && cp out.txt "$RUNNER_TEMP/o/" 2>/dev/null || echo "no output" > "$RUNNER_TEMP/o/out.txt"
+          cd "$RUNNER_TEMP/o" && git init -q -b mm-asc-log && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add -A && git commit -qm "log $GITHUB_SHA" && git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" mm-asc-log
+permissions:
+  contents: write
