@@ -1,0 +1,10 @@
+node_modules/
+*.jks
+*.keystore
+KEYSTORE*.txt
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
+/ios/
+*.p8
+www/index.html
+www/fonts/

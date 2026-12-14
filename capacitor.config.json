@@ -1,0 +1,8 @@
+{
+  "appId": "com.panoniagames.mistandmiles",
+  "appName": "Mist & Miles",
+  "webDir": "www",
+  "android": { "backgroundColor": "#2A1A33" },
+  "ios": { "backgroundColor": "#2A1A33" },
+  "plugins": { "SystemBars": { "insetsHandling": "css" } }
+}

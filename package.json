@@ -1,0 +1,17 @@
+{
+  "name": "mist-and-miles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mist & Miles - motorcycle travel and safety game: real routes on a world map, country rules, riding lessons.",
+  "scripts": { "sync": "cap sync" },
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/ios": "^8.6.0",
+    "@capgo/native-purchases": "^8.0.0",
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.2.5"
+  },
+  "devDependencies": { "@capacitor/cli": "^8.6.0" }
+}
