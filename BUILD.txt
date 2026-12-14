@@ -1,0 +1,1 @@
+Version 1.0.0, build 4, from commit 77d05c671183ca1a438a0585efc70f780efb5978
