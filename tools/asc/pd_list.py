@@ -14,3 +14,7 @@ for i in sorted(d.get("data",[]),key=lambda x:x["attributes"]["productId"]):
         for inc in mp.get("included",[]):
             if inc["type"]=="inAppPurchasePricePoints": price=inc["attributes"].get("customerPrice")
     print(f'{a["productId"]}|{a["inAppPurchaseType"]}|{a["state"]}|{a["name"]}|{price}')
+b=get("/v1/builds",{"filter[app]":"6845047880","sort":"-uploadedDate","limit":3,"include":"preReleaseVersion"})
+vers={x["id"]:x["attributes"]["version"] for x in b.get("included",[])}
+for x in b.get("data",[]):
+    print("build",x["attributes"]["version"],vers.get(x["relationships"]["preReleaseVersion"]["data"]["id"]),x["attributes"]["processingState"])
