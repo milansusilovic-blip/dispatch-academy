@@ -1,48 +1,24 @@
 {
  "photos": {
   "turbie": [
-   "Trophée d'Auguste",
-   "La Turbie",
-   "Monaco panorama"
+   "Category:Trophy of Augustus",
+   "Category:La Turbie"
   ],
   "antheor": [
-   "Anthéor",
-   "Massif de l'Esterel",
-   "Corniche d'Or"
+   "Category:Cap Roux",
+   "Category:Massif de l'Estérel"
   ],
   "theoule": [
-   "Théoule-sur-Mer",
-   "Théoule"
-  ],
-  "portovenere": [
-   "Porto Venere",
-   "Portovenere"
+   "Category:Théoule-sur-Mer"
   ],
   "manarola": [
-   "Manarola",
-   "Manarola Cinque Terre"
-  ],
-  "greve": [
-   "Greve in Chianti",
-   "Chianti landscape"
+   "Category:Manarola"
   ],
   "castellina": [
-   "Castellina in Chianti",
-   "Chianti vineyards"
-  ],
-  "siena": [
-   "Piazza del Campo",
-   "Siena Duomo",
-   "Siena"
+   "Category:Castellina in Chianti"
   ],
   "pienza": [
-   "Pienza",
-   "Pienza Val d'Orcia"
-  ],
-  "vitaleta": [
-   "Vitaleta",
-   "Val d'Orcia cypresses",
-   "Val d'Orcia"
+   "Category:Pienza"
   ]
  },
  "routes": {}
