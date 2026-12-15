@@ -98,3 +98,7 @@ let PWZ=0;
 function pwZoom(){if(!PWZ||!S||!mapEl)return;PWZ=0;try{goLL(S.home[0],S.home[1],150,1300);setTimeout(()=>{try{const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.25,w,2800)}catch(e){}},2300)}catch(e){}}
 {const _s=start;start=function(){const r=_s.apply(this,arguments);PWZ=1;return r}}
 {const _c=closeM;closeM=function(){const r=_c.apply(this,arguments);if(PWZ)setTimeout(pwZoom,250);return r}}
+/* setup screen: big START GAME button, and scroll down to it after a country is picked */
+const pwStartBtn=()=>[...document.querySelectorAll('button.pri')].find(x=>(x.getAttribute('onclick')||'')==='IA.start()');
+{const _r=renderStart;renderStart=function(){const r=_r.apply(this,arguments);const b=pwStartBtn();if(b){b.innerHTML='▶ START GAME';b.classList.add('pw-startg')}return r}}
+{const _p=pickCountry;pickCountry=function(){const r=_p.apply(this,arguments);[450,1100].forEach(t=>setTimeout(()=>{const b=pwStartBtn();if(b&&!S)b.scrollIntoView({behavior:'smooth',block:'center'})},t));return r}}

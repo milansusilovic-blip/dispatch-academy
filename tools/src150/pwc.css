@@ -18,3 +18,4 @@
 .pwc-hero .pw-fade{background:linear-gradient(180deg,#0b163000 40%,#0b163066 62%,#0b1630e6 100%)}
 .pwc-map{filter:drop-shadow(0 0 5px #0b1630cc)}
 .pwc-ln{fill:#ffd96540}
+.pw-startg{font-size:20px!important;font-weight:900!important;letter-spacing:.06em;padding:16px!important;animation:pwSG 1.6s ease-in-out infinite}@keyframes pwSG{50%{box-shadow:0 0 0 6px #f5c54255,0 6px 0 #a8801c}}
