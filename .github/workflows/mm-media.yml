@@ -1,0 +1,18 @@
+name: Mist & Miles - fetch media candidates
+on:
+  push:
+    branches: [mm-media]
+    paths: ["tools/media/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 tools/media/fetch.py
+      - run: |
+          git config user.name "media-bot"; git config user.email "media-bot@users.noreply.github.com"
+          git add media && git commit -m "media candidates" && git push origin HEAD:mm-media || echo nothing
