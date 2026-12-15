@@ -1,0 +1,354 @@
+0	$#1 w USA
+1	. Sprzedawaj w całych USA, a tutaj wydawaj zysk z gry.
+2	<b>Nina:</b> Samochód traci około #1% wartości co roku. Leasing zostawia więcej pieniędzy na kolejny import!
+3	<b>Nina:</b> Przed kupnem domu trzymaj rezerwę na co najmniej #1 miesięcy kosztów.
+4	<b>Nina:</b> Zrób sobie przyjemność – ale dopiero, gdy firma ma rezerwę.
+5	<b>Nina:</b> „Dwa najszczęśliwsze dni właściciela łodzi: dzień zakupu i dzień sprzedaży.” Najpierw sprawdź miesięczne koszty!
+6	<b>Pro Coach · wskazówka</b>Pierwszy krok: zamów produkt. Gdy dotrze, wystaw go na Panonia i zaczną przychodzić zamówienia z USA!
+7	<i>📂</i>Wczytaj grę
+8	@A → Los Angeles
+9	Łódź potrzebuje miejsca (pomost lub marina), paliwa i trochę opieki co roku.
+10	Jednorazowa przyjemność. Nina mówi: kup, gdy firma ma rezerwę, nie wcześniej!
+11	Niezawodne auto na co dzień.
+12	Stalowy chronograf na twój pierwszy wielki miesiąc.
+13	Superjacht potrzebuje pełnej załogi, paliwa i dużego miejsca w marinie. Właściciele często wydają #1% ceny rocznie tylko na utrzymanie.
+14	Używane auto kosztuje mniej, ale co miesiąc płacisz ubezpieczenie i benzynę. W USA prawie każdy potrzebuje auta.
+15	Dom na weekendy w górach. Odśnieżanie i ogrzewanie kosztują zimą więcej, a wielu wynajmuje domek turystom.
+16	Açaí + świeże zbiory
+17	Banki + biznes
+18	Ziarna z farmy
+19	Omijaj korki. Ładuj w domu przez noc.
+20	Duże miasto zakupów
+21	Największe miasto
+22	Brazylijska kawa specialty ziarnista #1 kg
+23	Jasne mieszkanie z #1 sypialnią wysoko, blisko rzeki i pociągów.
+24	Kup
+25	Kupuj tam, gdzie się produkuje
+26	Kupno domu w USA: płacisz około #1% wkładu, bank pożycza resztę (kredyt hipoteczny, około #2% odsetek na #3 lat). Co roku płacisz też podatek od nieruchomości i ubezpieczenie.
+27	Anuluj
+28	Stolica + usługa adresowa
+29	Ładowanie w domu kosztuje dużo mniej niż benzyna. Leasing jest popularny przy autach elektrycznych, bo technologia szybko się zmienia.
+30	Chiny → @A (ChAFTA)
+31	Miejski e-rower
+32	Miejski e-rower · Dowolne miasto
+33	Klasyczny zegarek
+34	Klasyczny zegarek · Prezent dla siebie
+35	Blisko portów
+36	Coach liczy za ciebie
+37	Coach wyjaśnia etykiety
+38	Coach wyjaśnia kiedy
+39	Coach pokazuje każdy krok
+40	Coach pokazuje, ile ci zostaje
+41	Właściciele mieszkań płacą miesięczną opłatę HOA za basen, siłownię i budynek. Na Florydzie ubezpieczenie od powodzi i burz to duży dodatkowy koszt.
+42	Załoga, kucharz i pięć kabin. Ostateczne marzenie.
+43	Usuń i zacznij od nowa
+44	Kaucja (#1 miesiąc)
+45	Wkład własny (#1%)
+46	Sukienki, torebki, sneakersy
+47	Każde miasto słynie z czegoś innego.
+48	Elektryczny SUV
+49	Elektryczny SUV · Dowolne miasto
+50	Miłej podróży!
+51	Nawet jeśli mieszkasz za granicą
+52	Wszystko poniżej jest teraz twoje:
+53	Dom rodzinny
+54	Dom rodzinny · Austin, TX
+55	Wentylatory + osłony słoneczne się wyprzedają
+56	Szybkie auta są dużo droższe w ubezpieczeniu, zwłaszcza dla młodych kierowców. Fajnie się jeździ – drogo się utrzymuje.
+57	Szybko rośnie
+58	Najpierw odblokuj USA Pro
+59	Łódź wędkarska
+60	Łódź wędkarska · Tampa, FL
+61	Lataj gdziekolwiek w USA według własnego planu.
+62	GmbH · CHF #1
+63	Świetnie!
+64	Wyższa cena, zadowoleni klienci
+65	Domy, auta, łodzie
+66	Ogromny rynek
+67	Skład + ostrzeżenia
+68	Międzynarodowe miasto
+69	To twoje!
+70	Maseczki w płachcie K-beauty
+71	Trzymaj wiele gier
+72	Portowe miasto Korei
+73	Zamówienia na żywo na mapie USA
+74	Kanton z niskimi podatkami
+75	Niższe koszty
+76	Wierni klienci gracze
+77	Luksusowe życie
+78	Maseczki, serum, płatki tonizujące
+79	Miami, FL · Tydzień #1 · $#2 · zapisano #3 gru
+80	Środek USA
+81	W dużych miastach USA większość najpierw wynajmuje. Płacisz miesiąc kaucji, a potem czynsz co miesiąc. Bez wkładu i możesz się wyprowadzić w każdej chwili.
+82	Jacht motorowy #1 ft
+83	Jacht motorowy #1 ft · Fort Lauderdale, FL
+84	Wyprowadź się
+85	Nazwa na każdym kartonie
+86	Następnego dnia u większości
+87	Dalej: 🇧🇷 Brazylia →
+88	Dalej: 🇯🇵 Japonia · 🇧🇷 Brazylia →
+89	Brak stanowego podatku dochodowego
+90	Tydzień słońca, surfingu i odpoczynku.
+91	Zakup jednorazowy · bez subskrypcji · Przywróć zakupy w Sklepie.<br>Wszystko kosztuje tylko pieniądze z gry – bez realnej wartości.
+92	Kupione
+93	Penthouse z widokiem na ocean
+94	Penthouse z widokiem na ocean · Miami Beach, FL
+95	Telefon, laptop, hulajnoga, motocykl… (za darmo dla wszystkich)
+96	Pickup
+97	Pickup · Dowolne miasto
+98	Pickupy to najlepiej sprzedające się auta w USA. Zapłać od razu albo weź leasing i płać co miesiąc.
+99	Port @A
+100	Produkty premium
+101	Cena
+102	Cena za podróż
+103	Cena, MOQ, warunki FOB
+104	Ceny i koszty to uproszczone przykłady z USA (gru #1). Tylko pieniądze z gry – bez realnej wartości.
+105	Ceny z VAT
+106	Życie prywatne
+107	Podróż prywatnym odrzutowcem
+108	Podróż prywatnym odrzutowcem · Dowolne miasto w USA
+109	Własna marka na każdym kartonie
+110	Pieniądze startowe Pro
+111	Produkty gotowe do sprzedaży
+112	Kupione poziomy pozostają odblokowane.
+113	Spokojna strefa wolnocłowa
+114	Cichy, szybki i tani w użyciu. Ładuj w domu.
+115	Wynajmij
+116	Wynajem prywatnego odrzutowca kosztuje tysiące dolarów za godzinę lotu. Prawdziwy luksus!
+117	Odpoczynek to też część biznesu. Loty, hotel i jedzenie na tydzień.
+118	Zasady dla kosmetyków
+119	Żegluj o zachodzie słońca z wiatrem – prawie bez paliwa.
+120	Żaglówka #1 ft
+121	Żaglówka #1 ft · San Diego, CA
+122	Żaglówki korzystają z wiatru, więc paliwo jest tanie. Opłaty za marinę i roczna opieka (około #1% ceny) to główne koszty.
+123	Zapisz tutaj bieżącą grę
+124	Szkocja
+125	Fracht morski
+126	Zobacz USA Pro
+127	Sprzedaj za $#1
+128	Sprzedawaj w całej Australii
+129	Wysyłka do każdego stanu
+130	Krótka droga na wschodnie wybrzeże USA
+131	Domek narciarski
+132	Domek narciarski · Kolorado
+133	Slot #1 · @A
+134	Slot #1 · pusty
+135	Drobne towary + zabawki
+136	Serum ze śluzu ślimaka #1 ml
+137	Sportowe coupé
+138	Sportowe coupé · Dowolne miasto
+139	Pieniądze startowe
+140	Kamienna willa, basen infinity i widok na wzgórza.
+141	Kawalerka z widokiem
+142	Kawalerka z widokiem · Chicago, IL
+143	Szwajcarsko-włoskie południe
+144	Wielkie centrum Północy
+145	Stolica
+146	Najtańszy sposób poruszania się po mieście w USA. Bez ubezpieczenia i parkingu.
+147	Dom marzeń. W Kalifornii podatek od nieruchomości to około #1% ceny rocznie, plus opieka nad basenem i ogrodnik.
+148	Potem #1% podatku od firm
+149	Wskazówki podczas gry
+150	Ostatnie piętro, widok na ocean, basen i siłownia w budynku.
+151	Hit sprzedaży w USA
+152	Holuje twoją łódź i wozi kartony do magazynu.
+153	Wtyczka UK + UKCA gotowe
+154	USA Sprzedaż online Pro
+155	Odblokuj listę marzeń. Potem kupuj wszystko za <b>pieniądze zarobione w grze</b>.
+156	Używany sedan
+157	Używany sedan · Dowolne miasto
+158	Wakacje na Hawajach
+159	Wakacje na Hawajach · Waikiki, HI
+160	Willa z basenem
+161	Willa z basenem · Los Angeles, CA
+162	Willa, penthouse, auto sportowe, jacht, prywatny odrzutowiec
+163	Weekendowe wypady po Zatoce. Potrzebny pomost lub przyczepa.
+164	Witaj w domu!
+165	Witaj w<br><em>@A Pro</em> 🇦🇪
+166	Witaj w<br><em>Australia Pro</em> 🇦🇺
+167	Witaj w<br><em>Brazylii</em> 🇧🇷
+168	Witaj w<br><em>China Pro</em> 🇨🇳
+169	Witaj w<br><em>Japonii</em> 🇯🇵
+170	Witaj w<br><em>Korei Płd.</em> 🇰🇷
+171	Witaj w<br><em>Swiss Pro</em> 🇨🇭
+172	Witaj w<br><em>UK Pro</em> 🇬🇧
+173	Witaj w<br><em>USA Pro</em> 🇺🇸
+174	Zachodnie wybrzeże
+175	Bezprzewodowe słuchawki z etui
+176	Drewniany domek przy stokach. Śnieg od listopada do kwietnia.
+177	Później możesz dodać więcej produktów.
+178	Tu będzie siedziba twojej firmy.
+179	Bieżąca gra zostanie <b>usunięta</b>:<br>@A · Tydzień #1 · $#2
+180	Twoje pierwsze <em>zamówienia z USA</em><br>– spakowane i wysłane
+181	Twój dom
+182	Twoja szwajcarska firma
+183	Sklep jest otwarty, ale na Panonia nie ma produktów. Zamów produkt, a gdy dotrze, wystaw go – wtedy zamówienia zaczną tu przychodzić.
+184	Tu będzie twój magazyn. Stąd wyjeżdżają zamówienia.
+185	wkład $#1
+186	jednorazowo
+187	lub leasing $#1/mies.
+188	lub 📝 Leasing
+189	miesięcznie
+190	za podróż
+191	−$#1 / mies.
+192	⌚ Swiss Made
+193	⌨️ Klawiatury
+194	▶ Wczytaj
+195	▶ Otwórz Chiny
+196	▶ Otwórz mój sklep
+197	▶ Zamów teraz
+198	▶ Załóż firmę
+199	☕ Kawa specialty
+200	⚓ Port @A
+201	⚓ Pomost
+202	⚓ Pomost $#1/mies.
+203	⚓ Marina
+204	⚓ Marina $#1/mies.
+205	⚓ Port Santos
+206	⚠️ Zacząć nową grę?
+207	⚡ Szybka wysyłka
+208	⚡ Prąd
+209	⚡ Prąd $#1/mies.
+210	⛵ Łodzie
+211	⛽ Paliwo
+212	⛽ Paliwo $#1/mies.
+213	⛽ Benzyna
+214	⛽ Benzyna $#1/mies.
+215	✅ Bieżąca gra zawsze zapisuje się automatycznie (za darmo dla wszystkich).
+216	✈️ Samolot · szybciej
+217	✈️ Zarezerwuj za $#1
+218	✈️ Podróże prywatnym odrzutowcem
+219	✓ Gotowe
+220	✓ Odbyłeś tę podróż #1×.
+221	✕ Wróć do biurka
+222	✨ Życie
+223	✨ Nowa gra
+224	❄️ Śnieg + ogrzewanie
+225	❄️ Śnieg + ogrzewanie $#1/mies.
+226	⭐ Jakość premium
+227	🇨🇳 #1% cła
+228	🇺🇸 @A otwarty w Miami, FL
+229	🇺🇸 Coach FDA / MOCRA
+230	🇺🇸 Zasady FDA dla żywności
+231	🇺🇸 Życie <em>prywatne</em>
+232	🇺🇸 Życie prywatne jest częścią
+233	🇺🇸 Odblokuj USA Pro
+234	🌀 Ubezpieczenie od powodzi
+235	🌀 Ubezpieczenie od powodzi $#1/mies.
+236	🌱 Farma pod São Paulo
+237	🎧 Słuchawki
+238	🎪 Najpierw targi
+239	🏊 Basen + ogród
+240	🏊 Basen + ogród $#1/mies.
+241	🏎️ Sportowe coupé
+242	🏔️ Domek narciarski · Kolorado
+243	🏙️ Penthouse · Miami
+244	🏠 Domy
+245	🏡 Życie prywatne
+246	🏢 Firma w strefie wolnej
+247	🏢 Opłata HOA
+248	🏢 Opłata HOA $#1/mies.
+249	🏢 Własna Pty Ltd
+250	🏢 Własna UK Ltd
+251	🏦 Kup · wkład $#1
+252	🏦 Kredyt hipoteczny
+253	🏦 Kredyt hipoteczny $#1/mies.
+254	🏦 Szwajcarskie konto bankowe
+255	🏭 Prosto z fabryki
+256	🏭 Fabryka w Pusan
+257	🏭 Fabryka w Osace
+258	🏭 Prosto do fabryki
+259	🏷️ Kupiono: #1
+260	🏷️ Etykieta po angielsku
+261	🏷️ Własna marka
+262	👑 Luksusowe życie
+263	👑 Odblokuj Luksusowe życie · $#1
+264	👗 Linia modowa
+265	👨‍✈️ Załoga
+266	👨‍✈️ Załoga $#1/mies.
+267	💬 Negocjuj jak zawodowiec
+268	💱 Coach walutowy
+269	💵 $#1 pieniędzy z gry
+270	💵 Kup za $#1
+271	💵 Twoje pieniądze z gry
+272	💾 #1 sloty zapisu
+273	💾 Nadpisz
+274	💾 Zapisz grę
+275	💾 Zapisz tutaj
+276	💾 Najpierw zapisz w slocie
+277	💾 Zapisane gry
+278	💾 Zapisano w slocie #1
+279	📂 Wczytaj grę
+280	📆 Co #1 dni <b>$#2</b> jest płacone automatycznie z pieniędzy z gry. Następna płatność: dzień #3.
+281	📆 Nowe koszty miesięczne
+282	📆 brak kosztów miesięcznych
+283	📆 −$#1/mies.
+284	📍 Dowolne miasto w USA
+285	📍 Dowolne miasto
+286	📍 Prezent dla siebie
+287	📝 Leasing · $#1 / mies.
+288	📡 FCC + baterie
+289	📦 Pakuję sam
+290	📦 Własna marka
+291	🔌 Wtyczka typu I + RCM
+292	🔍 Inne miasto w USA…
+293	🔎 Zamów produkt
+294	🔑 Czynsz
+295	🔑 Czynsz $#1/mies.
+296	🔑 Wynajmij za $#1 / mies.
+297	🔒 USA Pro
+298	🔓 Luksus $#1
+299	🔥 Letnie hity
+300	🔧 Utrzymanie
+301	🔧 Utrzymanie $#1/mies.
+302	🗺️ Sprzedawaj w #1 stanach
+303	🚀 Znajdź pierwszą fabrykę · #1 dotknięcia
+304	🚀 Załóż szwajcarską firmę · #1 dotknięcia
+305	🚀 Zamów pierwszy produkt · #1 dotknięcia
+306	🚀 Otwórz sklep w @A · #1 dotknięcia
+307	🚀 Otwórz sklep AU · #1 dotknięcia
+308	🚀 Otwórz sklep UK · #1 dotknięcia
+309	🚀 Otwórz sklep w USA · #1 dotknięcia
+310	🚗 Auta
+311	🚚 Od wybrzeża do wybrzeża
+312	🚢 Pusan → USA
+313	🚢 Morze · taniej
+314	🚢 Wysyłka do USA
+315	🛃 Cło #1%
+316	🛃 Import z EORI
+317	🛍️ Sprzedawaj #1 mln Brytyjczyków
+318	🛍️ Małe przyjemności
+319	🛒 Jeszcze nic na sprzedaż
+320	🛡️ Ubezpieczenie
+321	🛡️ Ubezpieczenie $#1/mies.
+322	🛥️ Jacht motorowy #1 ft
+323	🧑‍🏫 Pro Coach
+324	🧖 Linia K-beauty
+325	🧾 #1% podatku do AED #2k
+326	🧾 Podatek od nieruchomości
+327	🧾 Podatek od nieruchomości $#1/mies.
+328	🧾 VAT #1% bez trudu
+329	🫐 Superfoods
+330	#1 sypialnie, garaż, cicha ulica. W Teksasie nie ma stanowego podatku dochodowego.
+331	#1 · Jak wysyłasz? 🚚
+332	#1 · Ile zamówić? 📦
+333	#1 · Nazwij swoją markę ✍️
+334	#1 · Nazwij swoją firmę ✍️
+335	#1 · Nazwij swój sklep ✍️
+336	#1 · Wybierz miasto 📍
+337	#1 · Wybierz miasto fabryki 🏭
+338	#1 · Wybierz pierwszy produkt 🛍️
+339	#1 · Od czego zaczynasz? 🎪
+340	#1 · Jaki typ firmy? 🏢
+341	#1 · dużo
+342	#1 · normalnie
+343	#1 · test
+344	#1–#2 mph w #3 sekund. Fajnie, ale ubezpieczenie jest wysokie!
+345	Kupuj w <em>fabryce</em><br>– wysyłaj do USA
+346	Własna <em>firma w UK</em><br>– sprzedawaj #1 mln Brytyjczyków
+347	Własna <em>Pty Ltd</em><br>– sprzedawaj w całej Australii
+348	Twoja firma w <em>@A</em><br>– brama do Zatoki
+349	Twoja <em>szwajcarska</em> firma<br>+ szwajcarskie konto
+350	<em>K-beauty</em> z Pusan<br>– sprzedawane w USA
+351	<em>Elektronika</em> z Osaki<br>– sprzedawana w USA
+352	<em>Kawa</em> z Brazylii<br>– sprzedawana w USA
+353	#1 nowe rynki<br>– <em>jedna cena</em>

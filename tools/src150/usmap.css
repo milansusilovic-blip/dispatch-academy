@@ -1,0 +1,17 @@
+#usb{pointer-events:none;transition:opacity .4s}#usb path{fill:none;stroke:#ffffff;stroke-opacity:.85;stroke-width:1.1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+body.mapw #usb path{stroke:#ffffff}
+#stl{display:none!important}
+#usl{pointer-events:none;transition:opacity .3s}#usl text{font-family:Montserrat,sans-serif;font-weight:800;fill:#7d5f22;fill-opacity:.78;text-anchor:middle;letter-spacing:.06em;paint-order:stroke;stroke:#fdf3d8;stroke-width:2.5px;stroke-opacity:.8;vector-effect:non-scaling-stroke}
+#usl line{stroke:#7d5f22;stroke-opacity:.55}
+body.big #bxStars{display:none}
+.usb-ban{position:absolute;inset:0;background-size:cover;background-position:center}
+.usb-map{position:absolute;right:2%;top:8%;width:64%;height:78%}.usb-map svg{width:100%;height:100%}
+.usb-rt{animation:usbRt 1.2s linear infinite}@keyframes usbRt{to{stroke-dashoffset:-16}}
+.usb-pop{position:absolute;background:#2ecc8f;color:#06301e;font-weight:900;font-size:12px;border-radius:9px;padding:2px 7px;box-shadow:0 3px 8px #0006;animation:usbPop 2.6s ease-in-out infinite;opacity:0}
+@keyframes usbPop{0%{opacity:0;transform:translateY(6px) scale(.8)}15%,60%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+.usb-h{position:absolute;left:14px;bottom:14px;font-weight:900;font-size:19px;line-height:1.12;color:#fff;text-shadow:0 3px 10px #000}.usb-h em{font-style:normal;color:#ffd965}
+body.bxfs.big #mapBox{bottom:62px}
+body.bxfs.big #app{display:none}
+#sbEmpty{position:absolute;left:14px;right:14px;bottom:18px;z-index:5;background:#0b1630f2;border:2px solid #f5c542;border-radius:18px;padding:14px;color:#fff;text-align:center;box-shadow:0 8px 24px #0009}
+#sbEmpty b{display:block;font-size:17px;color:#ffd965}#sbEmpty p{font-size:13px;color:#cfd8ee;margin:6px 0 10px;line-height:1.4}
+#sbEmpty .r{display:flex;gap:8px}#sbEmpty button{flex:1;padding:10px;font-size:14px}
