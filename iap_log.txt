@@ -1,44 +1,150 @@
+version 1.3.1 READY_FOR_SALE
 version 1.3.0 READY_FOR_SALE
 version 1.2.1 READY_FOR_SALE
 version 1.2.0 READY_FOR_SALE
-version 1.1.0 READY_FOR_SALE
-existing: ['pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_fleet_gold', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_japan', 'pd_mk_korea', 'pd_office_bigwh', 'pd_office_modern', 'pd_photos', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_warehouse2']
+existing: ['pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_fleet_gold', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_map_bright', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_japan', 'pd_mk_korea', 'pd_office_bigwh', 'pd_office_modern', 'pd_photos', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_warehouse2']
 territories 175
-pd_map_bright created 6846949028
+pd_level_china created 6847441196
   loc en-US
-ERR GET /v2/inAppPurchases/6846949028/iapPriceSchedule 404 {
+ERR GET /v2/inAppPurchases/6847441196/iapPriceSchedule 404 {
   "errors" : [ {
-    "id" : "e02465c0-f1db-4fa9-b365-d92504e82aad",
+    "id" : "e866591a-56c2-47b3-91aa-0d5412a815d3",
     "status" : "404",
     "code" : "NOT_FOUND",
     "title" : "The specified resource does not exist",
-    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6846949028'"
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6847441196'"
   } ]
 }
-  price 0.99
-ERR GET /v2/inAppPurchases/6846949028/inAppPurchaseAvailability 404 {
+  price 9.99
+ERR GET /v2/inAppPurchases/6847441196/inAppPurchaseAvailability 404 {
   "errors" : [ {
-    "id" : "9d70b578-ddf8-4408-8327-68cb1039eff8",
+    "id" : "82422421-952d-4308-b7b2-695cf33be66e",
     "status" : "404",
     "code" : "NOT_FOUND",
     "title" : "The specified resource does not exist",
-    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6846949028'"
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6847441196'"
   } ]
 }
   availability
   screenshot
   state MISSING_METADATA
-  price 14.99
-ERR PATCH /v1/inAppPurchaseLocalizations/b5799148-6660-4f52-a2ab-a97a0dd37275 409 {
+pd_cn_furniture created 6847441442
+  loc en-US
+ERR GET /v2/inAppPurchases/6847441442/iapPriceSchedule 404 {
   "errors" : [ {
-    "id" : "aa3030c6-d288-47b7-bf75-e9ea231279b4",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.UNMODIFIABLE",
-    "title" : "The provided entity contains a field that can not be modified in the current state",
-    "detail" : "Cannot edit InAppPurchaseLocalization when it is in ACTIVE state",
-    "source" : {
-      "pointer" : "/data/attributes/state"
-    }
+    "id" : "7020c159-4cd5-4546-af50-c1cdd227b42e",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6847441442'"
   } ]
 }
-bundle updated
+  price 2.99
+ERR GET /v2/inAppPurchases/6847441442/inAppPurchaseAvailability 404 {
+  "errors" : [ {
+    "id" : "8e3c2ced-ae46-4ff5-8b67-c14205222b62",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6847441442'"
+  } ]
+}
+  availability
+  screenshot
+  state MISSING_METADATA
+pd_level_uk created 6847441528
+  loc en-US
+ERR GET /v2/inAppPurchases/6847441528/iapPriceSchedule 404 {
+  "errors" : [ {
+    "id" : "ac145d55-00c1-4d73-935c-a408e066e1f1",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6847441528'"
+  } ]
+}
+  price 9.99
+ERR GET /v2/inAppPurchases/6847441528/inAppPurchaseAvailability 404 {
+  "errors" : [ {
+    "id" : "e635023f-a54b-46d3-b47a-aa35e7433324",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6847441528'"
+  } ]
+}
+  availability
+  screenshot
+  state MISSING_METADATA
+pd_level_au created 6847441417
+  loc en-US
+ERR GET /v2/inAppPurchases/6847441417/iapPriceSchedule 404 {
+  "errors" : [ {
+    "id" : "91bae284-09eb-4f9a-a918-17b0fe4ab01d",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6847441417'"
+  } ]
+}
+  price 9.99
+ERR GET /v2/inAppPurchases/6847441417/inAppPurchaseAvailability 404 {
+  "errors" : [ {
+    "id" : "24dcde72-3b12-4539-bb8b-2961ec439ed9",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6847441417'"
+  } ]
+}
+  availability
+  screenshot
+  state MISSING_METADATA
+pd_level_uae created 6847441477
+  loc en-US
+ERR GET /v2/inAppPurchases/6847441477/iapPriceSchedule 404 {
+  "errors" : [ {
+    "id" : "eeea64c9-7630-44d9-8fa3-1c637e3ab1f6",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6847441477'"
+  } ]
+}
+  price 9.99
+ERR GET /v2/inAppPurchases/6847441477/inAppPurchaseAvailability 404 {
+  "errors" : [ {
+    "id" : "7d929d29-05a8-49d2-9608-5d3af338eb6a",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6847441477'"
+  } ]
+}
+  availability
+  screenshot
+  state MISSING_METADATA
+pd_level_swiss created 6847441389
+  loc en-US
+ERR GET /v2/inAppPurchases/6847441389/iapPriceSchedule 404 {
+  "errors" : [ {
+    "id" : "c2093ae4-fb4b-40b8-a65e-3815802c291c",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6847441389'"
+  } ]
+}
+  price 14.99
+ERR GET /v2/inAppPurchases/6847441389/inAppPurchaseAvailability 404 {
+  "errors" : [ {
+    "id" : "4cf79491-11a8-4caa-bb1e-f246ff8715db",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6847441389'"
+  } ]
+}
+  availability
+  screenshot
+  state MISSING_METADATA
