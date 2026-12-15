@@ -19,3 +19,5 @@
 .pwc-map{filter:drop-shadow(0 0 5px #0b1630cc)}
 .pwc-ln{fill:#ffd96540}
 .pw-startg{font-size:20px!important;font-weight:900!important;letter-spacing:.06em;padding:16px!important;animation:pwSG 1.6s ease-in-out infinite}@keyframes pwSG{50%{box-shadow:0 0 0 6px #f5c54255,0 6px 0 #a8801c}}
+body.pwz #app{transform:translateY(calc(100% - 46px))!important;transition:transform .7s cubic-bezier(.2,.8,.2,1)!important}
+body.pwz #mapBox{bottom:62px!important;height:calc(100dvh - var(--hd,54px) - 62px)!important;max-height:none!important}

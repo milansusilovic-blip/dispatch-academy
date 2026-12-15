@@ -660,6 +660,8 @@ body.bxfs.big #app{display:none}
 .pwc-map{filter:drop-shadow(0 0 5px #0b1630cc)}
 .pwc-ln{fill:#ffd96540}
 .pw-startg{font-size:20px!important;font-weight:900!important;letter-spacing:.06em;padding:16px!important;animation:pwSG 1.6s ease-in-out infinite}@keyframes pwSG{50%{box-shadow:0 0 0 6px #f5c54255,0 6px 0 #a8801c}}
+body.pwz #app{transform:translateY(calc(100% - 46px))!important;transition:transform .7s cubic-bezier(.2,.8,.2,1)!important}
+body.pwz #mapBox{bottom:62px!important;height:calc(100dvh - var(--hd,54px) - 62px)!important;max-height:none!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@400;600;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
 <script>window.echarts={registerMap:function(n,g){if(n==='world')window.__WORLD=g}};</script>
@@ -3437,7 +3439,7 @@ function pwcBan(k){if(k==='mk_all')return `<div class="usb-ban pwc-tri">${['mk_k
 {const _r=roOffer;roOffer=function(o){try{if(o&&(PWCD[o.buy]||o.buy==='mk_all'))o=Object.assign({},o,{ban:pwcBan(o.buy)})}catch(e){}return _r(o)}}
 /* new game (game screen): after the welcome window closes, zoom into the chosen country, then out to the whole world */
 let PWZ=0;
-function pwZoom(){if(!PWZ||!S||!mapEl)return;PWZ=0;try{goLL(S.home[0],S.home[1],150,1300);setTimeout(()=>{try{const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.25,w,2800)}catch(e){}},2300)}catch(e){}}
+function pwZoom(){if(!PWZ||!S||!mapEl)return;PWZ=0;try{document.body.classList.add('pwz');setTimeout(()=>{try{mW=mapEl.clientWidth||mW;mH=mapEl.clientHeight||mH;goLL(S.home[0],S.home[1],150,1300)}catch(e){}},80);setTimeout(()=>{try{const w=FW*1.02;goTo(FW/2,FH*.5,w,2800)}catch(e){}setTimeout(()=>{document.body.classList.remove('pwz');setTimeout(()=>{try{mW=mapEl.clientWidth||mW;mH=mapEl.clientHeight||mH;const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.12,w,600)}catch(e){}},120)},3300)},2600)}catch(e){document.body.classList.remove('pwz')}}
 {const _s=start;start=function(){const r=_s.apply(this,arguments);PWZ=1;return r}}
 {const _c=closeM;closeM=function(){const r=_c.apply(this,arguments);if(PWZ)setTimeout(pwZoom,250);return r}}
 /* setup screen: big START GAME button, and scroll down to it after a country is picked */

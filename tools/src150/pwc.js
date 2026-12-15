@@ -95,7 +95,7 @@ function pwcBan(k){if(k==='mk_all')return `<div class="usb-ban pwc-tri">${['mk_k
 {const _r=roOffer;roOffer=function(o){try{if(o&&(PWCD[o.buy]||o.buy==='mk_all'))o=Object.assign({},o,{ban:pwcBan(o.buy)})}catch(e){}return _r(o)}}
 /* new game (game screen): after the welcome window closes, zoom into the chosen country, then out to the whole world */
 let PWZ=0;
-function pwZoom(){if(!PWZ||!S||!mapEl)return;PWZ=0;try{goLL(S.home[0],S.home[1],150,1300);setTimeout(()=>{try{const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.25,w,2800)}catch(e){}},2300)}catch(e){}}
+function pwZoom(){if(!PWZ||!S||!mapEl)return;PWZ=0;try{document.body.classList.add('pwz');setTimeout(()=>{try{mW=mapEl.clientWidth||mW;mH=mapEl.clientHeight||mH;goLL(S.home[0],S.home[1],150,1300)}catch(e){}},80);setTimeout(()=>{try{const w=FW*1.02;goTo(FW/2,FH*.5,w,2800)}catch(e){}setTimeout(()=>{document.body.classList.remove('pwz');setTimeout(()=>{try{mW=mapEl.clientWidth||mW;mH=mapEl.clientHeight||mH;const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.12,w,600)}catch(e){}},120)},3300)},2600)}catch(e){document.body.classList.remove('pwz')}}
 {const _s=start;start=function(){const r=_s.apply(this,arguments);PWZ=1;return r}}
 {const _c=closeM;closeM=function(){const r=_c.apply(this,arguments);if(PWZ)setTimeout(pwZoom,250);return r}}
 /* setup screen: big START GAME button, and scroll down to it after a country is picked */
