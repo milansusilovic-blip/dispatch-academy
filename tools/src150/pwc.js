@@ -93,5 +93,8 @@ const PWCT={cn:'Buy from the <em>factory</em><br>– ship to the USA',uk:'Your o
 function pwcBan(k){if(k==='mk_all')return `<div class="usb-ban pwc-tri">${['mk_kr','mk_jp','mk_br'].map(q=>`<div style="background-image:url(${PWCP[PWCD[q].h]})"><b>${PWCD[q].f}</b></div>`).join('')}<div class="pwc-trif"></div><div class="usb-h">#3 new markets<br>– <em>one price</em></div></div>`.replace('#3','3');
  const c=PWCD[k];return `<div class="usb-ban" style="background-image:linear-gradient(90deg,#0b1630b8 0%,#0b163040 42%,#0b163000 65%),url(${PWCP[c.h]})"><div class="usb-map">${pwcMap(c)}</div><span class="usb-pop" style="left:58%;top:30%">+$${k==='ch'?'250':'18'}</span><span class="usb-pop" style="left:78%;top:58%;animation-delay:1.3s">+$${k==='ch'?'90':'24'}</span><div class="usb-h">${PWCT[k]}</div></div>`}
 {const _r=roOffer;roOffer=function(o){try{if(o&&(PWCD[o.buy]||o.buy==='mk_all'))o=Object.assign({},o,{ban:pwcBan(o.buy)})}catch(e){}return _r(o)}}
-/* new game: zoom into the chosen country first, then zoom out so the whole world map is visible */
-{const _s=start;start=function(){const r=_s.apply(this,arguments);try{goLL(S.home[0],S.home[1],170)}catch(e){}setTimeout(()=>{try{if(S&&mapEl&&S.day<1){const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.25,w,2800)}}catch(e){}},2100);return r}}
+/* new game (game screen): after the welcome window closes, zoom into the chosen country, then out to the whole world */
+let PWZ=0;
+function pwZoom(){if(!PWZ||!S||!mapEl)return;PWZ=0;try{goLL(S.home[0],S.home[1],150,1300);setTimeout(()=>{try{const w=FW*1.02,asp=mH/mW;goTo(FW/2,FH*.5+w*asp*.25,w,2800)}catch(e){}},2300)}catch(e){}}
+{const _s=start;start=function(){const r=_s.apply(this,arguments);PWZ=1;return r}}
+{const _c=closeM;closeM=function(){const r=_c.apply(this,arguments);if(PWZ)setTimeout(pwZoom,250);return r}}
