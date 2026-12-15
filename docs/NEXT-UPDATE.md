@@ -37,7 +37,7 @@ iOS: each needs a review screenshot (1290x2796) and is attached to the 1.0.1 sub
 - Build with version_name 1.0.1
 
 ## What's new (store text, en-US)
-New: Heart of the Balkans Grand Tour and a Mediterranean pack — French Riviera, Cinque Terre, Tuscany and the Amalfi Coast, with photo stops on every route. Free stickers after every ride for your case, Instagram Story images of your rides, a route calculator for real trips, a clearer world map with Day/Night mode, and Europe sorted by region.
+New: Heart of the Balkans Grand Tour and a Mediterranean pack — French Riviera, Cinque Terre, Tuscany and the Amalfi Coast, with photo stops on every route. Free stickers after every ride for your case, shareable Story images of your rides, a route calculator for real trips, a clearer world map with Day/Night mode, and Europe sorted by region.
 
 ## Later (not in 1.0.1)
 - Instagram direct "Sharing to Stories": needs a Meta App ID (set IG_APP_ID + iOS plugin, see resources/ios/IgStoriesPlugin.swift)
