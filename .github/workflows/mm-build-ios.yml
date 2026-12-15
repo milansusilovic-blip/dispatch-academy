@@ -72,6 +72,8 @@ jobs:
           plutil -replace ITSAppUsesNonExemptEncryption -bool NO "$PL"
           plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' "$PL"
           plutil -replace UIRequiresFullScreen -bool YES "$PL"
+          plutil -replace NSPhotoLibraryAddUsageDescription -string "Save your Mist & Miles Story images to Photos." "$PL"
+          plutil -replace LSApplicationQueriesSchemes -json '["instagram-stories"]' "$PL"
           npx cap sync ios
           ls ios/App
 
