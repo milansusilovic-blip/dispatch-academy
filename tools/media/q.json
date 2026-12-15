@@ -1,17 +1,49 @@
-{"photos":{
- "eze":["Èze village"],"turbie":["La Turbie Monaco"],"menton":["Menton old town"],
- "dramont":["Cap du Dramont"],"antheor":["Esterel Anthéor"],"theoule":["Théoule-sur-Mer"],
- "galetas":["Lac de Sainte-Croix"],"moustiers":["Moustiers-Sainte-Marie"],"sublime":["Gorges du Verdon"],
- "portovenere":["Portovenere"],"riomaggiore":["Riomaggiore"],"manarola":["Manarola"],
- "greve":["Greve in Chianti"],"castellina":["Castellina in Chianti"],"siena":["Piazza del Campo Siena"],
- "pienza":["Pienza"],"vitaleta":["Cappella della Madonna di Vitaleta"],"montalcino":["Montalcino"],
- "positano":["Positano"],"furore":["Fiordo di Furore"],"ravello":["Ravello"]},
-"routes":{
- "corniche":[[7.2620,43.7102],[7.3591,43.7333],[7.4005,43.7445],[7.4977,43.7747]],
- "esterel":[[6.7686,43.4253],[6.8495,43.4155],[6.8930,43.4397],[6.9410,43.5076]],
- "verdon":[[6.2045,43.7924],[6.2216,43.8459],[6.3405,43.7810],[6.3986,43.7944]],
- "cinque":[[9.8370,44.0510],[9.8240,44.1025],[9.7370,44.0990],[9.7290,44.1067]],
- "chianti":[[11.2558,43.7696],[11.3170,43.5848],[11.2865,43.4710],[11.3308,43.3188]],
- "orcia":[[11.6790,43.0768],[11.6197,43.0663],[11.6050,43.0577],[11.4890,43.0577]],
- "amalfi":[[14.4848,40.6281],[14.5486,40.6185],[14.6027,40.6340],[14.6116,40.6491]],
- "riviera":[[7.2620,43.7102],[7.4246,43.7384],[7.7760,43.8159],[8.9463,44.4056],[9.2120,44.3036],[9.8240,44.1025],[10.4017,43.7228],[11.2558,43.7696],[11.3308,43.3188]]}}
+{
+ "photos": {
+  "turbie": [
+   "Trophée d'Auguste",
+   "La Turbie",
+   "Monaco panorama"
+  ],
+  "antheor": [
+   "Anthéor",
+   "Massif de l'Esterel",
+   "Corniche d'Or"
+  ],
+  "theoule": [
+   "Théoule-sur-Mer",
+   "Théoule"
+  ],
+  "portovenere": [
+   "Porto Venere",
+   "Portovenere"
+  ],
+  "manarola": [
+   "Manarola",
+   "Manarola Cinque Terre"
+  ],
+  "greve": [
+   "Greve in Chianti",
+   "Chianti landscape"
+  ],
+  "castellina": [
+   "Castellina in Chianti",
+   "Chianti vineyards"
+  ],
+  "siena": [
+   "Piazza del Campo",
+   "Siena Duomo",
+   "Siena"
+  ],
+  "pienza": [
+   "Pienza",
+   "Pienza Val d'Orcia"
+  ],
+  "vitaleta": [
+   "Vitaleta",
+   "Val d'Orcia cypresses",
+   "Val d'Orcia"
+  ]
+ },
+ "routes": {}
+}
