@@ -1,0 +1,571 @@
+0	$#1 aux États-Unis
+1	. Vends dans tous les États-Unis, puis dépense ici ton bénéfice du jeu.
+2	<b>Nina :</b> Une voiture perd environ #1% de sa valeur chaque année. Le leasing te laisse plus d’argent pour ta prochaine importation !
+3	<b>Nina :</b> Garde au moins #1 mois de dépenses en réserve avant d’acheter une maison.
+4	<b>Nina :</b> Fais-toi plaisir, mais seulement quand ton entreprise a une réserve.
+5	<b>Nina :</b> « Les deux plus beaux jours d’un propriétaire de bateau : le jour où il l’achète et le jour où il le vend. » Vérifie d’abord les coûts mensuels !
+6	<b>Pro Coach · conseil</b>Première étape : commande un produit. À son arrivée, mets-le en vente sur Panonia et les commandes américaines arrivent !
+7	<i>📂</i>Charger une partie
+8	@A → Los Angeles
+9	Un bateau a besoin d’une place (ponton ou marina), de carburant et d’un peu d’entretien chaque année.
+10	Un plaisir unique. Nina dit : achète-le quand ton entreprise a une réserve, pas avant !
+11	Une voiture fiable pour tous les jours.
+12	Un chronographe en acier pour ton premier grand mois.
+13	Un superyacht a besoin d’un équipage complet, de carburant et d’une grande place de port. Les propriétaires dépensent souvent #1% du prix par an juste pour l’entretenir.
+14	Une voiture d’occasion coûte moins, mais tu paies assurance et essence chaque mois. Aux États-Unis, presque tout le monde a besoin d’une voiture.
+15	Une maison de week-end à la montagne. Déneigement et chauffage coûtent plus en hiver, et beaucoup louent le chalet aux touristes en leur absence.
+16	Açaí + récolte fraîche
+17	Banques + affaires
+18	Grains de la ferme
+19	Évite les bouchons. Recharge-le à la maison la nuit.
+20	Grande ville du shopping
+21	Plus grande ville
+22	Café de spécialité du Brésil en grains #1 kg
+23	Lumineux #1 chambre en hauteur, près du fleuve et des trains.
+24	Acheter
+25	Achète là où c’est fabriqué
+26	Acheter une maison aux États-Unis : tu paies environ #1% d’apport, la banque prête le reste (prêt immobilier, environ #2% d’intérêt sur #3 ans). Chaque année, tu paies aussi la taxe foncière et l’assurance habitation.
+27	Annuler
+28	Capitale + service d’adresse
+29	Recharger chez soi coûte beaucoup moins que l’essence. Le leasing est populaire pour les voitures électriques car la technologie évolue vite.
+30	Chine → @A (ChAFTA)
+31	Vélo électrique urbain
+32	Vélo électrique urbain · Toute ville
+33	Montre classique
+34	Montre classique · Cadeau à toi-même
+35	Près des ports
+36	Le coach fait les calculs
+37	Le coach explique les étiquettes
+38	Le coach explique quand
+39	Le coach montre chaque étape
+40	Le coach montre ce que tu gardes
+41	Les propriétaires de condo paient des frais HOA mensuels pour la piscine, la salle de sport et l’immeuble. En Floride, l’assurance inondation et tempête est un gros surcoût.
+42	Équipage, chef et cinq cabines. Le rêve ultime.
+43	Supprimer et recommencer
+44	Caution (#1 mois)
+45	Apport (#1%)
+46	Robes, sacs, baskets
+47	Chaque ville est célèbre pour autre chose.
+48	SUV électrique
+49	SUV électrique · Toute ville
+50	Bon voyage !
+51	Même si tu vis à l’étranger
+52	Tout ceci est maintenant à toi :
+53	Maison familiale
+54	Maison familiale · Austin, TX
+55	Ventilateurs + pare-soleil en rupture
+56	Les voitures rapides coûtent bien plus cher à assurer, surtout pour les jeunes conducteurs. Fun à conduire, cher à garder.
+57	En forte croissance
+58	Débloque d’abord USA Pro
+59	Bateau de pêche
+60	Bateau de pêche · Tampa, FL
+61	Vole partout aux États-Unis à ton rythme.
+62	GmbH · CHF #1
+63	Super !
+64	Prix plus élevé, clients ravis
+65	Maisons, voitures, bateaux
+66	Marché énorme
+67	Ingrédients + avertissements
+68	Ville internationale
+69	C’est à toi !
+70	Masques en tissu K-beauty
+71	Garde plusieurs parties
+72	Ville portuaire de Corée
+73	Commandes en direct sur la carte des USA
+74	Canton à faible impôt
+75	Coûts plus bas
+76	Clients gamers fidèles
+77	Vie de luxe
+78	Masques, sérum, cotons tonifiants
+79	Miami, FL · Semaine #1 · $#2 · enregistré le #3 déc
+80	Centre des États-Unis
+81	Dans les grandes villes américaines, la plupart louent d’abord. Tu paies un mois de caution puis le loyer chaque mois. Pas d’apport, et tu peux partir quand tu veux.
+82	Yacht à moteur #1 ft
+83	Yacht à moteur #1 ft · Fort Lauderdale, FL
+84	Déménager
+85	Nom sur chaque carton
+86	Livraison le lendemain pour la plupart
+87	Suivant : 🇧🇷 Brésil →
+88	Suivant : 🇯🇵 Japon · 🇧🇷 Brésil →
+89	Pas d’impôt sur le revenu d’État
+90	Une semaine de soleil, de surf et de repos.
+91	Achat unique · sans abonnement · Restaure tes achats dans la Boutique.<br>Tout coûte uniquement de l’argent du jeu, sans valeur réelle.
+92	Acheté
+93	Penthouse vue mer
+94	Penthouse vue mer · Miami Beach, FL
+95	Téléphone, ordinateur, trottinette, moto… (gratuit pour tous)
+96	Pick-up
+97	Pick-up · Toute ville
+98	Les pick-up sont les véhicules les plus vendus aux États-Unis. Paie tout d’un coup ou en leasing chaque mois.
+99	Port de @A
+100	Produits premium
+101	Prix
+102	Prix par voyage
+103	Prix, MOQ, conditions FOB
+104	Prix et coûts sont des exemples simplifiés des États-Unis (déc #1). Argent du jeu uniquement, sans valeur réelle.
+105	Prix TTC
+106	Vie privée
+107	Voyage en jet privé
+108	Voyage en jet privé · Toute ville des USA
+109	Marque propre sur chaque carton
+110	Argent de départ Pro
+111	Produits prêts à vendre
+112	Les niveaux achetés restent débloqués.
+113	Zone franche calme
+114	Silencieux, rapide et économique. Se recharge à la maison.
+115	Louer
+116	Louer un jet privé coûte des milliers de dollars par heure de vol. Un vrai luxe !
+117	Le repos fait aussi partie des affaires. Vols, hôtel et repas pour une semaine.
+118	Règles pour les cosmétiques
+119	Navigue au coucher du soleil avec le vent, presque sans carburant.
+120	Voilier #1 ft
+121	Voilier #1 ft · San Diego, CA
+122	Les voiliers utilisent le vent, donc le carburant est bon marché. Les frais de marina et l’entretien annuel (environ #1% du prix) sont les gros coûts.
+123	Enregistre ta partie actuelle ici
+124	Écosse
+125	Fret maritime
+126	Voir USA Pro
+127	Vendre pour $#1
+128	Vends dans toute l’Australie
+129	Livre dans chaque État
+130	Trajet court vers la côte Est des USA
+131	Chalet de ski
+132	Chalet de ski · Colorado
+133	Emplacement #1 · @A
+134	Emplacement #1 · vide
+135	Petits articles + jouets
+136	Sérum à la bave d’escargot #1 ml
+137	Coupé sportif
+138	Coupé sportif · Toute ville
+139	Argent de départ
+140	Villa en pierre, piscine à débordement et vue sur les collines.
+141	Studio avec vue
+142	Studio avec vue · Chicago, IL
+143	Sud italo-suisse
+144	Grand pôle du Nord
+145	La capitale
+146	Le moyen le moins cher de circuler dans une ville américaine. Pas d’assurance ni de parking.
+147	La maison de rêve. En Californie, la taxe foncière est d’environ #1% du prix par an, plus l’entretien de la piscine et un jardinier.
+148	Puis #1% d’impôt sur les sociétés
+149	Des conseils pendant que tu joues
+150	Dernier étage, vue mer, piscine et salle de sport dans l’immeuble.
+151	Best-seller aux États-Unis
+152	Tracte ton bateau et transporte tes cartons à l’entrepôt.
+153	Prise UK + UKCA prêtes
+154	USA Vente en ligne Pro
+155	Débloque la liste de rêve. Puis achète tout avec <b>l’argent que tu gagnes dans le jeu</b>.
+156	Berline d’occasion
+157	Berline d’occasion · Toute ville
+158	Vacances à Hawaï
+159	Vacances à Hawaï · Waikiki, HI
+160	Villa avec piscine
+161	Villa avec piscine · Los Angeles, CA
+162	Villa, penthouse, voiture de sport, yacht, jet privé
+163	Sorties de week-end dans le Golfe. Il faut un ponton ou une remorque.
+164	Bienvenue chez toi !
+165	Bienvenue dans<br><em>@A Pro</em> 🇦🇪
+166	Bienvenue dans<br><em>Australia Pro</em> 🇦🇺
+167	Bienvenue au<br><em>Brésil</em> 🇧🇷
+168	Bienvenue dans<br><em>China Pro</em> 🇨🇳
+169	Bienvenue au<br><em>Japon</em> 🇯🇵
+170	Bienvenue en<br><em>Corée du Sud</em> 🇰🇷
+171	Bienvenue dans<br><em>Swiss Pro</em> 🇨🇭
+172	Bienvenue dans<br><em>UK Pro</em> 🇬🇧
+173	Bienvenue dans<br><em>USA Pro</em> 🇺🇸
+174	Côte Ouest
+175	Écouteurs sans fil avec étui
+176	Chalet en bois près des pistes. Neige de novembre à avril.
+177	Tu pourras ajouter d’autres produits plus tard.
+178	Le siège de ton entreprise sera ici.
+179	Ta partie actuelle sera <b>supprimée</b> :<br>@A · Semaine #1 · $#2
+180	Tes premières <em>commandes US</em><br>– emballées et expédiées
+181	Ton chez-toi
+182	Ta propre société suisse
+183	Ta boutique est ouverte, mais il n’y a aucun produit sur Panonia. Commande un produit et, à son arrivée, mets-le en vente : les commandes arriveront ici.
+184	Ton entrepôt sera ici. Les commandes partent d’ici.
+185	apport $#1
+186	une fois
+187	ou leasing $#1/mois
+188	ou 📝 Leasing
+189	par mois
+190	par voyage
+191	−$#1 / mois
+192	⌚ Swiss Made
+193	⌨️ Claviers
+194	▶ Charger
+195	▶ Ouvrir la Chine
+196	▶ Ouvrir ma boutique
+197	▶ Commander
+198	▶ Lancer ma société
+199	☕ Café de spécialité
+200	⚓ Port de @A
+201	⚓ Ponton
+202	⚓ Ponton $#1/mois
+203	⚓ Marina
+204	⚓ Marina $#1/mois
+205	⚓ Port de Santos
+206	⚠️ Commencer une nouvelle partie ?
+207	⚡ Service d’envoi express
+208	⚡ Électricité
+209	⚡ Électricité $#1/mois
+210	⛵ Bateaux
+211	⛽ Carburant
+212	⛽ Carburant $#1/mois
+213	⛽ Essence
+214	⛽ Essence $#1/mois
+215	✅ Ta partie actuelle est toujours enregistrée automatiquement (gratuit pour tous).
+216	✈️ Avion · plus rapide
+217	✈️ Réserver pour $#1
+218	✈️ Voyages en jet privé
+219	✓ Terminé
+220	✓ Tu as fait ce voyage #1×.
+221	✕ Retour au bureau
+222	✨ Vie
+223	✨ Nouvelle partie
+224	❄️ Neige + chauffage
+225	❄️ Neige + chauffage $#1/mois
+226	⭐ Qualité premium
+227	🇨🇳 #1% de droits
+228	🇺🇸 @A a ouvert à Miami, FL
+229	🇺🇸 Coach FDA / MOCRA
+230	🇺🇸 Règles FDA alimentaires
+231	🇺🇸 Vie <em>privée</em>
+232	🇺🇸 Vie privée fait partie de
+233	🇺🇸 Débloquer USA Pro
+234	🌀 Assurance inondation
+235	🌀 Assurance inondation $#1/mois
+236	🌱 Ferme près de São Paulo
+237	🎧 Écouteurs
+238	🎪 D’abord le salon
+239	🏊 Piscine + jardin
+240	🏊 Piscine + jardin $#1/mois
+241	🏎️ Coupé sportif
+242	🏔️ Chalet de ski · Colorado
+243	🏙️ Penthouse · Miami
+244	🏠 Maisons
+245	🏡 Vie privée
+246	🏢 Société en zone franche
+247	🏢 Frais HOA
+248	🏢 Frais HOA $#1/mois
+249	🏢 Ta propre Pty Ltd
+250	🏢 Ta propre UK Ltd
+251	🏦 Acheter · apport $#1
+252	🏦 Prêt immobilier
+253	🏦 Prêt immobilier $#1/mois
+254	🏦 Compte bancaire suisse
+255	🏭 Direct usine
+256	🏭 Usine à Busan
+257	🏭 Usine à Osaka
+258	🏭 Directement à l’usine
+259	🏷️ #1 achetés
+260	🏷️ Étiquette en anglais
+261	🏷️ Ta propre marque
+262	👑 Vie de luxe
+263	👑 Débloquer la Vie de luxe · $#1
+264	👗 Ligne de mode
+265	👨‍✈️ Équipage
+266	👨‍✈️ Équipage $#1/mois
+267	💬 Négocie comme un pro
+268	💱 Coach devises
+269	💵 $#1 d’argent du jeu
+270	💵 Acheter pour $#1
+271	💵 Ton argent du jeu
+272	💾 #1 emplacements de sauvegarde
+273	💾 Écraser
+274	💾 Sauvegarder
+275	💾 Sauvegarder ici
+276	💾 Sauvegarde d’abord dans un emplacement
+277	💾 Parties sauvegardées
+278	💾 Sauvegardé dans l’emplacement #1
+279	📂 Charger une partie
+280	📆 Tous les #1 jours, <b>$#2</b> sont payés automatiquement avec ton argent du jeu. Prochain paiement : jour #3.
+281	📆 Nouveaux coûts mensuels
+282	📆 aucun coût mensuel
+283	📆 −$#1/mois
+284	📍 Toute ville des USA
+285	📍 Toute ville
+286	📍 Cadeau à toi-même
+287	📝 Leasing · $#1 / mois
+288	📡 FCC + batteries
+289	📦 J’emballe moi-même
+290	📦 Ta propre marque
+291	🔌 Prise type I + RCM
+292	🔍 Autre ville des USA…
+293	🔎 Commander un produit
+294	🔑 Loyer
+295	🔑 Loyer $#1/mois
+296	🔑 Louer pour $#1 / mois
+297	🔒 USA Pro
+298	🔓 Luxe $#1
+299	🔥 Best-sellers d’été
+300	🔧 Entretien
+301	🔧 Entretien $#1/mois
+302	🗺️ Vends dans #1 États
+303	🚀 Trouver ma première usine · #1 touches
+304	🚀 Ouvrir ma société suisse · #1 touches
+305	🚀 Commander mon premier produit · #1 touches
+306	🚀 Ouvrir ma boutique à @A · #1 touches
+307	🚀 Ouvrir ma boutique AU · #1 touches
+308	🚀 Ouvrir ma boutique UK · #1 touches
+309	🚀 Ouvrir ma boutique US · #1 touches
+310	🚗 Voitures
+311	🚚 D’une côte à l’autre
+312	🚢 Busan → USA
+313	🚢 Mer · moins cher
+314	🚢 Expédier aux USA
+315	🛃 Douane #1%
+316	🛃 Importer avec l’EORI
+317	🛍️ Vends à #1 M de Britanniques
+318	🛍️ Petits plaisirs
+319	🛒 Rien en vente pour l’instant
+320	🛡️ Assurance
+321	🛡️ Assurance $#1/mois
+322	🛥️ Yacht à moteur #1 ft
+323	🧑‍🏫 Pro Coach
+324	🧖 Gamme K-beauty
+325	🧾 #1% d’impôt jusqu’à AED #2k
+326	🧾 Taxe foncière
+327	🧾 Taxe foncière $#1/mois
+328	🧾 TVA #1% en toute simplicité
+329	🫐 Superaliments
+330	#1 chambres, garage, rue calme. Pas d’impôt sur le revenu d’État au Texas.
+331	#1 · Comment expédies-tu ? 🚚
+332	#1 · Combien commander ? 📦
+333	#1 · Nomme ta marque ✍️
+334	#1 · Nomme ta société ✍️
+335	#1 · Nomme ta boutique ✍️
+336	#1 · Choisis ta ville 📍
+337	#1 · Choisis la ville de l’usine 🏭
+338	#1 · Choisis ton premier produit 🛍️
+339	#1 · Par où commencer ? 🎪
+340	#1 · Quel type de société ? 🏢
+341	#1 · grand
+342	#1 · normal
+343	#1 · test
+344	#1–#2 mph en #3 secondes. Amusant, mais l’assurance est élevée !
+345	Achète à l’<em>usine</em><br>– expédie aux USA
+346	Ta propre <em>société UK</em><br>– vends à #1 M de Britanniques
+347	Ta propre <em>Pty Ltd</em><br>– vends dans toute l’Australie
+348	Ta société à <em>@A</em><br>– porte du Golfe
+349	Ta société <em>suisse</em><br>+ compte bancaire suisse
+350	<em>K-beauty</em> de Busan<br>– vendue aux USA
+351	<em>Électronique</em> d’Osaka<br>– vendue aux USA
+352	<em>Café</em> du Brésil<br>– vendu aux USA
+353	#1 nouveaux marchés<br>– <em>un seul prix</em>
+354	BIENTÔT · Africa Pro
+355	BIENTÔT DISPONIBLE
+356	🌍 NOUVEAU COUNTRY PRO
+357	toute l’Afrique · paiement unique
+358	⚓ Grands ports
+359	☕ Café et cacao
+360	🏢 Vendre en Afrique
+361	🔔 Préviens-moi au lancement
+362	Que veux-tu apprendre ?
+363	Acheter en Afrique
+364	Vendre en Afrique
+365	Café et cacao
+366	Mode et textile
+367	🔒 « Préviens-moi » ouvre ta propre app e-mail avec un message pour <b>office@panonia-games.com</b> — rien n’est envoyé tant que tu n’appuies pas sur envoyer. Nous l’utilisons seulement pour te prévenir du lancement d’Africa Pro. Nous ne le partageons pas et ne l’utilisons pas pour de la publicité. Le jeu ne collecte ni ne stocke ton e-mail.
+368	🔔 Préviens-moi
+369	Prix prévu. Aucun paiement maintenant. Jeu éducatif · Argent du jeu uniquement
+370	✓ Sur la liste
+371	Tu es sur la liste !
+372	Ton app e-mail devrait s’ouvrir avec le message prêt — appuie sur envoyer. Nous t’écrirons le jour du lancement de <b>Africa Pro</b>.
+373	Si rien ne s’est ouvert, écris à <b>office@panonia-games.com</b>.
+374	▶ Retour au jeu
+375	✓ Tu es sur la liste !
+376	Nous t’écrirons le jour du lancement d’Africa Pro.
+377	Toute l’Afrique · $#1
+378	✓ SUR LA LISTE
+379	Ta 3e vente !
+380	Partage ton jeu
+381	Montre à tes amis ce que tu as construit. Nous avons créé ta carte Story :
+382	📸 Partager en Story Instagram
+383	Pas maintenant
+384	Ouvre le menu de partage du téléphone — choisis Instagram → Story. Rien n’est publié tant que tu ne le fais pas.
+385	📥 Image Story enregistrée
+386	Le conseil de Nina
+387	Ce qu’il faut faire
+388	Interdit ou risqué
+389	Pourquoi ça t’aide
+390	Compris · Suivant
+391	✅ Compris · Suivant →
+392	📦 Règle du dropshipping
+393	Ton fournisseur expédie <b>sans sa propre marque</b>. Ton entreprise est le vendeur sur chaque document et tu gères les retours.
+394	Le carton à la marque du fournisseur ou sa facture dans le colis – des infractions répétées peuvent fermer un compte vendeur.
+395	Tu es le <b>vendeur officiel</b> : les acheteurs font confiance à ta marque et reviennent vers toi.
+396	✓ ACHAT TERMINÉ
+397	Bienvenue dans
+398	COMMENCER
+399	🏢 Crée ton entreprise
+400	LLC + EIN + taxe sur les ventes
+401	📋 L’essentiel
+402	Règles · interdit · avantages
+403	📦 Ton premier produit
+404	Commande-le, vends-le sur Panonia
+405	✓ FAIT
+406	TON PLAN
+407	La plupart des petits vendeurs aux États-Unis créent une <b>LLC</b> : peu coûteuse au départ, ton argent personnel reste séparé. Enregistre-la dans ton État, obtiens un EIN (gratuit auprès de l’IRS) et un permis de taxe sur les ventes.
+408	Nom de l’entreprise
+409	Ville
+410	Frais d’enregistrement de l’État
+411	EIN de l’IRS
+412	gratuit
+413	Payé avec l’argent du jeu
+414	✍️ Créer mon entreprise
+415	✓ ENTREPRISE CRÉÉE
+416	ENREGISTRÉE
+417	✓ Retour à mon plan
+418	Voici tout l’essentiel au même endroit – sans test.
+419	✅ IL TE FAUT
+420	Une LLC (ou autre société) + numéro EIN
+421	Un permis de taxe sur les ventes dans les États où tu dois la percevoir
+422	Comptabilité + déclaration fiscale annuelle
+423	⛔ INTERDIT
+424	Vendre sous la marque ou le logo d’un autre
+425	Faux avis ou faux « Made in USA »
+426	Mélanger l’argent de l’entreprise et l’argent personnel
+427	⭐ AVANTAGES
+428	#1 M d’acheteurs, une seule monnaie
+429	La LLC protège ton argent personnel
+430	Vends en ligne depuis n’importe quelle ville des États-Unis
+431	Règles simplifiées (déc. #1). Argent du jeu uniquement · Pas un conseil juridique, fiscal ou financier.
+432	✓ Compris · retour au plan
+433	🛒 Vends d’abord un produit – ensuite les commandes traversent la carte
+434	🏆 Toutes les étapes sont faites – continue à grandir !
+435	Nom + logo sur chaque carton
+436	Tu achètes directement aux usines chinoises avec ta propre marque sur le carton (marque privée). L’usine ajoute ton logo – mise en place d’environ <b>$#1</b>.
+437	Nom de la marque
+438	Ville de l’usine
+439	Logo + création du carton
+440	Taille de la commande
+441	MOQ de l’usine
+442	✍️ Créer ma marque
+443	✓ MARQUE PRÊTE
+444	MARQUE PRIVÉE
+445	Une fiche produit claire + un échantillon avant la grosse commande
+446	Le bon code HTS et les droits de douane américains du produit
+447	Étiquettes américaines : pays d’origine « Made in China »
+448	Copies de marques célèbres (contrefaçons)
+449	Payer #1% avant la production
+450	Cacher la vraie origine des marchandises
+451	Le prix le plus bas par pièce
+452	Ta propre marque se vend ~#1% plus cher
+453	Des milliers d’usines au choix
+454	Ltd dans ta ville au Royaume-Uni
+455	🧾 TVA + EORI
+456	Numéros pour les impôts et la douane
+457	Une <b>société privée à responsabilité limitée (Ltd)</b> britannique s’enregistre en ligne à Companies House pour <b>£#1</b>. Tu peux être directeur depuis l’étranger après une vérification d’identité ; la société a besoin d’une adresse au Royaume-Uni.
+458	Service d’adresse au Royaume-Uni
+459	≈ £#1 / mois
+460	Vérification d’identité pour chaque directeur
+461	Une adresse de siège au Royaume-Uni
+462	Numéro de TVA avant la première vente (marchandises dans un entrepôt britannique)
+463	Numéro EORI (GB…) pour importer
+464	Une adresse étrangère comme siège social
+465	Prises européennes ou américaines sur les appareils électriques
+466	Refuser les retours sous #1 jours
+467	#1 millions d’acheteurs en ligne
+468	Une Ltd paraît locale aux acheteurs et aux banques
+469	Créée depuis n’importe où dans le monde
+470	Marchandises dans un entrepôt britannique = inscris-toi à la <b>TVA (#1%)</b> avant la première vente – aucun seuil pour les vendeurs étrangers. Pour importer, il te faut aussi un numéro <b>EORI</b> gratuit qui commence par GB.
+471	Numéro de TVA
+472	HMRC · gratuit
+473	🧾 Obtenir mes numéros TVA + EORI
+474	✅ TVA + EORI
+475	Pty Ltd + directeur local
+476	#1% de droits Chine → @A
+477	Une <b>Pty Ltd</b> australienne s’enregistre auprès de l’ASIC (environ <b>A$#1</b>). Règle pour les étrangers : au moins <b>un directeur doit vivre en Australie</b> – un partenaire de confiance. Tu peux être le second directeur.
+478	Enregistrement ASIC
+479	un partenaire de confiance
+480	Un directeur résidant en Australie + Director ID
+481	ABN ; inscription à la GST dès A$#1 de ventes
+482	Certificat d’origine pour #1% de droits depuis la Chine
+483	Une fausse adresse australienne
+484	Appareils électriques sans marque RCM ni prise de type I
+485	« Aucun remboursement » sur un produit défectueux
+486	#1% de droits sur la plupart des produits de Chine (ChAFTA)
+487	Marché riche, prix élevés
+488	Clients anglophones
+489	Obtiens un <b>ABN</b> (gratuit). Inscris-toi à la <b>GST #1%</b> quand les ventes atteignent A$#2. Demande à l’usine un <b>certificat d’origine</b> – les produits de Chine paient alors #3% de droits.
+490	Certificat d’origine
+491	#1% de droits au lieu de #2%
+492	🧾 Obtenir mon ABN + certificat
+493	✅ ABN + GST
+494	Zone franche · à #1% à toi
+495	🛃 TVA #1% + douane #2%
+496	Une <b>société en zone franche</b> permet aux étrangers de détenir #1%. Tu obtiens une licence e-commerce (forfait exemple <b>AED #2</b>) et un flexi-desk dans la zone franche.
+497	Licence e-commerce
+498	AED #1 ≈ $#2
+499	Bureau flexi-desk
+500	inclus dans le forfait
+501	Une licence commerciale pour l’e-commerce
+502	Inscription à la TVA dès AED #1 de ventes
+503	Factures en arabe + anglais pour les clients
+504	Vendre sans licence
+505	Une société « offshore » sans bureau
+506	Facture uniquement en anglais, sans TVA
+507	#1% de propriété étrangère en zone franche
+508	#1% d’impôt sur les sociétés jusqu’à AED #2
+509	Porte d’entrée vers tout le Golfe
+510	Les EAU appliquent une <b>TVA de #1%</b> sur les ventes et des <b>droits de douane de #2%</b> sur la valeur des marchandises importées (CIF). Inscris-toi à la TVA quand les ventes dépassent AED #3.
+511	Droits de douane
+512	#1% de la valeur CIF
+513	🛃 Compris
+514	✅ TVA #1% + douane #2%
+515	Capital + garantie des dépôts
+516	Une <b>GmbH</b> exige CHF #1 de capital, une <b>AG</b> CHF #2. Tu le verses à une banque, un notaire signe et la société entre au registre du commerce. Le capital reste l’argent de ta société.
+517	Type
+518	CHF #1 de capital
+519	Capital (reste ton argent)
+520	Notaire + registre
+521	≈ CHF #1
+522	Une adresse suisse + un gérant résidant en Suisse
+523	KYC bancaire : montre d’où vient ton argent
+524	TVA #1% quand les ventes dépassent CHF #2
+525	« Swiss Made » sur des produits fabriqués ailleurs
+526	Cacher de l’argent derrière le secret bancaire
+527	Dépenser le capital avant l’enregistrement
+528	Franc fort et stable · taux directeur #1%
+529	Prêts bancaires bon marché (≈#1%)
+530	Dépôts garantis jusqu’à CHF #1
+531	Ouvre un compte professionnel en Suisse. La banque vérifie d’où vient ton argent (KYC). Les dépôts sont garantis jusqu’à <b>CHF #1</b> par banque.
+532	Ouverture du compte
+533	Contrôle KYC
+534	🏦 Ouvrir mon compte bancaire
+535	✅ Compte bancaire suisse
+536	« <b>Swiss Made</b> » n’est autorisé que si au moins #1% du coût de fabrication est en Suisse et que l’étape clé y a lieu. Cela permet de vendre à des prix premium.
+537	Coûts suisses
+538	#1% ou plus
+539	Étape clé de fabrication
+540	en Suisse
+541	⌚ Compris
+542	✅ Swiss Made
+543	Étiquette en anglais : ingrédients + avertissements
+544	Règles FDA pour les cosmétiques (MOCRA) : enregistrement + liste des produits
+545	Documents de sécurité de l’usine
+546	Allégations médicales comme « guérit l’acné »
+547	Étiquettes uniquement en coréen
+548	Fausses copies de marques
+549	La K-beauty cartonne aux États-Unis
+550	Petits produits légers · expédition bon marché
+551	Busan est un port immense
+552	Homologation FCC pour tout ce qui a une radio (Bluetooth)
+553	Règles d’expédition des batteries (UN #1)
+554	Prise américaine + notice en anglais
+555	Appareils sans homologation FCC
+556	Cacher des batteries lithium dans les envois
+557	Copies de marques du marché gris
+558	Qualité premium, acheteurs satisfaits
+559	Des prix plus élevés sont acceptés
+560	Les gamers rachètent encore et encore
+561	Enregistrement FDA de l’établissement alimentaire + Prior Notice
+562	Étiquette en anglais avec valeurs nutritionnelles
+563	Stockage propre et sec du café
+564	Allégations de santé sur les aliments
+565	Aliments sans étiquette
+566	Oublier le Prior Notice de la FDA
+567	Le Brésil est le premier producteur de café au monde
+568	Les acheteurs de café reviennent chaque mois
+569	Débloquer pour
+570	📋 Ton plan après déblocage

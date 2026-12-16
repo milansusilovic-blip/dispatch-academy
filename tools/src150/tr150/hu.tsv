@@ -1,0 +1,571 @@
+0	$#1 az USA-ban
+1	. Adj el az egész USA-ban, aztán itt költsd el a játékbeli nyereséged.
+2	<b>Nina:</b> Egy autó évente kb. #1%-ot veszít az értékéből. A lízing több pénzt hagy a következő importra!
+3	<b>Nina:</b> Házvásárlás előtt tarts legalább #1 havi költségnyi tartalékot.
+4	<b>Nina:</b> Kényeztesd magad – de csak ha a vállalkozásodnak van tartaléka.
+5	<b>Nina:</b> „A hajótulajdonos két legboldogabb napja: amikor megveszi, és amikor eladja.” Előbb nézd meg a havi költségeket!
+6	<b>Pro Coach · tipp</b>Első lépés: rendelj egy terméket. Ha megérkezik, tedd fel a Panoniára, és jönnek az USA-beli rendelések!
+7	<i>📂</i>Játék betöltése
+8	@A → Los Angeles
+9	A hajónak hely kell (stég vagy kikötő), üzemanyag és évente egy kis karbantartás.
+10	Egyszeri öröm. Nina szerint: akkor vedd meg, ha a vállalkozásodnak van tartaléka, előtte ne!
+11	Megbízható autó mindennapra.
+12	Acél kronográf az első nagy hónapodra.
+13	Egy szuperjachtnak teljes legénység, üzemanyag és nagy kikötőhely kell. A tulajdonosok gyakran az ár #1%-át költik évente csak a fenntartásra.
+14	Egy használt autó olcsóbb, de havonta fizetsz biztosítást és benzint. Az USA-ban szinte mindenkinek kell autó.
+15	Hétvégi ház a hegyekben. Télen a hó eltakarítása és a fűtés többe kerül, és sokan kiadják a faházat turistáknak.
+16	Açaí + friss termés
+17	Bankok + üzlet
+18	Babok a farmról
+19	Kerüld el a dugót. Töltsd otthon éjszaka.
+20	Nagy bevásárlóváros
+21	Legnagyobb város
+22	Brazil specialty szemes kávé #1 kg
+23	Világos, #1 hálószobás lakás magasan, a folyó és a vonatok közelében.
+24	Vásárlás
+25	Ott vásárolj, ahol gyártják
+26	Házvásárlás az USA-ban: kb. #1% önrészt fizetsz, a többit a bank adja (jelzálog, kb. #2% kamat #3 évre). Évente ingatlanadót és lakásbiztosítást is fizetsz.
+27	Mégse
+28	Főváros + címszolgáltatás
+29	Az otthoni töltés sokkal olcsóbb a benzinnél. Az elektromos autóknál népszerű a lízing, mert gyorsan változik a technológia.
+30	Kína → @A (ChAFTA)
+31	Városi e-bicikli
+32	Városi e-bicikli · Bármely város
+33	Klasszikus óra
+34	Klasszikus óra · Ajándék magadnak
+35	Közel a kikötőkhöz
+36	A coach kiszámolja helyetted
+37	A coach elmagyarázza a címkéket
+38	A coach elmagyarázza, mikor
+39	A coach minden lépést megmutat
+40	A coach megmutatja, mi marad neked
+41	A társasházi lakások tulajdonosai havi HOA-díjat fizetnek a medencéért, edzőteremért és épületért. Floridában az árvíz- és viharbiztosítás nagy plusz költség.
+42	Legénység, séf és öt kabin. A végső álom.
+43	Törlés és új játék
+44	Kaució (#1 hónap)
+45	Önrész (#1%)
+46	Ruhák, táskák, sneakerek
+47	Minden város másról híres.
+48	Elektromos SUV
+49	Elektromos SUV · Bármely város
+50	Jó utat!
+51	Akkor is, ha külföldön élsz
+52	Mostantól minden alábbi a tiéd:
+53	Családi ház
+54	Családi ház · Austin, TX
+55	Ventilátorok + napellenzők elfogynak
+56	A gyors autók biztosítása sokkal drágább, főleg fiatal sofőröknek. Vezetni jó – fenntartani drága.
+57	Gyorsan nő
+58	Előbb oldd fel az USA Pro-t
+59	Horgászhajó
+60	Horgászhajó · Tampa, FL
+61	Repülj bárhová az USA-ban a saját időbeosztásod szerint.
+62	GmbH · CHF #1
+63	Szuper!
+64	Magasabb ár, elégedett vevők
+65	Házak, autók, hajók
+66	Hatalmas piac
+67	Összetevők + figyelmeztetések
+68	Nemzetközi város
+69	A tiéd!
+70	K-beauty fátyolmaszkok
+71	Több játék tárolása
+72	Korea kikötővárosa
+73	Élő rendelések az USA térképén
+74	Alacsony adójú kanton
+75	Alacsonyabb költségek
+76	Hűséges gamer vásárlók
+77	Luxusélet
+78	Maszkok, szérum, tonikpárnák
+79	Miami, FL · #1. hét · $#2 · mentve dec. #3.
+80	Az USA közepe
+81	A nagy amerikai városokban a legtöbben először bérelnek. Egy havi kauciót fizetsz, aztán havonta lakbért. Nincs önrész, és bármikor kiköltözhetsz.
+82	Motoros jacht #1 ft
+83	Motoros jacht #1 ft · Fort Lauderdale, FL
+84	Kiköltözés
+85	Név minden dobozon
+86	Másnap a legtöbb emberhez
+87	Tovább: 🇧🇷 Brazília →
+88	Tovább: 🇯🇵 Japán · 🇧🇷 Brazília →
+89	Nincs állami jövedelemadó
+90	Egy hét napsütés, szörf és pihenés.
+91	Egyszeri vásárlás · nincs előfizetés · A vásárlásokat a Boltban állíthatod vissza.<br>Minden csak játékpénzbe kerül – nincs valódi értéke.
+92	Megvéve
+93	Penthouse óceánra néző kilátással
+94	Penthouse óceánra néző kilátással · Miami Beach, FL
+95	Telefon, laptop, roller, motor… (mindenkinek ingyenes)
+96	Pickup
+97	Pickup · Bármely város
+98	A pickupok az USA legkelendőbb járművei. Fizesd ki egyben, vagy lízingeld és fizess havonta.
+99	@A kikötő
+100	Prémium termékek
+101	Ár
+102	Ár utanként
+103	Ár, MOQ, FOB feltételek
+104	Az árak és költségek egyszerűsített USA-példák (dec. #1). Csak játékpénz – nincs valódi értéke.
+105	Árak áfával
+106	Magánélet
+107	Magánrepülős út
+108	Magánrepülős út · Bármely USA-város
+109	Saját márka minden dobozon
+110	Pro kezdőtőke
+111	Eladásra kész termékek
+112	A megvett szintek feloldva maradnak.
+113	Csendes szabadzóna
+114	Csendes, gyors és olcsó. Otthon tölthető.
+115	Bérlés
+116	Egy magánrepülő bérlése repült óránként több ezer dollár. Igazi luxus!
+117	A pihenés is az üzlet része. Repülőjegy, szálloda és étel egy hétre.
+118	Kozmetikai szabályok
+119	Vitorlázz naplementében a széllel – szinte üzemanyag nélkül.
+120	Vitorlás #1 ft
+121	Vitorlás #1 ft · San Diego, CA
+122	A vitorlások a szelet használják, így az üzemanyag olcsó. A kikötői díj és az éves karbantartás (az ár kb. #1%-a) a nagy költségek.
+123	Mentsd ide a jelenlegi játékot
+124	Skócia
+125	Tengeri fuvar
+126	USA Pro megtekintése
+127	Eladás $#1-ért
+128	Adj el egész Ausztráliában
+129	Szállítás minden államba
+130	Rövid út az USA keleti partjára
+131	Síház
+132	Síház · Colorado
+133	#1. hely · @A
+134	#1. hely · üres
+135	Apró áruk + játékok
+136	Csigaesszencia-szérum #1 ml
+137	Sportkupé
+138	Sportkupé · Bármely város
+139	Kezdőtőke
+140	Kővilla, végtelenített medence és kilátás a dombokra.
+141	Garzon kilátással
+142	Garzon kilátással · Chicago, IL
+143	Svájci-olasz dél
+144	Az Észak nagy központja
+145	A főváros
+146	A legolcsóbb közlekedés egy amerikai városban. Nem kell biztosítás és parkolás.
+147	Az álomház. Kaliforniában az ingatlanadó évente az ár kb. #1%-a, plusz medenceápolás és kertész.
+148	Utána #1% társasági adó
+149	Tippek játék közben
+150	Legfelső emelet, óceánra néző kilátás, medence és edzőterem az épületben.
+151	Sláger az USA-ban
+152	Vontatja a hajód és viszi a dobozokat a raktárba.
+153	UK csatlakozó + UKCA kész
+154	USA Online eladás Pro
+155	Oldd fel az álomlistát. Aztán vegyél meg mindent a <b>játékban keresett pénzből</b>.
+156	Használt szedán
+157	Használt szedán · Bármely város
+158	Nyaralás Hawaiin
+159	Nyaralás Hawaiin · Waikiki, HI
+160	Villa medencével
+161	Villa medencével · Los Angeles, CA
+162	Villa, penthouse, sportautó, jacht, magánrepülő
+163	Hétvégi kirándulások az Öbölben. Stég vagy utánfutó kell.
+164	Isten hozott itthon!
+165	Üdv a<br><em>@A Pro</em> 🇦🇪 csomagban
+166	Üdv az<br><em>Australia Pro</em> 🇦🇺 csomagban
+167	Üdv<br><em>Brazíliában</em> 🇧🇷
+168	Üdv a<br><em>China Pro</em> 🇨🇳 csomagban
+169	Üdv<br><em>Japánban</em> 🇯🇵
+170	Üdv<br><em>Dél-Koreában</em> 🇰🇷
+171	Üdv a<br><em>Swiss Pro</em> 🇨🇭 csomagban
+172	Üdv az<br><em>UK Pro</em> 🇬🇧 csomagban
+173	Üdv az<br><em>USA Pro</em> 🇺🇸 csomagban
+174	Nyugati part
+175	Vezeték nélküli fülhallgató tokkal
+176	Faház a sípályák mellett. Hó novembertől áprilisig.
+177	Később több terméket is hozzáadhatsz.
+178	Itt lesz a céged székhelye.
+179	A jelenlegi játék <b>törlődik</b>:<br>@A · #1. hét · $#2
+180	Az első <em>USA-rendeléseid</em><br>– becsomagolva és elküldve
+181	Az otthonod
+182	Saját svájci céged
+183	A boltod nyitva van, de nincs termék a Panonián. Rendelj egy terméket, és ha megérkezik, tedd fel – akkor ide kezdenek érkezni a rendelések.
+184	Itt lesz a raktárad. Innen indulnak a rendelések.
+185	önrész $#1
+186	egyszeri
+187	vagy lízing $#1/hó
+188	vagy 📝 Lízing
+189	havonta
+190	utanként
+191	−$#1 / hó
+192	⌚ Swiss Made
+193	⌨️ Billentyűzetek
+194	▶ Betöltés
+195	▶ Kína megnyitása
+196	▶ Boltom megnyitása
+197	▶ Rendelés most
+198	▶ Cégem indítása
+199	☕ Specialty kávé
+200	⚓ @A kikötő
+201	⚓ Stég
+202	⚓ Stég $#1/hó
+203	⚓ Kikötő
+204	⚓ Kikötő $#1/hó
+205	⚓ Santos kikötő
+206	⚠️ Új játékot kezdesz?
+207	⚡ Gyorsszállító szolgáltatás
+208	⚡ Áram
+209	⚡ Áram $#1/hó
+210	⛵ Hajók
+211	⛽ Üzemanyag
+212	⛽ Üzemanyag $#1/hó
+213	⛽ Benzin
+214	⛽ Benzin $#1/hó
+215	✅ A jelenlegi játék mindig automatikusan mentődik (mindenkinek ingyenes).
+216	✈️ Légi · gyorsabb
+217	✈️ Foglalás $#1-ért
+218	✈️ Magánrepülős utak
+219	✓ Kész
+220	✓ Ezt az utat #1× tetted meg.
+221	✕ Vissza az asztalhoz
+222	✨ Élet
+223	✨ Új játék
+224	❄️ Hó + fűtés
+225	❄️ Hó + fűtés $#1/hó
+226	⭐ Prémium minőség
+227	🇨🇳 #1% vám
+228	🇺🇸 @A megnyílt: Miami, FL
+229	🇺🇸 FDA / MOCRA coach
+230	🇺🇸 FDA élelmiszer-szabályok
+231	🇺🇸 Magán<em>élet</em>
+232	🇺🇸 A Magánélet része ennek:
+233	🇺🇸 USA Pro feloldása
+234	🌀 Árvízbiztosítás
+235	🌀 Árvízbiztosítás $#1/hó
+236	🌱 Farm São Paulo mellett
+237	🎧 Fülhallgató
+238	🎪 Előbb a vásár
+239	🏊 Medence + kert
+240	🏊 Medence + kert $#1/hó
+241	🏎️ Sportkupé
+242	🏔️ Síház · Colorado
+243	🏙️ Penthouse · Miami
+244	🏠 Házak
+245	🏡 Magánélet
+246	🏢 Szabadzónás cég
+247	🏢 HOA-díj
+248	🏢 HOA-díj $#1/hó
+249	🏢 Saját Pty Ltd
+250	🏢 Saját UK Ltd
+251	🏦 Vásárlás · önrész $#1
+252	🏦 Jelzálog
+253	🏦 Jelzálog $#1/hó
+254	🏦 Svájci bankszámla
+255	🏭 Közvetlenül a gyárból
+256	🏭 Gyár Puszanban
+257	🏭 Gyár Oszakában
+258	🏭 Egyenesen a gyárba
+259	🏷️ #1 megvéve
+260	🏷️ Angol címke
+261	🏷️ Saját márka
+262	👑 Luxusélet
+263	👑 Luxusélet feloldása · $#1
+264	👗 Divatvonal
+265	👨‍✈️ Legénység
+266	👨‍✈️ Legénység $#1/hó
+267	💬 Alkudj, mint egy profi
+268	💱 Deviza-coach
+269	💵 $#1 játékpénz
+270	💵 Vásárlás $#1-ért
+271	💵 A játékpénzed
+272	💾 #1 mentési hely
+273	💾 Felülírás
+274	💾 Játék mentése
+275	💾 Mentés ide
+276	💾 Előbb ments egy helyre
+277	💾 Mentett játékok
+278	💾 Mentve a(z) #1. helyre
+279	📂 Játék betöltése
+280	📆 #1 naponta <b>$#2</b> automatikusan levonódik a játékpénzedből. Következő fizetés: #3. nap.
+281	📆 Új havi költségek
+282	📆 nincs havi költség
+283	📆 −$#1/hó
+284	📍 Bármely USA-város
+285	📍 Bármely város
+286	📍 Ajándék magadnak
+287	📝 Lízing · $#1 / hó
+288	📡 FCC + akkuk
+289	📦 Magam csomagolok
+290	📦 Saját márka
+291	🔌 I típusú csatlakozó + RCM
+292	🔍 Másik USA-város…
+293	🔎 Termék rendelése
+294	🔑 Bérleti díj
+295	🔑 Bérleti díj $#1/hó
+296	🔑 Bérlés $#1 / hó
+297	🔒 USA Pro
+298	🔓 Luxus $#1
+299	🔥 Nyári slágerek
+300	🔧 Fenntartás
+301	🔧 Fenntartás $#1/hó
+302	🗺️ Eladás #1 államban
+303	🚀 Első gyáram keresése · #1 koppintás
+304	🚀 Svájci cégem nyitása · #1 koppintás
+305	🚀 Első termékem rendelése · #1 koppintás
+306	🚀 Boltom nyitása: @A · #1 koppintás
+307	🚀 AU boltom nyitása · #1 koppintás
+308	🚀 UK boltom nyitása · #1 koppintás
+309	🚀 USA boltom nyitása · #1 koppintás
+310	🚗 Autók
+311	🚚 Parttól partig
+312	🚢 Puszan → USA
+313	🚢 Tenger · olcsóbb
+314	🚢 Szállítás az USA-ba
+315	🛃 Vám #1%
+316	🛃 Import EORI-val
+317	🛍️ Eladás #1 millió britnek
+318	🛍️ Kis örömök
+319	🛒 Még nincs eladó termék
+320	🛡️ Biztosítás
+321	🛡️ Biztosítás $#1/hó
+322	🛥️ Motoros jacht #1 ft
+323	🧑‍🏫 Pro Coach
+324	🧖 K-beauty termékcsalád
+325	🧾 #1% adó AED #2k-ig
+326	🧾 Ingatlanadó
+327	🧾 Ingatlanadó $#1/hó
+328	🧾 #1% áfa egyszerűen
+329	🫐 Szuperételek
+330	#1 hálószoba, garázs, csendes utca. Texasban nincs állami jövedelemadó.
+331	#1 · Hogyan szállítasz? 🚚
+332	#1 · Mennyit rendelsz? 📦
+333	#1 · Nevezd el a márkád ✍️
+334	#1 · Nevezd el a céged ✍️
+335	#1 · Nevezd el a boltod ✍️
+336	#1 · Válassz várost 📍
+337	#1 · Válaszd ki a gyár városát 🏭
+338	#1 · Válaszd ki az első terméked 🛍️
+339	#1 · Hol kezded? 🎪
+340	#1 · Milyen cégforma? 🏢
+341	#1 · nagy
+342	#1 · normál
+343	#1 · teszt
+344	#1–#2 mph #3 másodperc alatt. Szórakoztató, de drága a biztosítás!
+345	Vásárolj a <em>gyárból</em><br>– szállítás az USA-ba
+346	Saját <em>UK céged</em><br>– adj el #1 millió britnek
+347	Saját <em>Pty Ltd</em><br>– adj el egész Ausztráliában
+348	Céged <em>@A</em> városban<br>– kapu az Öbölhöz
+349	Saját <em>svájci</em> céged<br>+ svájci bankszámla
+350	<em>K-beauty</em> Puszanból<br>– eladva az USA-ban
+351	<em>Elektronika</em> Oszakából<br>– eladva az USA-ban
+352	<em>Kávé</em> Brazíliából<br>– eladva az USA-ban
+353	#1 új piac<br>– <em>egy áron</em>
+354	HAMAROSAN · Africa Pro
+355	HAMAROSAN
+356	🌍 ÚJ COUNTRY PRO
+357	egész Afrika · egyszeri
+358	⚓ Nagy kikötők
+359	☕ Kávé és kakaó
+360	🏢 Eladás Afrikában
+361	🔔 Szólj, ha indul
+362	Mit szeretnél megtanulni?
+363	Vásárlás Afrikából
+364	Eladás Afrikában
+365	Kávé és kakaó
+366	Divat és textil
+367	🔒 Az „Értesíts” a saját e-mail-alkalmazásodat nyitja meg egy üzenettel ide: <b>office@panonia-games.com</b> — semmi sem megy el, amíg ott meg nem nyomod a küldést. Csak arra használjuk, hogy szóljunk, ha indul az Africa Pro. Nem adjuk tovább és nem használjuk reklámra. A játék maga nem gyűjti és nem tárolja az e-mail-címedet.
+368	🔔 Értesíts
+369	Tervezett ár. Most nincs fizetés. Oktatójáték · Csak játékpénz
+370	✓ A listán
+371	Rajta vagy a listán!
+372	Az e-mail-alkalmazásodnak most meg kell nyílnia a kész üzenettel — ott nyomd meg a küldést. Azon a napon írunk, amikor indul az <b>Africa Pro</b>.
+373	Ha semmi sem nyílt meg, írj ide: <b>office@panonia-games.com</b>.
+374	▶ Vissza a játékba
+375	✓ Rajta vagy a listán!
+376	Azon a napon írunk, amikor indul az Africa Pro.
+377	Egész Afrika · $#1
+378	✓ RAJTA VAGY A LISTÁN
+379	A 3. eladásod!
+380	Oszd meg a játékod
+381	Mutasd meg a barátaidnak, mit építettél. Elkészítettük a Story-kártyádat:
+382	📸 Megosztás Instagram Storyban
+383	Most nem
+384	Megnyitja a telefon megosztás menüjét — válaszd: Instagram → Történet. Semmi sem jelenik meg, amíg te nem teszed közzé.
+385	📥 Story-kép mentve
+386	Nina tanácsa
+387	Mit tegyél
+388	Tilos vagy kockázatos
+389	Miért segít neked
+390	Értem · Tovább
+391	✅ Értem · Tovább →
+392	📦 Dropshipping-szabály
+393	A beszállító <b>saját márka nélkül</b> szállít. Minden papíron a te céged az eladó, és te intézed a visszaküldéseket.
+394	A beszállító márkás doboza vagy számlája a csomagban – az ismételt szabálysértés megszüntetheti az eladói fiókot.
+395	Te vagy a <b>hivatalos eladó</b>: a vevők a márkádban bíznak, és hozzád térnek vissza.
+396	✓ VÁSÁRLÁS KÉSZ
+397	Üdv itt:
+398	START
+399	🏢 Alapíts céget
+400	LLC + EIN + forgalmi adó
+401	📋 Mi a fontos
+402	Szabályok · tilos · előnyök
+403	📦 Az első terméked
+404	Rendeld meg, add el a Panonián
+405	✓ KÉSZ
+406	A TERVED
+407	A legtöbb kis amerikai eladó <b>LLC</b>-t alapít: olcsó az indulás, a saját pénzed külön marad. Jegyeztesd be az államodban, szerezz EIN-t (ingyen az IRS-től) és forgalmiadó-engedélyt.
+408	Cégnév
+409	Város
+410	Állami bejegyzési díj
+411	EIN az IRS-től
+412	ingyenes
+413	Játékpénzzel fizetve
+414	✍️ Megalapítom a cégem
+415	✓ CÉG MEGALAPÍTVA
+416	BEJEGYEZVE
+417	✓ Vissza a tervemhez
+418	Itt van minden fontos egy helyen – teszt nélkül.
+419	✅ SZÜKSÉGED VAN
+420	Egy LLC (vagy más cég) + EIN-szám
+421	Forgalmiadó-engedély azokban az államokban, ahol be kell szedned
+422	Könyvelés + éves adóbevallás
+423	⛔ TILOS
+424	Más márkája vagy logója alatt eladni
+425	Hamis értékelések vagy hamis „Made in USA”
+426	A céges és a magánpénz összekeverése
+427	⭐ ELŐNYÖK
+428	#1 millió vevő, egy pénznem
+429	Az LLC védi a magánpénzedet
+430	Online eladás bármely amerikai városból
+431	Egyszerűsített szabályok (#1. dec.). Csak játékpénz · Nem jogi, adó- vagy pénzügyi tanács.
+432	✓ Értem · vissza a tervhez
+433	🛒 Előbb adj el egy terméket – utána repülnek a rendelések a térképen
+434	🏆 Minden lépés kész – növekedj tovább!
+435	Név + logó minden dobozon
+436	Közvetlenül kínai gyáraktól vásárolsz, a saját márkáddal a dobozon (private label). A gyár felteszi a logódat – beállítás kb. <b>$#1</b>.
+437	Márkanév
+438	A gyár városa
+439	Logó + dobozterv
+440	Rendelés mérete
+441	A gyár MOQ-ja
+442	✍️ Létrehozom a márkám
+443	✓ A MÁRKA KÉSZ
+444	PRIVATE LABEL
+445	Egyértelmű termékleírás + minta a nagy rendelés előtt
+446	Helyes HTS-kód és amerikai vámok a termékre
+447	Amerikai jelölés: származási ország „Made in China”
+448	Híres márkák másolatai (hamisítványok)
+449	#1% kifizetése a gyártás előtt
+450	Az áru valódi származásának eltitkolása
+451	A legalacsonyabb darabár
+452	A saját márkád ~#1%-kal drágábban fogy
+453	Több ezer gyár közül választhatsz
+454	Ltd a brit városodban
+455	🧾 ÁFA + EORI
+456	Számok az adóhoz és a vámhoz
+457	Egy brit <b>korlátolt felelősségű magáncég (Ltd)</b> online jegyezhető be a Companies House-nál <b>£#1</b>-ért. Személyazonosság-ellenőrzés után külföldről is lehetsz igazgató; a cégnek brit cím kell.
+458	Brit címszolgáltatás
+459	≈ £#1 / hó
+460	Személyazonosság-ellenőrzés minden igazgatónak
+461	Bejegyzett brit székhely
+462	ÁFA-szám az első eladás előtt (áru brit raktárban)
+463	EORI-szám (GB…) az importhoz
+464	Külföldi cím székhelyként
+465	Európai vagy amerikai csatlakozó elektromos termékeken
+466	A visszaküldés elutasítása #1 napon belül
+467	#1 millió online vásárló
+468	Az Ltd helyinek tűnik a vevőknek és a bankoknak
+469	A világ bármely pontjáról megnyitható
+470	Áru brit raktárban = regisztrálj az <b>ÁFA (#1%)</b> alá az első eladás előtt – külföldi eladóknak nincs értékhatár. Az importhoz kell egy ingyenes, GB-vel kezdődő <b>EORI</b>-szám is.
+471	ÁFA-szám
+472	HMRC · ingyenes
+473	🧾 ÁFA- és EORI-számot kérek
+474	✅ ÁFA + EORI
+475	Pty Ltd + helyi igazgató
+476	#1% vám Kína → @A
+477	Egy ausztrál <b>Pty Ltd</b>-t az ASIC-nál jegyeznek be (kb. <b>A$#1</b>). Szabály külföldieknek: legalább <b>egy igazgatónak Ausztráliában kell élnie</b> – egy megbízható partner. Te lehetsz a második igazgató.
+478	ASIC-bejegyzés
+479	megbízható partner
+480	Egy Ausztráliában élő igazgató + Director ID
+481	ABN; GST-regisztráció A$#1 forgalomtól
+482	Származási bizonyítvány a #1% vámhoz Kínából
+483	Hamis ausztrál cím
+484	Elektromos áru RCM-jel és I-es típusú csatlakozó nélkül
+485	„Nincs visszatérítés” hibás árura
+486	#1% vám a legtöbb kínai árura (ChAFTA)
+487	Gazdag piac, magas árak
+488	Angolul beszélő vevők
+489	Szerezz <b>ABN</b>-t (ingyen). Regisztrálj a <b>GST #1%</b> alá, ha a forgalom eléri az A$#2-t. Kérj a gyártól <b>származási bizonyítványt</b> – így a kínai áru #3% vámot fizet.
+490	Származási bizonyítvány
+491	#1% vám #2% helyett
+492	🧾 ABN-t és bizonyítványt kérek
+493	✅ ABN + GST
+494	Szabadzóna · #1%-ban a tiéd
+495	🛃 ÁFA #1% + vám #2%
+496	Egy <b>szabadzónás cég</b> #1%-os külföldi tulajdont enged. E-kereskedelmi licencet kapsz (példacsomag <b>AED #2</b>) és egy flexi-desket a szabadzónában.
+497	E-kereskedelmi licenc
+498	AED #1 ≈ $#2
+499	Flexi-desk iroda
+500	a csomag része
+501	Kereskedelmi licenc e-kereskedelemre
+502	ÁFA-regisztráció AED #1 forgalomtól
+503	Arab + angol számlák a vásárlóknak
+504	Eladás licenc nélkül
+505	„Offshore” cég iroda nélkül
+506	Csak angol nyelvű számla ÁFA nélkül
+507	#1% külföldi tulajdon a szabadzónákban
+508	#1% társasági adó AED #2-ig
+509	Kapu az egész Öböl felé
+510	Az Emírségek <b>#1% ÁFÁ</b>-t számolnak az eladásra és <b>#2% vámot</b> a behozott áru értékére (CIF). Regisztrálj ÁFA alá, ha a forgalom meghaladja az AED #3-t.
+511	Vám
+512	A CIF-érték #1%-a
+513	🛃 Értem
+514	✅ ÁFA #1% + vám #2%
+515	Tőke + betétvédelem
+516	Egy <b>GmbH</b>-hoz CHF #1, egy <b>AG</b>-hez CHF #2 tőke kell. Befizeted a bankba, egy közjegyző aláírja, és a cég bekerül a cégjegyzékbe. A tőke a céged pénze marad.
+517	Típus
+518	CHF #1 tőke
+519	Tőke (a te pénzed marad)
+520	Közjegyző + cégjegyzék
+521	≈ CHF #1
+522	Svájci cím + egy Svájcban élő ügyvezető
+523	Banki KYC: mutasd meg, honnan van a pénzed
+524	#1% ÁFA, ha a forgalom meghaladja a CHF #2-t
+525	„Swiss Made” máshol gyártott árun
+526	Pénz elrejtése a banktitok mögé
+527	A tőke elköltése a bejegyzés előtt
+528	Erős, stabil frank · alapkamat #1%
+529	Olcsó banki hitelek (≈#1%)
+530	Betétek védelme CHF #1-ig
+531	Nyiss svájci üzleti számlát. A bank ellenőrzi, honnan van a pénzed (KYC). A betétek bankonként <b>CHF #1</b>-ig védettek.
+532	Számlanyitás
+533	KYC-ellenőrzés
+534	🏦 Megnyitom a bankszámlám
+535	✅ Svájci bankszámla
+536	A „<b>Swiss Made</b>” csak akkor megengedett, ha a gyártási költség legalább #1%-a Svájcban merül fel és a fő lépés ott történik. Így prémium áron adhatsz el.
+537	Svájci költségek
+538	#1% vagy több
+539	Fő gyártási lépés
+540	Svájcban
+541	⌚ Értem
+542	✅ Swiss Made
+543	Angol címke: összetevők + figyelmeztetések
+544	FDA kozmetikai szabályok (MOCRA): regisztráció + terméklista
+545	Biztonsági dokumentumok a gyártól
+546	Orvosi ígéretek, pl. „gyógyítja a pattanást”
+547	Csak koreai nyelvű címkék
+548	Hamis márkamásolatok
+549	A K-beauty sláger az USA-ban
+550	Kicsi, könnyű termékek · olcsó szállítás
+551	Puszan hatalmas kikötő
+552	FCC-engedély mindenre, amiben rádió van (Bluetooth)
+553	Akkumulátorszállítási szabályok (UN #1)
+554	Amerikai csatlakozó + angol kézikönyv
+555	FCC-engedély nélküli kütyük
+556	Lítiumakkuk elrejtése a szállítmányokban
+557	Szürkepiaci márkamásolatok
+558	Prémium minőség, elégedett vevők
+559	A magasabb árakat elfogadják
+560	A gamerek újra és újra vásárolnak
+561	Élelmiszeripari létesítmény FDA-regisztrációja + Prior Notice
+562	Angol címke tápértékadatokkal
+563	Tiszta, száraz kávétárolás
+564	Egészségügyi állítások élelmiszeren
+565	Címke nélküli élelmiszer
+566	Az FDA Prior Notice kihagyása
+567	Brazília a világ legnagyobb kávétermelője
+568	A kávévásárlók minden hónapban visszatérnek
+569	Feloldás:
+570	📋 A terved feloldás után

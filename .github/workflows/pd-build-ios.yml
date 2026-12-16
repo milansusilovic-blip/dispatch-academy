@@ -85,6 +85,7 @@ jobs:
           plutil -replace FacebookDisplayName -string "Panonia Dropshipping" "$PL"
           plutil -replace FacebookAutoLogAppEventsEnabled -bool YES "$PL"
           plutil -replace FacebookAdvertiserIDCollectionEnabled -bool YES "$PL"
+          plutil -replace NSPhotoLibraryAddUsageDescription -string "Lets you save your Panonia Dropshipping Story card to Photos." "$PL"
           plutil -replace NSUserTrackingUsageDescription -string "This lets us see which of our ads brought you to Panonia Dropshipping, so we can show the game to the right people." "$PL"
           plutil -replace SKAdNetworkItems -json '[{"SKAdNetworkIdentifier":"v9wttpbfk9.skadnetwork"},{"SKAdNetworkIdentifier":"n38lu8286q.skadnetwork"}]' "$PL"
           gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj --no-document

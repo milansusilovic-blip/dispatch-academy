@@ -1,0 +1,23 @@
+.pwc-hero{background-size:cover;background-position:center}
+.pwc-hero .pwc-map{position:absolute;left:34px;top:30px;overflow:visible;z-index:1}
+.pwc-glow{fill:#ffd96522;stroke:#ffd965;stroke-width:6;opacity:.5;filter:blur(3px);animation:pwcG 2.2s ease-in-out infinite}@keyframes pwcG{50%{opacity:.95;stroke-width:9}}
+.pwc-ln{fill:#ffd96528;stroke:#ffd965;stroke-width:1.8;stroke-linejoin:round}
+.pwc-rt{fill:none;stroke:#2ecc8f;stroke-width:2.4;stroke-dasharray:6 5;animation:pwcR 1.2s linear infinite}
+@keyframes pwcR{to{stroke-dashoffset:-22}}
+.pwc-d1{fill:#2ecc8f55;animation:pwcP 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.pwc-d2{fill:#2ecc8f;stroke:#fff;stroke-width:1.5}
+@keyframes pwcP{50%{transform:scale(1.6);opacity:.4}}
+.pwc-hero .pw-fade,.pwc-hero .pw-ttl,.pwc-hero .pw-conf{z-index:2}
+.pwc-ec em{position:absolute;right:8px;top:4px;font-style:normal;font-size:30px;filter:drop-shadow(0 2px 4px #0008)}
+.cn-opt.pwc-pref{border-color:#2ecc8f!important;box-shadow:0 0 0 2px #2ecc8f55;position:relative}
+.pwc-yc{position:absolute;top:-8px;right:10px;background:#2ecc8f;color:#06301e;font-size:10.5px;font-weight:900;border-radius:8px;padding:1px 7px}
+.flgx{display:inline-block;width:1.25em;height:.84em;vertical-align:-.1em;border-radius:2px;box-shadow:0 0 0 .5px #0003}
+.usb-map .pwc-map{overflow:visible}
+.pwc-tri{display:flex}.pwc-tri>div:not(.pwc-trif):not(.usb-h){flex:1;background-size:cover;background-position:center;position:relative;border-right:2px solid #0b1630}.pwc-tri>div b{position:absolute;top:10px;right:10px;font-size:26px;filter:drop-shadow(0 2px 4px #000)}
+.pwc-trif{position:absolute;inset:0;background:linear-gradient(180deg,#0b163000 30%,#0b1630e6 100%)}
+
+.pwc-hero .pw-fade{background:linear-gradient(180deg,#0b163000 40%,#0b163066 62%,#0b1630e6 100%)}
+.pwc-map{filter:drop-shadow(0 0 5px #0b1630cc)}
+.pwc-ln{fill:#ffd96540}
+.pw-startg{font-size:20px!important;font-weight:900!important;letter-spacing:.06em;padding:16px!important;animation:pwSG 1.6s ease-in-out infinite}@keyframes pwSG{50%{box-shadow:0 0 0 6px #f5c54255,0 6px 0 #a8801c}}
+body.pwz #app{transform:translateY(calc(100% - 46px))!important;transition:transform .7s cubic-bezier(.2,.8,.2,1)!important}
+body.pwz #mapBox{bottom:62px!important;height:calc(100dvh - var(--hd,54px) - 62px)!important;max-height:none!important}
