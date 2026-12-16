@@ -394,3 +394,176 @@
 393	Tvoj dobavljač šalje robu <b>bez svog brenda</b>. Tvoja firma je prodavac na svakom papiru, a ti rešavaš povraćaje.
 394	Dobavljačeva kutija sa njegovim brendom ili njegova faktura u paketu – ponovljeni prekršaji mogu zatvoriti nalog prodavca.
 395	Ti si <b>zvanični prodavac</b>: kupci veruju tvom brendu i vraćaju se tebi.
+396	✓ KUPOVINA ZAVRŠENA
+397	Dobro došao u
+398	START
+399	🏢 Otvori firmu
+400	LLC + EIN + porez na promet
+401	📋 Šta je bitno
+402	Pravila · zabranjeno · prednosti
+403	📦 Tvoj prvi proizvod
+404	Naruči ga, prodaj na Panoniji
+405	✓ GOTOVO
+406	TVOJ PLAN
+407	Većina malih prodavaca u SAD otvara <b>LLC</b>: jeftin početak, tvoj lični novac ostaje odvojen. Registruješ ga u svojoj državi, dobiješ EIN (besplatno od IRS-a) i dozvolu za porez na promet.
+408	Ime firme
+409	Grad
+410	Taksa države za registraciju
+411	EIN od IRS-a
+412	besplatno
+413	Plaćeno novcem iz igre
+414	✍️ Otvori moju firmu
+415	✓ FIRMA JE OTVORENA
+416	REGISTROVANO
+417	✓ Nazad na moj plan
+418	Ovde je sve bitno na jednom mestu – bez testa.
+419	✅ TREBA TI
+420	LLC (ili druga firma) + EIN broj
+421	Dozvola za porez na promet u državama gde moraš da ga naplaćuješ
+422	Knjigovodstvo + godišnja poreska prijava
+423	⛔ ZABRANJENO
+424	Prodaja pod tuđim brendom ili logom
+425	Lažne recenzije ili lažno „Made in USA“
+426	Mešanje novca firme i ličnog novca
+427	⭐ PREDNOSTI
+428	#1M kupaca, jedna valuta
+429	LLC čuva tvoj lični novac
+430	Prodaja onlajn iz bilo kog grada u SAD
+431	Pravila su pojednostavljena (dec. #1). Samo novac iz igre · Nije pravni, poreski ni finansijski savet.
+432	✓ Razumem · nazad na plan
+433	🛒 Prvo prodaj proizvod – onda porudžbine lete preko mape
+434	🏆 Svi koraci su gotovi – nastavi da rasteš!
+435	Ime + logo na svakoj kutiji
+436	Kupuješ direktno od kineskih fabrika sa svojim brendom na kutiji (private label). Fabrika dodaje tvoj logo – podešavanje oko <b>$#1</b>.
+437	Ime brenda
+438	Grad fabrike
+439	Logo + izrada kutije
+440	Veličina porudžbine
+441	MOQ od fabrike
+442	✍️ Napravi moj brend
+443	✓ BREND JE SPREMAN
+444	PRIVATE LABEL
+445	Jasna specifikacija proizvoda + uzorak pre velike porudžbine
+446	Tačan HTS kod i američke carine za proizvod
+447	Američke oznake: zemlja porekla „Made in China“
+448	Kopije poznatih brendova (falsifikati)
+449	Plaćanje #1% pre proizvodnje
+450	Skrivanje pravog porekla robe
+451	Najniža cena po komadu
+452	Tvoj brend se prodaje ~#1% skuplje
+453	Hiljade fabrika za izbor
+454	Ltd u tvom gradu u UK
+455	🧾 PDV + EORI
+456	Brojevi za porez i carinu
+457	Britanska <b>privatna firma sa ograničenom odgovornošću (Ltd)</b> registruje se onlajn u Companies House za <b>£#1</b>. Možeš biti direktor iz inostranstva posle provere identiteta; firmi treba adresa u UK.
+458	Usluga adrese u UK
+459	≈ £#1 / mesečno
+460	Provera identiteta za svakog direktora
+461	Registrovana adresa firme u UK
+462	PDV broj pre prve prodaje (roba u magacinu u UK)
+463	EORI broj (GB…) za uvoz
+464	Strana adresa kao sedište firme
+465	Evropski ili američki utikači na električnoj robi
+466	Odbijanje povraćaja u roku od #1 dana
+467	#1 miliona onlajn kupaca
+468	Ltd izgleda domaće kupcima i bankama
+469	Otvaraš je odakle god želiš
+470	Roba u magacinu u UK = registruj se za <b>PDV (#1%)</b> pre prve prodaje – za strane prodavce nema praga. Za uvoz ti treba i besplatan <b>EORI</b> broj koji počinje sa GB.
+471	PDV broj
+472	HMRC · besplatno
+473	🧾 Uzmi moj PDV + EORI broj
+474	✅ PDV + EORI
+475	Pty Ltd + lokalni direktor
+476	#1% carine Kina → @A
+477	Australijski <b>Pty Ltd</b> registruje se kod ASIC-a (oko <b>A$#1</b>). Pravilo za strance: bar <b>jedan direktor mora da živi u Australiji</b> – partner od poverenja. Ti možeš biti drugi direktor.
+478	Registracija kod ASIC-a
+479	partner od poverenja
+480	Jedan direktor koji živi u Australiji + Director ID
+481	ABN; registracija za GST od A$#1 prometa
+482	Sertifikat o poreklu za #1% carine iz Kine
+483	Lažna australijska adresa
+484	Električna roba bez RCM oznake i utikača tipa I
+485	„Bez povraćaja“ za neispravnu robu
+486	#1% carine na većinu robe iz Kine (ChAFTA)
+487	Bogato tržište, visoke cene
+488	Kupci koji govore engleski
+489	Uzmi <b>ABN</b> (besplatno). Registruj se za <b>GST #1%</b> kad promet dostigne A$#2. Traži od fabrike <b>sertifikat o poreklu</b> – roba iz Kine tada plaća #3% carine.
+490	Sertifikat o poreklu
+491	#1% carine umesto #2%
+492	🧾 Uzmi moj ABN + sertifikat
+493	✅ ABN + GST
+494	Slobodna zona · #1% tvoje
+495	🛃 PDV #1% + carina #2%
+496	<b>Firma u slobodnoj zoni</b> omogućava strancima #1% vlasništva. Dobiješ licencu za e-trgovinu (primer paketa <b>AED #2</b>) i flexi-desk kancelariju u slobodnoj zoni.
+497	Licenca za e-trgovinu
+498	AED #1 ≈ $#2
+499	Flexi-desk kancelarija
+500	u paketu
+501	Trgovinska licenca za e-trgovinu
+502	Registracija za PDV od AED #1 prometa
+503	Računi na arapskom + engleskom za kupce
+504	Prodaja bez licence
+505	„Offshore“ firma bez kancelarije
+506	Račun samo na engleskom, bez PDV-a
+507	#1% stranog vlasništva u slobodnim zonama
+508	#1% poreza na dobit do AED #2
+509	Ulaz na celo Persijsko zaliv tržište
+510	UAE dodaje <b>PDV #1%</b> na prodaju i <b>carinu #2%</b> na vrednost uvezene robe (CIF). Registruj se za PDV kad promet pređe AED #3.
+511	Carina
+512	#1% od CIF vrednosti
+513	🛃 Razumem
+514	✅ PDV #1% + carina #2%
+515	Kapital + zaštita depozita
+516	<b>GmbH</b> traži CHF #1 kapitala, <b>AG</b> CHF #2. Uplatiš ga u banku, notar overi i firma se upiše u trgovinski registar. Kapital ostaje novac tvoje firme.
+517	Tip
+518	CHF #1 kapitala
+519	Kapital (ostaje tvoj novac)
+520	Notar + registar
+521	≈ CHF #1
+522	Švajcarska adresa + jedan direktor koji živi u Švajcarskoj
+523	KYC u banci: pokaži odakle ti novac
+524	PDV #1% kad promet pređe CHF #2
+525	„Swiss Made“ na robi napravljenoj negde drugde
+526	Skrivanje novca iza bankarske tajne
+527	Trošenje kapitala pre registracije
+528	Jak, stabilan franak · kamatna stopa #1%
+529	Jeftini bankarski krediti (≈#1%)
+530	Depoziti zaštićeni do CHF #1
+531	Otvori poslovni račun u Švajcarskoj. Banka proverava odakle ti novac (KYC). Depoziti su zaštićeni do <b>CHF #1</b> po banci.
+532	Otvaranje računa
+533	KYC provera
+534	🏦 Otvori moj bankovni račun
+535	✅ Švajcarski bankovni račun
+536	„<b>Swiss Made</b>“ je dozvoljeno samo ako je bar #1% troškova proizvodnje u Švajcarskoj i ključni korak se radi tamo. Tako možeš da prodaješ po premium cenama.
+537	Švajcarski troškovi
+538	#1% ili više
+539	Ključni korak proizvodnje
+540	u Švajcarskoj
+541	⌚ Razumem
+542	✅ Swiss Made
+543	Etiketa na engleskom: sastojci + upozorenja
+544	FDA pravila za kozmetiku (MOCRA): registracija + spisak proizvoda
+545	Bezbednosni dokumenti od fabrike
+546	Medicinske tvrdnje kao „leči akne“
+547	Etikete samo na korejskom
+548	Lažne kopije brendova
+549	K-beauty je hit u SAD
+550	Mali, laki proizvodi · jeftin transport
+551	Busan je ogromna luka
+552	FCC odobrenje za sve sa radiom (Bluetooth)
+553	Pravila za slanje baterija (UN #1)
+554	Američki utikač + uputstvo na engleskom
+555	Uređaji bez FCC odobrenja
+556	Skrivanje litijumskih baterija u pošiljkama
+557	Sivo tržište – kopije brendova
+558	Vrhunski kvalitet, zadovoljni kupci
+559	Više cene su prihvaćene
+560	Gejmeri kupuju ponovo i ponovo
+561	FDA registracija pogona za hranu + Prior Notice
+562	Etiketa na engleskom sa nutritivnim vrednostima
+563	Čisto, suvo skladištenje kafe
+564	Zdravstvene tvrdnje na hrani
+565	Hrana bez etikete
+566	Preskakanje FDA Prior Notice
+567	Brazil je najveći uzgajivač kafe na svetu
+568	Kupci kafe se vraćaju svakog meseca
