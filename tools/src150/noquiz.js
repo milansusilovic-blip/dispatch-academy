@@ -1,13 +1,15 @@
 /* ===== 1.5.0: no quizzes — Nina walks the player through as an advisor (what matters, what is not allowed, benefits) ===== */
-const NQ_SEL='.cn-opt[onclick*="Ans"],.opt[onclick*="bxUsaAns"],.cn-opt[onclick*="Plug("],.cn-opt[onclick*="Off("],.cn-opt[onclick*="chPick("]';
+const NQ_SEL='.cn-opt[onclick*="Ans"],.opt[onclick*="bxUsaAns"],.cn-opt[onclick*="Plug("],.cn-opt[onclick*="Off("],.cn-opt[onclick*="chPick("],.cn-opt[onclick*="cpNameGo("]';
 function nqOk(oc){let m;
  if(m=oc.match(/(?:uk|au|cp|ae)Ans2?\(this,\s*(\d)/))return m[1]==='1';
  if(m=oc.match(/cnAns\(this,\s*(true|false|1|0)/))return m[1]==='true'||m[1]==='1';
  if(m=oc.match(/bxUsaAns\((\d+),'(\w)'/))return m[2]==='a';
+ if((m=oc.match(/cpNameGo\((\d+)/))&&typeof CPO!=='undefined'&&CPO.nopts)return !!(CPO.nopts[+m[1]]||[])[2];
  if(m=oc.match(/(?:Plug|Off|chPick)\((\d)\)/))return /chPick/.test(oc)?m[1]==='0':m[1]==='1';
  return null}
 function nqTxt(el){const b=el.querySelector('b');const s=el.querySelector('small,.mut');return (b?b.innerHTML:el.innerHTML)+(s?`<small>${s.innerHTML}</small>`:'')}
 function nqWhy(oc){let m;if((m=oc.match(/cpAns\(this,\s*\d,\s*(\d+)/))&&typeof CPO!=='undefined'&&CPO.opts&&CPO.opts[+m[1]])return CPO.opts[+m[1]][2]||'';
+ if((m=oc.match(/cpNameGo\((\d+)/))&&typeof CPO!=='undefined'&&CPO.nopts)return (CPO.nopts[+m[1]]||[])[3]||'';
  if((m=oc.match(/bxUsaAns\((\d+)/)))try{return bx('u_s'+m[1]+'ok')}catch(e){}return ''}
 function nqFix(root){const opts=[...root.querySelectorAll(NQ_SEL)].filter(e=>!e.dataset.nq);if(!opts.length)return;
  const groups=new Map();opts.forEach(e=>{const p=e.parentNode;if(!groups.has(p))groups.set(p,[]);groups.get(p).push(e)});
