@@ -15,6 +15,7 @@ WN = {
 - Share your success: a Story card after your third sale.
 - Africa Pro is coming soon - sign up on the map.
 - New USA map, photo welcome screens, 3 save slots and all texts in 30 languages.
+- Your Custom Version: businesses, schools and courses can request their own version with their name and lessons; Special request for any other idea.
 
 A learning game. Game money only. No income guaranteed. Not legal, tax or financial advice.""",
 "de": """Neu in 1.5.0:
@@ -24,6 +25,7 @@ A learning game. Game money only. No income guaranteed. Not legal, tax or financ
 - Teile deinen Erfolg: eine Story-Karte nach deinem dritten Verkauf.
 - Africa Pro kommt bald - melde dich auf der Karte an.
 - Neue USA-Karte, Foto-Willkommensseiten, 3 Speicherplätze und alle Texte in 30 Sprachen.
+- Deine eigene Version: Firmen, Schulen und Kurse können eine eigene Version mit Namen und Lektionen anfragen; Sonderwunsch für jede andere Idee.
 
 Ein Lernspiel. Nur Spielgeld. Kein garantiertes Einkommen. Keine Rechts-, Steuer- oder Finanzberatung.""",
 "es": """Novedades en 1.5.0:
@@ -33,6 +35,7 @@ Ein Lernspiel. Nur Spielgeld. Kein garantiertes Einkommen. Keine Rechts-, Steuer
 - Comparte tu éxito: una tarjeta para Stories tras tu tercera venta.
 - Africa Pro llega pronto - apúntate en el mapa.
 - Nuevo mapa de EE. UU., pantallas de bienvenida con fotos, 3 ranuras de guardado y todos los textos en 30 idiomas.
+- Tu versión personalizada: empresas, escuelas y cursos pueden pedir su propia versión con su nombre y lecciones; Petición especial para cualquier otra idea.
 
 Un juego educativo. Solo dinero del juego. Sin ingresos garantizados. No es asesoramiento legal, fiscal ni financiero.""",
 "fr": """Nouveautés de la 1.5.0 :
@@ -42,6 +45,7 @@ Un juego educativo. Solo dinero del juego. Sin ingresos garantizados. No es ases
 - Partage ton succès : une carte Story après ta troisième vente.
 - Africa Pro arrive bientôt - inscris-toi sur la carte.
 - Nouvelle carte des USA, écrans d'accueil en photos, 3 emplacements de sauvegarde et tous les textes en 30 langues.
+- Ta version personnalisée : entreprises, écoles et cours peuvent demander leur version avec leur nom et des leçons ; Demande spéciale pour toute autre idée.
 
 Un jeu éducatif. Argent du jeu uniquement. Aucun revenu garanti. Pas un conseil juridique, fiscal ou financier.""",
 "it": """Novità della 1.5.0:
@@ -51,6 +55,7 @@ Un jeu éducatif. Argent du jeu uniquement. Aucun revenu garanti. Pas un conseil
 - Condividi il tuo successo: una scheda Story dopo la terza vendita.
 - Africa Pro arriva presto - iscriviti sulla mappa.
 - Nuova mappa USA, schermate di benvenuto con foto, 3 slot di salvataggio e tutti i testi in 30 lingue.
+- La tua versione personalizzata: aziende, scuole e corsi possono richiedere la propria versione con nome e lezioni; Richiesta speciale per ogni altra idea.
 
 Un gioco educativo. Solo denaro di gioco. Nessun guadagno garantito. Non è consulenza legale, fiscale o finanziaria.""",
 "pt": """Novidades na 1.5.0:
@@ -60,6 +65,7 @@ Un gioco educativo. Solo denaro di gioco. Nessun guadagno garantito. Non è cons
 - Compartilhe seu sucesso: um cartão para Stories após a terceira venda.
 - Africa Pro chega em breve - inscreva-se no mapa.
 - Novo mapa dos EUA, telas de boas-vindas com fotos, 3 espaços de salvamento e todos os textos em 30 idiomas.
+- Sua versão personalizada: empresas, escolas e cursos podem pedir a própria versão com nome e lições; Pedido especial para qualquer outra ideia.
 
 Um jogo educativo. Apenas dinheiro do jogo. Sem renda garantida. Não é aconselhamento jurídico, fiscal ou financeiro.""",
 "ru": """Новое в 1.5.0:
@@ -69,6 +75,7 @@ Um jogo educativo. Apenas dinheiro do jogo. Sem renda garantida. Não é aconsel
 - Поделись успехом: карточка для Stories после третьей продажи.
 - Africa Pro скоро — запишись на карте.
 - Новая карта США, приветственные экраны с фото, 3 слота сохранений и все тексты на 30 языках.
+- Своя версия: компании, школы и курсы могут заказать версию со своим названием и уроками; Особый запрос для любой другой идеи.
 
 Обучающая игра. Только игровые деньги. Доход не гарантирован. Не юридическая, налоговая или финансовая консультация.""",
 "uk": """Нове у 1.5.0:
@@ -78,6 +85,7 @@ Um jogo educativo. Apenas dinheiro do jogo. Sem renda garantida. Não é aconsel
 - Поділися успіхом: картка для Stories після третього продажу.
 - Africa Pro незабаром — запишись на мапі.
 - Нова мапа США, вітальні екрани з фото, 3 слоти збережень і всі тексти 30 мовами.
+- Своя версія: компанії, школи та курси можуть замовити версію зі своєю назвою й уроками; Особливий запит для будь-якої іншої ідеї.
 
 Навчальна гра. Лише ігрові гроші. Дохід не гарантовано. Не юридична, податкова чи фінансова порада.""",
 "pl": """Nowości w 1.5.0:
@@ -87,6 +95,7 @@ Um jogo educativo. Apenas dinheiro do jogo. Sem renda garantida. Não é aconsel
 - Pochwal się sukcesem: karta do Stories po trzeciej sprzedaży.
 - Africa Pro już wkrótce - zapisz się na mapie.
 - Nowa mapa USA, ekrany powitalne ze zdjęciami, 3 miejsca zapisu i wszystkie teksty w 30 językach.
+- Własna wersja: firmy, szkoły i kursy mogą zamówić wersję ze swoją nazwą i lekcjami; Specjalna prośba na każdy inny pomysł.
 
 Gra edukacyjna. Tylko pieniądze z gry. Brak gwarancji dochodu. To nie porada prawna, podatkowa ani finansowa.""",
 "tr": """1.5.0'daki yenilikler:
@@ -96,6 +105,7 @@ Gra edukacyjna. Tylko pieniądze z gry. Brak gwarancji dochodu. To nie porada pr
 - Başarını paylaş: üçüncü satıştan sonra bir Story kartı.
 - Africa Pro yakında - haritadan kaydol.
 - Yeni ABD haritası, fotoğraflı karşılama ekranları, 3 kayıt yuvası ve 30 dilde tüm metinler.
+- Sana özel sürüm: şirketler, okullar ve kurslar kendi adları ve dersleriyle sürüm isteyebilir; diğer her fikir için Özel istek.
 
 Bir öğrenme oyunu. Yalnızca oyun parası. Gelir garantisi yoktur. Hukuki, vergi veya finansal tavsiye değildir.""",
 "ja": """1.5.0の新機能:
@@ -105,6 +115,7 @@ Bir öğrenme oyunu. Yalnızca oyun parası. Gelir garantisi yoktur. Hukuki, ver
 - 成功をシェア: 3回目の販売後にストーリー用カード。
 - Africa Proは近日公開 - マップから登録。
 - 新しいアメリカ地図、写真付きの歓迎画面、セーブ枠3つ、全テキスト30言語対応。
+- カスタム版：企業・学校・講座が名前とレッスン入りの専用版をリクエストできます。その他のアイデアは特別リクエストへ。
 
 学習ゲームです。ゲーム内マネーのみ。収入の保証はありません。法律・税務・金融のアドバイスではありません。""",
 "ko": """1.5.0 새로운 기능:
@@ -114,6 +125,7 @@ Bir öğrenme oyunu. Yalnızca oyun parası. Gelir garantisi yoktur. Hukuki, ver
 - 성공 공유: 세 번째 판매 후 스토리 카드.
 - Africa Pro 곧 출시 - 지도에서 신청하세요.
 - 새 미국 지도, 사진 환영 화면, 저장 슬롯 3개, 모든 텍스트 30개 언어.
+- 맞춤 버전: 회사, 학교, 강좌가 이름과 레슨이 담긴 전용 버전을 요청할 수 있습니다. 다른 아이디어는 특별 요청으로.
 
 학습용 게임입니다. 게임 머니 전용. 수익을 보장하지 않습니다. 법률, 세무 또는 금융 조언이 아닙니다.""",
 "zh-Hans": """1.5.0 新内容:
@@ -123,6 +135,7 @@ Bir öğrenme oyunu. Yalnızca oyun parası. Gelir garantisi yoktur. Hukuki, ver
 - 分享你的成功：第三次销售后生成 Story 卡片。
 - Africa Pro 即将推出 - 在地图上报名。
 - 新的美国地图、带照片的欢迎界面、3 个存档位，所有文字支持 30 种语言。
+- 定制版：公司、学校和课程可申请带有自己名称和课程的专属版本；其他想法可用特别请求。
 
 学习类游戏。仅限游戏币。不保证收入。不构成法律、税务或财务建议。""",
 "ar": """الجديد في 1.5.0:
@@ -132,6 +145,7 @@ Bir öğrenme oyunu. Yalnızca oyun parası. Gelir garantisi yoktur. Hukuki, ver
 - شارك نجاحك: بطاقة Story بعد بيعك الثالث.
 - Africa Pro قريبًا - سجّل من الخريطة.
 - خريطة أمريكية جديدة، شاشات ترحيب بالصور، 3 خانات حفظ وكل النصوص بـ 30 لغة.
+- نسختك المخصصة: يمكن للشركات والمدارس والدورات طلب نسخة باسمها ودروسها؛ وطلب خاص لأي فكرة أخرى.
 
 لعبة تعليمية. أموال اللعبة فقط. لا دخل مضمون. ليست نصيحة قانونية أو ضريبية أو مالية.""",
 }
@@ -143,7 +157,7 @@ def wn_for(locale):
     return WN["en"]
 WHATS_NEW = WN["en"]
 IAP = {}
-NEW_PIDS = ["pd_luxury_life"]
+NEW_PIDS = ["pd_luxury_life", "pd_custom", "pd_seat"]
 def tok():
     now = int(time.time())
     return jwt.encode({"iss": ISS, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}, PEM,
@@ -182,7 +196,7 @@ for i in range(90):
     d = call("GET", "/v1/builds", params={"filter[app]": APP_ID, "filter[preReleaseVersion.version]": VERSION,
                                           "sort": "-uploadedDate", "limit": 5})
     print("builds:", [(b["attributes"]["version"], b["attributes"]["processingState"]) for b in d["data"]], flush=True)
-    valid = [b for b in d["data"] if b["attributes"]["processingState"] == "VALID"]
+    valid = [b for b in d["data"] if b["attributes"]["processingState"] == "VALID" and int(b["attributes"]["version"]) >= int(os.environ.get("MIN_BUILD", "0"))]
     if valid: build = valid[0]; break
     time.sleep(60)
 if not build: print("No processed build"); raise SystemExit(1)
