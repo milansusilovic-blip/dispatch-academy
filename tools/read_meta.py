@@ -1,23 +1,24 @@
 import os,time,jwt,requests,json
 KEY_ID=os.environ["ASC_KEY_ID"];ISS=os.environ["ASC_ISSUER_ID"];PEM=open(os.environ["KEY_PATH"]).read()
-API="https://api.appstoreconnect.apple.com"
+API="https://api.appstoreconnect.apple.com";OUT=[]
+def log(*a): s=" ".join(str(x) for x in a);print(s);OUT.append(s)
 def tok():
     n=int(time.time());return jwt.encode({"iss":ISS,"iat":n,"exp":n+1100,"aud":"appstoreconnect-v1"},PEM,algorithm="ES256",headers={"kid":KEY_ID,"typ":"JWT"})
-def g(p,**pa):
-    r=requests.get(API+p,params=pa,headers={"Authorization":"Bearer "+tok()});r.raise_for_status();return r.json()
-out={}
-for name,aid in [("DA","6841949359"),("DS","6845047880")]:
-    o={}
-    infos=g(f"/v1/apps/{aid}/appInfos")["data"]
-    o["appInfos"]=[]
-    for i in infos:
-        locs=g(f"/v1/appInfos/{i['id']}/appInfoLocalizations",limit=50)["data"]
-        o["appInfos"].append({"state":i["attributes"].get("appStoreState") or i["attributes"].get("state"),"locs":{l["attributes"]["locale"]:{"name":l["attributes"].get("name"),"subtitle":l["attributes"].get("subtitle")} for l in locs}})
-    vs=g(f"/v1/apps/{aid}/appStoreVersions",limit=5)["data"]
-    o["versions"]=[]
-    for v in vs:
-        locs=g(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations",limit=50)["data"]
-        o["versions"].append({"v":v["attributes"]["versionString"],"state":v["attributes"]["appStoreState"],"locs":{l["attributes"]["locale"]:{"keywords":l["attributes"].get("keywords"),"promo":l["attributes"].get("promotionalText")} for l in locs}})
-    out[name]=o
-json.dump(out,open("meta.json","w"),ensure_ascii=False,indent=1)
-print("ok")
+def c(m,p,body=None,**pa):
+    r=requests.request(m,API+p,json=body,params=pa,headers={"Authorization":"Bearer "+tok(),"Content-Type":"application/json"});return r.status_code,(r.json() if r.text else {})
+APP="6841949359"
+_,d=c("GET",f"/v1/apps/{APP}/inAppPurchasesV2",limit=200)
+iaps={i["attributes"]["productId"]:i for i in d["data"]}
+for pid in ["da_ca","da_mx","da_oo5","da_co","da_ded","da_agency"]:
+    i=iaps.get(pid)
+    if not i: log(pid,"NOT FOUND");continue
+    iid=i["id"];log("==",pid,i["attributes"].get("state"))
+    s,l=c("GET",f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations");log(" loc",[(x["attributes"]["locale"],x["attributes"].get("state"),x["attributes"]["name"]) for x in l.get("data",[])])
+    s,ps=c("GET",f"/v2/inAppPurchases/{iid}/iapPriceSchedule");log(" price sched",s)
+    s,av=c("GET",f"/v2/inAppPurchases/{iid}/inAppPurchaseAvailability");log(" avail",s,str(av.get("data",{}).get("attributes"))[:100])
+    s,rs=c("GET",f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot");log(" shot",s,str(rs.get("data",{}).get("attributes",{}).get("assetDeliveryState"))[:200])
+    if i["attributes"].get("state")!="APPROVED" and pid!="da_agency":
+        s,r=c("POST","/v1/inAppPurchaseSubmissions",{"data":{"type":"inAppPurchaseSubmissions","relationships":{"inAppPurchaseV2":{"data":{"type":"inAppPurchases","id":iid}}}}})
+        log(" submit",s,json.dumps(r)[:700])
+        s,i2=c("GET",f"/v2/inAppPurchases/{iid}");log(" now",i2["data"]["attributes"].get("state"))
+open("meta.json","w").write("\n".join(OUT))
