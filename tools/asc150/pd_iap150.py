@@ -26,9 +26,20 @@ NOTE = ("Panonia Dropshipping is an educational import/export game. Open the gol
         "(or the Unlock button at the top right / Levels). Tap any item to see what it does, then Buy. "
         "All money in the game is game money; no real income is promised.")
 C, N = "CONSUMABLE", "NON_CONSUMABLE"
+TEAM_CODE = "PDT-eyJjIjoiUmV2aWV3IEFjYWRlbXkiLCJzIjpbIlVTIiwiVUsiXSwiYiI6WyJDTiJdLCJ0IjpbInByb2QiLCJzdXAiLCJwcmljZSJdfQ-7X9DGX"
+NOTE_CV = ("Panonia Dropshipping is an educational game. Custom Version = a version of the game prepared for a business, school or course "
+           "(their name, chosen topics with Nina's lessons, full game). To test: open the gold Shop button, tap 'I have a code', enter PD7RVW, "
+           "you see the preview, then tap 'Unlock for $39.99'. The request form only opens the user's own email app to office@panonia-games.com; "
+           "nothing is paid before the user sees the version. Game money only; no real income is promised.")
+NOTE_SEAT = ("Team seat = one person joins the custom version of their company or school (lessons + all levels + chosen Pro countries). "
+             "To test: open Shop, tap 'I have a code', paste this team code: " + TEAM_CODE + " then tap 'Join the team - $9.99'. "
+             "One-time purchase per person, no subscription. Game money only.")
 ITEMS = [
  ("lux","pd_luxury_life",N,"Luxury Life","Luxury Life","Villa, penthouse, yacht, jet - bought with game money","1.99"),
+ ("custom","pd_custom",N,"Custom Version","Custom Version","Your business version: your name, lessons, full game","39.99"),
+ ("seat","pd_seat",N,"Team seat","Team seat","Join your team's custom version: lessons + full game","9.99"),
 ]
+NOTES = {"pd_custom": NOTE_CV, "pd_seat": NOTE_SEAT}
 for v in call("GET", f"/v1/apps/{APP_ID}/appStoreVersions", params={"limit": 4})["data"]:
     log("version", v["attributes"]["versionString"], v["attributes"]["appStoreState"])
 existing = {}
@@ -67,7 +78,7 @@ for key, pid, typ, ref, name, desc, usd in ITEMS:
     if x: iid = x["id"]; log(pid, "exists", x["attributes"].get("state"))
     else:
         r = call("POST", "/v2/inAppPurchases", {"data": {"type": "inAppPurchases", "attributes": {"name": ref, "productId": pid,
-             "inAppPurchaseType": typ, "reviewNote": NOTE, "familySharable": False},
+             "inAppPurchaseType": typ, "reviewNote": NOTES.get(pid, NOTE), "familySharable": False},
              "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}}, soft=True)
         if not r: continue
         iid = r["data"]["id"]; log(pid, "created", iid)
