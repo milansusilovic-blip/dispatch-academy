@@ -38,3 +38,9 @@
 .hub-k{font-weight:900;color:#2ecc8f;font-size:12px;letter-spacing:.1em;margin-top:-8px;position:relative}.hub-cc h3{font-size:23px;font-weight:900;margin:4px 10px;color:#fff}
 .hub-cc p{font-size:13px;color:#b9c6e4;margin:0}.hub-stamp{display:inline-block;margin:10px 0 0;border:3px solid #ffd965;color:#ffd965;border-radius:10px;padding:4px 12px;font-weight:900;transform:rotate(-4deg);font-size:13px}
 .hub-pl{display:block;width:100%;margin:0 0 8px;background:linear-gradient(#ffe066,#f0b429)!important;color:#0b1630!important;font-weight:900;border:0!important;box-shadow:0 3px 0 #a8801c}
+.ro-hub .ro-buy{width:100%;margin:2px 0 4px}
+.ro-hub .ro-g{padding:0}
+.ro-hub .hub-c{cursor:default}
+.ro-sticky{position:sticky;bottom:-14px;margin:12px -16px 0;padding:10px 16px 14px;background:linear-gradient(transparent,#0d1a3a 30%);z-index:3}
+.ro-sticky .ro-buy{margin:0}
+.ro-not{width:100%;margin-top:6px}

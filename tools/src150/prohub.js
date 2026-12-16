@@ -161,3 +161,14 @@ function hubBtn(k){if(!S||!HUB[k]||hubDone(k))return '';return `<button class="h
 {const _s=ukStep;ukStep=function(){if(ukS().step<8&&HUB.uk&&OWN.uk)return hubOpen('uk');return _s.apply(this,arguments)}}
 {const _s=auStep;auStep=function(){if(auS().step<8&&OWN.au)return hubOpen('au');return _s.apply(this,arguments)}}
 {const _s=cpStep;cpStep=function(){if(cpS().step<8&&OWN[CPK])return hubOpen(CPK);return _s.apply(this,arguments)}}
+/* offer screens for Pro packs: Buy at the top + sticky, photo cards = the plan you'll get */
+{const _r=roOffer;roOffer=function(o){const k=o&&o.buy;const hk=k&&(HUB[k]?k:k==='usaup'?'usa':null);
+ if(!hk)return _r.apply(this,arguments);const H=HUB[hk];try{if(PWCD[k])o=Object.assign({},o,{ban:pwcBan(k)})}catch(e){}
+ const buyBtn=`<button class="bx-gold ro-buy" onclick="IA.buy('${k}')">🔓 <span>Unlock for</span> ${o.price}<small class="bx-bt">one-time · no subscription</small></button>`;
+ modal(`<div class="ro ro-hub"><div class="ro-ban">${o.ban}<div class="ro-badge">${o.ic} ${o.t}</div><div class="ro-price">${o.price}</div></div>
+ ${buyBtn}
+ <h3 class="ro-h">📋 Your plan after unlock</h3>
+ <div class="hub-g ro-g">${H.cards.map((c,i)=>`<div class="hub-c" style="background-image:${hubImg(c[1]==='office'?H.office:c[1])}"><span class="hub-n">${i+1}</span><div><b>${c[2]}</b><small>${c[3]}</small></div></div>`).join('')}</div>
+ ${o.note?`<p class="bx-cs" style="margin-top:8px">${o.note}</p>`:''}
+ <div class="ro-sticky">${buyBtn}<button class="ro-not" onclick="IA.closeM()">Not now</button></div>
+ <p class="mut bx-disc">A learning game. Game money only. No income guaranteed.</p></div>`)}}
