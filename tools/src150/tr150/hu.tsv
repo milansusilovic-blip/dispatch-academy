@@ -394,3 +394,178 @@
 393	A beszállító <b>saját márka nélkül</b> szállít. Minden papíron a te céged az eladó, és te intézed a visszaküldéseket.
 394	A beszállító márkás doboza vagy számlája a csomagban – az ismételt szabálysértés megszüntetheti az eladói fiókot.
 395	Te vagy a <b>hivatalos eladó</b>: a vevők a márkádban bíznak, és hozzád térnek vissza.
+396	✓ VÁSÁRLÁS KÉSZ
+397	Üdv itt:
+398	START
+399	🏢 Alapíts céget
+400	LLC + EIN + forgalmi adó
+401	📋 Mi a fontos
+402	Szabályok · tilos · előnyök
+403	📦 Az első terméked
+404	Rendeld meg, add el a Panonián
+405	✓ KÉSZ
+406	A TERVED
+407	A legtöbb kis amerikai eladó <b>LLC</b>-t alapít: olcsó az indulás, a saját pénzed külön marad. Jegyeztesd be az államodban, szerezz EIN-t (ingyen az IRS-től) és forgalmiadó-engedélyt.
+408	Cégnév
+409	Város
+410	Állami bejegyzési díj
+411	EIN az IRS-től
+412	ingyenes
+413	Játékpénzzel fizetve
+414	✍️ Megalapítom a cégem
+415	✓ CÉG MEGALAPÍTVA
+416	BEJEGYEZVE
+417	✓ Vissza a tervemhez
+418	Itt van minden fontos egy helyen – teszt nélkül.
+419	✅ SZÜKSÉGED VAN
+420	Egy LLC (vagy más cég) + EIN-szám
+421	Forgalmiadó-engedély azokban az államokban, ahol be kell szedned
+422	Könyvelés + éves adóbevallás
+423	⛔ TILOS
+424	Más márkája vagy logója alatt eladni
+425	Hamis értékelések vagy hamis „Made in USA”
+426	A céges és a magánpénz összekeverése
+427	⭐ ELŐNYÖK
+428	#1 millió vevő, egy pénznem
+429	Az LLC védi a magánpénzedet
+430	Online eladás bármely amerikai városból
+431	Egyszerűsített szabályok (#1. dec.). Csak játékpénz · Nem jogi, adó- vagy pénzügyi tanács.
+432	✓ Értem · vissza a tervhez
+433	🛒 Előbb adj el egy terméket – utána repülnek a rendelések a térképen
+434	🏆 Minden lépés kész – növekedj tovább!
+435	Név + logó minden dobozon
+436	Közvetlenül kínai gyáraktól vásárolsz, a saját márkáddal a dobozon (private label). A gyár felteszi a logódat – beállítás kb. <b>$#1</b>.
+437	Márkanév
+438	A gyár városa
+439	Logó + dobozterv
+440	Rendelés mérete
+441	A gyár MOQ-ja
+442	✍️ Létrehozom a márkám
+443	✓ A MÁRKA KÉSZ
+444	PRIVATE LABEL
+445	Egyértelmű termékleírás + minta a nagy rendelés előtt
+446	Helyes HTS-kód és amerikai vámok a termékre
+447	Amerikai jelölés: származási ország „Made in China”
+448	Híres márkák másolatai (hamisítványok)
+449	#1% kifizetése a gyártás előtt
+450	Az áru valódi származásának eltitkolása
+451	A legalacsonyabb darabár
+452	A saját márkád ~#1%-kal drágábban fogy
+453	Több ezer gyár közül választhatsz
+454	Ltd a brit városodban
+455	🧾 ÁFA + EORI
+456	Számok az adóhoz és a vámhoz
+457	Egy brit <b>korlátolt felelősségű magáncég (Ltd)</b> online jegyezhető be a Companies House-nál <b>£#1</b>-ért. Személyazonosság-ellenőrzés után külföldről is lehetsz igazgató; a cégnek brit cím kell.
+458	Brit címszolgáltatás
+459	≈ £#1 / hó
+460	Személyazonosság-ellenőrzés minden igazgatónak
+461	Bejegyzett brit székhely
+462	ÁFA-szám az első eladás előtt (áru brit raktárban)
+463	EORI-szám (GB…) az importhoz
+464	Külföldi cím székhelyként
+465	Európai vagy amerikai csatlakozó elektromos termékeken
+466	A visszaküldés elutasítása #1 napon belül
+467	#1 millió online vásárló
+468	Az Ltd helyinek tűnik a vevőknek és a bankoknak
+469	A világ bármely pontjáról megnyitható
+470	Áru brit raktárban = regisztrálj az <b>ÁFA (#1%)</b> alá az első eladás előtt – külföldi eladóknak nincs értékhatár. Az importhoz kell egy ingyenes, GB-vel kezdődő <b>EORI</b>-szám is.
+471	ÁFA-szám
+472	HMRC · ingyenes
+473	🧾 ÁFA- és EORI-számot kérek
+474	✅ ÁFA + EORI
+475	Pty Ltd + helyi igazgató
+476	#1% vám Kína → @A
+477	Egy ausztrál <b>Pty Ltd</b>-t az ASIC-nál jegyeznek be (kb. <b>A$#1</b>). Szabály külföldieknek: legalább <b>egy igazgatónak Ausztráliában kell élnie</b> – egy megbízható partner. Te lehetsz a második igazgató.
+478	ASIC-bejegyzés
+479	megbízható partner
+480	Egy Ausztráliában élő igazgató + Director ID
+481	ABN; GST-regisztráció A$#1 forgalomtól
+482	Származási bizonyítvány a #1% vámhoz Kínából
+483	Hamis ausztrál cím
+484	Elektromos áru RCM-jel és I-es típusú csatlakozó nélkül
+485	„Nincs visszatérítés” hibás árura
+486	#1% vám a legtöbb kínai árura (ChAFTA)
+487	Gazdag piac, magas árak
+488	Angolul beszélő vevők
+489	Szerezz <b>ABN</b>-t (ingyen). Regisztrálj a <b>GST #1%</b> alá, ha a forgalom eléri az A$#2-t. Kérj a gyártól <b>származási bizonyítványt</b> – így a kínai áru #3% vámot fizet.
+490	Származási bizonyítvány
+491	#1% vám #2% helyett
+492	🧾 ABN-t és bizonyítványt kérek
+493	✅ ABN + GST
+494	Szabadzóna · #1%-ban a tiéd
+495	🛃 ÁFA #1% + vám #2%
+496	Egy <b>szabadzónás cég</b> #1%-os külföldi tulajdont enged. E-kereskedelmi licencet kapsz (példacsomag <b>AED #2</b>) és egy flexi-desket a szabadzónában.
+497	E-kereskedelmi licenc
+498	AED #1 ≈ $#2
+499	Flexi-desk iroda
+500	a csomag része
+501	Kereskedelmi licenc e-kereskedelemre
+502	ÁFA-regisztráció AED #1 forgalomtól
+503	Arab + angol számlák a vásárlóknak
+504	Eladás licenc nélkül
+505	„Offshore” cég iroda nélkül
+506	Csak angol nyelvű számla ÁFA nélkül
+507	#1% külföldi tulajdon a szabadzónákban
+508	#1% társasági adó AED #2-ig
+509	Kapu az egész Öböl felé
+510	Az Emírségek <b>#1% ÁFÁ</b>-t számolnak az eladásra és <b>#2% vámot</b> a behozott áru értékére (CIF). Regisztrálj ÁFA alá, ha a forgalom meghaladja az AED #3-t.
+511	Vám
+512	A CIF-érték #1%-a
+513	🛃 Értem
+514	✅ ÁFA #1% + vám #2%
+515	Tőke + betétvédelem
+516	Egy <b>GmbH</b>-hoz CHF #1, egy <b>AG</b>-hez CHF #2 tőke kell. Befizeted a bankba, egy közjegyző aláírja, és a cég bekerül a cégjegyzékbe. A tőke a céged pénze marad.
+517	Típus
+518	CHF #1 tőke
+519	Tőke (a te pénzed marad)
+520	Közjegyző + cégjegyzék
+521	≈ CHF #1
+522	Svájci cím + egy Svájcban élő ügyvezető
+523	Banki KYC: mutasd meg, honnan van a pénzed
+524	#1% ÁFA, ha a forgalom meghaladja a CHF #2-t
+525	„Swiss Made” máshol gyártott árun
+526	Pénz elrejtése a banktitok mögé
+527	A tőke elköltése a bejegyzés előtt
+528	Erős, stabil frank · alapkamat #1%
+529	Olcsó banki hitelek (≈#1%)
+530	Betétek védelme CHF #1-ig
+531	Nyiss svájci üzleti számlát. A bank ellenőrzi, honnan van a pénzed (KYC). A betétek bankonként <b>CHF #1</b>-ig védettek.
+532	Számlanyitás
+533	KYC-ellenőrzés
+534	🏦 Megnyitom a bankszámlám
+535	✅ Svájci bankszámla
+536	A „<b>Swiss Made</b>” csak akkor megengedett, ha a gyártási költség legalább #1%-a Svájcban merül fel és a fő lépés ott történik. Így prémium áron adhatsz el.
+537	Svájci költségek
+538	#1% vagy több
+539	Fő gyártási lépés
+540	Svájcban
+541	⌚ Értem
+542	✅ Swiss Made
+543	Angol címke: összetevők + figyelmeztetések
+544	FDA kozmetikai szabályok (MOCRA): regisztráció + terméklista
+545	Biztonsági dokumentumok a gyártól
+546	Orvosi ígéretek, pl. „gyógyítja a pattanást”
+547	Csak koreai nyelvű címkék
+548	Hamis márkamásolatok
+549	A K-beauty sláger az USA-ban
+550	Kicsi, könnyű termékek · olcsó szállítás
+551	Puszan hatalmas kikötő
+552	FCC-engedély mindenre, amiben rádió van (Bluetooth)
+553	Akkumulátorszállítási szabályok (UN #1)
+554	Amerikai csatlakozó + angol kézikönyv
+555	FCC-engedély nélküli kütyük
+556	Lítiumakkuk elrejtése a szállítmányokban
+557	Szürkepiaci márkamásolatok
+558	Prémium minőség, elégedett vevők
+559	A magasabb árakat elfogadják
+560	A gamerek újra és újra vásárolnak
+561	Élelmiszeripari létesítmény FDA-regisztrációja + Prior Notice
+562	Angol címke tápértékadatokkal
+563	Tiszta, száraz kávétárolás
+564	Egészségügyi állítások élelmiszeren
+565	Címke nélküli élelmiszer
+566	Az FDA Prior Notice kihagyása
+567	Brazília a világ legnagyobb kávétermelője
+568	A kávévásárlók minden hónapban visszatérnek
+569	Feloldás:
+570	📋 A terved feloldás után

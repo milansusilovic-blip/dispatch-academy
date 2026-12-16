@@ -7,16 +7,141 @@ VERSION = os.environ.get("VERSION", "1.5.0")
 KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
-WHATS_NEW = ("New in 1.5.0:\n"
- "- Private Life (USA Pro): spend your game profit on homes, cars, boats and trips - rent, buy or lease, with real monthly costs.\n"
- "- Luxury Life pack: villa, penthouse, sports car, yacht and private jet, bought with game money.\n"
- "- 3 save slots for Pro players.\n"
- "- New USA map with state borders and names.\n"
- "- New welcome screens with photos for every Pro country, plus a 3-tap quick start instead of a long quiz.\n"
- "- Pro Coach tips while you play.\n"
- "- New game: the map flies to your country, then shows the whole world.\n"
- "- Flags now show on every device, and all new texts are translated into 30 languages.\n\n"
- "A learning game. Game money only. No income guaranteed. Not legal, tax or financial advice.")
+WN = {
+"en": """New in 1.5.0:
+- Pro plan cards: after you unlock a Pro country, each step is its own card - open your company, see the key rules, get your first product.
+- Nina's advice cards replace the quizzes: what to do, what is not allowed and why it helps you.
+- Private Life and Luxury Life: spend your game profit on homes, cars, yachts and trips.
+- Share your success: a Story card after your third sale.
+- Africa Pro is coming soon - sign up on the map.
+- New USA map, photo welcome screens, 3 save slots and all texts in 30 languages.
+
+A learning game. Game money only. No income guaranteed. Not legal, tax or financial advice.""",
+"de": """Neu in 1.5.0:
+- Pro-Plankarten: Nach dem Freischalten eines Pro-Landes hat jeder Schritt eine eigene Karte - Firma gründen, wichtige Regeln, erstes Produkt.
+- Ninas Tipps ersetzen die Quiz: was zu tun ist, was verboten ist und warum es hilft.
+- Privatleben und Luxusleben: Gib deinen Spielgewinn für Häuser, Autos, Yachten und Reisen aus.
+- Teile deinen Erfolg: eine Story-Karte nach deinem dritten Verkauf.
+- Africa Pro kommt bald - melde dich auf der Karte an.
+- Neue USA-Karte, Foto-Willkommensseiten, 3 Speicherplätze und alle Texte in 30 Sprachen.
+
+Ein Lernspiel. Nur Spielgeld. Kein garantiertes Einkommen. Keine Rechts-, Steuer- oder Finanzberatung.""",
+"es": """Novedades en 1.5.0:
+- Tarjetas del plan Pro: al desbloquear un país Pro, cada paso tiene su propia tarjeta - abre tu empresa, conoce las reglas clave y consigue tu primer producto.
+- Los consejos de Nina sustituyen a los cuestionarios: qué hacer, qué no está permitido y por qué te ayuda.
+- Vida privada y Vida de lujo: gasta tus ganancias del juego en casas, coches, yates y viajes.
+- Comparte tu éxito: una tarjeta para Stories tras tu tercera venta.
+- Africa Pro llega pronto - apúntate en el mapa.
+- Nuevo mapa de EE. UU., pantallas de bienvenida con fotos, 3 ranuras de guardado y todos los textos en 30 idiomas.
+
+Un juego educativo. Solo dinero del juego. Sin ingresos garantizados. No es asesoramiento legal, fiscal ni financiero.""",
+"fr": """Nouveautés de la 1.5.0 :
+- Cartes du plan Pro : après avoir débloqué un pays Pro, chaque étape a sa propre carte - créer ta société, voir les règles clés, obtenir ton premier produit.
+- Les conseils de Nina remplacent les quiz : quoi faire, ce qui est interdit et pourquoi ça t'aide.
+- Vie privée et Vie de luxe : dépense tes gains du jeu en maisons, voitures, yachts et voyages.
+- Partage ton succès : une carte Story après ta troisième vente.
+- Africa Pro arrive bientôt - inscris-toi sur la carte.
+- Nouvelle carte des USA, écrans d'accueil en photos, 3 emplacements de sauvegarde et tous les textes en 30 langues.
+
+Un jeu éducatif. Argent du jeu uniquement. Aucun revenu garanti. Pas un conseil juridique, fiscal ou financier.""",
+"it": """Novità della 1.5.0:
+- Schede del piano Pro: dopo aver sbloccato un paese Pro, ogni passo ha la sua scheda - apri la società, scopri le regole chiave, ottieni il primo prodotto.
+- I consigli di Nina sostituiscono i quiz: cosa fare, cosa è vietato e perché ti aiuta.
+- Vita privata e Vita di lusso: spendi i profitti del gioco in case, auto, yacht e viaggi.
+- Condividi il tuo successo: una scheda Story dopo la terza vendita.
+- Africa Pro arriva presto - iscriviti sulla mappa.
+- Nuova mappa USA, schermate di benvenuto con foto, 3 slot di salvataggio e tutti i testi in 30 lingue.
+
+Un gioco educativo. Solo denaro di gioco. Nessun guadagno garantito. Non è consulenza legale, fiscale o finanziaria.""",
+"pt": """Novidades na 1.5.0:
+- Cartões do plano Pro: ao desbloquear um país Pro, cada passo tem o seu cartão - abra a empresa, veja as regras principais e consiga o primeiro produto.
+- Os conselhos da Nina substituem os quizzes: o que fazer, o que é proibido e por que ajuda.
+- Vida Privada e Vida de Luxo: gaste o lucro do jogo em casas, carros, iates e viagens.
+- Compartilhe seu sucesso: um cartão para Stories após a terceira venda.
+- Africa Pro chega em breve - inscreva-se no mapa.
+- Novo mapa dos EUA, telas de boas-vindas com fotos, 3 espaços de salvamento e todos os textos em 30 idiomas.
+
+Um jogo educativo. Apenas dinheiro do jogo. Sem renda garantida. Não é aconselhamento jurídico, fiscal ou financeiro.""",
+"ru": """Новое в 1.5.0:
+- Карточки плана Pro: после открытия Pro-страны каждый шаг — отдельная карточка: открой компанию, узнай главные правила, получи первый товар.
+- Советы Нины вместо викторин: что делать, что запрещено и чем это поможет.
+- Личная жизнь и Роскошная жизнь: трать игровую прибыль на дома, машины, яхты и поездки.
+- Поделись успехом: карточка для Stories после третьей продажи.
+- Africa Pro скоро — запишись на карте.
+- Новая карта США, приветственные экраны с фото, 3 слота сохранений и все тексты на 30 языках.
+
+Обучающая игра. Только игровые деньги. Доход не гарантирован. Не юридическая, налоговая или финансовая консультация.""",
+"uk": """Нове у 1.5.0:
+- Картки плану Pro: після відкриття Pro-країни кожен крок — окрема картка: відкрий компанію, дізнайся головні правила, отримай перший товар.
+- Поради Ніни замість вікторин: що робити, що заборонено і чим це допоможе.
+- Приватне життя та Розкішне життя: витрачай ігровий прибуток на будинки, авто, яхти та подорожі.
+- Поділися успіхом: картка для Stories після третього продажу.
+- Africa Pro незабаром — запишись на мапі.
+- Нова мапа США, вітальні екрани з фото, 3 слоти збережень і всі тексти 30 мовами.
+
+Навчальна гра. Лише ігрові гроші. Дохід не гарантовано. Не юридична, податкова чи фінансова порада.""",
+"pl": """Nowości w 1.5.0:
+- Karty planu Pro: po odblokowaniu kraju Pro każdy krok ma własną kartę - załóż firmę, poznaj kluczowe zasady, zdobądź pierwszy produkt.
+- Porady Niny zamiast quizów: co robić, czego nie wolno i dlaczego to pomaga.
+- Życie prywatne i Życie w luksusie: wydawaj zysk z gry na domy, auta, jachty i podróże.
+- Pochwal się sukcesem: karta do Stories po trzeciej sprzedaży.
+- Africa Pro już wkrótce - zapisz się na mapie.
+- Nowa mapa USA, ekrany powitalne ze zdjęciami, 3 miejsca zapisu i wszystkie teksty w 30 językach.
+
+Gra edukacyjna. Tylko pieniądze z gry. Brak gwarancji dochodu. To nie porada prawna, podatkowa ani finansowa.""",
+"tr": """1.5.0'daki yenilikler:
+- Pro plan kartları: Bir Pro ülkenin kilidini açınca her adım kendi kartında - şirketini kur, temel kuralları gör, ilk ürününü al.
+- Testlerin yerine Nina'nın tavsiye kartları: ne yapmalı, ne yasak ve neden işine yarar.
+- Özel Hayat ve Lüks Hayat: oyun kârını evlere, arabalara, yatlara ve seyahatlere harca.
+- Başarını paylaş: üçüncü satıştan sonra bir Story kartı.
+- Africa Pro yakında - haritadan kaydol.
+- Yeni ABD haritası, fotoğraflı karşılama ekranları, 3 kayıt yuvası ve 30 dilde tüm metinler.
+
+Bir öğrenme oyunu. Yalnızca oyun parası. Gelir garantisi yoktur. Hukuki, vergi veya finansal tavsiye değildir.""",
+"ja": """1.5.0の新機能:
+- Proプランカード: Pro国をアンロックすると、各ステップが1枚のカードに - 会社設立、大切なルール、最初の商品。
+- クイズの代わりにニーナのアドバイスカード: やるべきこと、禁止事項、そのメリット。
+- プライベートライフとラグジュアリーライフ: ゲームの利益で家、車、ヨット、旅行を。
+- 成功をシェア: 3回目の販売後にストーリー用カード。
+- Africa Proは近日公開 - マップから登録。
+- 新しいアメリカ地図、写真付きの歓迎画面、セーブ枠3つ、全テキスト30言語対応。
+
+学習ゲームです。ゲーム内マネーのみ。収入の保証はありません。法律・税務・金融のアドバイスではありません。""",
+"ko": """1.5.0 새로운 기능:
+- Pro 플랜 카드: Pro 국가를 잠금 해제하면 각 단계가 카드 한 장 - 회사 설립, 핵심 규칙, 첫 상품.
+- 퀴즈 대신 니나의 조언 카드: 해야 할 일, 금지된 것, 도움이 되는 이유.
+- 프라이빗 라이프와 럭셔리 라이프: 게임 수익으로 집, 자동차, 요트, 여행을.
+- 성공 공유: 세 번째 판매 후 스토리 카드.
+- Africa Pro 곧 출시 - 지도에서 신청하세요.
+- 새 미국 지도, 사진 환영 화면, 저장 슬롯 3개, 모든 텍스트 30개 언어.
+
+학습용 게임입니다. 게임 머니 전용. 수익을 보장하지 않습니다. 법률, 세무 또는 금융 조언이 아닙니다.""",
+"zh-Hans": """1.5.0 新内容:
+- Pro 计划卡片：解锁 Pro 国家后，每一步都是一张卡片 - 成立公司、了解关键规则、获得第一个产品。
+- 用 Nina 的建议卡片取代测验：该做什么、哪些禁止、为什么对你有帮助。
+- 私人生活和奢华生活：用游戏利润购买房子、汽车、游艇和旅行。
+- 分享你的成功：第三次销售后生成 Story 卡片。
+- Africa Pro 即将推出 - 在地图上报名。
+- 新的美国地图、带照片的欢迎界面、3 个存档位，所有文字支持 30 种语言。
+
+学习类游戏。仅限游戏币。不保证收入。不构成法律、税务或财务建议。""",
+"ar": """الجديد في 1.5.0:
+- بطاقات خطة Pro: بعد فتح دولة Pro تصبح كل خطوة بطاقة مستقلة - افتح شركتك، تعرّف على القواعد الأساسية، واحصل على منتجك الأول.
+- بطاقات نصائح نينا بدلًا من الاختبارات: ماذا تفعل، وما الممنوع، ولماذا يفيدك.
+- الحياة الخاصة والحياة الفاخرة: أنفق أرباح اللعبة على المنازل والسيارات واليخوت والرحلات.
+- شارك نجاحك: بطاقة Story بعد بيعك الثالث.
+- Africa Pro قريبًا - سجّل من الخريطة.
+- خريطة أمريكية جديدة، شاشات ترحيب بالصور، 3 خانات حفظ وكل النصوص بـ 30 لغة.
+
+لعبة تعليمية. أموال اللعبة فقط. لا دخل مضمون. ليست نصيحة قانونية أو ضريبية أو مالية.""",
+}
+def wn_for(locale):
+    l = locale.lower()
+    for k in (locale, l.split("-")[0]):
+        if k in WN: return WN[k]
+    if l.startswith("zh"): return WN["zh-Hans"]
+    return WN["en"]
+WHATS_NEW = WN["en"]
 IAP = {}
 NEW_PIDS = ["pd_luxury_life"]
 def tok():
@@ -76,7 +201,7 @@ call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build", {"data": {"type
 print("version", VERSION, vid, "build", build["attributes"]["version"])
 for loc in call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations", params={"limit": 50})["data"]:
     call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations",
-          "id": loc["id"], "attributes": {"whatsNew": WHATS_NEW}}})
+          "id": loc["id"], "attributes": {"whatsNew": wn_for(loc["attributes"]["locale"])}}})
     print("whats new:", loc["attributes"]["locale"])
 
 # 4. submit

@@ -394,3 +394,178 @@
 393	Yetkazib beruvchi <b>o‘z brendisiz</b> jo‘natadi. Har bir hujjatda sotuvchi – sizning kompaniyangiz, qaytarishlarni ham siz hal qilasiz.
 394	Posilkadagi yetkazib beruvchining brendli qutisi yoki uning hisob-fakturasi – takroriy qoidabuzarlik sotuvchi akkauntini yopishi mumkin.
 395	Siz <b>rasmiy sotuvchisiz</b>: xaridorlar brendingizga ishonadi va sizga qaytib keladi.
+396	✓ XARID YAKUNLANDI
+397	Xush kelibsiz
+398	BOSHLASH
+399	🏢 Kompaniya ochish
+400	LLC + EIN + savdo solig‘i
+401	📋 Muhim narsalar
+402	Qoidalar · taqiqlar · foydalar
+403	📦 Birinchi mahsulotingiz
+404	Buyurtma bering, Panonia’da soting
+405	✓ BAJARILDI
+406	SIZNING REJANGIZ
+407	AQShdagi kichik sotuvchilarning ko‘pchiligi <b>LLC</b> ochadi: boshlash arzon, shaxsiy pulingiz alohida qoladi. Uni shtatingizda ro‘yxatdan o‘tkazing, EIN (IRS’dan bepul) va savdo solig‘i ruxsatnomasini oling.
+408	Kompaniya nomi
+409	Shahar
+410	Shtat ro‘yxatdan o‘tkazish to‘lovi
+411	IRS’dan EIN
+412	bepul
+413	O‘yin puli bilan to‘landi
+414	✍️ Kompaniyamni ochish
+415	✓ KOMPANIYA OCHILDI
+416	RO‘YXATDAN O‘TGAN
+417	✓ Rejamga qaytish
+418	Barcha muhim narsalar bir joyda – testsiz.
+419	✅ SIZGA KERAK
+420	LLC (yoki boshqa biznes) + EIN raqami
+421	Soliq yig‘ishingiz kerak bo‘lgan shtatlarda savdo solig‘i ruxsatnomasi
+422	Buxgalteriya + yillik soliq deklaratsiyasi
+423	⛔ TAQIQLANGAN
+424	Boshqa birovning brendi yoki logotipi bilan sotish
+425	Soxta sharhlar yoki soxta “Made in USA”
+426	Biznes va shaxsiy pulni aralashtirish
+427	⭐ FOYDALAR
+428	#1 mln xaridor, bitta valyuta
+429	LLC shaxsiy pulingizni himoya qiladi
+430	AQShning istalgan shahridan onlayn soting
+431	Soddalashtirilgan qoidalar (dek #1). Faqat o‘yin puli · Huquqiy, soliq yoki moliyaviy maslahat emas.
+432	✓ Tushundim · rejaga qaytish
+433	🛒 Avval mahsulot soting – keyin buyurtmalar xaritada uchadi
+434	🏆 Barcha qadamlar bajarildi – o‘sishda davom eting!
+435	Har qutida nom + logotip
+436	Siz Xitoy zavodlaridan qutida o‘z brendingiz bilan to‘g‘ridan-to‘g‘ri sotib olasiz (private label). Zavod logotipingizni qo‘yadi – sozlash taxminan <b>$#1</b>.
+437	Brend nomi
+438	Zavod shahri
+439	Logotip + quti dizayni
+440	Buyurtma hajmi
+441	Zavod MOQ
+442	✍️ Brendimni yaratish
+443	✓ BREND TAYYOR
+444	PRIVATE LABEL
+445	Mahsulotning aniq tavsifi + katta buyurtmadan oldin namuna
+446	Mahsulot uchun to‘g‘ri HTS kodi va AQSh bojxona tarifi
+447	AQSh yorliqlari: kelib chiqqan mamlakat “Made in China”
+448	Mashhur brendlar nusxasi (soxta mahsulot)
+449	Ishlab chiqarishdan oldin #1% to‘lash
+450	Mahsulotning haqiqiy kelib chiqishini yashirish
+451	Bir dona uchun eng past narx
+452	O‘z brendingiz ~#1% qimmatroq sotiladi
+453	Tanlash uchun minglab zavodlar
+454	Buyuk Britaniyadagi shahringizda Ltd
+455	🧾 VAT + EORI
+456	Soliq va bojxona raqamlari
+457	Buyuk Britaniyaning <b>xususiy mas’uliyati cheklangan kompaniyasi (Ltd)</b> Companies House’da onlayn <b>£#1</b> evaziga ro‘yxatdan o‘tadi. Shaxsni tekshirishdan keyin chet eldan direktor bo‘lishingiz mumkin; kompaniyaga Buyuk Britaniyadagi manzil kerak.
+458	Buyuk Britaniyada manzil xizmati
+459	≈ £#1 / oy
+460	Har bir direktorning shaxsini tekshirish
+461	Buyuk Britaniyadagi ro‘yxatdan o‘tgan ofis manzili
+462	Birinchi sotuvdan oldin VAT raqami (tovar Buyuk Britaniya omborida)
+463	Import uchun EORI raqami (GB…)
+464	Xorijiy manzilni ro‘yxatdan o‘tgan ofis qilish
+465	Elektr tovarlarida Yevropa yoki AQSh vilkalari
+466	#1 kun ichida qaytarishni rad etish
+467	#1 mln onlayn xaridor
+468	Ltd xaridorlar va banklarga mahalliy bo‘lib ko‘rinadi
+469	Dunyoning istalgan joyidan oching
+470	Tovar Buyuk Britaniya omborida = birinchi sotuvdan oldin <b>VAT (#1%)</b> ga ro‘yxatdan o‘ting – xorijiy sotuvchilar uchun chegara yo‘q. Import uchun GB bilan boshlanadigan bepul <b>EORI</b> raqami ham kerak.
+471	VAT raqami
+472	HMRC · bepul
+473	🧾 VAT + EORI olish
+474	✅ VAT + EORI
+475	Pty Ltd + mahalliy direktor
+476	#1% tarif Xitoy → @A
+477	Avstraliya <b>Pty Ltd</b> ASIC’da ro‘yxatdan o‘tadi (taxminan <b>A$#1</b>). Chet elliklar uchun qoida: kamida <b>bitta direktor Avstraliyada yashashi kerak</b> – ishonchli hamkor. Siz ikkinchi direktor bo‘lishingiz mumkin.
+478	ASIC ro‘yxati
+479	ishonchli hamkor
+480	Avstraliyada yashovchi bitta direktor + Director ID
+481	ABN; A$#1 sotuvdan GST ro‘yxati
+482	Xitoydan #1% tarif uchun kelib chiqish sertifikati
+483	Soxta Avstraliya manzili
+484	RCM belgisi va I turdagi vilkasiz elektr tovarlar
+485	Nuqsonli tovarga “pul qaytarilmaydi”
+486	Xitoyning ko‘p tovarlariga #1% tarif (ChAFTA)
+487	Boy bozor, yuqori narxlar
+488	Ingliz tilida so‘zlashuvchi mijozlar
+489	<b>ABN</b> oling (bepul). Sotuv A$#2 ga yetganda <b>GST #1%</b> ga ro‘yxatdan o‘ting. Zavoddan <b>kelib chiqish sertifikati</b>ni so‘rang – Xitoy tovarlari faqat #3% tarif to‘laydi.
+490	Kelib chiqish sertifikati
+491	#2% o‘rniga #1% tarif
+492	🧾 ABN + sertifikat olish
+493	✅ ABN + GST
+494	Erkin zona · #1% sizniki
+495	🛃 VAT #1% + bojxona #2%
+496	<b>Erkin zona kompaniyasi</b> chet elliklarga #1% egalik qilishga imkon beradi. Siz e-commerce litsenziyasi (paket misoli <b>AED #2</b>) va erkin zonada fleksi-stol olasiz.
+497	E-commerce litsenziyasi
+498	AED #1 ≈ $#2
+499	Fleksi-stol ofisi
+500	paketga kiritilgan
+501	E-commerce uchun savdo litsenziyasi
+502	AED #1 sotuvdan VAT ro‘yxati
+503	Mijozlar uchun arab + ingliz tilidagi hisob-fakturalar
+504	Litsenziyasiz sotish
+505	Ofissiz “offshor” kompaniya
+506	VAT’siz faqat inglizcha hisob-faktura
+507	Erkin zonalarda #1% xorijiy egalik
+508	AED #2 gacha #1% korporativ soliq
+509	Butun Fors ko‘rfaziga darvoza
+510	BAA sotuvdan <b>VAT #1%</b>, import tovar qiymatidan (CIF) <b>bojxona #2%</b> oladi. Sotuv AED #3 dan oshganda VAT’ga ro‘yxatdan o‘ting.
+511	Bojxona to‘lovi
+512	CIF qiymatining #1%
+513	🛃 Tushundim
+514	✅ VAT #1% + bojxona #2%
+515	Kapital + omonatlarni himoya qilish
+516	<b>GmbH</b> uchun CHF #1 kapital kerak, <b>AG</b> uchun CHF #2. Bankka qo‘yasiz, notarius imzolaydi va kompaniya savdo reyestriga kiradi. Kapital kompaniyangiz puli bo‘lib qoladi.
+517	Turi
+518	CHF #1 kapital
+519	Kapital (sizniki bo‘lib qoladi)
+520	Notarius + reyestr
+521	≈ CHF #1
+522	Shveytsariya manzili + Shveytsariyada yashovchi bitta menejer
+523	Bank KYC: pulingiz qayerdan kelganini ko‘rsating
+524	Sotuv CHF #2 dan oshganda VAT #1%
+525	Boshqa joyda ishlab chiqarilgan tovarga “Swiss Made”
+526	Pulni bank siri ortida yashirish
+527	Ro‘yxatdan oldin kapitalni sarflash
+528	Kuchli va barqaror frank · asosiy stavka #1%
+529	Arzon bank kreditlari (≈#1%)
+530	Omonatlar CHF #1 gacha himoyalangan
+531	Shveytsariyada biznes hisob oching. Bank pulingiz qayerdan kelganini tekshiradi (KYC). Omonatlar har bir bankda <b>CHF #1</b> gacha himoyalangan.
+532	Hisob ochish
+533	KYC tekshiruvi
+534	🏦 Bank hisobimni ochish
+535	✅ Shveytsariya bank hisobi
+536	“<b>Swiss Made</b>” faqat ishlab chiqarish xarajatlarining kamida #1% Shveytsariyada bo‘lsa va asosiy bosqich u yerda bajarilsa ruxsat etiladi. Shuning uchun premium narxda sota olasiz.
+537	Shveytsariyadagi xarajatlar
+538	#1% yoki ko‘proq
+539	Ishlab chiqarishning asosiy bosqichi
+540	Shveytsariyada
+541	⌚ Tushundim
+542	✅ Swiss Made
+543	Inglizcha yorliq: tarkibi + ogohlantirishlar
+544	Kosmetika uchun FDA qoidalari (MOCRA): ro‘yxatdan o‘tish + mahsulotlarni ro‘yxatga kiritish
+545	Zavoddan xavfsizlik hujjatlari
+546	“Husnbuzarni davolaydi” kabi tibbiy da’volar
+547	Faqat koreyscha yorliqlar
+548	Brendning soxta nusxalari
+549	K-beauty AQShda trendda
+550	Kichik, yengil mahsulotlar · arzon yetkazish
+551	Pusan – ulkan port
+552	Radiosi (Bluetooth) bor har narsa uchun FCC ruxsati
+553	Batareya jo‘natish qoidalari (UN #1)
+554	AQSh vilkasi + inglizcha qo‘llanma
+555	FCC ruxsatisiz gadjetlar
+556	Jo‘natmada litiy batareyalarni yashirish
+557	Kulrang bozordagi brend nusxalari
+558	Premium sifat, mamnun xaridorlar
+559	Yuqoriroq narxlar qabul qilinadi
+560	Geymerlar qayta-qayta sotib oladi
+561	FDA oziq-ovqat obyektini ro‘yxatdan o‘tkazish + Prior Notice
+562	Ozuqaviy ma’lumotli inglizcha yorliq
+563	Qahvani toza, quruq joyda saqlash
+564	Oziq-ovqatga sog‘liq haqidagi da’volar
+565	Yorliqsiz oziq-ovqat
+566	FDA Prior Notice’ni o‘tkazib yuborish
+567	Braziliya – dunyodagi eng yirik qahva ishlab chiqaruvchi
+568	Qahva xaridorlari har oy qaytib keladi
+569	Ochish narxi
+570	📋 Ochgandan keyingi rejangiz
