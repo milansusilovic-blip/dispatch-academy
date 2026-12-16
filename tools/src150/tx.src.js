@@ -18,7 +18,7 @@ function txEl(el,D,out){if(!el||el.nodeType!==1)return;const tg=el.tagName;if(tg
  if(txLeaf(el)){if(TXW.get(el)===el.innerHTML)return;const o=txKey(el.innerHTML);if(out)out.add(o.k);const t=D&&D[o.k];if(t){el.innerHTML=txFill(t,o)}TXW.set(el,el.innerHTML);return}
  for(const c of [...el.childNodes]){if(c.nodeType===3){const v=c.nodeValue;if(!v.trim())continue;const o=txKey(v);if(out)out.add(o.k);const t=D&&D[o.k];if(t){const lead=v.match(/^\s*/)[0],tail=v.match(/\s*$/)[0];c.nodeValue=lead+txFill(t,o)+tail}}else txEl(c,D,out)}
  if(el.placeholder){const o=txKey(el.placeholder);if(out)out.add(o.k);const t=D&&D[o.k];if(t)el.placeholder=txFill(t,o)}}
-const TX_ROOTS='#cnView,#ukView,#auView,#cpView,#roWrap,#bxStars,.bx-pro,#lv_cn,#lv_cnf,#lv_uk,#lv_au,#lv_ae,#lv_ch,.bx-pro-h,#toasts,#plWrap,#plBtn,.pl-tx,.pw,.pw2,#pwCo,#sbEmpty,#modal:has(.ng),#modal:has(.pl-sl),#modal:has(.pl-lux),#modal:has(.af),.af-card';
+const TX_ROOTS='#cnView,#ukView,#auView,#cpView,#roWrap,#bxStars,.bx-pro,#lv_cn,#lv_cnf,#lv_uk,#lv_au,#lv_ae,#lv_ch,.bx-pro-h,#toasts,#plWrap,#plBtn,.pl-tx,.pw,.pw2,#pwCo,#sbEmpty,#modal:has(.ng),#modal:has(.pl-sl),#modal:has(.pl-lux),#modal:has(.af),.af-card,#modal:has(.sh)';
 function txRun(root){if(LANG==='en'&&!window.__txHarvest)return;const D=TXD[LANG];if(!D&&!window.__txHarvest)return;txRe();
  (root?[root]:[...document.querySelectorAll(TX_ROOTS)]).forEach(r=>{if(r.id==='toasts'){[...r.children].forEach(c=>txEl(c,D,window.__txHarvest))}else txEl(r,D,window.__txHarvest)})}
 let TX_Q=0;new MutationObserver(ms=>{if(TX_Q)return;TX_Q=1;queueMicrotask(()=>{TX_Q=0;try{txRun()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});
