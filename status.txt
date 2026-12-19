@@ -1,0 +1,44 @@
+iap exists da_eq_r
+  ready da_eq_r 1.99 NON_CONSUMABLE
+iap exists da_eq_f
+  ready da_eq_f 1.99 NON_CONSUMABLE
+iap exists da_eq_sd
+  ready da_eq_sd 1.99 NON_CONSUMABLE
+iap exists da_eq_b26
+  ready da_eq_b26 1.99 NON_CONSUMABLE
+iap exists da_eq_b22
+  ready da_eq_b22 1.99 NON_CONSUMABLE
+iap exists da_eq_spr
+  ready da_eq_spr 1.99 NON_CONSUMABLE
+iap exists da_eq_hs
+  ready da_eq_hs 1.99 NON_CONSUMABLE
+iap exists da_eq_po
+  ready da_eq_po 1.99 NON_CONSUMABLE
+iap exists da_pack
+  ready da_pack 19.99 NON_CONSUMABLE
+PRO holiday price schedule OK
+build 36
+version 1.4.9 READY_FOR_SALE
+version 1.4.8 READY_FOR_SALE
+version 1.4.7 READY_FOR_SALE
+version 1.4.6 READY_FOR_SALE
+version 1.4.4 READY_FOR_SALE
+version 1.4.3 READY_FOR_SALE
+version 1.4.2 READY_FOR_SALE
+version 1.4.0 READY_FOR_SALE
+version 1.3.2 READY_FOR_SALE
+version 1.3.1 READY_FOR_SALE
+version created 1.5.0
+review notes updated
+keywords set
+subtitle set on appInfo PREPARE_FOR_SUBMISSION
+SUBMITTED: WAITING_FOR_REVIEW · version state: WAITING_FOR_REVIEW
+iap da_eq_r WAITING_FOR_REVIEW
+iap da_eq_f WAITING_FOR_REVIEW
+iap da_eq_sd WAITING_FOR_REVIEW
+iap da_eq_b26 WAITING_FOR_REVIEW
+iap da_eq_b22 WAITING_FOR_REVIEW
+iap da_eq_spr WAITING_FOR_REVIEW
+iap da_eq_hs WAITING_FOR_REVIEW
+iap da_eq_po WAITING_FOR_REVIEW
+iap da_pack WAITING_FOR_REVIEW
