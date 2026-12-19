@@ -904,6 +904,11 @@ body.bxfs #bxGrab .bx-mapb{display:none!important}
 #bxGrab .m6-pl{max-width:72px;font:700 12px/1.15 Poppins,sans-serif;color:#ffd35a}
 body.bxfs[data-sh=peek] #bxGrab .m6-t button{display:grid}
 body.bxfs.pwz #app{transform:translateY(calc(100% - 100px))!important}
+body.m6open #mapBox *,body.m6open #mapBox,body.m6open #upg,body.m6open #upg *,body.m6open #bxStars *,body.m6open #bxGrab *,body.m6open #nav *{animation-play-state:paused!important}
+body.m6open #nnFing,body.m6open #nnBub{display:none!important}
+#modal{will-change:opacity;transform:translateZ(0)}
+#modal .box,#mbox{will-change:transform;backface-visibility:hidden}
+#cnView,#ukView,#auView,#cpView,#bxShop{transform:translateZ(0);backface-visibility:hidden}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Poppins:wght@400;600;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
 <script>window.echarts={registerMap:function(n,g){if(n==='world')window.__WORLD=g}};</script>
@@ -4654,6 +4659,11 @@ function m6Strip(){const g=$('#bxGrab');if(!g)return;
 {const _g=bxGrab;bxGrab=function(){const r=_g.apply(this,arguments);try{m6Strip()}catch(e){}return r}}
 bxPos=(f=>function(a,st){return st==='peek'?Math.max(0,a.offsetHeight-257):f(a,st)})(bxPos);
 setInterval(()=>{try{if(S&&document.body.classList.contains('bxfs'))m6Strip()}catch(e){}},700);
+/* calm background while a card/sheet is open: pause map & HUD animations, hide Nina's pointer, own layer for the sheet */
+(function(){let last=null;const chk=()=>{const md=document.getElementById('modal');const on=!!(md&&md.style.display==='flex')||document.body.classList.contains('cnon')||!!document.querySelector('#bxShop.on');
+ if(on!==last){last=on;document.body.classList.toggle('m6open',on)}};
+ const md=document.getElementById('modal');if(md)new MutationObserver(chk).observe(md,{attributes:true,attributeFilter:['style']});
+ new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class']});setInterval(chk,400);chk()})();
 
 /* ===== 1.6.0: no flicker — big photos become short blob: URLs, decoded once and kept in memory.
    Re-rendering a card then reuses the decoded picture instead of re-reading hundreds of KB of base64 each tap. ===== */
