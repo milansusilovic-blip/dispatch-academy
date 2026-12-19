@@ -4,11 +4,17 @@ Restore and build:
 
 ```
 cd /home/claude && tar -xzf <repo>/tools/src160/pd-build-src.tgz
-cd /home/claude/boost && python3 build.py   # -> /home/claude/import-academy/index.html
+cd /home/claude/boost && python3 build.py      # -> /home/claude/import-academy/index.html
+python3 inject_test.py                          # -> boost/index-1.6.0-test.html (test buttons)
 ```
 
-Test artifact = output + boost/test_inject.html before </body>.
+The archive now includes all photo folders (photos, plphotos, pwcphotos, sharephotos, stphotos, startphotos).
 
-Status (19 Dec 2026): Africa Pro with 14 countries done (afpro.js/afpro.css), English only.
-To do for 1.6.0: start screen (new design, 3 proposals first), offers 1-4, story cards,
-translations for 30 languages, new IAPs (pd_level_africa $14.99, pd_af_<cc> $3.99 x14).
+Status (19 Dec 2026) — 1.6.0 done, waiting for Milan's "da":
+- st160.js/.css: new start screen B (full-screen photo, 10 places, country sheet, market, brand)
+- off160.js/.css: offers (Levels 2+3+4 $5.99 / 48 h, All Countries Pro $29.99, Lunar New Year $1.99 until 28 Feb 2027,
+  Thank-you −30% for 7 days after the first Country Pro), Story card after the first sale and after the first Pro unlock
+- afpro.js: Africa Pro, 14 countries
+- tr160/: 178 new texts × 30 languages (+ extra.py), merged into tr160/txd_all.json
+- tools/asc160/pd_iap160.py: creates the 25 new App Store IAPs (run only after Milan's yes)
+Test: https://claude.ai/artifact/HDmYdBPTKKy87JJdgSLFaZ
