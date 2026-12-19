@@ -9,7 +9,7 @@ Writes a short report to status.txt.
 import os, time, hashlib, json
 import jwt, requests
 
-APP_ID = "6841949359"; NEW_V = "1.4.9"
+APP_ID = "6841949359"; NEW_V = "1.5.0"
 KEY_ID = os.environ["ASC_KEY_ID"]; ISS = os.environ["ASC_ISSUER_ID"]
 PEM = open(os.environ["KEY_PATH"]).read()
 API = "https://api.appstoreconnect.apple.com"
@@ -36,24 +36,24 @@ NOTES = {"da_eq_"+k: GEN.format(n=name) for k,ref,name,desc in T}
 P.append(("da_pack","Expansion Pack","Expansion Pack","Canada + Mexico + Your US Company","19.99","NON_CONSUMABLE"))
 NOTES["da_pack"] = ("Open Offers (purple tile under the earnings on the main screen) - the first card 'Expansion pack', or it appears right after buying PRO. "
   "It unlocks the same three items that are also sold separately and already approved: da_ca (Canada), da_mx (Mexico) and da_co (Your US Company). Shown only to players who own none of them. Game money only.")
-MIN_BUILD = 35
+MIN_BUILD = 0
 SUB = "Truck Dispatcher Training Sim"
 KW = "freight,broker,load,board,cdl,logistics,trucker,semi,driver,owner,operator,eld,hos,fmcsa,career,job"
 WN = {
- "en": "• Unlock any trailer on its own: Reefer, Flatbed, Step Deck, Box Truck 26′ and 22′, Sprinter, Hotshot, Power Only. Your truck on the map changes too.\n• Share your first delivered load to Instagram.\n• Cleaner screen: more map, My Life and Offers moved under your earnings.\n• All new texts in 27 languages.\n• Expansion pack: Canada + Mexico + your US company in one purchase.\nTraining game: game money only.",
- "es": "• Desbloquea cada remolque por separado: Reefer, Flatbed, Step Deck, Box Truck 26′ y 22′, Sprinter, Hotshot, Power Only. Tu camión en el mapa también cambia.\n• Comparte tu primera carga entregada en Instagram.\n• Pantalla más limpia: más mapa; Mi vida y Ofertas bajo tus ganancias.\n• Textos nuevos en 27 idiomas.\n• Paquete de expansión: Canadá + México + tu empresa en EE. UU. en una sola compra.\nJuego de práctica: solo dinero del juego.",
- "pt": "• Desbloqueie cada reboque separadamente: Reefer, Flatbed, Step Deck, Box Truck 26′ e 22′, Sprinter, Hotshot, Power Only. Seu caminhão no mapa também muda.\n• Compartilhe sua primeira carga entregue no Instagram.\n• Tela mais limpa: mais mapa; Minha vida e Ofertas sob seus ganhos.\n• Textos novos em 27 idiomas.\n• Pacote de expansão: Canadá + México + sua empresa nos EUA numa só compra.\nJogo de treino: só dinheiro do jogo.",
- "ru": "• Открывайте каждый прицеп отдельно: Reefer, Flatbed, Step Deck, Box Truck 26′ и 22′, Sprinter, Hotshot, Power Only. Грузовик на карте тоже меняется.\n• Поделитесь первым доставленным грузом в Instagram.\n• Чище экран: больше карты, «Моя жизнь» и «Предложения» под заработком.\n• Новые тексты на 27 языках.\n• Пакет расширения: Канада + Мексика + твоя компания в США одной покупкой.\nУчебная игра: только игровые деньги.",
- "uk": "• Відкривайте кожен причіп окремо: Reefer, Flatbed, Step Deck, Box Truck 26′ і 22′, Sprinter, Hotshot, Power Only. Вантажівка на карті теж змінюється.\n• Поділіться першим доставленим вантажем в Instagram.\n• Чистіший екран: більше карти, «Моє життя» і «Пропозиції» під заробітком.\n• Нові тексти 27 мовами.\n• Пакет розширення: Канада + Мексика + твоя компанія в США однією покупкою.\nНавчальна гра: лише ігрові гроші.",
- "pl": "• Odblokuj każdą naczepę osobno: Reefer, Flatbed, Step Deck, Box Truck 26′ i 22′, Sprinter, Hotshot, Power Only. Ciężarówka na mapie też się zmienia.\n• Udostępnij pierwszy dostarczony ładunek na Instagramie.\n• Czystszy ekran: więcej mapy, Moje życie i Oferty pod zarobkami.\n• Nowe teksty w 27 językach.\n• Pakiet rozszerzeń: Kanada + Meksyk + Twoja firma w USA w jednym zakupie.\nGra szkoleniowa: tylko pieniądze z gry.",
- "ro": "• Deblochează fiecare remorcă separat: Reefer, Flatbed, Step Deck, Box Truck 26′ și 22′, Sprinter, Hotshot, Power Only. Camionul de pe hartă se schimbă și el.\n• Distribuie prima cursă livrată pe Instagram.\n• Ecran mai curat: mai multă hartă, Viața mea și Oferte sub câștiguri.\n• Texte noi în 27 de limbi.\n• Pachet de extindere: Canada + Mexic + compania ta din SUA într-o singură achiziție.\nJoc de antrenament: doar bani din joc.",
- "de": "• Schalte jeden Auflieger einzeln frei: Reefer, Flatbed, Step Deck, Box Truck 26′ und 22′, Sprinter, Hotshot, Power Only. Dein Truck auf der Karte ändert sich mit.\n• Teile deine erste ausgelieferte Ladung auf Instagram.\n• Aufgeräumter Bildschirm: mehr Karte, Mein Leben und Angebote unter deinem Verdienst.\n• Neue Texte in 27 Sprachen.\n• Erweiterungspaket: Kanada + Mexiko + deine US-Firma in einem Kauf.\nLernspiel: nur Spielgeld.",
- "fr": "• Débloque chaque remorque séparément : Reefer, Flatbed, Step Deck, Box Truck 26′ et 22′, Sprinter, Hotshot, Power Only. Ton camion sur la carte change aussi.\n• Partage ton premier chargement livré sur Instagram.\n• Écran plus clair : plus de carte, Ma vie et Offres sous tes gains.\n• Nouveaux textes en 27 langues.\n• Pack d'extension : Canada + Mexique + ta société aux États-Unis en un seul achat.\nJeu d'entraînement : argent du jeu uniquement.",
- "it": "• Sblocca ogni rimorchio separatamente: Reefer, Flatbed, Step Deck, Box Truck 26′ e 22′, Sprinter, Hotshot, Power Only. Anche il camion sulla mappa cambia.\n• Condividi il tuo primo carico consegnato su Instagram.\n• Schermo più pulito: più mappa, La mia vita e Offerte sotto i guadagni.\n• Nuovi testi in 27 lingue.\n• Pacchetto espansione: Canada + Messico + la tua azienda negli USA in un solo acquisto.\nGioco di allenamento: solo denaro di gioco.",
- "tr": "• Her dorseyi ayrı aç: Reefer, Flatbed, Step Deck, Box Truck 26′ ve 22′, Sprinter, Hotshot, Power Only. Haritadaki kamyonun da değişir.\n• Teslim ettiğin ilk yükü Instagram'da paylaş.\n• Daha sade ekran: daha çok harita, Hayatım ve Teklifler kazancının altında.\n• 27 dilde yeni metinler.\n• Genişleme paketi: Kanada + Meksika + ABD'deki şirketin tek satın almada.\nEğitim oyunu: yalnızca oyun parası.",
- "ja": "• トレーラーを1台ずつ解放：Reefer、Flatbed、Step Deck、Box Truck 26′と22′、Sprinter、Hotshot、Power Only。マップ上のトラックも変わります。\n• 最初に配達した荷物をInstagramでシェア。\n• すっきりした画面：マップが広く、マイライフとオファーは収入の下に。\n• 27言語に新テキスト。\n• 拡張パック：カナダ + メキシコ + あなたの米国会社をまとめて購入。\n練習ゲーム：ゲーム内通貨のみ。",
- "ko": "• 트레일러를 하나씩 잠금 해제: Reefer, Flatbed, Step Deck, Box Truck 26′ 및 22′, Sprinter, Hotshot, Power Only. 지도 위 트럭도 바뀝니다.\n• 첫 배송 완료 화물을 Instagram에 공유하세요.\n• 더 깔끔한 화면: 지도가 넓어지고 마이 라이프와 제안은 수입 아래로.\n• 27개 언어로 새 텍스트.\n• 확장 팩: 캐나다 + 멕시코 + 미국 내 내 회사를 한 번에 구매.\n연습 게임: 게임 머니 전용.",
- "zh": "• 可单独解锁每种挂车：Reefer、Flatbed、Step Deck、Box Truck 26′和22′、Sprinter、Hotshot、Power Only。地图上的卡车也会变化。\n• 在Instagram分享你的第一单送达。\n• 更清爽的界面：地图更大，我的生活和优惠移到收入下方。\n• 27种语言的新文本。\n• 扩展包：加拿大 + 墨西哥 + 你的美国公司，一次购买。\n练习游戏：仅限游戏币。",
+ "en": "• Expansion pack: Canada + Mexico + your US company in one purchase.\n• Locked trailers now show their better-paying loads right in the load board.\n• Small fixes and all new texts in 27 languages.\nTraining game: game money only.",
+ "es": "• Paquete de expansión: Canadá + México + tu empresa en EE. UU. en una sola compra.\n• Los remolques bloqueados ahora muestran sus cargas mejor pagadas en el tablero.\n• Pequeñas mejoras y textos nuevos en 27 idiomas.\nJuego de práctica: solo dinero del juego.",
+ "pt": "• Pacote de expansão: Canadá + México + sua empresa nos EUA numa só compra.\n• Reboques bloqueados agora mostram cargas mais bem pagas no quadro de cargas.\n• Pequenas melhorias e textos novos em 27 idiomas.\nJogo de treino: só dinheiro do jogo.",
+ "ru": "• Пакет расширения: Канада + Мексика + твоя компания в США одной покупкой.\n• Закрытые прицепы теперь показывают более выгодные грузы прямо на бирже.\n• Мелкие улучшения и новые тексты на 27 языках.\nУчебная игра: только игровые деньги.",
+ "uk": "• Пакет розширення: Канада + Мексика + твоя компанія в США однією покупкою.\n• Закриті причепи тепер показують вигідніші вантажі прямо на біржі.\n• Дрібні покращення і нові тексти 27 мовами.\nНавчальна гра: лише ігрові гроші.",
+ "pl": "• Pakiet rozszerzeń: Kanada + Meksyk + Twoja firma w USA w jednym zakupie.\n• Zablokowane naczepy pokazują teraz lepiej płatne ładunki na giełdzie.\n• Drobne poprawki i nowe teksty w 27 językach.\nGra szkoleniowa: tylko pieniądze z gry.",
+ "ro": "• Pachet de extindere: Canada + Mexic + compania ta din SUA într-o singură achiziție.\n• Remorcile blocate arată acum cursele mai bine plătite direct în bursa de mărfuri.\n• Mici îmbunătățiri și texte noi în 27 de limbi.\nJoc de antrenament: doar bani din joc.",
+ "de": "• Erweiterungspaket: Kanada + Mexiko + deine US-Firma in einem Kauf.\n• Gesperrte Auflieger zeigen jetzt besser bezahlte Ladungen direkt in der Frachtbörse.\n• Kleine Verbesserungen und neue Texte in 27 Sprachen.\nLernspiel: nur Spielgeld.",
+ "fr": "• Pack d'extension : Canada + Mexique + ta société aux États-Unis en un seul achat.\n• Les remorques verrouillées montrent leurs chargements mieux payés dans la bourse de fret.\n• Petites améliorations et nouveaux textes en 27 langues.\nJeu d'entraînement : argent du jeu uniquement.",
+ "it": "• Pacchetto espansione: Canada + Messico + la tua azienda negli USA in un solo acquisto.\n• I rimorchi bloccati ora mostrano i carichi pagati meglio nella borsa carichi.\n• Piccoli miglioramenti e nuovi testi in 27 lingue.\nGioco di allenamento: solo denaro di gioco.",
+ "tr": "• Genişleme paketi: Kanada + Meksika + ABD'deki şirketin tek satın almada.\n• Kilitli dorseler artık daha iyi ödeyen yükleri yük panosunda gösteriyor.\n• Küçük iyileştirmeler ve 27 dilde yeni metinler.\nEğitim oyunu: yalnızca oyun parası.",
+ "ja": "• 拡張パック：カナダ + メキシコ + あなたの米国会社をまとめて購入。\n• ロック中のトレーラーの高収入の荷物がロードボードに表示されます。\n• 細かな改善と27言語の新テキスト。\n練習ゲーム：ゲーム内通貨のみ。",
+ "ko": "• 확장 팩: 캐나다 + 멕시코 + 미국 내 내 회사를 한 번에 구매.\n• 잠긴 트레일러의 더 높은 운임 화물이 로드 보드에 바로 표시됩니다.\n• 작은 개선과 27개 언어의 새 텍스트.\n연습 게임: 게임 머니 전용.",
+ "zh": "• 扩展包：加拿大 + 墨西哥 + 你的美国公司，一次购买。\n• 未解锁的挂车现在会在货源板上显示报酬更高的货物。\n• 小改进，27种语言的新文本。\n练习游戏：仅限游戏币。",
 }
 
 def tok():
@@ -164,7 +164,7 @@ for i in range(100):
     if valid: build = max(valid, key=lambda b: int(b["attributes"]["version"])); break
     print("waiting for build", [(b["attributes"]["version"], b["attributes"]["processingState"]) for b in d["data"]], flush=True)
     time.sleep(60)
-if not build: log("No processed 1.4.9 build yet"); save(); raise SystemExit(1)
+if not build: log("No processed 1.5.0 build yet"); save(); raise SystemExit(1)
 bid = build["id"]; log("build", build["attributes"]["version"])
 if build["attributes"].get("usesNonExemptEncryption") is None:
     call("PATCH", f"/v1/builds/{bid}", {"data": {"type": "builds", "id": bid, "attributes": {"usesNonExemptEncryption": False}}})
@@ -202,7 +202,7 @@ for loc in call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations
     call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations",
           "id": loc["id"], "attributes": {"whatsNew": txt}}}, fatal=False)
 rd = call("GET", f"/v1/appStoreVersions/{vid}/appStoreReviewDetail", ok=(200, 404), fatal=False)
-ADD = ("\n\n1.4.9 - new in-app purchase da_pack ($19.99): Offers > first card 'Expansion pack' (bundle of the approved da_ca + da_mx + da_co). The PRO price is temporarily $6.99 from Dec 23 to Dec 31 (holiday sale shown in the PRO offer with the end date)."
+ADD = ("\n\n1.5.0 - new in-app purchase da_pack ($19.99): Offers > first card 'Expansion pack' (bundle of the approved da_ca + da_mx + da_co). The PRO price is temporarily $6.99 from Dec 23 to Dec 31 (holiday sale shown in the PRO offer with the end date)."
        "\n1.4.9 - new in-app purchases da_eq_r, da_eq_f, da_eq_sd, da_eq_b26, da_eq_b22, da_eq_spr, da_eq_hs, da_eq_po ($1.99 each). Main screen > Equipment cards (or Shop > Trailers tab) > tap a trailer > Unlock. Also: My Life and Offers are now tiles under the earnings on the main screen. All game-money training content.")
 if rd and rd.get("data"):
     old = rd["data"]["attributes"].get("notes") or ""
