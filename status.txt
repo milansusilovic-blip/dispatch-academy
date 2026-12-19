@@ -1,10 +1,45 @@
-version 1.3.1 WAITING_FOR_REVIEW
+version 1.5.0 READY_FOR_SALE
+version 1.4.0 READY_FOR_SALE
+version 1.3.1 READY_FOR_SALE
 version 1.3.0 READY_FOR_SALE
 version 1.2.1 READY_FOR_SALE
-version 1.2.0 READY_FOR_SALE
-iap pd_level5 APPROVED
-   en-US: Level 5 - Pro Seller | APPROVED
-   en-US: Pro Sales Coach | PREPARE_FOR_SUBMISSION
+build 16 VALID 2026-12-16T04:19:23-08:00
+build 15 VALID 2026-12-16T03:47:12-08:00
+build 14 VALID 2026-12-14T20:52:32-08:00
+build 13 VALID 2026-12-13T20:09:23-08:00
+build 12 VALID 2026-12-13T08:51:35-08:00
+iap pd_trend5 APPROVED
+iap pd_mk_all APPROVED
 iap pd_bundle APPROVED
-   en-US: All levels | PREPARE_FOR_SUBMISSION
-   en-US: All levels bundle | APPROVED
+iap pd_level_au APPROVED
+iap pd_big_warehouse APPROVED
+iap pd_map_bright APPROVED
+iap pd_level_china APPROVED
+iap pd_custom APPROVED
+iap pd_level_uae APPROVED
+iap pd_capital APPROVED
+iap pd_cn_furniture APPROVED
+iap pd_level2 APPROVED
+iap pd_level3 APPROVED
+iap pd_level4 APPROVED
+iap pd_level5 APPROVED
+iap pd_l5_upgrade APPROVED
+iap pd_level5_usa APPROVED
+iap pd_luxury_life APPROVED
+iap pd_mk_brazil APPROVED
+iap pd_mk_japan APPROVED
+iap pd_mk_korea APPROVED
+iap pd_fleet_gold APPROVED
+iap pd_office_bigwh APPROVED
+iap pd_office_modern APPROVED
+iap pd_photos APPROVED
+iap pd_boost24 APPROVED
+iap pd_warehouse2 APPROVED
+iap pd_starter APPROVED
+iap pd_level_swiss APPROVED
+iap pd_seat APPROVED
+iap pd_tip_big APPROVED
+iap pd_tip_huge APPROVED
+iap pd_tip_small APPROVED
+iap pd_trend1 APPROVED
+iap pd_level_uk APPROVED
