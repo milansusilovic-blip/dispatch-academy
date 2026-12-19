@@ -5,7 +5,7 @@ def tok():
 def g(p,params=None):
     r=requests.get(p if p.startswith("http") else "https://api.appstoreconnect.apple.com"+p,params=params,headers={"Authorization":"Bearer "+tok()});return r.json()
 out=[]
-for v in g(f"/v1/apps/{APP_ID}/appStoreVersions",{"limit":5})["data"]:
+for v in g(f"/v1/apps/{APP_ID}/appStoreVersions",{"limit":3})["data"]:
     out.append(f"version {v['attributes']['versionString']} {v['attributes']['appStoreState']}")
 for b in g("/v1/builds",{"filter[app]":APP_ID,"limit":5,"sort":"-uploadedDate"}).get("data",[]):
     out.append(f"build {b['attributes']['version']} {b['attributes'].get('processingState')} {b['attributes'].get('uploadedDate')}")
