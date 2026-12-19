@@ -6,6 +6,8 @@ Grana `pd-160`. Ništa nije poslato Apple-u ni Google-u.
 - Novi početni ekran (predlog B): fotografija preko celog ekrana, 10 mesta (USA, Evropa, UK, Kina, Indija, Japan i Azija, Dubai, Afrika, Australija, Amerike), izbor zemlje, tržišta i brenda.
 - Ponude: Levels 2+3+4 ($5.99, 48 h od kraja besplatnih uvoza), All Countries Pro ($29.99), Lunar New Year Pack ($1.99, do 28.2.2027, popup od 27.1.), "Thank you" −30% na sledeći Country Pro (7 dana posle prvog).
 - Story kartica posle prve prodaje (prva tura) i posle prvog Pro otključavanja; ocena u App Store-u i dalje posle 3. prodaje.
+- Mapa rasterećena (predlog B): Nina, Privatni život i alati za mapu u traci iznad menija.
+- Ispravljeno treperenje ekrana pri dodiru kartica (slike se dekodiraju jednom).
 - Africa Pro: 14 zemalja, $14.99 ili $3.99 po zemlji.
 - Prevodi: 183 nova teksta × 30 jezika.
 
