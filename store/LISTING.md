@@ -61,3 +61,13 @@ Contact email: office@panonia-games.com
 
 ## Review notes (App Store)
 No login needed. Level 1 is free (2 imports). Level 2, Level 3 and Level 4 are non-consumable in-app purchases (Level 4 includes Level 2); "Restore purchases" is in ⭐ Levels on the title screen. The "Exit game" button is hidden on iOS.
+
+## 1.6.1 — What's New (App Store / Google Play)
+New: Taiwan · Tech & Gaming market pack — import game consoles, graphics cards, RAM, SSDs, headsets and gaming laptops. Nina explains FCC rules, lithium batteries, tariffs and how to avoid fakes. Level 4 owners get it 33% off. Idea from one of our players — thank you!
+Also: optional anonymous analytics (you choose) to help us improve the game.
+
+## 1.6.1 — new in-app purchases (create before submitting)
+| Product ID | Type | Price | Name | Description |
+|---|---|---|---|---|
+| pd_mk_tech | Non-consumable | $2.99 | Taiwan · Tech & Gaming | New Taiwan factory + 9 tech products |
+| pd_mk_tech_l4 | Non-consumable | $1.99 | Tech & Gaming (Level 4 price) | Same pack, discounted for Level 4 owners |
