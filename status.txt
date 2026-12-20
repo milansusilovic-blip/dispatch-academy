@@ -1,4 +1,4 @@
-version 1.6.0 WAITING_FOR_REVIEW
+version 1.6.0 READY_FOR_SALE
 version 1.5.0 READY_FOR_SALE
 version 1.4.0 READY_FOR_SALE
 build 17 VALID 2026-12-19T13:04:24-08:00
@@ -53,6 +53,8 @@ iap pd_boost24 APPROVED
 iap pd_warehouse2 APPROVED
 iap pd_starter APPROVED
 iap pd_level_swiss APPROVED
+iap pd_mk_tech MISSING_METADATA
+iap pd_mk_tech_l4 MISSING_METADATA
 iap pd_seat APPROVED
 iap pd_ty_africa WAITING_FOR_REVIEW
 iap pd_ty_au WAITING_FOR_REVIEW
