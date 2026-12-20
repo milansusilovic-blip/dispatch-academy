@@ -1,10 +1,10 @@
 # Privacy Policy – Panonia Dropshipping
 
-Last updated: December 14, 2026
+Last updated: December 20, 2026
 
 Panonia Dropshipping ("the app") is a game published by Milan Šušilović (Panonia Games).
 
-**The app does not ask for your name, email, location or any account.** It collects only the limited ad-measurement data described in "Ad measurement (iPhone/iPad)" below, and any email you decide to send us yourself.
+**The app does not ask for your name, email, location or any account.** It collects only the limited ad-measurement data described in "Ad measurement" below, anonymous usage statistics if you agree to them (see "Usage statistics (iPhone/iPad, optional)"), and any email you decide to send us yourself.
 
 - No account or sign-in is needed.
 - Your game progress, your chosen language and your unlocked levels are saved only on your own device (local app storage). Uninstalling the app deletes them.
@@ -24,6 +24,16 @@ We advertise the game on Facebook and Instagram. To learn which of our ads lead 
 This data is not linked to your name or any account in the game. Meta processes it under its own policy (https://www.facebook.com/privacy/policy). We use it only to measure and improve our own ads (Developer's Advertising or Marketing) and to understand how the app is used (Analytics). We do not sell it, and the app shows no third-party ads.
 
 If you tap "Ask App Not to Track", the advertising identifier is not shared. You can change this at any time in your device under Settings > Privacy & Security > Tracking. On Android you can delete or reset your advertising ID under Settings > Privacy > Ads (or Settings > Google > Ads).
+
+## Usage statistics (iPhone/iPad, optional)
+
+From version 1.6.1 the iPhone/iPad app includes Google Analytics for Firebase. It stays switched off until you tap "Allow" on the "Help us improve the game" question; if you tap "No thanks", nothing is collected. If you allow it, the app sends Google anonymous usage statistics:
+
+- a random app-instance ID (not your name, email or advertising ID; the Firebase setting that collects the device's vendor ID is turned off);
+- game events, such as starting an order, which screens or levels you open and in-app purchases (item and price, never your payment details);
+- an approximate location (country/region) that Google derives from your IP address. The app never uses your device's location services.
+
+We use these statistics only to understand how the game is played and to improve it (Analytics). They are not linked to your name or any account, not used to track you across other apps, and not sold. Google processes them under its own policy (https://policies.google.com/privacy). To stop sharing, reinstall the app and choose "No thanks", or write to us and we will tell you how to delete the data.
 
 "Panonia" in the game is a fictional online shop of Panonia Games, not a real store. All companies, suppliers, customers, prices and numbers in the game are fictional or simplified examples.
 
