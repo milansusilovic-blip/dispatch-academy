@@ -4,15 +4,35 @@ version 1.5.0 READY_FOR_SALE
 version 1.4.0 READY_FOR_SALE
 existing: ['pd_af_ci', 'pd_af_eg', 'pd_af_et', 'pd_af_gh', 'pd_af_ke', 'pd_af_ls', 'pd_af_ma', 'pd_af_mg', 'pd_af_ng', 'pd_af_rw', 'pd_af_tn', 'pd_af_tz', 'pd_af_ug', 'pd_af_za', 'pd_all_pro', 'pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_cn_furniture', 'pd_custom', 'pd_fleet_gold', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_level_africa', 'pd_level_au', 'pd_level_china', 'pd_level_swiss', 'pd_level_uae', 'pd_level_uk', 'pd_lny27', 'pd_luxury_life', 'pd_map_bright', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_japan', 'pd_mk_korea', 'pd_mk_tech', 'pd_mk_tech_l4', 'pd_offer_l234', 'pd_office_bigwh', 'pd_office_modern', 'pd_photos', 'pd_seat', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_ty_africa', 'pd_ty_au', 'pd_ty_china', 'pd_ty_swiss', 'pd_ty_uae', 'pd_ty_uk', 'pd_ty_usa', 'pd_warehouse2']
 territories 175
-pd_mk_tech exists MISSING_METADATA
-  screenshot state FAILED
-  deleted broken screenshot
-  screenshot
-  state READY_TO_SUBMIT
-  submitted -> READY_TO_SUBMIT
-pd_mk_tech_l4 exists MISSING_METADATA
-  screenshot state FAILED
-  deleted broken screenshot
-  screenshot
-  state READY_TO_SUBMIT
+pd_mk_tech exists WAITING_FOR_REVIEW
+  screenshot state COMPLETE
+  state WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "fd6385f2-5167-4d90-a9ef-e2ed17ba585a",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6849946372 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+  submitted -> WAITING_FOR_REVIEW
+pd_mk_tech_l4 exists WAITING_FOR_REVIEW
+  screenshot state COMPLETE
+  state WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "ce78659d-a815-4e4a-a6be-a0903741f62f",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6849946484 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
   submitted -> WAITING_FOR_REVIEW
