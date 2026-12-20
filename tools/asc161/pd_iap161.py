@@ -103,6 +103,11 @@ for key, pid, typ, ref, name, desc, usd in ITEMS:
              "relationships": {"inAppPurchase": {"data": {"type": "inAppPurchases", "id": iid}},
                                "availableTerritories": {"data": [{"type": "territories", "id": t} for t in terr]}}}}, soft=True); log("  availability")
     ss = call("GET", f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot", soft=True, ok=(200,))
+    if ss and ss.get("data"):
+        ds = (ss["data"]["attributes"].get("assetDeliveryState") or {}).get("state")
+        log("  screenshot state", ds)
+        if ds != "COMPLETE":
+            call("DELETE", f"/v1/inAppPurchaseAppStoreReviewScreenshots/{ss['data']['id']}", soft=True); ss = None; log("  deleted broken screenshot")
     if not ss or not ss.get("data"):
         fn = f"tools/asc161/iapshots/{key}.jpg"; data = open(fn, "rb").read()
         r = call("POST", "/v1/inAppPurchaseAppStoreReviewScreenshots", {"data": {"type": "inAppPurchaseAppStoreReviewScreenshots",
@@ -116,6 +121,12 @@ for key, pid, typ, ref, name, desc, usd in ITEMS:
             call("PATCH", f"/v1/inAppPurchaseAppStoreReviewScreenshots/{sid}", {"data": {"type": "inAppPurchaseAppStoreReviewScreenshots", "id": sid,
                  "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}}, soft=True)
             log("  screenshot")
+    time.sleep(20)
     st = call("GET", f"/v2/inAppPurchases/{iid}", soft=True)
     log("  state", st and st["data"]["attributes"].get("state"))
+    if os.environ.get("SUBMIT_IAP") == "yes":
+        r = call("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
+              "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}}, soft=True)
+        st = call("GET", f"/v2/inAppPurchases/{iid}", soft=True)
+        log("  submitted ->", st and st["data"]["attributes"].get("state"))
 open("iap_log.txt", "w").write("\n".join(LOG) + "\n")
