@@ -31,6 +31,8 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - run: npm install --legacy-peer-deps
+      - name: Firebase is iPhone-only for now (no Android config yet)
+        run: npm uninstall --legacy-peer-deps @capacitor-firebase/analytics firebase
       - name: Prepare game (offline map + fonts)
         run: ./prepare-www.sh
       - run: npx cap sync android
