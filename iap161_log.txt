@@ -8,55 +8,11 @@ pd_mk_tech exists MISSING_METADATA
   screenshot state FAILED
   deleted broken screenshot
   screenshot
-  state MISSING_METADATA
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "a4930fc9-f196-4ad7-b3fe-a3581119ab29",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6849946372" : [ {
-          "id" : "d8c88521-1ac3-4935-8707-44f4f928a538",
-          "status" : "409",
-          "code" : "ENTITY_ERROR.RELATIONSHIP.REQUIRED",
-          "title" : "Missing required relationship.",
-          "source" : {
-            "pointer" : "/data/relationships/appStoreReviewScreenshot"
-          }
-        } ]
-      }
-    }
-  } ]
-}
-  submitted -> MISSING_METADATA
+  state READY_TO_SUBMIT
+  submitted -> READY_TO_SUBMIT
 pd_mk_tech_l4 exists MISSING_METADATA
   screenshot state FAILED
   deleted broken screenshot
   screenshot
-  state MISSING_METADATA
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "0a0b2db1-852a-4714-9478-25f3bb47fe2e",
-    "status" : "409",
-    "code" : "STATE_ERROR.INVALID_REQUEST_ENTITY_STATE_INVALID",
-    "title" : "This in-app purchase is not in a valid state.",
-    "detail" : "This in-app purchase cannot be reviewed, please check associated errors.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v2/inAppPurchases/6849946484" : [ {
-          "id" : "02c24d6f-e3f2-418a-a3a0-b1513999cd43",
-          "status" : "409",
-          "code" : "ENTITY_ERROR.RELATIONSHIP.REQUIRED",
-          "title" : "Missing required relationship.",
-          "source" : {
-            "pointer" : "/data/relationships/appStoreReviewScreenshot"
-          }
-        } ]
-      }
-    }
-  } ]
-}
-  submitted -> MISSING_METADATA
+  state READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
