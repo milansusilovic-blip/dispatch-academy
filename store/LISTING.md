@@ -1,7 +1,7 @@
 # Panonia Dropshipping – store listing (App Store + Google Play)
 
 **App name:** Panonia Dropshipping  (20/30)
-**Subtitle (App Store):** Learn to Import & Sell  (22/30)
+**Subtitle (App Store):** Import & Sell Business Sim  (26/30)  — from 1.6.1 (was: Learn to Import & Sell)
 **Bundle ID / package:** com.milansusilovic.panoniadropshipping
 **Category:** Games › Simulation (secondary: Education)
 **Age rating:** 4+ / Everyone (no violence, no gambling, no user content, no ads)
@@ -51,7 +51,8 @@ PLEASE NOTE
 Panonia Dropshipping is an educational game. Panonia is a fictional shop; suppliers, prices, freight and duty rates are simplified examples (status December 2026). The game does not promise any earnings. Before a real import, check official sources (for example hts.usitc.gov and cbp.gov) and talk to a licensed customs broker.
 
 ## Keywords (App Store, ≤100)
-import,export,dropship,ecommerce,seller,shipping,customs,business,trade,container,simulator,tycoon
+ecommerce,tycoon,business,shop,store,wholesale,sourcing,china,trade,cargo,logistics,entrepreneur,customs,seller
+(from 1.6.1; was: import,export,dropship,ecommerce,seller,shipping,customs,business,trade,container,simulator,tycoon)
 (No other companies' brand names, e.g. no "amazon".)
 
 ## Support / marketing URLs
