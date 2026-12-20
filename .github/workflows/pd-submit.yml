@@ -34,4 +34,4 @@ jobs:
         run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc161/pd_submit161.py 2>&1 | tee submit_log.txt
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -f submit_log.txt iap161_log.txt iap_log.txt; git commit -m "submit log [skip ci]" || true; git push || true
+          git add -f -- *_log.txt || true; git commit -m "submit log [skip ci]" || true; git push || true
