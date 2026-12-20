@@ -51,7 +51,7 @@ PLEASE NOTE
 Panonia Dropshipping is an educational game. Panonia is a fictional shop; suppliers, prices, freight and duty rates are simplified examples (status December 2026). The game does not promise any earnings. Before a real import, check official sources (for example hts.usitc.gov and cbp.gov) and talk to a licensed customs broker.
 
 ## Keywords (App Store, ≤100)
-ecommerce,tycoon,business,shop,store,wholesale,sourcing,china,trade,cargo,logistics,entrepreneur,customs,seller
+ecommerce,tycoon,shop,store,wholesale,sourcing,china,trade,cargo,logistics,entrepreneur,customs  (95/100)
 (from 1.6.1; was: import,export,dropship,ecommerce,seller,shipping,customs,business,trade,container,simulator,tycoon)
 (No other companies' brand names, e.g. no "amazon".)
 
