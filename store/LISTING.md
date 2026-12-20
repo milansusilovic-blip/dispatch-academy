@@ -1,7 +1,7 @@
 # Panonia Dropshipping – store listing (App Store + Google Play)
 
 **App name:** Panonia Dropshipping  (20/30)
-**Subtitle (App Store):** Learn to Import & Sell  (22/30)
+**Subtitle (App Store):** Import & Sell Business Sim  (26/30)  — from 1.6.1 (was: Learn to Import & Sell)
 **Bundle ID / package:** com.milansusilovic.panoniadropshipping
 **Category:** Games › Simulation (secondary: Education)
 **Age rating:** 4+ / Everyone (no violence, no gambling, no user content, no ads)
@@ -51,7 +51,8 @@ PLEASE NOTE
 Panonia Dropshipping is an educational game. Panonia is a fictional shop; suppliers, prices, freight and duty rates are simplified examples (status December 2026). The game does not promise any earnings. Before a real import, check official sources (for example hts.usitc.gov and cbp.gov) and talk to a licensed customs broker.
 
 ## Keywords (App Store, ≤100)
-import,export,dropship,ecommerce,seller,shipping,customs,business,trade,container,simulator,tycoon
+ecommerce,tycoon,shop,store,wholesale,sourcing,china,trade,cargo,logistics,entrepreneur,customs  (95/100)
+(from 1.6.1; was: import,export,dropship,ecommerce,seller,shipping,customs,business,trade,container,simulator,tycoon)
 (No other companies' brand names, e.g. no "amazon".)
 
 ## Support / marketing URLs
@@ -60,3 +61,13 @@ Contact email: office@panonia-games.com
 
 ## Review notes (App Store)
 No login needed. Level 1 is free (2 imports). Level 2, Level 3 and Level 4 are non-consumable in-app purchases (Level 4 includes Level 2); "Restore purchases" is in ⭐ Levels on the title screen. The "Exit game" button is hidden on iOS.
+
+## 1.6.1 — What's New (App Store / Google Play)
+New: Taiwan · Tech & Gaming market pack — import game consoles, graphics cards, RAM, SSDs, headsets and gaming laptops. Nina explains FCC rules, lithium batteries, tariffs and how to avoid fakes. Level 4 owners get it 33% off. Idea from one of our players — thank you!
+Also: optional anonymous analytics (you choose) to help us improve the game.
+
+## 1.6.1 — new in-app purchases (create before submitting)
+| Product ID | Type | Price | Name | Description |
+|---|---|---|---|---|
+| pd_mk_tech | Non-consumable | $2.99 | Taiwan · Tech & Gaming | New Taiwan factory + 9 tech products |
+| pd_mk_tech_l4 | Non-consumable | $1.99 | Tech & Gaming (Level 4 price) | Same pack, discounted for Level 4 owners |
