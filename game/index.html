@@ -508,6 +508,39 @@ h2{font:26px/1.1 "DM Serif Display",serif;margin:2px 0 4px;color:var(--plum)}
 @keyframes mv{to{transform:translateX(-600px)}}
 #tilt{transform-origin:150px 190px;transition:transform 1.4s ease}
 #gnd,#bank{transition:opacity 1.2s}
+/* 1.3.0 come-back features */
+.jxbig{font-size:46px;text-align:center;line-height:1.1}
+.jxamt{margin:12px auto 4px;text-align:center;font:800 30px/1.1 'DM Sans',sans-serif;color:#1f9e6a}
+.jxcal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.jxcal div{background:#fff;border:2px solid #eadbe6;border-radius:9px;padding:3px 0;text-align:center;line-height:1.1}
+.jxcal small{display:block;font-size:9px;color:var(--mute)}.jxcal b{font-size:13px;color:var(--plum)}
+.jxcal .got{background:#f3e8f0;opacity:.55}.jxcal .now{border-color:var(--pink);background:#ffe3ee;box-shadow:0 0 0 2px #ff5d9e44}
+.jxcal .big{border-color:#f2c14e}.jxcal .gown{border-color:#d9a441;background:linear-gradient(#fff7e0,#ffe9b8)}
+.jxdc{background:linear-gradient(135deg,#3b1f3a,#7a2f66 60%,#e8336d);color:#fff;border-radius:18px;padding:14px;margin:0 0 6px;box-shadow:0 8px 20px #5b2a5733}
+.jxdch{display:flex;gap:10px;align-items:center}.jxdch>span{font-size:34px}.jxdch small{display:block;font-size:11px;letter-spacing:1px;font-weight:800;color:#f2c14e}.jxdch b{font-size:18px}
+.jxdc p{margin:8px 0;font-size:14px;line-height:1.35;color:#fbe6f0}
+.jxst{font-size:22px;color:#f2c14e;margin-bottom:8px;letter-spacing:2px}.jxst span{display:block;font-size:12px;letter-spacing:0;color:#fbe6f0}
+.jxdc .b1{background:#fff;color:#7a2f66}
+.jxpass{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jxpass>div{background:#fff;border:2px dashed #e3cfe0;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:3px}
+.jxpass>div.ok{border-style:solid;border-color:#1f9e6a;background:#f1fbf6}
+.jxpass small{font-size:11px;color:var(--mute);line-height:1.25}.jxpass .b1{margin-top:4px}
+.jxstamp{width:44px;height:44px;border-radius:50%;border:3px double var(--plum);display:grid;place-items:center;font-weight:800;color:var(--plum);transform:rotate(-12deg);font-size:13px}
+.ok .jxstamp{border-color:#1f9e6a;color:#1f9e6a;font-size:22px}
+.jxdone{font-size:12px;font-weight:800;color:#1f9e6a}
+.jxlock{opacity:.55}
+.jxwk{background:linear-gradient(135deg,#fff4d6,#ffe1ec);border:2px solid #f2c14e;border-radius:18px;padding:10px;margin:0 0 14px}
+.jxwkh b{display:block;font-size:17px;color:var(--plum)}.jxwkh small{color:#9a6a1a;font-weight:700;font-size:12px}
+.jxrow{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.jxrow .card{flex:0 0 46%;scroll-snap-align:start}
+.jxcoco{display:flex;align-items:center;gap:10px;background:#fff7e8;border:2px solid #f2c14e;border-radius:16px;padding:8px 10px;margin:-4px 0 12px}
+.jxcoco>span{font-size:28px}.jxcoco div{flex:1}.jxcoco b{display:block;font-size:14px}.jxcoco small{color:var(--mute);font-size:12px}
+.jxdia small{font-size:11px;letter-spacing:1.5px;font-weight:800;color:var(--pink)}.jxdia h3{margin:2px 0 8px;font-family:'DM Serif Display',Georgia,serif;font-size:24px}.jxdia p{font-size:16px;line-height:1.5;margin:0;font-style:italic}
+#jxst{position:absolute;inset:0;z-index:60;background:rgba(25,10,28,.92);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 16px 24px}
+.jxsb{width:100%;max-width:380px;text-align:center;color:#fff}.jxsb h3{margin:4px 0 10px;font-size:22px}
+.jxsb img{width:68%;border-radius:16px;box-shadow:0 10px 30px #0008;display:block;margin:0 auto 14px;-webkit-touch-callout:default}
+.jxsb button{width:100%;min-height:48px;margin-top:8px;font-size:16px}.jxsb .jxno{background:none;border:0;color:#fbe6f0;text-decoration:underline}
+.jxsb .fine{color:#fbe6f0}
 </style>
 <nav id="tabs" role="tablist"></nav>
 <main id="panel"></main>
@@ -652,7 +685,11 @@ const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capa
 const KEY='glamGetaway.v1';
 const fresh=()=>({nudge:'paris',tut:1,money:2500,fol:1200,day:1,city:'paris',visited:['paris'],owned:[],eq:{},dined:[],dinedDay:0,shots:{},claimed:[],cards:['paris'],sigShot:false,look:{h:0,k:1},started:false,sound:true,filter:'all',tab:'shop',sel:null,unlocked:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
-if(!S.cards)S.cards=S.visited.slice();if(!S.look)S.look={h:0,k:1};if(S.sound===undefined)S.sound=true;if(!S.unlocked)S.unlocked=[];
+const WKN=()=>Math.floor((Date.now()/864e5+3)/7),FREEC=C.filter(c=>!c.prem);
+function wkReg(w){const c=FREEC[((w%FREEC.length)+FREEC.length)%FREEC.length];return[1,2,4,6,5].map((i,n)=>{const b=ITEMS[c.id+'-'+i],id='wk'+w+'-'+n;if(!ITEMS[id])ITEMS[id]=Object.assign({},b,{id,sig:false,wk:w,wcity:c.id,name:'Limited '+b.name.charAt(0).toLowerCase()+b.name.slice(1),price:Math.round(b.price*1.4/5)*5,style:b.style+12});return ITEMS[id]})}
+ITEMS['jx-gown']={id:'jx-gown',city:'paris',type:'dress',kind:'golden gown',color:'#d9a441',vibe:'couture',gala:true,sig:false,name:'Jetsetique golden gown',price:1200,style:95};
+function wkFix(){wkReg(WKN());[...(S.owned||[]),...Object.values(S.eq||{})].forEach(i=>{const m=/^wk(-?\d+)-/.exec(i);if(m)wkReg(+m[1])});S.owned=S.owned.filter(i=>ITEMS[i]);Object.keys(S.eq).forEach(t=>{if(!ITEMS[S.eq[t]])delete S.eq[t]})}
+if(!S.cards)S.cards=S.visited.slice();if(!S.look)S.look={h:0,k:1};if(S.sound===undefined)S.sound=true;if(!S.unlocked)S.unlocked=[];wkFix();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const eur=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -834,7 +871,7 @@ function help(){sfx('tap');modal(`<div class="help"><h3 style="margin:0 0 4px">H
 <li><b>Fly</b> to start a new day. Business and private jet cost more but bring extra followers.</li>
 <li><b>Dinner and city moments</b> cost money and bring followers.</li>
 <li><b>Goals</b> pay cash rewards. You can sell pieces from your Closet for 60% back.</li>
-<li>Short on cash? In Fly you can <b>stay another day</b> and collect your brand money.</li></ul>
+<li>Short on cash? In Fly you can <b>stay another day</b> and collect your brand money.</li><li><b>Come back every day</b>: a 30-day calendar (day 30 is a golden gown), a new dress code challenge, a new diary page, a limited collection every week, and brands pay you while you are away. All of it is in <b>Goals</b>.</li></ul>
 <p class="fine">Game money is not real money and can't be bought. Only premium cities are optional real purchases.</p></div>`,'Got it')}
 const minFly=()=>{const c=CM[S.city];return Math.min(...C.filter(d=>d.id!==S.city&&!locked(d.id)).map(d=>Math.round((60+dist(c,d)*.12)/5)*5))};
 
@@ -1006,12 +1043,12 @@ async function shootFx(o){const RM=matchMedia('(prefers-reduced-motion:reduce)')
    if(t<1)requestAnimationFrame(tick);else{const b=el.querySelector('.done');b.disabled=false;b.style.opacity=1;b.textContent='Nice! Back to '+c.name}};requestAnimationFrame(tick);
   const sh=[...CMT].sort(()=>Math.random()-.5).slice(0,3);for(const x of sh){await W(800);gc.insertAdjacentHTML('beforeend',`<div><b>${NMS[Math.floor(Math.random()*NMS.length)]}</b> ${x}</div>`);sfx('buy')}
   S.fol+=o.gain;S.money+=cash;if(o.sig)S.sigShot=true;if(S.tut===2)S.tut=3;save();
-  el.querySelector('.done').onclick=()=>{el.remove();confetti(40);render()}}
+  el.querySelector('.done').onclick=()=>{el.remove();confetti(40);render();window.JX&&JX.afterShot()}}
  async function sellIt(cash){sfx('tap');el.innerHTML=`<div class="mag">${ph}${av}<div class="mh">WANDER</div><div class="ml">The ${c.name} issue<br>Travel style of the season</div></div>
   <div class="earn"><div><span id="gm">$0</span><small>paid by the magazine</small></div></div><button class="done">Lovely! Back to ${c.name}</button>`;
   const t0=performance.now(),gm=$('gm');const tick=()=>{const t=Math.min(1,(performance.now()-t0)/(RM?200:1400));gm.textContent=eur(cash*(1-(1-t)**3));if(t<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);sfx('claim');
   S.money+=cash;if(o.sig)S.sigShot=true;if(S.tut===2)S.tut=3;save();
-  el.querySelector('.done').onclick=()=>{el.remove();confetti(30);render()}}}
+  el.querySelector('.done').onclick=()=>{el.remove();confetti(30);render();window.JX&&JX.afterShot()}}}
 const CODE={marrakech:'RAK',moscow:'SVO',hongkong:'HKG',zurich:'ZRH',kitzbuhel:'INN',courchevel:'CVF',stmoritz:'SMV',aspen:'ASE',maldives:'MLE',paris:'PAR',milan:'MIL',florence:'FLR',rome:'ROM',capri:'CAP',madrid:'MAD',barcelona:'BCN',ibiza:'IBZ',marbella:'MRB',lisbon:'LIS',sttropez:'STZ',monaco:'MCO',london:'LON',amsterdam:'AMS',copenhagen:'CPH',vienna:'VIE',dubrovnik:'DBV',mykonos:'JMK',santorini:'JTR',venice:'VCE',como:'COM',portofino:'PFO',portocervo:'OLB',taormina:'CTA',newyork:'JFK',losangeles:'LAX',miami:'MIA',dubai:'DXB',abudhabi:'AUH'};
 {const cl=o=>rng(2,k=>rng(6,i=>H.cloud(k*600+i*100+((i*37)%50),o.y+((i*53)%o.dy),o.s+(i%3)*.25)));
  $('cl1').innerHTML=cl({y:120,dy:90,s:1});$('cl2').innerHTML=rng(2,k=>rng(8,i=>`<ellipse cx="${k*600+i*80}" cy="${300+(i%3)*10}" rx="${60+(i%2)*20}" ry="${30+(i%3)*8}" fill="#fff"/>`))+'<rect x="-100" y="320" width="1400" height="120" fill="#fff"/>';
@@ -1250,6 +1287,152 @@ $('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-a]
   S.shots[S.city]=S.day;save();render();shootFx({c:k.c,gain:k.gain,m:k.m,n:k.eq.length,first:k.first,tr:k.tr,sig:k.sig})}
  else if(a==='claim'){const g=goals().find(x=>x[0]===b.dataset.g);S.money+=g[4];S.claimed.push(g[0]);sfx('claim');confetti(60);toast(`Reward collected: ${eur(g[4])}`);render()}
  else if(a==='reset'){const u=S.unlocked;S=fresh();S.unlocked=u;render();splash()}});
+/* ===== Jetsetique 1.3.0: come-back features =====
+   Daily dress code, 30-day calendar, passport stamps, Coco care, away earnings,
+   weekly limited collection, daily reminders (opt-in), travel diary, save/load slots,
+   Instagram Story card after the first trip. */
+(function(){
+const DK=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const DAYN=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)};
+const JX=window.JX={q:[]};
+const lastSeen=S.seen;
+/* ---- modal queue: show one popup after another ---- */
+function qPush(f){JX.q.push(f);qNext()}
+function qNext(){if($('modal').classList.contains('on')||document.getElementById('shfx')||document.getElementById('jxst')||$('flight').classList.contains('on')||$('splash').style.display==='flex')return;const f=JX.q.shift();if(f)f()}
+new MutationObserver(()=>{if(!$('modal').classList.contains('on'))setTimeout(qNext,350)}).observe($('modal'),{attributes:true,attributeFilter:['class']});
+JX.qNext=qNext;
+
+/* ---- remember when the player was last here ---- */
+const _render=render;render=function(){S.seen=Date.now();_render()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){S.seen=Date.now();save()}else if(S.started){awayCheck(S.seen);calCheck();notifPlan()}});
+
+/* ---- away earnings: brands keep paying while you are away (max 24 h) ---- */
+function awayCheck(since){if(!since||!S.started)return;const h=Math.min(24,(Date.now()-since)/36e5);if(h<1)return;const amt=Math.round(S.fol*.04*h/24/5)*5;if(amt<10)return;
+ S.seen=Date.now();S.money+=amt;save();
+ qPush(()=>{render();sfx('claim');modal(`<div class="iap jxaway"><div class="jxbig">💌</div><h3 style="margin:4px 0">While you were away</h3><p class="sub" style="margin:0">Brands kept sharing your photos for ${h>=23.5?'a whole day':Math.round(h)+(Math.round(h)===1?' hour':' hours')}.</p><div class="jxamt">+${eur(amt)}</div><p class="fine" style="text-align:center">More followers = more money while you are away (up to one day).</p></div>`,'Collect')})}
+JX.awayCheck=awayCheck;
+
+/* ---- 30-day calendar (a missed day does not reset it) ---- */
+const CAL=Array.from({length:30},(_,i)=>{const d=i+1;if(d===30)return[1000,1000,'gown'];if(d%7===0)return[d*70+500,d*25+200,'big'];return[100+d*20,40+d*8,'']});
+function calCheck(){S.cal=S.cal||{d:'',n:0};const k=DK();if(S.cal.d===k)return;const n=S.cal.n%30+1,g=CAL[n-1];S.cal={d:k,n};S.money+=g[0];S.fol+=g[1];
+ let extra='';if(g[2]==='gown'){if(!S.owned.includes('jx-gown')){S.owned.push('jx-gown');extra='<p class="sub" style="margin:8px 0 0;text-align:center"><b>The Jetsetique golden gown is yours!</b> It fits every city. Find it in your closet.</p>'}else{S.money+=500;extra='<p class="sub" style="margin:8px 0 0;text-align:center">You already own the golden gown, so here is an extra $500.</p>'}}
+ save();qPush(()=>{render();sfx('claim');confetti(g[2]?80:40);modal(`<div class="iap"><h3 style="margin:0 0 2px">Day ${n} of 30</h3><p class="sub" style="margin:0 0 8px">Open Jetsetique every day. Days 7, 14 and 21 are big, day 30 is a golden gown. Missing a day never resets it.</p>${calGrid(n,true)}<p class="sub" style="margin:10px 0 0;text-align:center"><b>+${eur(g[0])} and +${num(g[1])} followers</b></p>${extra}</div>`,'Thanks!')})}
+function calGrid(n,now){return`<div class="jxcal">${CAL.map((x,i)=>`<div class="${i+1<n||(!now&&i+1===n)?'got':i+1===n?'now':''} ${x[2]}"><small>${i+1}</small>${x[2]==='gown'?'<b>👗</b>':x[2]==='big'?'<b>🎁</b>':'<b>$</b>'}</div>`).join('')}</div>`}
+dailyGift=function(){awayCheck(lastSeen);calCheck();notifPlan()};
+
+/* ---- daily dress code: a different event and city every day ---- */
+const DCL=[['couture','Gala night','👑'],['beach','Beach party','🏖️'],['chic','Gallery opening','🖼️'],['riviera','Yacht brunch','⛵'],['street','Street style day','🛹'],['boho','Garden picnic','🌸'],['classic','Business lunch','💼']].filter(e=>C.some(c=>c.vibe===e[0]&&!c.prem));
+function dcToday(){const n=DAYN(),e=DCL[n%DCL.length],cs=C.filter(c=>c.vibe===e[0]&&!c.prem),c=cs[Math.floor(n/DCL.length)%cs.length];return{k:DK(),vibe:e[0],name:e[1],ic:e[2],city:c.id}}
+function dcStars(v){const m=Object.values(S.eq).map(i=>ITEMS[i]).filter(i=>i&&(i.vibe===v||i.gala)).length;return Math.min(5,1+m)}
+function dcCard(){const d=dcToday(),c=CM[d.city],done=S.dc&&S.dc.k===d.k,here=S.city===d.city,st=dcStars(d.vibe);
+ return`<div class="jxdc"><div class="jxdch"><span>${d.ic}</span><div><small>TODAY'S DRESS CODE</small><b>${d.name} in ${c.name}</b></div></div>
+ <p>${done?`Done! You got ${'★'.repeat(S.dc.s)}${'☆'.repeat(5-S.dc.s)} today. A new dress code comes tomorrow.`:`Wear ${VN(d.vibe)} pieces (from cities with a ${VN(d.vibe)} vibe) and do a photo shoot in ${c.name}. Each matching piece adds a star.`}</p>
+ ${done?'':`<div class="jxst">${'★'.repeat(st)}${'☆'.repeat(5-st)}<span>your outfit now · up to ${eur(600)} and ${num(450)} followers</span></div><button class="b1" data-x="${here?'dcshoot':'dcfly'}" style="width:100%">${here?'Go to the photo shoot':'Fly to '+c.name}</button>`}</div>`}
+function dcAfterShot(){const d=dcToday();if(S.city!==d.city||(S.dc&&S.dc.k===d.k))return;const s=dcStars(d.vibe);S.dc={k:d.k,s};S.money+=120*s;S.fol+=90*s;save();
+ qPush(()=>{render();sfx('claim');confetti(40);modal(`<div class="iap"><div class="jxbig">${d.ic}</div><h3 style="margin:2px 0;text-align:center">${d.name}: ${'★'.repeat(s)}${'☆'.repeat(5-s)}</h3><p class="sub" style="text-align:center;margin:0">You nailed today's dress code in ${CM[d.city].name}.</p><div class="jxamt">+${eur(120*s)} · +${num(90*s)} ♥</div>${s<5?`<p class="fine" style="text-align:center">Tip: more ${VN(d.vibe)} pieces = more stars tomorrow.</p>`:''}</div>`,'Yay!')})}
+
+/* ---- passport stamps: visit every city of a country ---- */
+const REG=(()=>{const m={};C.forEach(c=>{(m[c.ctry]=m[c.ctry]||[]).push(c.id)});return Object.entries(m).filter(([k,v])=>v.length>=2)})();
+function passP(){S.regDone=S.regDone||[];return`<h2 style="margin-top:18px">Passport stamps</h2><p class="sub">Visit every city in a country to earn its stamp: ${eur(500)} and 300 followers each.</p><div class="jxpass">${REG.map(([k,v])=>{const got=v.filter(i=>S.visited.includes(i)).length,ok=got===v.length,cl=S.regDone.includes(k);
+ return`<div class="${ok?'ok':''}"><div class="jxstamp">${ok?'✓':got+'/'+v.length}</div><b>${k}</b><small>${v.map(i=>CM[i].name).join(', ')}</small>${ok&&!cl?`<button class="b1" data-x="stamp" data-k="${k}">Claim</button>`:cl?'<span class="jxdone">Stamped</span>':''}</div>`}).join('')}</div>`}
+
+/* ---- travel diary: a new short chapter every day ---- */
+const DIA=[['The suitcase','I packed one suitcase and too many shoes. Paris is waiting, and so is a whole world of cities I have only seen in photos.'],
+['Croissant crumbs','First morning abroad. The croissant was so flaky that I wore half of it. Note to self: eat first, then get dressed.'],
+['The wrong train','I took the wrong train and ended up by the sea. Best mistake ever. I bought sandals and stayed for the sunset.'],
+['A friend called Mila','Mila comments on every post I make. Today she wrote: take me with you. One day I will.'],
+['Lost and found','I lost my favorite shades on a boat. A little boy found them and gave them back with a huge smile.'],
+['Rain day','It rained all day, so I played dress-up in my hotel room and planned five new looks.'],
+['The magazine','A travel magazine bought my photo! My mom framed it and sent me a picture of the frame.'],
+['Night lights','From the rooftop the whole city looked like a jewelry box. I did not take a photo. Some moments are just for me.'],
+['Gelato rule','New rule: one gelato in every city. Today was pistachio. Tomorrow, who knows.'],
+['The tiny shop','I found a tiny shop with one old lady and the most beautiful scarf. She told me to wear it with confidence.'],
+['Missing home','I missed home a little today. Then I saw the sea, called my family and felt better.'],
+['Big numbers','My followers keep growing. I want my photos to make people smile, not just like.'],
+['Packing light','I finally learned to pack light. Three pieces, ten looks. Style is about mixing.'],
+['To be continued','Every city taught me something new. My map is still full of places I want to see. See you on the next trip!']];
+function diaP(){S.dia=S.dia||{s:DAYN(),r:[]};const open=Math.min(DIA.length,DAYN()-S.dia.s+1);return`<h2 style="margin-top:18px">Travel diary</h2><p class="sub">A new page opens every day. Read it for +40 followers.</p><div class="list">${DIA.map((d,i)=>i<open?`<div class="li"><div class="t"><b>Page ${i+1}: ${d[0]}</b><small>${S.dia.r.includes(i)?'Read':'New page'}</small></div><button class="${S.dia.r.includes(i)?'b2':'b1'}" data-x="dia" data-n="${i}">Read</button></div>`:i===open?`<div class="li jxlock"><div class="t"><b>Page ${i+1}</b><small>Opens tomorrow</small></div></div>`:'').join('')}</div>`}
+
+/* ---- save / load: 3 slots on this phone ---- */
+const SLK=n=>'glamGetaway.slot'+n;
+function slotGet(n){try{return JSON.parse(localStorage.getItem(SLK(n)))}catch(e){return null}}
+function slotsP(){return`<h2 style="margin-top:18px">Save and load</h2><p class="sub">Keep up to 3 saved games on this phone. Things you bought with real money stay yours in every save.</p><div class="list">${[1,2,3].map(n=>{const s=slotGet(n);return`<div class="li"><div class="t"><b>Slot ${n}</b><small>${s?`${CM[s.s.city]?CM[s.s.city].name:''} · day ${s.s.day} · ${eur(s.s.money)} · saved ${new Date(s.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}`:'Empty'}</small></div><button class="b1" data-x="save" data-n="${n}">Save</button><button class="b2" data-x="load" data-n="${n}" ${s?'':'disabled'}>Load</button></div>`}).join('')}</div>`}
+function slotSave(n){const o=Object.assign({},S);delete o.selfie;try{localStorage.setItem(SLK(n),JSON.stringify({t:Date.now(),s:o}));sfx('buy');toast('Game saved in slot '+n+'.')}catch(e){toast('Could not save. The phone storage is full.')}render()}
+function slotLoad(n){const s=slotGet(n);if(!s)return;const cur=S,L=Object.assign(fresh(),s.s);
+ L.unlocked=[...new Set([...(cur.unlocked||[]),...(L.unlocked||[])])];['pet','galaOwned','raceOwned','sleighOwned'].forEach(k=>{if(cur[k])L[k]=true});if(cur.galaOwned){L.gala=cur.gala;L.galaPend=cur.galaPend;(cur.gala||[]).forEach(g=>galaIds(g).forEach(i=>{if(!L.owned.includes(i))L.owned.push(i)}))}
+ L.yachts=[...new Set([...(cur.yachts||[]),...(L.yachts||[])])];L.rentLeft=Math.max(cur.rentLeft||0,L.rentLeft||0);if(cur.selfie)L.selfie=cur.selfie;else delete L.selfie;
+ ['cal','dc','dia','notif','coco','seen','storyDone'].forEach(k=>{if(cur[k]!==undefined)L[k]=cur[k]});
+ S=L;wkFix();save();sfx('claim');render();toast('Slot '+n+' loaded. Welcome back to '+CM[S.city].name+'!')}
+
+/* ---- daily reminder (opt-in, iPhone/Android app only) ---- */
+const LN=()=>{const CP=window.Capacitor;if(!CP||!NATIVE)return null;return(CP.Plugins&&CP.Plugins.LocalNotifications)||(CP.registerPlugin&&CP.registerPlugin('LocalNotifications'))};
+const NTX=['Your daily gift is waiting 🎁','A new dress code is out. What will you wear? 👗','Your followers miss you! New page in your travel diary ✈️','This week\'s limited collection is in the shop 🛍️','Brands paid you while you were away 💌'];
+async function notifPlan(){const L=LN();if(!L||!S.notif)return;try{const ids=Array.from({length:14},(_,i)=>({id:7001+i}));await L.cancel({notifications:ids}).catch(()=>{});const now=new Date(),list=[];for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,18,30);if(d<=now)continue;list.push({id:7001+i,title:'Jetsetique',body:NTX[(DAYN()+i)%NTX.length],schedule:{at:d}})}await L.schedule({notifications:list})}catch(e){}}
+async function notifToggle(){const L=LN();if(!L){toast('Reminders work in the iPhone and Android app.');return}if(S.notif){S.notif=false;save();try{await L.cancel({notifications:Array.from({length:14},(_,i)=>({id:7001+i}))})}catch(e){}toast('Daily reminder is off.');render();return}
+ try{let p=await L.checkPermissions();if(p.display!=='granted')p=await L.requestPermissions();if(p.display!=='granted'){toast('Notifications are off in your phone settings.');return}S.notif=true;save();await notifPlan();sfx('claim');toast('Daily reminder at 6:30 pm is on.');render()}catch(e){toast('Could not turn on reminders.')}}
+function notifP(){if(!NATIVE)return'';return`<div class="li" style="margin-top:14px"><div class="t"><b>Daily reminder</b><small>One friendly note at 6:30 pm about your gift and dress code. You can turn it off anytime.</small></div><button class="${S.notif?'b2':'b1'}" data-x="notif">${S.notif?'Turn off':'Turn on'}</button></div>`}
+
+/* ---- weekly limited collection ---- */
+function wkBanner(){const w=WKN(),its=wkReg(w),c=CM[its[0].wcity],left=7-((DAYN()+3)%7);
+ return`<div class="jxwk"><div class="jxwkh"><b>Limited collection</b><small>${c.name} style · only this week · ${left===1?'last day':left+' days left'}</small></div><div class="jxrow">${its.map(it=>{const own=S.owned.includes(it.id),worn=S.eq[it.type]===it.id;return`<div class="card"><div class="ic">${icon(it.type,it.color,it.kind)}</div><div class="nm">${it.name}</div><div><span class="chip g">Limited</span></div><div class="row"><span class="price">${eur(it.price)}</span><span class="star">★ ${it.style}</span></div>${own?`<button class="b2" data-a="wear" data-i="${it.id}">${worn?'Wearing':'Wear'}</button>`:`<button class="b1" data-a="buy" data-i="${it.id}">Buy</button>`}</div>`}).join('')}</div></div>`}
+const _shop=shop;shop=function(){const h=_shop();return S.tut?h:h.replace('<div class="storehd"',wkBanner()+'<div class="storehd"')};
+
+/* ---- Coco care: a walk and a treat once a day ---- */
+const _pet=petCard;petCard=function(){const h=_pet();if(!S.pet)return h;const done=S.coco===DK();return h+`<div class="jxcoco"><span>🦴</span><div><b>${done?'Coco is happy and full':'Coco wants a walk!'}</b><small>${done?'Come back tomorrow for another walk.':`A walk and a treat: +${eur(40)} and +60 followers from your cute photos.`}</small></div><button class="b1" data-x="coco" ${done?'disabled':''}>${done?'Done':'Walk'}</button></div>`};
+
+/* ---- Goals tab: everything in one place ---- */
+const _goals=goalsP;goalsP=function(){const h=_goals();let i=h.indexOf('<button class="b2" style="margin-top:20px;margin-right:8px" data-a="restore">');if(i<0)i=h.length;
+ const top=dcCard()+`<h2 style="margin-top:14px">30-day calendar</h2><p class="sub">Day ${(S.cal&&S.cal.n)||0} of 30 collected. Day 30 is the golden gown.</p>${calGrid((S.cal&&S.cal.n)||0,false)}`;
+ const mid=passP()+diaP()+`<h2 style="margin-top:18px">Share your trip</h2><div class="li"><div class="t"><b>Instagram Story card</b><small>A full-screen picture of your last city with your trip stats.</small></div><button class="b1" data-x="story">Make card</button></div>`+slotsP()+notifP();
+ return top+h.slice(0,i)+mid+h.slice(i)};
+
+/* ---- Instagram Story card ---- */
+const loadI=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+async function storyImg(first){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),c=CM[S.city];
+ try{await document.fonts.load('600 96px Fredoka');await document.fonts.load('800 40px "DM Sans"')}catch(e){}
+ let im;try{im=await loadI('img/'+(c.id==='vienna'&&XM?'vienna-xmas':c.id)+'.jpg')}catch(e){}
+ x.fillStyle='#3b1f3a';x.fillRect(0,0,W,H);
+ if(im){x.save();x.filter='blur(28px) saturate(1.25)';const s=Math.max(W/im.width,H/im.height)*1.1;x.drawImage(im,(W-im.width*s)/2,(H-im.height*s)/2,im.width*s,im.height*s);x.restore();
+  const ph=1250,s2=Math.max(W/im.width,ph/im.height),pw=im.width*s2,py=330;x.save();x.beginPath();x.rect(0,py,W,ph);x.clip();x.drawImage(im,(W-pw)/2,py+(ph-im.height*s2)/2,pw,im.height*s2);x.restore();
+  let g=x.createLinearGradient(0,py,0,py+160);g.addColorStop(0,'rgba(20,10,25,.55)');g.addColorStop(1,'rgba(20,10,25,0)');x.fillStyle=g;x.fillRect(0,py,W,160);
+  g=x.createLinearGradient(0,py+ph-260,0,py+ph);g.addColorStop(0,'rgba(20,10,25,0)');g.addColorStop(1,'rgba(20,10,25,.7)');x.fillStyle=g;x.fillRect(0,py+ph-260,W,260)}
+ let g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'rgba(15,8,20,.85)');g.addColorStop(1,'rgba(15,8,20,0)');x.fillStyle=g;x.fillRect(0,0,W,520);
+ g=x.createLinearGradient(0,1250,0,H);g.addColorStop(0,'rgba(15,8,20,0)');g.addColorStop(.45,'rgba(15,8,20,.8)');g.addColorStop(1,'rgba(15,8,20,.95)');x.fillStyle=g;x.fillRect(0,1250,W,H-1250);
+ x.textAlign='center';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.font='600 104px Fredoka,"DM Sans",sans-serif';x.fillText('jetsetique',W/2,170);
+ x.shadowBlur=10;x.fillStyle='#f2c14e';x.font='800 40px "DM Sans",sans-serif';x.fillText(first?'MY FIRST TRIP':'MY TRIP',W/2,240);
+ const v=S.visited,vi=v.indexOf(c.id),fid=vi>0?v[vi-1]:v.find(i=>i!==c.id),from=fid&&fid!==c.id?CM[fid].name:'Paris';x.fillStyle='#fff';x.font='700 54px "DM Sans",sans-serif';x.fillText(from+'  ✈  '+c.name,W/2,312);x.shadowBlur=0;
+ const st=[[num(v.length),v.length===1?'city':'cities'],[num(Math.max(0,S.fol-1200)),'new followers'],[num(S.owned.length),S.owned.length===1?'piece':'pieces']],bw=300,gap=30,y0=1430;
+ st.forEach((s,i)=>{const bx=(W-(bw*3+gap*2))/2+i*(bw+gap);x.fillStyle='rgba(255,255,255,.16)';rr(x,bx,y0,bw,190,36);x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.font='800 70px "DM Sans",sans-serif';x.fillText(s[0],bx+bw/2,y0+100);x.font='600 32px "DM Sans",sans-serif';x.fillStyle='rgba(255,255,255,.85)';x.fillText(s[1],bx+bw/2,y0+150)});
+ x.fillStyle='#fff';x.font='800 60px "DM Sans",sans-serif';x.fillText('Can you beat my style?',W/2,1720);
+ x.fillStyle='#e8336d';rr(x,170,1765,740,104,52);x.fill();x.fillStyle='#fff';x.font='800 40px "DM Sans",sans-serif';x.fillText('Play Jetsetique free · iPhone',W/2,1830);
+ return new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',.9))}
+async function storyShow(first){sfx('tap');const b=await storyImg(first),u=URL.createObjectURL(b),f=new File([b],'jetsetique-story.jpg',{type:'image/jpeg'});
+ const el=document.createElement('div');el.id='jxst';el.innerHTML=`<div class="jxsb"><h3>${first?'Your first trip! ✈️':'Your trip card'}</h3><img src="${u}" alt="Story card with your trip"><button class="b1 jxshare">Share to Instagram Story</button><button class="b2 jxsave">Save picture</button><button class="jxno">Maybe later</button><p class="fine" id="jxhint" style="display:none">Press and hold the picture, then choose Save or Share.</p></div>`;$('app').appendChild(el);
+ const close=()=>{el.remove();URL.revokeObjectURL(u);setTimeout(qNext,300)};
+ el.querySelector('.jxno').onclick=close;
+ const share=async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});sfx('claim');close();return}}catch(e){if(e&&e.name==='AbortError')return}
+  if(NATIVE){$('jxhint').style.display='block';return}const a=document.createElement('a');a.href=u;a.download='jetsetique-story.jpg';document.body.appendChild(a);a.click();a.remove();toast('Picture saved.')};
+ el.querySelector('.jxshare').onclick=share;el.querySelector('.jxsave').onclick=share}
+JX.story=storyShow;
+
+/* ---- after every photo (posted or sold) ---- */
+JX.afterShot=function(){dcAfterShot();if(!S.storyDone&&S.city!=='paris'&&S.visited.length>=2){S.storyDone=true;save();qPush(()=>storyShow(true))}setTimeout(qNext,200)};
+
+/* ---- clicks on the new buttons ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||b.disabled)return;const a=b.dataset.x;
+ if(a==='dcshoot'){S.tab='earn';sfx('tap');render()}
+ else if(a==='dcfly'){S.sel=dcToday().city;S.tab='fly';sfx('tap');render();try{focusFly()}catch(e){}}
+ else if(a==='stamp'){const k=b.dataset.k;S.regDone=S.regDone||[];if(S.regDone.includes(k))return;S.regDone.push(k);S.money+=500;S.fol+=300;sfx('claim');confetti(60);toast(k+' stamp! +'+eur(500)+' and +300 followers');render()}
+ else if(a==='dia'){const n=+b.dataset.n,d=DIA[n];S.dia=S.dia||{s:DAYN(),r:[]};let bonus='';if(!S.dia.r.includes(n)){S.dia.r.push(n);S.fol+=40;bonus='<p class="sub" style="margin:10px 0 0;text-align:center"><b>+40 followers</b></p>';save();render()}sfx('tap');modal(`<div class="iap jxdia"><small>PAGE ${n+1}</small><h3>${d[0]}</h3><p>${d[1]}</p>${bonus}</div>`,'Close')}
+ else if(a==='save')slotSave(+b.dataset.n);
+ else if(a==='load'){const n=+b.dataset.n;modal(`<div class="iap"><h3>Load slot ${n}?</h3><p class="sub">Your current game will be replaced. Save it first if you want to keep it. Real-money purchases always stay yours.</p><button class="buy" data-x="loadgo" data-n="${n}">Yes, load slot ${n}</button></div>`,'Cancel')}
+ else if(a==='loadgo'){$('modal').classList.remove('on');slotLoad(+b.dataset.n)}
+ else if(a==='notif')notifToggle();
+ else if(a==='story')storyShow(false);
+ else if(a==='coco'){if(S.coco===DK())return;S.coco=DK();S.money+=40;S.fol+=60;sfx('claim');confetti(25);toast('Coco loved the walk! +'+eur(40)+' and +60 followers');render()}});
+})();
+
 if(location.protocol==='file:')window.__t={get S(){return S},set S(v){S=v},render};
 render();splash();
 {const p=pos(CM[S.city]);vb={x:p[0]-750,y:p[1]-750*FH/FW,w:1500,h:1500*FH/FW};setVB();}
