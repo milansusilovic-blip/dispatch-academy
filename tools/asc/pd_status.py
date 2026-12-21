@@ -14,4 +14,7 @@ while nxt:
     d=g(nxt,params);params=None
     for x in d.get("data",[]):out.append(f"iap {x['attributes']['productId']} {x['attributes']['state']}")
     nxt=d.get("links",{}).get("next")
+for _app,_nm in [("6841949359","DA"),("6845047880","PD")]:
+    for v in g(f"/v1/apps/{_app}/appStoreVersions",{"limit":3})["data"]:
+        out.append(f"{_nm} version {v['attributes']['versionString']} {v['attributes'].get('appStoreState')}")
 open("status.txt","w").write("\n".join(out)+"\n");print("\n".join(out))
