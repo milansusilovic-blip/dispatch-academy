@@ -11,7 +11,7 @@ jobs:
     env:
       ASC_KEY_ID: DZ2J4SQ77C
       ASC_ISSUER_ID: a84b8062-0dda-4694-a77c-d9f8e1e1361c
-      VERSION: "1.6.1"
+      VERSION: "1.7.0"
       DO_SUBMIT: "no"
       SUBMIT_IAP: "no"
       MIN_BUILD: "19"
@@ -30,9 +30,9 @@ jobs:
           open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
           PY
       - run: pip install pyjwt cryptography requests
-      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc161/pd_iap161.py 2>&1 | tee iap161_log.txt
+      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc170/pd_iap170.py 2>&1 | tee iap170_log.txt
       - if: env.DO_SUBMIT == 'yes'
-        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc161/pd_submit161.py 2>&1 | tee submit_log.txt
+        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc170/pd_submit170.py 2>&1 | tee submit_log.txt
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add -f -- *_log.txt || true; git commit -m "submit log [skip ci]" || true; git push || true
