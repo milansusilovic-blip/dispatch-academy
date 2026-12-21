@@ -1,4 +1,4 @@
-version 1.7.0 WAITING_FOR_REVIEW
+version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
 version 1.6.0 READY_FOR_SALE
 version 1.5.0 READY_FOR_SALE
@@ -9,7 +9,7 @@ pd_mk_flowers exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "3c2f1544-2b17-4a7e-a43a-a9f6df1340b0",
+    "id" : "27bd4c50-4c57-4028-9c61-e4620276a950",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -22,7 +22,7 @@ pd_mk_holland exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "34772fa4-c64e-4b3a-816e-5edc20995c17",
+    "id" : "5856a87a-9496-4146-8340-0dcbe7060930",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -35,7 +35,7 @@ pd_mk_yachts exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "172556eb-5da6-497c-be98-a090a729e1fe",
+    "id" : "c428b026-156d-4454-88b1-6e97657274c6",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -48,7 +48,7 @@ pd_mk_cartrade exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "9a7dce98-052f-47e4-ac5f-061aa6654b91",
+    "id" : "69b7e62b-100d-446f-aadf-a9a40ef31fc0",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -61,7 +61,7 @@ pd_mk_serbia exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "680ed6fc-fa41-47a1-85f2-2c1f79038ed4",
+    "id" : "18c50893-fbc3-4d14-bf50-201e96dd9d52",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -74,7 +74,7 @@ pd_fs_china exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "1b91931f-f712-4cc4-8d0a-eb1597f8916c",
+    "id" : "df398754-e915-40a3-ad4e-7c579ea47550",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -87,7 +87,7 @@ pd_fs_italy exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "ddbc7f22-620a-434f-8c18-03d6a1add152",
+    "id" : "61b0c766-da07-4131-bf2f-f41ca3027499",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -100,7 +100,7 @@ pd_fs_turkey exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "9c8d2b28-e7db-4972-a762-b90b3243155d",
+    "id" : "86d82be3-eb48-4cab-8cb4-8e9dafc1d6d6",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -113,7 +113,7 @@ pd_fs_france exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "adb4cf6a-4bf0-4be1-af16-c1082e630101",
+    "id" : "a029a3ce-0414-4d5b-ae9f-4c3cf24277b6",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -126,7 +126,7 @@ pd_fs_spain exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "b3b0db70-fbc6-4e2d-a77b-a04539ecc6c8",
+    "id" : "629df9ce-387c-4971-ba55-a773efbe8287",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -139,7 +139,7 @@ pd_fs_portugal exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "1db166cc-b9b0-47f7-8ff1-73abbba2183f",
+    "id" : "29bffb10-a49e-47f0-980c-06c7512119c2",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -152,7 +152,7 @@ pd_fs_all exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "32ea6f88-c15e-4dd9-9be3-e313d33605ce",
+    "id" : "abe09878-233c-40c4-8c87-c4aadb3b96e0",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -165,7 +165,7 @@ pd_level_swiss_d exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "ec0765e9-e8b0-43b4-a254-53f95ba92c79",
+    "id" : "bc0bc5b0-7877-413f-8a73-ca169556ea3b",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -178,7 +178,7 @@ pd_level_uk_d exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "41411972-cda7-43f9-9895-89f5d006cf83",
+    "id" : "40bd2bad-6aba-4070-ad28-b3b47a5fae34",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -191,7 +191,7 @@ pd_level5_usa_d exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "4da4e416-29a1-4104-a173-21a883c74c8a",
+    "id" : "3f00a3b9-8d03-4a31-8156-0f51794944c9",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -204,7 +204,7 @@ pd_level_china_d exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "7892528c-eb18-45cc-8f85-0f706978002d",
+    "id" : "bf53001f-46b0-4349-ade2-b7fd2961b5e0",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -217,7 +217,7 @@ pd_level_uae_d exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "8aa95b77-16f1-44b3-aca1-4495dc6e860f",
+    "id" : "b77096e7-da56-4eb1-9cad-a3ac5d6a9aab",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
@@ -230,7 +230,7 @@ pd_level_africa_d exists READY_TO_SUBMIT
   state READY_TO_SUBMIT
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "8e0f6939-909e-451d-ab82-9d60846fdf36",
+    "id" : "81ac6986-0b7e-475b-a90d-4841edb93f9c",
     "status" : "409",
     "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
     "title" : "Submission limit reached.",
