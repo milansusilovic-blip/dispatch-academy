@@ -4843,6 +4843,17 @@ let TX_Q=0;new MutationObserver(ms=>{if(TX_Q)return;TX_Q=1;queueMicrotask(()=>{T
 Object.assign(PWCT,{"mk_flow": "<em>Flowers</em> from the Andes<br>– sold in the USA", "mk_nl": "<em>Holland</em> – flowers, bulbs<br>and the port of Rotterdam", "mk_yacht": "<em>Yachts</em> from Italy and Turkey<br>– sold in the USA", "mk_car": "<em>Cars</em> from US and Japan<br>auctions", "mk_veh": "<em>Cars and motorcycles</em><br>from the USA and China"});
 /* ===== 1.7.0: flags for the new stars (no-emoji devices) ===== */
 try{Object.assign(FGS,{NL:'<rect width="30" height="20" fill="#21468b"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#ae1c28"/>',CO:'<rect width="30" height="20" fill="#ce1126"/><rect width="30" height="15" fill="#003893"/><rect width="30" height="10" fill="#fcd116"/>',IT:'<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#009246"/><rect x="20" width="10" height="20" fill="#ce2b37"/>'})}catch(e){}
+/* 1.7.0: shop opened from the title screen (Levels → Country Pro) was hidden behind the title */
+{const _s=bxShop;bxShop=function(){const r=_s.apply(this,arguments);try{if(titleOn()){$('#bxShop').style.zIndex=45;document.body.classList.add('p17ts')}}catch(e){}return r}}
+{const _c=bxShopClose;bxShopClose=function(){const r=_c.apply(this,arguments);try{$('#bxShop').style.zIndex='';document.body.classList.remove('p17ts')}catch(e){}return r}}
+{const _m=modal;modal=function(){const r=_m.apply(this,arguments);try{if(document.body.classList.contains('p17ts'))$('#modal').style.zIndex=50}catch(e){}return r}}
+/* 1.7.0: Country Pro opened before the game starts (title → Levels) did nothing — show the offer instead */
+{const _u=ukOpen;ukOpen=function(){if(!S&&!ukHas())return ukOffer();return _u.apply(this,arguments)}}
+{const _c=cnOpen;cnOpen=function(){if(!S&&!cnHas())return cnOffer();return _c.apply(this,arguments)}}
+{const _a=auOpen;auOpen=function(){if(!S&&!auHas())return auOffer();return _a.apply(this,arguments)}}
+{const _p=cpOpen;cpOpen=function(k){if(!S&&!cpHas(k))return cpOffer(k);return _p.apply(this,arguments)}}
+/* 1.7.0: market packs shown in the new offer screen buy through the shop (BXI), not LVL */
+{const _b=buy;buy=function(k){if(BXI[k]&&!LVL[k]){try{return roBuy(k)}catch(e){return bxBuy(k)}}return _b(k)}}
 /* ===== 1.7.0: smart "open a company abroad" offer after the 3rd import (replaces the 2nd-warehouse popup) ===== */
 Object.assign(LVL,{ch_d:{id:'pd_level_swiss_d',price:'$11.99',name:'Swiss Banking Pro'},uk_d:{id:'pd_level_uk_d',price:'$7.99',name:'UK Business Pro'},usa_d:{id:'pd_level5_usa_d',price:'$7.99',name:'USA Pro'},
  cn_d:{id:'pd_level_china_d',price:'$7.99',name:'China Sourcing Pro'},ae_d:{id:'pd_level_uae_d',price:'$7.99',name:'Dubai Business Pro'},au_d:{id:'pd_level_au_d',price:'$7.99',name:'Australia Business Pro'}});
