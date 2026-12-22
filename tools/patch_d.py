@@ -38,15 +38,15 @@ function tpBlock(k){const o=tpGet(),c=tpCost(k);if(tpOwned(k))return '';const ok
  ${ok?`<button class="pri tp-go" onclick="IA.tpUnlock('${k}')">${bxB('tp_unlock',{c})}</button>`:`<p class="mut tp-s">${bx('tp_days',{d:tpDaysLeft(k)})} · ${bx('tp_how')}</p>`}
  <button class="sm tp-lnk" onclick="IA.tpPath()">${bx('tp_see')} ›</button><p class="mut tp-s" style="margin:8px 0 0">${bx('tp_or')}</p></div>`}
 function tpUnlock(k){const o=tpGet(),c=tpCost(k);if(tpOwned(k)||o.p<c)return;o.p-=c;o.u=o.u||{};o.u[k]=Date.now();tpSet(o);
- if(tpKind(k)==='l')grant(k,true);else bxGrant(k,true);$('#modal').style.display='none';toast('★ '+tpNameS(k)+' — '+bxS('tp_done'));try{window.__trk&&__trk('tp_unlock',{item:k})}catch(e){}if(S)render()}
-function tpPath(){const o=tpGet(),ks=[...TP_LVL,...TP_BX].filter(k=>(tpKind(k)==='l'?LVL[k]:BXI[k]));ks.sort((a,b)=>(tpOwned(a)-tpOwned(b))||(tpCost(a)-tpCost(b)));
+ if(tpKind(k)==='l')grant(k,true);else bxGrant(k,true);$('#modal').style.display='none';toast('★ '+tpNameS(k)+' — '+bxS('tp_done'));try{window.pdTrack&&pdTrack('tp_unlock',{item:k,cost:c})}catch(e){}if(S)render()}
+function tpPath(){try{window.pdTrack&&pdTrack('tp_path_open')}catch(e){}const o=tpGet(),ks=[...TP_LVL,...TP_BX].filter(k=>(tpKind(k)==='l'?LVL[k]:BXI[k]));ks.sort((a,b)=>(tpOwned(a)-tpOwned(b))||(tpCost(a)-tpCost(b)));
  modal(`<div class="row sp"><h2>★ ${bx('tp_title')}</h2><button class="sm" onclick="IA.closeM()">✕</button></div>
  <p class="mut">${bx('tp_free')}</p><div class="tp-box" style="margin:10px 0"><div class="tp-h"><b>${bxS('tp_pts',{n:o.p})}</b><span>${bx('tp_today',{t:o.n})}</span></div><p class="mut tp-s">${bx('tp_how')}</p></div>
  ${ks.map(k=>{const own=tpOwned(k),c=tpCost(k),ok=o.p>=c;return `<div class="tp-row${own?' own':''}"><div class="tp-h"><b>${tpName(k)}</b><span>${own?bx('tp_owned'):'★ '+c}</span></div>${own?'':`${tpBar(k)}${ok?`<button class="pri tp-go" onclick="IA.tpUnlock('${k}')">${bxB('tp_unlock',{c})}</button>`:''}`}</div>`}).join('')}
  <p class="mut bx-disc">A learning game. Game money only. No income guaranteed.</p>`)}
 /* award 1 ★ for every finished import worth $1,500+ (max 6 a day) */
 {const _ap=arrivePopup;arrivePopup=function(o){const r=_ap.apply(this,arguments);try{const p=P(o.pid);if(!o.tpc&&!p.drop&&(o.landed||0)*(o.qty||0)>=TP_MIN){o.tpc=1;save();const t=tpGet();
- if(t.n<TP_DAY){t.n++;t.p++;t.t=(t.t||0)+1;tpSet(t);setTimeout(()=>toast(bxS('tp_plus',{n:t.p})),400)}else setTimeout(()=>toast(bxS('tp_cap')),400)}}catch(e){}return r}}
+ if(t.n<TP_DAY){t.n++;t.p++;t.t=(t.t||0)+1;tpSet(t);try{window.pdTrack&&pdTrack('tp_earn',{total:t.t})}catch(e){}setTimeout(()=>toast(bxS('tp_plus',{n:t.p})),400)}else setTimeout(()=>toast(bxS('tp_cap')),400)}}catch(e){}return r}}
 /* show progress inside every offer that sells an earnable item */
 {const _md=modal;modal=function(h){_md(h);try{const mb=$('#mbox');if(!mb||mb.querySelector('.tp-box'))return;const bs=[...mb.querySelectorAll('button[onclick]')];
  for(const b of bs){const mm=(b.getAttribute('onclick')||'').match(/IA\.(?:buy|bxBuy|bxBuyLook)\('([^']+)'\)/);if(!mm)continue;const k=TP_MAP[mm[1]]||mm[1];if(!tpKind(k)||tpOwned(k))continue;
