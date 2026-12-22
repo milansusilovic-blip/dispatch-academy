@@ -50,7 +50,11 @@ function tpPath(){const o=tpGet(),ks=[...TP_LVL,...TP_BX].filter(k=>(tpKind(k)==
 /* show progress inside every offer that sells an earnable item */
 {const _md=modal;modal=function(h){_md(h);try{const mb=$('#mbox');if(!mb||mb.querySelector('.tp-box'))return;const bs=[...mb.querySelectorAll('button[onclick]')];
  for(const b of bs){const mm=(b.getAttribute('onclick')||'').match(/IA\.(?:buy|bxBuy|bxBuyLook)\('([^']+)'\)/);if(!mm)continue;const k=TP_MAP[mm[1]]||mm[1];if(!tpKind(k)||tpOwned(k))continue;
-  b.insertAdjacentHTML('beforebegin',tpBlock(k));break}}catch(e){}}}
+  const same=bs.filter(x=>{const q=(x.getAttribute('onclick')||'').match(/IA\.(?:buy|bxBuy|bxBuyLook)\('([^']+)'\)/);return q&&(TP_MAP[q[1]]||q[1])===k});
+  b.insertAdjacentHTML('beforebegin',tpBlock(k));if(same.length>1)b.style.display='none';break}}catch(e){}}}
+/* popups after an import: swap content instead of closing and reopening (no blink) */
+{const _cm=closeM;closeM=function(){try{if(open()&&Q.length&&!fxOn()){const mb=$('#mbox'),before=mb.innerHTML;const f=Q.shift();f();if(open()&&mb.innerHTML!==before){mb.scrollTop=0;return}}}catch(e){}return _cm.apply(this,arguments)}}
+{const _sc=shClose;shClose=function(){try{if(+ofGet('pd-sh-after-ty',0)&&ofTyOk()){ofSet('pd-sh-after-ty',0);return ofTy()}}catch(e){}return _sc.apply(this,arguments)}}
 /* points line at the top of the shop */
 {const _sh=bxShopHTML;bxShopHTML=function(){const h=_sh.apply(this,arguments);const o=tpGet();return `<button class="tp-shop" onclick="IA.bxShopClose();IA.tpPath()"><b>${bxS('tp_pts',{n:o.p})}</b><span>${bx('tp_see')} ›</span></button>`+h}}
 /* no flicker: home and store are rebuilt off-screen, then only changed parts are swapped in */
