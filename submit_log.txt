@@ -1,10 +1,37 @@
-version 1.8.0 PREPARE_FOR_SUBMISSION
+version 1.8.0 READY_FOR_SALE
 version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
 version 1.6.0 READY_FOR_SALE
 version 1.5.0 READY_FOR_SALE
-builds: [('23', 'VALID'), ('22', 'VALID'), ('21', 'VALID')]
-version 1.8.0 cc0e4a93-aaad-4dd7-a110-832b24f5994d build 23
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: []
+builds: [('24', 'VALID')]
+version 1.8.1 8342eff5-6841-4523-95cf-c9eb7a0a9fe0 build 24
 whats new: en-US
 SUBMITTED for review: WAITING_FOR_REVIEW
 iap pd_af_ci APPROVED

@@ -1,4 +1,4 @@
-version 1.8.0 PREPARE_FOR_SUBMISSION
+version 1.8.0 READY_FOR_SALE
 version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
 version 1.6.0 READY_FOR_SALE
@@ -9,7 +9,7 @@ pd_mk_flowers exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "68477d3a-7b89-4b75-9bb8-7048f33a1c69",
+    "id" : "8d968c85-6754-45a2-8fc4-82c10dbf512c",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -25,7 +25,7 @@ pd_mk_holland exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "617912c1-a89f-46d5-a732-b5c9e66773d8",
+    "id" : "994bf113-d58a-486a-a7ce-7f3a1269b7be",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -41,7 +41,7 @@ pd_mk_yachts exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "32eadafd-ef33-4dde-8607-971963165f40",
+    "id" : "b98381d6-8997-426b-be28-c5e5f7190f56",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -57,7 +57,7 @@ pd_mk_cartrade exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "9dc05a83-25fa-4fee-9381-6d75f8759c93",
+    "id" : "963636da-ec03-4ddd-a0e1-7cb929224c61",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -73,7 +73,7 @@ pd_mk_serbia exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "acecc154-9e83-4d21-baa5-3ec7f68f7d2f",
+    "id" : "a812d821-3656-493c-96c3-70ce8d5ad732",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -89,7 +89,7 @@ pd_fs_china exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "395aa3b2-9a2b-423c-a18d-90c1d173e130",
+    "id" : "cf4b9c5c-14f9-4623-bf48-69aa7e538a08",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -105,7 +105,7 @@ pd_fs_italy exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "f370bf08-9e3b-4a10-acdd-51e18b62b8b3",
+    "id" : "12e176fe-b3a1-4279-a0c8-8601197edecf",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -121,7 +121,7 @@ pd_fs_turkey exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "aef57e5a-94b1-4e1f-a3e5-b8942d929356",
+    "id" : "b1d136f7-4cfd-4690-9d03-8e64fa8a6268",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -137,7 +137,7 @@ pd_fs_france exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "f3c7342d-5ac7-4775-bbfd-9b212197d134",
+    "id" : "2e51bfbb-aeff-4ed2-824f-e3317b6d8307",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -153,7 +153,7 @@ pd_fs_spain exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "79b00952-372e-4b6f-b8d7-0f468ca5545b",
+    "id" : "a107e229-f179-4c14-8156-8a3d4d3f2c85",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -169,7 +169,7 @@ pd_fs_portugal exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "9f445458-2b46-4218-8024-67797ea72387",
+    "id" : "203ba57d-aaf2-468c-885c-6db9128f770d",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -185,7 +185,7 @@ pd_fs_all exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "be23f67d-a212-49c6-a4a5-1e6b9ec7cfba",
+    "id" : "9b99d64a-90d7-49f5-b599-be2691b364f3",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -201,7 +201,7 @@ pd_level_swiss_d exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "1a7b4b3f-2f5c-4ca2-b4a9-f48750e6d54f",
+    "id" : "ef0370e3-4c43-4dba-877b-67e1a5c5ee36",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -217,7 +217,7 @@ pd_level_uk_d exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "b12797f8-11cf-4945-8ff3-0583a740f310",
+    "id" : "98432f98-892e-41cf-99aa-ce7af2d8522c",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -233,7 +233,7 @@ pd_level5_usa_d exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "ef9839c8-a019-4e79-bd5f-676c7b071396",
+    "id" : "2193b3d7-155a-4307-b14f-750a50bea5df",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -249,7 +249,7 @@ pd_level_china_d exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "e443134f-c4b4-462d-acf0-5abbad310187",
+    "id" : "d20bb58e-90c4-4355-8df8-c2259afaa895",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -265,7 +265,7 @@ pd_level_uae_d exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "139bda83-3089-417d-b2b4-e0019ed60b77",
+    "id" : "bf6368bc-4283-414d-970b-a593db85b9cb",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
@@ -281,7 +281,7 @@ pd_level_africa_d exists WAITING_FOR_REVIEW
   state WAITING_FOR_REVIEW
 ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "57f84347-ef66-4910-82c9-eb58a6b0f2d9",
+    "id" : "1df13451-9185-4450-ba4b-bc98ed4d549e",
     "status" : "409",
     "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
     "title" : "The provided entity includes a relationship with an invalid value",
