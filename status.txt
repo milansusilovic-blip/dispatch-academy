@@ -1,0 +1,14 @@
+build 38
+version 1.6.0 WAITING_FOR_REVIEW
+version 1.5.1 READY_FOR_SALE
+version 1.5.0 READY_FOR_SALE
+version 1.4.9 READY_FOR_SALE
+version 1.4.8 READY_FOR_SALE
+version 1.4.7 READY_FOR_SALE
+version 1.4.6 READY_FOR_SALE
+version 1.4.4 READY_FOR_SALE
+version 1.4.3 READY_FOR_SALE
+version 1.4.2 READY_FOR_SALE
+canceled waiting 1.6.0 -> becomes 1.6.0
+review notes updated
+SUBMITTED: WAITING_FOR_REVIEW · version state: WAITING_FOR_REVIEW
