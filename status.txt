@@ -1,94 +1,94 @@
-version 1.7.0 WAITING_FOR_REVIEW
+version 1.8.0 WAITING_FOR_REVIEW
+version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
-version 1.6.0 READY_FOR_SALE
+build 23 VALID 2026-12-21T22:12:17-08:00
+build 22 VALID 2026-12-21T22:07:15-08:00
+build 21 VALID 2026-12-21T21:50:35-08:00
 build 20 VALID 2026-12-21T04:55:18-08:00
 build 19 VALID 2026-12-20T11:57:12-08:00
-build 17 VALID 2026-12-19T13:04:24-08:00
-build 16 VALID 2026-12-16T04:19:23-08:00
-build 15 VALID 2026-12-16T03:47:12-08:00
 iap pd_trend5 APPROVED
-iap pd_level_africa WAITING_FOR_REVIEW
-iap pd_af_ci WAITING_FOR_REVIEW
-iap pd_af_eg WAITING_FOR_REVIEW
-iap pd_af_et WAITING_FOR_REVIEW
-iap pd_af_gh WAITING_FOR_REVIEW
-iap pd_af_ke WAITING_FOR_REVIEW
-iap pd_af_ls WAITING_FOR_REVIEW
-iap pd_af_mg WAITING_FOR_REVIEW
-iap pd_af_ma WAITING_FOR_REVIEW
-iap pd_af_ng WAITING_FOR_REVIEW
-iap pd_level_africa_d READY_TO_SUBMIT
-iap pd_af_rw WAITING_FOR_REVIEW
-iap pd_af_za WAITING_FOR_REVIEW
-iap pd_af_tz WAITING_FOR_REVIEW
-iap pd_af_tn WAITING_FOR_REVIEW
-iap pd_af_ug WAITING_FOR_REVIEW
+iap pd_level_africa APPROVED
+iap pd_af_ci APPROVED
+iap pd_af_eg APPROVED
+iap pd_af_et APPROVED
+iap pd_af_gh APPROVED
+iap pd_af_ke APPROVED
+iap pd_af_ls APPROVED
+iap pd_af_mg APPROVED
+iap pd_af_ma APPROVED
+iap pd_af_ng APPROVED
+iap pd_level_africa_d WAITING_FOR_REVIEW
+iap pd_af_rw APPROVED
+iap pd_af_za APPROVED
+iap pd_af_tz APPROVED
+iap pd_af_tn APPROVED
+iap pd_af_ug APPROVED
 iap pd_mk_all APPROVED
-iap pd_all_pro WAITING_FOR_REVIEW
+iap pd_all_pro APPROVED
 iap pd_bundle APPROVED
 iap pd_level_au APPROVED
 iap pd_big_warehouse APPROVED
 iap pd_map_bright APPROVED
-iap pd_mk_cartrade READY_TO_SUBMIT
+iap pd_mk_cartrade WAITING_FOR_REVIEW
 iap pd_level_china APPROVED
-iap pd_level_china_d READY_TO_SUBMIT
+iap pd_level_china_d WAITING_FOR_REVIEW
 iap pd_custom APPROVED
 iap pd_level_uae APPROVED
-iap pd_level_uae_d READY_TO_SUBMIT
+iap pd_level_uae_d WAITING_FOR_REVIEW
 iap pd_capital APPROVED
-iap pd_fs_all READY_TO_SUBMIT
-iap pd_fs_china READY_TO_SUBMIT
-iap pd_fs_france READY_TO_SUBMIT
-iap pd_fs_italy READY_TO_SUBMIT
-iap pd_fs_portugal READY_TO_SUBMIT
-iap pd_fs_spain READY_TO_SUBMIT
-iap pd_fs_turkey READY_TO_SUBMIT
-iap pd_mk_flowers READY_TO_SUBMIT
+iap pd_fs_all WAITING_FOR_REVIEW
+iap pd_fs_china WAITING_FOR_REVIEW
+iap pd_fs_france WAITING_FOR_REVIEW
+iap pd_fs_italy WAITING_FOR_REVIEW
+iap pd_fs_portugal WAITING_FOR_REVIEW
+iap pd_fs_spain WAITING_FOR_REVIEW
+iap pd_fs_turkey WAITING_FOR_REVIEW
+iap pd_mk_flowers WAITING_FOR_REVIEW
 iap pd_cn_furniture APPROVED
-iap pd_mk_holland READY_TO_SUBMIT
+iap pd_mk_holland WAITING_FOR_REVIEW
 iap pd_level2 APPROVED
 iap pd_level3 APPROVED
 iap pd_level4 APPROVED
 iap pd_level5 APPROVED
 iap pd_l5_upgrade APPROVED
 iap pd_level5_usa APPROVED
-iap pd_lny27 WAITING_FOR_REVIEW
+iap pd_lny27 APPROVED
 iap pd_luxury_life APPROVED
 iap pd_mk_brazil APPROVED
 iap pd_mk_japan APPROVED
 iap pd_mk_korea APPROVED
 iap pd_fleet_gold APPROVED
-iap pd_offer_l234 WAITING_FOR_REVIEW
+iap pd_offer_l234 APPROVED
 iap pd_office_bigwh APPROVED
 iap pd_office_modern APPROVED
 iap pd_photos APPROVED
 iap pd_boost24 APPROVED
 iap pd_warehouse2 APPROVED
-iap pd_mk_serbia READY_TO_SUBMIT
+iap pd_mk_serbia WAITING_FOR_REVIEW
 iap pd_starter APPROVED
 iap pd_level_swiss APPROVED
-iap pd_level_swiss_d READY_TO_SUBMIT
+iap pd_level_swiss_d WAITING_FOR_REVIEW
 iap pd_mk_tech WAITING_FOR_REVIEW
 iap pd_mk_tech_l4 WAITING_FOR_REVIEW
 iap pd_seat APPROVED
-iap pd_ty_africa WAITING_FOR_REVIEW
-iap pd_ty_au WAITING_FOR_REVIEW
-iap pd_ty_china WAITING_FOR_REVIEW
-iap pd_ty_uae WAITING_FOR_REVIEW
-iap pd_ty_swiss WAITING_FOR_REVIEW
-iap pd_ty_uk WAITING_FOR_REVIEW
-iap pd_ty_usa WAITING_FOR_REVIEW
+iap pd_ty_africa APPROVED
+iap pd_ty_au APPROVED
+iap pd_ty_china APPROVED
+iap pd_ty_uae APPROVED
+iap pd_ty_swiss APPROVED
+iap pd_ty_uk APPROVED
+iap pd_ty_usa APPROVED
 iap pd_tip_big APPROVED
 iap pd_tip_huge APPROVED
 iap pd_tip_small APPROVED
 iap pd_trend1 APPROVED
 iap pd_level_uk APPROVED
-iap pd_level_uk_d READY_TO_SUBMIT
-iap pd_level5_usa_d READY_TO_SUBMIT
-iap pd_mk_yachts READY_TO_SUBMIT
+iap pd_level_uk_d WAITING_FOR_REVIEW
+iap pd_level5_usa_d WAITING_FOR_REVIEW
+iap pd_mk_yachts WAITING_FOR_REVIEW
+DA version 1.6.0 WAITING_FOR_REVIEW
+DA version 1.5.1 READY_FOR_SALE
 DA version 1.5.0 READY_FOR_SALE
-DA version 1.4.9 READY_FOR_SALE
-DA version 1.4.8 READY_FOR_SALE
-PD version 1.7.0 WAITING_FOR_REVIEW
+PD version 1.8.0 WAITING_FOR_REVIEW
+PD version 1.7.0 READY_FOR_SALE
 PD version 1.6.1 READY_FOR_SALE
-PD version 1.6.0 READY_FOR_SALE
