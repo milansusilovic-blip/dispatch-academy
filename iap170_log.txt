@@ -7,234 +7,72 @@ territories 175
 pd_mk_flowers exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "a3432942-cc42-463d-91f5-2e2bef763ba0",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_mk_holland exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "b79b66c4-3e76-421f-a150-412e2e1fc388",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_mk_yachts exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "61580c3b-6156-4bdb-8584-98cf5b7d72cf",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_mk_cartrade exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "18b96bb8-abbb-4d2d-8aa0-1814c5169e99",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_mk_serbia exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "e304ffd1-2d37-4d36-bbc3-701330205f5f",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_fs_china exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "98f48e34-8c7d-4aa6-905d-f4f751d1ab13",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_fs_italy exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "c8d915d7-480d-465e-b901-a0a6eb92b04c",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_fs_turkey exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "bad633e0-989c-4cd2-946f-6b269ae0be5c",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_fs_france exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "1d95233a-f68f-428b-934c-6a7a223713c2",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_fs_spain exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "c1b2d3fa-c684-4b59-ac7d-d325e9b7617c",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_fs_portugal exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "f1cc345f-c188-4d4b-a89f-997edaafaca0",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_fs_all exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "c66ab4f6-d249-4e87-8ebc-83541d2cbfc5",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_level_swiss_d exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "d9e5f24d-2650-49a9-952f-925ddaf44efc",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_level_uk_d exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "794a7036-9dbb-4894-9072-3c16c47021ef",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_level5_usa_d exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "83785772-90c3-48f9-8cb7-c8c41f5afe38",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_level_china_d exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "4da37a97-5b32-47f0-b942-fed149db0449",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW
 pd_level_uae_d exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "1c253ef4-09bc-456b-898a-52be2f2fedaa",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
 pd_level_africa_d exists READY_TO_SUBMIT
   screenshot state COMPLETE
   state READY_TO_SUBMIT
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "b6a917b3-8ef9-4d9d-a5ad-c4a9e8996adb",
-    "status" : "409",
-    "code" : "STATE_ERROR.SUBMISSION_LIMIT_REACHED",
-    "title" : "Submission limit reached.",
-    "detail" : "Too many in-app purchases are pending review. Please wait for existing submissions to complete."
-  } ]
-}
   submitted -> READY_TO_SUBMIT
