@@ -1,0 +1,10 @@
+/* 1.8.2 */
+#pdUpd{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:12px;align-items:flex-start;max-width:460px;margin:0 auto;
+ background:rgba(14,26,60,.94);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 14px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateY(24px);opacity:0;transition:transform .35s ease,opacity .35s ease}
+#pdUpd.on{transform:none;opacity:1}
+#pdUpd .upd-i{font-size:22px;line-height:1;margin-top:2px}
+#pdUpd .upd-x{flex:1;min-width:0}#pdUpd b{display:block;font-size:15px;margin-bottom:3px}#pdUpd span{display:block;font-size:13px;color:#c9d3f0;line-height:1.35}
+#pdUpd .upd-b{display:flex;gap:8px;margin-top:10px}#pdUpd button{flex:1;border-radius:12px;padding:9px 10px;font-size:14px;font-weight:700;border:0;cursor:pointer}
+#pdUpd .upd-go{background:#f2c14e;color:#14213d}#pdUpd .upd-no{background:rgba(255,255,255,.1);color:#fff}
+.bx-star.mk .sf-boat{pointer-events:none}
