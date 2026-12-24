@@ -1,294 +1,31 @@
+version 1.8.1 READY_FOR_SALE
 version 1.8.0 READY_FOR_SALE
 version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
-version 1.6.0 READY_FOR_SALE
 existing: ['pd_af_ci', 'pd_af_eg', 'pd_af_et', 'pd_af_gh', 'pd_af_ke', 'pd_af_ls', 'pd_af_ma', 'pd_af_mg', 'pd_af_ng', 'pd_af_rw', 'pd_af_tn', 'pd_af_tz', 'pd_af_ug', 'pd_af_za', 'pd_all_pro', 'pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_cn_furniture', 'pd_custom', 'pd_fleet_gold', 'pd_fs_all', 'pd_fs_china', 'pd_fs_france', 'pd_fs_italy', 'pd_fs_portugal', 'pd_fs_spain', 'pd_fs_turkey', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_level5_usa_d', 'pd_level_africa', 'pd_level_africa_d', 'pd_level_au', 'pd_level_china', 'pd_level_china_d', 'pd_level_swiss', 'pd_level_swiss_d', 'pd_level_uae', 'pd_level_uae_d', 'pd_level_uk', 'pd_level_uk_d', 'pd_lny27', 'pd_luxury_life', 'pd_map_bright', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_cartrade', 'pd_mk_flowers', 'pd_mk_holland', 'pd_mk_japan', 'pd_mk_korea', 'pd_mk_serbia', 'pd_mk_tech', 'pd_mk_tech_l4', 'pd_mk_yachts', 'pd_offer_l234', 'pd_office_bigwh', 'pd_office_modern', 'pd_photos', 'pd_seat', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_ty_africa', 'pd_ty_au', 'pd_ty_china', 'pd_ty_swiss', 'pd_ty_uae', 'pd_ty_uk', 'pd_ty_usa', 'pd_warehouse2']
 territories 175
-pd_mk_flowers exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
+pd_mk_seafood created 6851674852
+  loc en-US
+ERR GET /v2/inAppPurchases/6851674852/iapPriceSchedule 404 {
   "errors" : [ {
-    "id" : "8d968c85-6754-45a2-8fc4-82c10dbf512c",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850222021 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
+    "id" : "ed54fff5-9ec9-4a57-ab27-ee5fb85efae7",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6851674852'"
   } ]
 }
-  submitted -> WAITING_FOR_REVIEW
-pd_mk_holland exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
+  price 4.99
+ERR GET /v2/inAppPurchases/6851674852/inAppPurchaseAvailability 404 {
   "errors" : [ {
-    "id" : "994bf113-d58a-486a-a7ce-7f3a1269b7be",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850222094 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
+    "id" : "952936bb-97ea-4c78-b76e-8a9fa8601823",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6851674852'"
   } ]
 }
-  submitted -> WAITING_FOR_REVIEW
-pd_mk_yachts exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "b98381d6-8997-426b-be28-c5e5f7190f56",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850222304 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_mk_cartrade exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "963636da-ec03-4ddd-a0e1-7cb929224c61",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850222596 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_mk_serbia exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "a812d821-3656-493c-96c3-70ce8d5ad732",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850222917 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_china exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "cf4b9c5c-14f9-4623-bf48-69aa7e538a08",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850222911 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_italy exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "12e176fe-b3a1-4279-a0c8-8601197edecf",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850223249 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_turkey exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "b1d136f7-4cfd-4690-9d03-8e64fa8a6268",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850223350 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_france exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "2e51bfbb-aeff-4ed2-824f-e3317b6d8307",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850223642 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_spain exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "a107e229-f179-4c14-8156-8a3d4d3f2c85",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850223852 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_portugal exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "203ba57d-aaf2-468c-885c-6db9128f770d",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850224144 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_fs_all exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "9b99d64a-90d7-49f5-b599-be2691b364f3",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850224214 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_level_swiss_d exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "ef0370e3-4c43-4dba-877b-67e1a5c5ee36",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850224339 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_level_uk_d exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "98432f98-892e-41cf-99aa-ce7af2d8522c",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850224689 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_level5_usa_d exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "2193b3d7-155a-4307-b14f-750a50bea5df",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850224551 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_level_china_d exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "d20bb58e-90c4-4355-8df8-c2259afaa895",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850224875 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_level_uae_d exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "bf6368bc-4283-414d-970b-a593db85b9cb",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850225193 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
-  submitted -> WAITING_FOR_REVIEW
-pd_level_africa_d exists WAITING_FOR_REVIEW
-  screenshot state COMPLETE
-  state WAITING_FOR_REVIEW
-ERR POST /v1/inAppPurchaseSubmissions 409 {
-  "errors" : [ {
-    "id" : "1df13451-9185-4450-ba4b-bc98ed4d549e",
-    "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6850225439 has no pending version for submission",
-    "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
-    }
-  } ]
-}
+  availability
+  screenshot
+  state READY_TO_SUBMIT
   submitted -> WAITING_FOR_REVIEW

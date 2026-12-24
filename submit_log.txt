@@ -1,37 +1,16 @@
+version 1.8.1 READY_FOR_SALE
 version 1.8.0 READY_FOR_SALE
 version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
 version 1.6.0 READY_FOR_SALE
-version 1.5.0 READY_FOR_SALE
 builds: []
 builds: []
 builds: []
 builds: []
 builds: []
 builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: [('24', 'VALID')]
-version 1.8.1 8342eff5-6841-4523-95cf-c9eb7a0a9fe0 build 24
+builds: [('25', 'VALID')]
+version 1.8.2 6bae88e7-b981-4c8c-8be5-0d50c421c467 build 25
 whats new: en-US
 SUBMITTED for review: WAITING_FOR_REVIEW
 iap pd_af_ci APPROVED
@@ -56,45 +35,58 @@ iap pd_capital APPROVED
 iap pd_cn_furniture APPROVED
 iap pd_custom APPROVED
 iap pd_fleet_gold APPROVED
-iap pd_fs_all WAITING_FOR_REVIEW
-iap pd_fs_china WAITING_FOR_REVIEW
-iap pd_fs_france WAITING_FOR_REVIEW
-iap pd_fs_italy WAITING_FOR_REVIEW
-iap pd_fs_portugal WAITING_FOR_REVIEW
-iap pd_fs_spain WAITING_FOR_REVIEW
-iap pd_fs_turkey WAITING_FOR_REVIEW
+iap pd_fs_all APPROVED
+iap pd_fs_china APPROVED
+iap pd_fs_france APPROVED
+iap pd_fs_italy APPROVED
+iap pd_fs_portugal APPROVED
+iap pd_fs_spain APPROVED
+iap pd_fs_turkey APPROVED
 iap pd_l5_upgrade APPROVED
 iap pd_level2 APPROVED
 iap pd_level3 APPROVED
 iap pd_level4 APPROVED
 iap pd_level5 APPROVED
 iap pd_level5_usa APPROVED
-iap pd_level5_usa_d WAITING_FOR_REVIEW
+iap pd_level5_usa_d APPROVED
 iap pd_level_africa APPROVED
-iap pd_level_africa_d WAITING_FOR_REVIEW
+iap pd_level_africa_d APPROVED
 iap pd_level_au APPROVED
 iap pd_level_china APPROVED
-iap pd_level_china_d WAITING_FOR_REVIEW
+iap pd_level_china_d APPROVED
 iap pd_level_swiss APPROVED
-iap pd_level_swiss_d WAITING_FOR_REVIEW
+iap pd_level_swiss_d APPROVED
 iap pd_level_uae APPROVED
-iap pd_level_uae_d WAITING_FOR_REVIEW
+iap pd_level_uae_d APPROVED
 iap pd_level_uk APPROVED
-iap pd_level_uk_d WAITING_FOR_REVIEW
+iap pd_level_uk_d APPROVED
 iap pd_lny27 APPROVED
 iap pd_luxury_life APPROVED
 iap pd_map_bright APPROVED
 iap pd_mk_all APPROVED
 iap pd_mk_brazil APPROVED
-iap pd_mk_cartrade WAITING_FOR_REVIEW
-iap pd_mk_flowers WAITING_FOR_REVIEW
-iap pd_mk_holland WAITING_FOR_REVIEW
+iap pd_mk_cartrade APPROVED
+iap pd_mk_flowers APPROVED
+iap pd_mk_holland APPROVED
 iap pd_mk_japan APPROVED
 iap pd_mk_korea APPROVED
-iap pd_mk_serbia WAITING_FOR_REVIEW
-iap pd_mk_tech WAITING_FOR_REVIEW
-iap pd_mk_tech_l4 WAITING_FOR_REVIEW
-iap pd_mk_yachts WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "d917ca68-8b70-480d-af81-f88cf458bdda",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6851674852 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_mk_seafood WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_mk_serbia APPROVED
+iap pd_mk_tech APPROVED
+iap pd_mk_tech_l4 APPROVED
+iap pd_mk_yachts APPROVED
 iap pd_offer_l234 APPROVED
 iap pd_office_bigwh APPROVED
 iap pd_office_modern APPROVED
