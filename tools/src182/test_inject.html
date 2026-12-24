@@ -1,0 +1,6 @@
+<script>/* TEST ONLY: reset purchases + preview the update card */
+setInterval(()=>{const t=document.getElementById('title');if(!t||t.style.display==='none'||t.querySelector('.tst-rs'))return;const d=t.querySelector('.tc-sheet')||t;
+const mk=(txt,fn)=>{const b=document.createElement('button');b.className='tst-rs';b.textContent=txt;b.style.cssText='display:block;margin:8px auto 0;background:#3a1020;color:#ffb3b3;border:1px dashed #ff8080;border-radius:12px;padding:6px 12px;font-size:12px';b.onclick=fn;d.appendChild(b)};
+mk('🧪 TEST: reset purchases + new game',()=>{if(!confirm('Reset all test purchases and start over?'))return;Object.keys(localStorage).filter(k=>/^pd-|^ia-|^importAcademy/.test(k)&&k!=='ia-lang').forEach(k=>localStorage.removeItem(k));location.reload()});
+mk('🧪 TEST: show “New version available”',()=>window.pdUpdTest&&window.pdUpdTest('1.8.2'));mk('🧪 TEST: pretend I was away 6 hours',()=>{localStorage.setItem('pd-seen',String(Date.now()-6*3600e3));alert('Now start/continue the game — the “While you were away” card will show.');});mk('🧪 TEST: show Your 2026 button',()=>{window.__yrTest=1;alert('Open ⭐ Levels — the 🎉 Your 2026 button is at the bottom.')})},700);
+</script>
