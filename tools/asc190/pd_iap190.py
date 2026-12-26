@@ -52,7 +52,7 @@ ITEMS = [
  ("mk_odall","pd_od_all",N,"Outdoor & Ski bundle","All outdoor countries","China, Vietnam, Italy, Austria, Norway","9.99"),
  ("every","pd_everything",N,"Everything pack","Everything pack","Every level, country, market and style item","34.99"),
 ]
-REPRICE = {"pd_mk_brazil": "4.99", "pd_mk_all": "5.99"}
+REPRICE = {}  # done in the first run: pd_mk_brazil 4.99, pd_mk_all 5.99
 NOTE_EU = ("A learning country pack inside Panonia Dropshipping (an educational import/export game). To test: Iberia Pro = tap the Portugal or Spain "
            "flag circle on Europe; Central Europe = tap the flag circles on Austria, Hungary, Slovakia, Czechia or Poland; Outdoor & Ski = tap the blue star "
            "on Greenland. A panel opens with each country and the bundle; tap one, then 'Order now'. Each country adds a factory, products and Nina's lessons "

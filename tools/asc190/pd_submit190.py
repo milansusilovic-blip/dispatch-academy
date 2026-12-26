@@ -114,7 +114,12 @@ for loc, (sub, kw) in NEWLOC.items():
         call("POST", "/v1/appInfoLocalizations", {"data": {"type": "appInfoLocalizations", "attributes": nn({"locale": loc, "name": "Panonia Dropshipping", "subtitle": sub,
              "privacyPolicyUrl": (ilocs.get("en-US") or {}).get("attributes", {}).get("privacyPolicyUrl")}),
              "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}}, soft=True); print("app info loc", loc)
-    if loc not in have:
+    have2 = {l["attributes"]["locale"]: l for l in call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations", params={"limit": 50})["data"]}
+    if loc in have2:
+        call("PATCH", f"/v1/appStoreVersionLocalizations/{have2[loc]['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": have2[loc]["id"],
+             "attributes": nn({"description": DESC, "keywords": kw, "whatsNew": wn_for(loc), "promotionalText": PROMO,
+             "supportUrl": (have.get("en-US") or {}).get("attributes", {}).get("supportUrl"), "marketingUrl": (have.get("en-US") or {}).get("attributes", {}).get("marketingUrl")})}}, soft=True); print("version loc patched", loc)
+    elif loc not in have:
         call("POST", "/v1/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations", "attributes": nn({"locale": loc, "description": DESC,
              "keywords": kw, "whatsNew": wn_for(loc), "promotionalText": PROMO,
              "supportUrl": (have.get("en-US") or {}).get("attributes", {}).get("supportUrl"), "marketingUrl": (have.get("en-US") or {}).get("attributes", {}).get("marketingUrl")}),
