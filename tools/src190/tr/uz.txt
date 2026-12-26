@@ -1,0 +1,281 @@
+0|Versiya #1
+1|Dengiz mahsulotlari $#1
+2|Iberiya
+3|Markaziy Yevropa $#1
+4|Outdoor va chang‘i $#1
+5|YANGI · Africa Pro · $#1
+6|Markaziy Yevropa
+7|Outdoor va chang‘i
+8|📰 YANGILIKLAR
+9|🪵 Probka hamyon · tabiiy probka
+10|Oziq-ovqat uchun FDA ro‘yxati + Prior Notice
+11|Likop va piyolalar uchun qo‘rg‘oshin va kadmiy testi
+12|Kelib chiqqan mamlakati yozilgan inglizcha yorliq
+13|FDA Prior Notice’siz oziq-ovqat
+14|Oziq-ovqat bilan aloqa testisiz keramika
+15|Mashhur brendlar nusxalari
+16|Probka yengil, tabiiy va vegan
+17|Atlantika orqali qisqa yo‘l
+18|YeI o‘yinchilari: YeI ichida bojxona yo‘q
+19|🫒 Extra virgin zaytun moyi #1 ml
+20|Moy yorlig‘ida halol nav
+21|Soxta «extra virgin» moy
+22|Prior Notice’siz oziq-ovqat
+23|Zaytun moyi yil bo‘yi sotiladi
+24|Za’faron yengil va qimmatbaho
+25|Avstriya
+26|🍷 Billur vino qadahlari
+27|Gamburg porti (Venadan yuk mashinasi)
+28|Yuk mashinasida Gamburgga, keyin kemada
+29|Qadahlar uchun oziq-ovqat bilan aloqa testi
+30|Oziq-ovqat uchun FDA Prior Notice
+31|Xavfsiz qadoqlanmagan shisha
+32|Mashhur billur brendlari nusxalari
+33|Nafis shisha — klassik sovg‘a
+34|Qovoq urug‘i moyi — noyob mahsulot
+35|Vengriya
+36|🌶️ Shirin venger qalampiri #1 g
+37|Gamburg porti (Budapeshtdan yuk mashinasi)
+38|Ziravorlar uchun laboratoriya testi (aflatoksin, qo‘rg‘oshin)
+39|Vino uchun TTB yorlig‘i + importyor ruxsati
+40|Chinni uchun oziq-ovqat bilan aloqa testi
+41|Laboratoriya testisiz qalampir
+42|TTB ruxsatisiz vino
+43|Qizil qalampir — Vengriyaning mashhur ziravori
+44|Tokay — dunyoga mashhur shirin vino
+45|Slovakiya
+46|🚂 Yog‘och o‘yinchoq poyezd
+47|Gamburg porti (Bratislavadan yuk mashinasi)
+48|O‘yinchoqlar uchun laboratoriya testi + CPC
+49|O‘yinchoq qutisida yosh haqida ogohlantirish
+50|Shisha uchun yaxshi qadoq
+51|Laboratoriya testisiz o‘yinchoqlar
+52|#1 yoshgacha bolalar uchun mayda qismlar
+53|Mashhur o‘yinchoq brendlari nusxalari
+54|AQSh ota-onalari yog‘och o‘yinchoqlarni yaxshi ko‘radi
+55|Gamburgga qisqa yuk mashinasi yo‘li
+56|Chexiya
+57|🎄 Qo‘lda bo‘yalgan shisha bezaklar
+58|Gamburg porti (Pragadan yuk mashinasi)
+59|Billur kosalar uchun oziq-ovqat bilan aloqa testi
+60|Bezaklarda «O‘yinchoq emas» yorlig‘i
+61|Testisiz oziq-ovqat billuri
+62|O‘yinchoq sifatida sotilgan bezaklar
+63|Rojdestvo mavsumida savdo ko‘p
+64|Bogemiya shishasining nomi mashhur
+65|Polsha
+66|🟠 Boltiq kahrabosidan marjon
+67|Gdansk porti
+68|Kosmetika uchun FDA ro‘yxati (MoCRA)
+69|Krujkalar uchun qo‘rg‘oshin testi
+70|Halol «haqiqiy kahrabo» yorlig‘i
+71|Kahrabo deb sotilgan plastik
+72|FDA ro‘yxatisiz kosmetika
+73|Kahrabo yengil va qimmatbaho
+74|Gdanskning o‘z dengiz porti bor
+75|⛺ #1 kishilik sayohat chodiri
+76|Chodirlar uchun yong‘in testi + ogohlantirish yorlig‘i
+77|Tolasi va kelib chiqishi yozilgan yorliq
+78|O‘z brending va logoting
+79|Mashhur outdoor brendlari nusxalari
+80|Yong‘in yorlig‘isiz chodirlar
+81|Majburiy mehnat paxtasi (UFLPA)
+82|Katta fabrikalar, past narxlar
+83|Sayohat jihozlari yoz bo‘yi sotiladi
+84|Kaliforniyaga tez kemalar
+85|Vyetnam
+86|🧥 Suv o‘tkazmaydigan yomg‘ir kurtkasi
+87|Xoshimin porti
+88|Yorliqda haqiqiy par %
+89|PFAS’siz yomg‘irdan himoya qoplamasi
+90|Yorliq: tola + parvarish + kelib chiqish
+91|Par haqida yolg‘on da’volar
+92|Taqiqlagan shtatlarda PFAS qoplamalari
+93|Vyetnam — yetakchi kurtka ishlab chiqaruvchi
+94|Qishda kurtkalar tez sotiladi
+95|Kaliforniyaga kemalar
+96|⛷️ Chang‘i botinkalari · o‘z brending
+97|Venetsiya porti
+98|Yorliq: poyabzal materiali + kelib chiqish
+99|AQSh va YeI o‘lchamlari
+100|Mashhur chang‘i brendlari nusxalari
+101|Material haqida noto‘g‘ri da’volar
+102|Yorliqsiz poyabzal
+103|Dunyoga mashhur botinka ustalari
+104|Qishki va yozgi mahsulotlar
+105|🎿 Universal chang‘ilar · o‘z brending
+106|Gamburg porti (Tiroldan yuk mashinasi)
+107|Dubulg‘alar uchun xavfsizlik testi
+108|Xavfsizlik testisiz dubulg‘alar
+109|Yozda to‘liq narxda chang‘i
+110|Alp chang‘ilarining nomi zo‘r
+111|Bir juftining narxi yuqori
+112|Norvegiya
+113|🧶 Merinos junidan termokiyim
+114|Oslo porti
+115|Yorliqda junning halol %
+116|Parvarish yorlig‘i (yuvish va quritish)
+117|Soxta «#1% merinos» da’volari
+118|Yorliqsiz kiyim
+119|Norvegiya juni bilan mashhur
+120|Yengil mahsulot, arzon yetkazish
+121|Qish bo‘yi sotiladi
+122|Braziliya yong‘og‘i uchun aflatoksin testi
+123|Kashasa uchun TTB yorlig‘i + importyor ruxsati
+124|Charm poyabzalda material yorlig‘i
+125|TTB ruxsatisiz kashasa
+126|Mashhur poyabzal brendlari nusxalari
+127|Qahva va mol go‘shti: qo‘shimcha AQSh bojisiz
+128|Santus → Nyu-Jersi taxminan #1 kunda
+129|Portugaliya va Ispaniya · mamlakatga bosing va u nima taklif qilishini hamda qoidalarini ko‘ring
+130|Hozir buyurtma berish
+131|#1 mamlakat · yuk mashinalari Gamburg yoki Gdanskka, keyin kemalar
+132|Outdoor va chang‘i sohasi
+133|Jihozlar qayerda yasaladi · ❄️ odamlar qayerda chang‘i uchadi
+134|📰 Yangiliklar
+135|Yanvar #1
+136|🎯 Sinovlar
+137|⭐ Darajalar ostida · har hafta yangi maqsadlar, mukofot ★
+138|🎁 «Hammasi» paketi
+139|Barcha daraja, mamlakat, bozor va uslub buyumlari bitta xaridda
+140|💬 O‘yin ichida javoblar
+141|Custom Version: javobimiz endi o‘yinda ham ko‘rinadi
+142|🏔️ Outdoor va chang‘i sohasi
+143|Grenlandiyadagi ko‘k yulduzni bosing · chang‘i, botinka, kurtka, chodir
+144|🇵🇹 Iberia Pro
+145|Portugaliya va Ispaniya · zaytun moyi, probka, sardina
+146|🇪🇺 Markaziy Yevropa
+147|Avstriya, Vengriya, Slovakiya, Chexiya, Polsha
+148|🇧🇷 Brazil Pro
+149|San-Paulu, Santus, Minas-Jerays · #1-yilning haqiqiy qoidalari
+150|Dekabr #1
+151|🦐 Seafood Pro
+152|AQSh uchun krevetka, losos, treska va tunets
+153|🏆 #1 yutuq
+154|⭐ Darajalar ostida
+155|🔔 O‘zing tanlaydigan eslatmalar
+156|Kuniga ko‘pi bilan bitta, faqat belgilaganing
+157|O‘quv o‘yini. Faqat o‘yin puli.
+158|Har hafta yangi sinovlar. Shoshilmasdan, taymersiz – sen yo‘qligingda ham oldinga siljiydi.
+159|Byudjetdagi mato sumkalar
+160|#1 ta paxta sumkani jami $#2 dan arzonga olib kel.
+161|Buyurtma berildi
+162|Jami $#1 dan past
+163|Mol yetib keldi
+164|Bu buyurtmani boshlash
+165|Dengiz orqali yoga gilamchalari
+166|Hindistondan #1 ta yoga gilamchasini samolyotda emas, kemada jo‘nat.
+167|Kemada jo‘natildi
+168|Tezkor vazifa: #1 ta savdo
+169|Panonia’da #1 ta mahsulot sot. Har bir savdo hisoblanadi, sen yo‘qligingda ham.
+170|Sotildi: #2 dan #1
+171|🎯 Sinovlar · #1/#2
+172|Portugaliyadan krujkalar
+173|Portugaliyadan #1 ta keramik krujka buyurtma qil va umumiy xarajatni $#2 dan past tut.
+174|Vyetnamdan chiroqlar
+175|Vyetnamdan #1 ta LED stol chirog‘ini jami $#2 dan arzonga buyurtma qil.
+176|Serbiyadan qo‘lda yasalgan sovun
+177|Serbiyadan #1 quti qo‘lda yasalgan sovunni $#2 dan arzonga olib kel.
+178|Sinov bajarildi
+179|Savdo yo‘lingdagi mamlakat va bozorlarni ochish uchun yulduzlaringdan foydalan.
+180|Zo‘r
+181|Yo‘lda · taxminan #1 kunda yetib keladi
+182|Oxirgi urinish: $#1 – byudjetdan oshdi. Arzonroq kema yoki yetkazib beruvchini sinab ko‘r.
+183|O‘tgan safar samolyotda ketdi. Bu safar kemani tanla.
+184|🎯 Sinov: #2 qadamdan #1 tasi bajarildi
+185|Barcha mamlakat, bozor va soha paketlari
+186|O‘quv o‘yini. Faqat o‘yin puli. Daromad kafolatlanmaydi.
+187|5 mamlakat · yuk mashinalari Gamburg yoki Gdanskka, keyin kemalar
+188|Oziq-ovqat uchun billur kosaga qo‘rg‘oshin testi kerak (oziq-ovqat bilan aloqa).
+189|Butun Markaziy Yevropa · 5 mamlakat
+190|Barcha outdoor mamlakatlari · 5
+191|Kahrabo, sopol va kosmetika — Nina AQShning haqiqiy qoidalarini tushuntiradi
+192|Avstriyada dengiz yo‘q: mol yuk mashinasida Gamburgga (taxminan 2 kun), keyin kemada boradi.
+193|Avstriya · billur shisha va qovoq urug‘i moyi
+194|Avstriya · chang‘i va dubulg‘a
+195|Ryukzaklarga tolasi va kelib chiqqan mamlakati yozilgan yorliq kerak.
+196|Avstriyadan birinchi buyurtmangdan oldin
+197|Xitoydan birinchi buyurtmangdan oldin
+198|Chexiyadan birinchi buyurtmangdan oldin
+199|Vengriyadan birinchi buyurtmangdan oldin
+200|Italiyadan birinchi buyurtmangdan oldin
+201|Norvegiyadan birinchi buyurtmangdan oldin
+202|Polshadan birinchi buyurtmangdan oldin
+203|Portugaliyadan birinchi buyurtmangdan oldin
+204|Slovakiyadan birinchi buyurtmangdan oldin
+205|Ispaniyadan birinchi buyurtmangdan oldin
+206|Vyetnamdan birinchi buyurtmangdan oldin
+207|Baliq konservasi — oziq-ovqat: FDA’da korxona ro‘yxati, Prior Notice va inglizcha yorliq kerak.
+208|Keramik likop va piyolalar ovqatga tegadi: AQShda qo‘rg‘oshin va kadmiy testi kerak.
+209|Xitoy oddiy bojdan tashqari qo‘shimcha AQSh bojlarini to‘laydi (o‘zgarishi mumkin).
+210|Xitoy · chodir va ryukzaklar
+211|Probka, sardina va keramika — Nina AQShning haqiqiy qoidalarini tushuntiradi
+212|Kosmetikaga FDA’da korxona ro‘yxati va mahsulotni ro‘yxatga kiritish kerak (MoCRA).
+213|Billur shisha va qovoq urug‘i moyi — Nina AQShning haqiqiy qoidalarini tushuntiradi
+214|Chex shisha bezaklari sentyabrdan dekabrgacha eng yaxshi sotiladi.
+215|Chexiya · shisha bezaklar va billur
+216|Par kurtkalar yorliqda haqiqiy to‘ldirgichni (par %) ko‘rsatishi kerak.
+217|Markaziy Yevropaning barcha mamlakatlari, bitta narx
+218|Iberia Pro’dagi barcha mamlakatlar, bitta narx
+219|Outdoor va chang‘i sohasining barcha mamlakatlari, bitta narx
+220|Har bir kurtkaga tola, parvarish va kelib chiqish yorliqlari kerak (FTC).
+221|Gdansk — kahrabo poytaxti: haqiqiy Boltiq kahrabosiga halol yorliq kerak.
+222|Shisha yaxshi qadoqlanishi kerak — singani sening zararing.
+223|Shisha bezaklar va billur — Nina AQShning haqiqiy qoidalarini tushuntiradi
+224|Qadahlar ichimlikka tegadi: qo‘rg‘oshin testi kerak (oziq-ovqat bilan aloqa).
+225|Gamburg → Nyu-York kemada: taxminan 11 kun.
+226|Sayohat jihozlari apreldan sentyabrgacha eng yaxshi sotiladi.
+227|Vengriya · qalampir, chinni va vino
+228|Iberia Pro · ikkala mamlakat
+229|Italiya · chang‘i botinkalari va tog‘ botinkalari
+230|Merinos termokiyim va jun — Nina AQShning haqiqiy qoidalarini tushuntiradi
+231|Dolomit tog‘lari yonidagi Montebelluna — chang‘i botinkalarining jahon poytaxti.
+232|Krujkalar ichimlikka tegadi: qo‘rg‘oshin va kadmiy testi kerak.
+233|Xaritada yangi nuqta · 2 mahsulot
+234|Xaritada yangi nuqta · 3 mahsulot
+235|Norvegiya YeIda emas: YeI o‘yinchilari uchun mol YeI bojini to‘laydi.
+236|Norvegiya · merinos termokiyim va jun
+237|Zaytun moyi va za’faron — oziq-ovqat: FDA ro‘yxati, Prior Notice va inglizcha yorliq.
+238|Zaytun moyi, za’faron va plitka — Nina AQShning haqiqiy qoidalarini tushuntiradi
+239|Bezaklar o‘yinchoq emas — ularga «bolalar uchun emas» deb yoz.
+240|Qalampir, chinni va vino — Nina AQShning haqiqiy qoidalarini tushuntiradi
+241|Polsha · kahrabo, sopol va kosmetika
+242|Chinni piyola va likoplarga qo‘rg‘oshin va kadmiy testi kerak.
+243|Portugaliya dunyodagi probkaning yarmini ishlab chiqaradi — yengil, suv o‘tkazmaydi va vegan charm sifatida sevimli.
+244|Portugaliya · probka, sardina va keramika
+245|Qovoq urug‘i moyi — oziq-ovqat: FDA ro‘yxati va Prior Notice.
+246|Yomg‘ir kurtkalari va par kurtkalar — Nina AQShning haqiqiy qoidalarini tushuntiradi
+247|O‘z brending bilan sot — mashhur brendlar nusxasi bo‘lmasin.
+248|O‘z outdoor brending bilan sot — mashhur brendlar nusxasi bo‘lmasin.
+249|AQShning bir nechta shtati (masalan, Kaliforniya va Nyu-York) kiyimda PFAS yomg‘ir qoplamasini taqiqlaydi.
+250|Kemalar Gdanskdan Nyu-Yorkka taxminan 14 kunda yetadi.
+251|Kemalar Oslodan Nyu-Yorkka taxminan 12 kunda yetadi.
+252|Kemalar Portudan (Leyshoynsh) Nyu-Jersiga taxminan 12 kunda yetadi.
+253|Kemalar Valensiyadan Gibraltar orqali Nyu-Jersiga taxminan 13 kunda yetadi.
+254|Poyabzalga ustki qism, astar va tag materiallari hamda kelib chiqqan mamlakati yozilgan yorliq kerak.
+255|Chang‘i botinkalari va tog‘ botinkalari — Nina AQShning haqiqiy qoidalarini tushuntiradi
+256|Chang‘i botinkalari noyabrdan fevralgacha, tog‘ botinkalari yozda eng yaxshi sotiladi.
+257|Chang‘i dubulg‘alari xavfsizlik testidan o‘tishi kerak (ASTM F2040 yoki EN 1077) — do‘konlar talab qiladi.
+258|Chang‘i kurtkalari noyabrdan fevralgacha eng yaxshi sotiladi.
+259|Chang‘i va dubulg‘a — Nina AQShning haqiqiy qoidalarini tushuntiradi
+260|Chang‘ilar uzun: yuk mashinasida Gamburgga, keyin kemada boradi.
+261|Chang‘ilar oktyabrdan fevralgacha eng yaxshi sotiladi.
+262|Slovakiya · yog‘och o‘yinchoqlar va shisha
+263|3 yoshgacha bolalar o‘yinchoqlarida mayda qismlar taqiqlangan.
+264|Ispaniya — dunyodagi eng yirik zaytun moyi ishlab chiqaruvchisi.
+265|Ispaniya · zaytun moyi, za’faron va plitka
+266|AQShda ziravorlar aflatoksin va qo‘rg‘oshinga tekshiriladi — sifatsiz qalampir qabul qilinmaydi.
+267|Chodir va ryukzaklar — Nina AQShning haqiqiy qoidalarini tushuntiradi
+268|AQShning ba’zi shtatlarida sotiladigan chodirlarga yong‘in testi va ogohlantirish yorlig‘i kerak (CPAI-84).
+269|12 yoshgacha bolalar o‘yinchoqlariga laboratoriya testi va CPC sertifikati kerak.
+270|Yuk mashinasida Gamburgga, keyin kemada Nyu-Yorkka — taxminan 12 kun.
+271|Yuk mashinasida Gamburgga, keyin kemada Nyu-Yorkka — taxminan 13 kun.
+272|Alp tog‘laridagi Tirolda dunyoning eng yaxshi chang‘i ustalaridan ba’zilari bor.
+273|Norvegiya mollariga AQSh bojxonasi: jami taxminan 15% (o‘zgarishi mumkin).
+274|Aksariyat YeI mollariga AQSh bojxonasi: jami 15% (o‘zgarishi mumkin).
+275|Vyetnam · yomg‘ir kurtkalari va par kurtkalar
+276|Vinoga TTB yorlig‘i ruxsati (COLA) va AQSh importyor ruxsati kerak.
+277|Yog‘och o‘yinchoqlar va shisha — Nina AQShning haqiqiy qoidalarini tushuntiradi
+278|Jun kiyimda nimadan yasalgani yozilishi kerak — «100% merinos» faqat rost bo‘lsa (Wool Act).
+279|Jun oktyabrdan martgacha eng yaxshi sotiladi.
+280|«Extra virgin» rost bo‘lishi kerak — AQSh xaridorlari va laboratoriyalari tekshiradi.

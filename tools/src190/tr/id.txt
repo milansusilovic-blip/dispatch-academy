@@ -1,0 +1,281 @@
+0|Versi #1
+1|Makanan laut $#1
+2|Iberia
+3|Eropa Tengah $#1
+4|Outdoor dan ski $#1
+5|BARU · Africa Pro · $#1
+6|Eropa Tengah
+7|Outdoor dan ski
+8|📰 BERITA
+9|🪵 Dompet gabus · gabus alami
+10|Registrasi FDA + Prior Notice untuk makanan
+11|Uji timbal dan kadmium untuk piring dan cangkir
+12|Label bahasa Inggris dengan negara asal
+13|Makanan tanpa FDA Prior Notice
+14|Keramik tanpa uji kontak makanan
+15|Tiruan merek terkenal
+16|Gabus itu ringan, alami, dan vegan
+17|Perjalanan singkat melintasi Atlantik
+18|Pemain UE: di dalam UE tidak ada bea cukai
+19|🫒 Minyak zaitun extra virgin #1 ml
+20|Kelas jujur di label minyak
+21|Minyak «extra virgin» palsu
+22|Makanan tanpa Prior Notice
+23|Minyak zaitun laku sepanjang tahun
+24|Saffron ringan dan berharga
+25|Austria
+26|🍷 Gelas anggur kristal
+27|Pelabuhan Hamburg (truk dari Wina)
+28|Truk ke Hamburg, lalu kapal
+29|Uji kontak makanan untuk gelas
+30|FDA Prior Notice untuk makanan
+31|Kaca tanpa kemasan aman
+32|Tiruan merek kristal terkenal
+33|Kaca halus adalah hadiah klasik
+34|Minyak biji labu adalah produk langka
+35|Hongaria
+36|🌶️ Paprika manis Hongaria #1 g
+37|Pelabuhan Hamburg (truk dari Budapest)
+38|Uji lab untuk rempah (aflatoksin, timbal)
+39|Label TTB + izin importir untuk anggur
+40|Uji kontak makanan untuk porselen
+41|Paprika tanpa uji lab
+42|Anggur tanpa persetujuan TTB
+43|Paprika adalah rempah terkenal Hongaria
+44|Tokaji adalah anggur manis terkenal di dunia
+45|Slowakia
+46|🚂 Set kereta mainan kayu
+47|Pelabuhan Hamburg (truk dari Bratislava)
+48|Uji lab + CPC untuk mainan
+49|Peringatan usia di kotak mainan
+50|Kemasan yang baik untuk kaca
+51|Mainan tanpa uji lab
+52|Bagian kecil untuk anak di bawah #1 tahun
+53|Tiruan merek mainan terkenal
+54|Orang tua di AS menyukai mainan kayu
+55|Perjalanan truk singkat ke Hamburg
+56|Ceko
+57|🎄 Hiasan kaca lukis tangan
+58|Pelabuhan Hamburg (truk dari Praha)
+59|Uji kontak makanan untuk mangkuk kristal
+60|Label «Bukan mainan» pada hiasan
+61|Kristal untuk makanan tanpa uji
+62|Hiasan dijual sebagai mainan
+63|Musim Natal sangat laris
+64|Kaca Bohemia punya nama terkenal
+65|Polandia
+66|🟠 Liontin amber Baltik
+67|Pelabuhan Gdańsk
+68|Pencatatan FDA untuk kosmetik (MoCRA)
+69|Uji timbal untuk mug
+70|Label jujur «amber asli»
+71|Plastik dijual sebagai amber
+72|Kosmetik tanpa pencatatan FDA
+73|Amber ringan dan berharga
+74|Gdańsk punya pelabuhan laut sendiri
+75|⛺ Tenda hiking untuk #1 orang
+76|Uji api + label peringatan untuk tenda
+77|Label serat dan asal
+78|Merek dan logo milikmu sendiri
+79|Tiruan merek outdoor terkenal
+80|Tenda tanpa label api
+81|Kapas kerja paksa (UFLPA)
+82|Pabrik besar, harga murah
+83|Perlengkapan hiking laris sepanjang musim panas
+84|Kapal cepat ke California
+85|Vietnam
+86|🧥 Jaket hujan tahan air
+87|Pelabuhan Kota Ho Chi Minh
+88|% bulu angsa asli di label
+89|Lapisan anti-hujan bebas PFAS
+90|Label serat + perawatan + asal
+91|Klaim bulu angsa palsu
+92|Lapisan PFAS di negara bagian yang melarangnya
+93|Vietnam adalah pembuat jaket terkemuka
+94|Musim dingin cepat menjual jaket
+95|Kapal ke California
+96|⛷️ Sepatu ski · merekmu sendiri
+97|Pelabuhan Venesia
+98|Label bahan sepatu + asal
+99|Ukuran dalam nomor AS dan UE
+100|Tiruan merek ski terkenal
+101|Klaim bahan yang salah
+102|Sepatu tanpa label
+103|Pembuat sepatu bot terkenal di dunia
+104|Produk musim dingin dan musim panas
+105|🎿 Ski all-mountain · merekmu sendiri
+106|Pelabuhan Hamburg (truk dari Tirol)
+107|Uji keselamatan untuk helm
+108|Helm tanpa uji keselamatan
+109|Ski dijual saat musim panas dengan harga penuh
+110|Ski Alpen punya nama besar
+111|Harga tinggi per pasang
+112|Norwegia
+113|🧶 Lapisan dasar wol merino
+114|Pelabuhan Oslo
+115|% wol jujur di label
+116|Label perawatan (cuci dan keringkan)
+117|Klaim «#1% merino» palsu
+118|Pakaian tanpa label
+119|Norwegia terkenal dengan wolnya
+120|Produk ringan, ongkos kirim murah
+121|Laris sepanjang musim dingin
+122|Uji aflatoksin untuk kacang Brasil
+123|Label TTB + izin importir untuk cachaça
+124|Label bahan pada sepatu kulit
+125|Cachaça tanpa persetujuan TTB
+126|Tiruan merek sepatu terkenal
+127|Kopi dan daging sapi: tanpa tarif tambahan AS
+128|Santos → New Jersey dalam sekitar #1 hari
+129|Portugal dan Spanyol · ketuk negara untuk melihat apa yang ditawarkan dan aturannya
+130|Pesan sekarang
+131|#1 negara · truk ke Hamburg atau Gdańsk, lalu kapal
+132|Industri outdoor dan ski
+133|Tempat perlengkapan dibuat · ❄️ tempat orang bermain ski
+134|📰 Berita
+135|Januari #1
+136|🎯 Tantangan
+137|Di bawah ⭐ Level · target baru setiap minggu, hadiah dalam ★
+138|🎁 Paket Semua
+139|Semua level, negara, pasar, dan item gaya dalam satu pembelian
+140|💬 Balasan di dalam game
+141|Custom Version: balasan kami kini juga muncul di dalam game
+142|🏔️ Industri outdoor dan ski
+143|Ketuk bintang biru di Greenland · ski, sepatu, jaket, tenda
+144|🇵🇹 Iberia Pro
+145|Portugal dan Spanyol · minyak zaitun, gabus, sarden
+146|🇪🇺 Eropa Tengah
+147|Austria, Hongaria, Slowakia, Ceko, Polandia
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · aturan nyata #1
+150|Desember #1
+151|🦐 Seafood Pro
+152|Udang, salmon, kod, dan tuna untuk AS
+153|🏆 #1 pencapaian
+154|Di bawah ⭐ Level
+155|🔔 Pengingat pilihanmu
+156|Maksimal satu sehari, hanya yang kamu centang
+157|Game edukasi. Hanya uang game.
+158|Tantangan baru setiap minggu. Santai, tanpa penghitung waktu – tetap berjalan saat kamu pergi.
+159|Tas kain hemat
+160|Datangkan #1 tas katun dengan total di bawah $#2.
+161|Pesanan dibuat
+162|Total di bawah $#1
+163|Barang tiba
+164|Mulai pesanan ini
+165|Matras yoga lewat laut
+166|Kirim #1 matras yoga dari India dengan kapal, bukan pesawat.
+167|Dikirim dengan kapal
+168|Tugas cepat: #1 penjualan
+169|Jual #1 barang di Panonia. Setiap penjualan dihitung, juga saat kamu pergi.
+170|Terjual: #1 dari #2
+171|🎯 Tantangan · #1/#2
+172|Mug dari Portugal
+173|Pesan #1 mug keramik dari Portugal dan jaga total biaya di bawah $#2.
+174|Lampu dari Vietnam
+175|Pesan #1 lampu meja LED dari Vietnam dengan total di bawah $#2.
+176|Sabun buatan tangan dari Serbia
+177|Datangkan #1 kotak sabun buatan tangan dari Serbia di bawah $#2.
+178|Tantangan selesai
+179|Gunakan bintangmu untuk membuka negara dan pasar di jalur dagangmu.
+180|Mantap
+181|Dalam perjalanan · tiba dalam sekitar #1 hari
+182|Percobaan terakhir: $#1 – melebihi anggaran. Coba kapal atau pemasok yang lebih murah.
+183|Terakhir kali lewat pesawat. Kali ini pilih kapal.
+184|🎯 Tantangan: #1 dari #2 langkah selesai
+185|Semua paket negara, pasar, dan industri
+186|Game edukasi. Hanya uang game. Tidak ada penghasilan yang dijamin.
+187|5 negara · truk ke Hamburg atau Gdańsk, lalu kapal
+188|Mangkuk kristal untuk makanan perlu uji timbal (kontak makanan).
+189|Seluruh Eropa Tengah · 5 negara
+190|Semua negara outdoor · 5
+191|Amber, keramik, dan kosmetik — Nina menjelaskan aturan nyata AS
+192|Austria tidak punya laut: barang dibawa truk ke Hamburg (sekitar 2 hari), lalu kapal.
+193|Austria · kaca kristal dan minyak biji labu
+194|Austria · ski dan helm
+195|Ransel perlu label serat dan negara asal.
+196|Sebelum pesanan pertamamu dari Austria
+197|Sebelum pesanan pertamamu dari Tiongkok
+198|Sebelum pesanan pertamamu dari Ceko
+199|Sebelum pesanan pertamamu dari Hongaria
+200|Sebelum pesanan pertamamu dari Italia
+201|Sebelum pesanan pertamamu dari Norwegia
+202|Sebelum pesanan pertamamu dari Polandia
+203|Sebelum pesanan pertamamu dari Portugal
+204|Sebelum pesanan pertamamu dari Slowakia
+205|Sebelum pesanan pertamamu dari Spanyol
+206|Sebelum pesanan pertamamu dari Vietnam
+207|Ikan kaleng adalah makanan: perlu registrasi fasilitas FDA, Prior Notice, dan label bahasa Inggris.
+208|Piring dan cangkir keramik menyentuh makanan: di AS perlu uji timbal dan kadmium.
+209|Tiongkok membayar tarif tambahan AS di atas bea normal (bisa berubah).
+210|Tiongkok · tenda dan ransel
+211|Gabus, sarden, dan keramik — Nina menjelaskan aturan nyata AS
+212|Kosmetik perlu registrasi fasilitas FDA dan pencatatan produk (MoCRA).
+213|Kaca kristal dan minyak biji labu — Nina menjelaskan aturan nyata AS
+214|Hiasan kaca Ceko paling laris dari September sampai Desember.
+215|Ceko · hiasan kaca dan kristal
+216|Jaket bulu angsa harus menunjukkan isian asli (% bulu) di label.
+217|Semua negara Eropa Tengah, satu harga
+218|Semua negara di Iberia Pro, satu harga
+219|Semua negara di industri outdoor dan ski, satu harga
+220|Setiap jaket perlu label serat, perawatan, dan asal (FTC).
+221|Gdańsk adalah ibu kota amber — amber Baltik asli perlu label yang jujur.
+222|Kaca harus dikemas dengan baik — yang pecah jadi kerugianmu.
+223|Hiasan kaca dan kristal — Nina menjelaskan aturan nyata AS
+224|Gelas menyentuh minuman: perlu uji timbal (kontak makanan).
+225|Hamburg → New York dengan kapal: sekitar 11 hari.
+226|Perlengkapan hiking paling laris dari April sampai September.
+227|Hongaria · paprika, porselen, dan anggur
+228|Iberia Pro · kedua negara
+229|Italia · sepatu ski dan sepatu gunung
+230|Lapisan dasar merino dan wol — Nina menjelaskan aturan nyata AS
+231|Montebelluna dekat Dolomit adalah ibu kota dunia sepatu ski.
+232|Mug menyentuh minuman: perlu uji timbal dan kadmium.
+233|Titik baru di peta · 2 produk
+234|Titik baru di peta · 3 produk
+235|Norwegia bukan anggota UE: bagi pemain UE, barang membayar bea UE.
+236|Norwegia · lapisan dasar merino dan wol
+237|Minyak zaitun dan saffron adalah makanan: registrasi FDA, Prior Notice, dan label bahasa Inggris.
+238|Minyak zaitun, saffron, dan ubin — Nina menjelaskan aturan nyata AS
+239|Hiasan bukan mainan — beri label «bukan untuk anak-anak».
+240|Paprika, porselen, dan anggur — Nina menjelaskan aturan nyata AS
+241|Polandia · amber, keramik, dan kosmetik
+242|Cangkir dan piring porselen perlu uji timbal dan kadmium.
+243|Portugal memproduksi separuh gabus dunia — ringan, tahan air, dan disukai sebagai kulit vegan.
+244|Portugal · gabus, sarden, dan keramik
+245|Minyak biji labu adalah makanan: registrasi FDA dan Prior Notice.
+246|Jaket hujan dan jaket bulu angsa — Nina menjelaskan aturan nyata AS
+247|Jual dengan merekmu sendiri — tanpa tiruan merek terkenal.
+248|Jual dengan merek outdoor-mu sendiri — tanpa tiruan merek terkenal.
+249|Beberapa negara bagian AS (seperti California dan New York) melarang lapisan anti-hujan PFAS pada pakaian.
+250|Kapal berlayar dari Gdańsk ke New York dalam sekitar 14 hari.
+251|Kapal berlayar dari Oslo ke New York dalam sekitar 12 hari.
+252|Kapal berlayar dari Porto (Leixões) ke New Jersey dalam sekitar 12 hari.
+253|Kapal berlayar dari Valencia melewati Gibraltar ke New Jersey dalam sekitar 13 hari.
+254|Sepatu perlu label bahan bagian atas, lapisan dalam, sol, dan negara asal.
+255|Sepatu ski dan sepatu gunung — Nina menjelaskan aturan nyata AS
+256|Sepatu ski paling laris dari November sampai Februari, sepatu gunung saat musim panas.
+257|Helm ski harus lulus uji keselamatan (ASTM F2040 atau EN 1077) — toko memintanya.
+258|Jaket ski paling laris dari November sampai Februari.
+259|Ski dan helm — Nina menjelaskan aturan nyata AS
+260|Ski itu panjang: dibawa truk ke Hamburg, lalu kapal.
+261|Ski paling laris dari Oktober sampai Februari.
+262|Slowakia · mainan kayu dan kaca
+263|Bagian kecil tidak boleh ada di mainan untuk anak di bawah 3 tahun.
+264|Spanyol adalah produsen minyak zaitun terbesar di dunia.
+265|Spanyol · minyak zaitun, saffron, dan ubin
+266|Di AS rempah diuji aflatoksin dan timbal — paprika buruk ditolak.
+267|Tenda dan ransel — Nina menjelaskan aturan nyata AS
+268|Tenda yang dijual di beberapa negara bagian AS perlu uji api dan label peringatan (CPAI-84).
+269|Mainan untuk anak di bawah 12 tahun perlu uji lab dan sertifikat CPC.
+270|Truk ke Hamburg, lalu kapal ke New York — sekitar 12 hari.
+271|Truk ke Hamburg, lalu kapal ke New York — sekitar 13 hari.
+272|Tirol di Pegunungan Alpen punya beberapa pembuat ski terbaik di dunia.
+273|Tarif AS untuk barang dari Norwegia: sekitar 15% total (bisa berubah).
+274|Tarif AS untuk sebagian besar barang UE: 15% total (bisa berubah).
+275|Vietnam · jaket hujan dan jaket bulu angsa
+276|Anggur perlu persetujuan label TTB (COLA) dan izin importir AS.
+277|Mainan kayu dan kaca — Nina menjelaskan aturan nyata AS
+278|Pakaian wol harus menyebut bahannya — «100% merino» hanya jika benar (Wool Act).
+279|Wol paling laris dari Oktober sampai Maret.
+280|«Extra virgin» harus benar — pembeli dan lab di AS memeriksanya.

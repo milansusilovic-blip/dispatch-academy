@@ -1,0 +1,281 @@
+0|Verzija #1
+1|Morski plodovi $#1
+2|Iberija
+3|Centralna Evropa $#1
+4|Outdoor i ski $#1
+5|NOVO · Africa Pro · $#1
+6|Centralna Evropa
+7|Outdoor i ski
+8|📰 NOVOSTI
+9|🪵 Novčanik od plute · prirodna pluta
+10|FDA registracija + Prior Notice za hranu
+11|Test na olovo i kadmijum za tanjire i šolje
+12|Etiketa na engleskom sa zemljom porekla
+13|Hrana bez FDA Prior Notice
+14|Keramika bez testa za kontakt sa hranom
+15|Kopije poznatih brendova
+16|Pluta je lagana, prirodna i veganska
+17|Kratak put preko Atlantika
+18|EU igrači: unutar EU nema carine
+19|🫒 Ekstra devičansko maslinovo ulje #1 ml
+20|Pošten kvalitet na etiketi ulja
+21|Lažno „ekstra devičansko“ ulje
+22|Hrana bez Prior Notice
+23|Maslinovo ulje se prodaje cele godine
+24|Šafran je lagan i vredan
+25|Austrija
+26|🍷 Kristalne čaše za vino
+27|Luka Hamburg (kamion iz Beča)
+28|Kamionom do Hamburga, pa brodom
+29|Test za kontakt sa hranom za čaše
+30|FDA Prior Notice za hranu
+31|Staklo bez sigurnog pakovanja
+32|Kopije poznatih brendova kristala
+33|Fino staklo je klasičan poklon
+34|Ulje od semena bundeve je redak proizvod
+35|Mađarska
+36|🌶️ Slatka mađarska paprika #1 g
+37|Luka Hamburg (kamion iz Budimpešte)
+38|Laboratorijski test za začine (aflatoksin, olovo)
+39|TTB etiketa + uvoznička dozvola za vino
+40|Test za kontakt sa hranom za porcelan
+41|Paprika bez laboratorijskog testa
+42|Vino bez TTB odobrenja
+43|Paprika je čuveni mađarski začin
+44|Tokaji je svetski poznato slatko vino
+45|Slovačka
+46|🚂 Drveni voz igračka
+47|Luka Hamburg (kamion iz Bratislave)
+48|Laboratorijski test + CPC za igračke
+49|Upozorenje o uzrastu na kutiji
+50|Dobro pakovanje za staklo
+51|Igračke bez laboratorijskog testa
+52|Sitni delovi za decu mlađu od #1
+53|Kopije poznatih brendova igračaka
+54|Američki roditelji vole drvene igračke
+55|Kratka vožnja kamionom do Hamburga
+56|Češka
+57|🎄 Ručno oslikani stakleni ukrasi
+58|Luka Hamburg (kamion iz Praga)
+59|Test za kontakt sa hranom za kristalne činije
+60|Etiketa „Nije igračka“ na ukrasima
+61|Kristal za hranu bez testa
+62|Ukrasi prodati kao igračke
+63|Božićna sezona donosi veliku prodaju
+64|Češko staklo ima čuveno ime
+65|Poljska
+66|🟠 Privezak od baltičkog ćilibara
+67|Luka Gdanjsk
+68|FDA upis za kozmetiku (MoCRA)
+69|Test na olovo za šolje
+70|Poštena etiketa „pravi ćilibar“
+71|Plastika prodata kao ćilibar
+72|Kozmetika bez FDA upisa
+73|Ćilibar je lagan i vredan
+74|Gdanjsk ima svoju morsku luku
+75|⛺ Šator za planinarenje za #1 osobe
+76|Test na vatru + upozorenje za šatore
+77|Etiketa sa materijalom i poreklom
+78|Tvoj sopstveni brend i logo
+79|Kopije poznatih outdoor brendova
+80|Šatori bez etikete o vatri
+81|Pamuk od prinudnog rada (UFLPA)
+82|Velike fabrike, niske cene
+83|Oprema za planinarenje se prodaje celo leto
+84|Brzi brodovi do Kalifornije
+85|Vijetnam
+86|🧥 Vodootporna jakna za kišu
+87|Luka Ho Ši Min
+88|Pravi % perja na etiketi
+89|Zaštita od kiše bez PFAS
+90|Etiketa: materijal + održavanje + poreklo
+91|Lažne tvrdnje o perju
+92|PFAS premazi u državama koje ih zabranjuju
+93|Vijetnam je vodeći proizvođač jakni
+94|Zima brzo prodaje jakne
+95|Brodovi do Kalifornije
+96|⛷️ Ski cipele · tvoj brend
+97|Luka Venecija
+98|Etiketa: materijal obuće + poreklo
+99|Veličine u US i EU brojevima
+100|Kopije poznatih ski brendova
+101|Netačne tvrdnje o materijalu
+102|Obuća bez etikete
+103|Svetski poznati proizvođači cipela
+104|Zimski i letnji proizvodi
+105|🎿 All-mountain skije · tvoj brend
+106|Luka Hamburg (kamion iz Tirola)
+107|Test bezbednosti za kacige
+108|Kacige bez testa bezbednosti
+109|Skije leti po punoj ceni
+110|Alpske skije imaju odlično ime
+111|Visoka cena po paru
+112|Norveška
+113|🧶 Merino vuneni prvi sloj
+114|Luka Oslo
+115|Pošten % vune na etiketi
+116|Etiketa za održavanje (pranje i sušenje)
+117|Lažne tvrdnje „#1% merino“
+118|Odeća bez etikete
+119|Norveška je poznata po vuni
+120|Laki proizvodi, jeftin transport
+121|Prodaje se cele zime
+122|Test na aflatoksin za brazilski orah
+123|TTB etiketa + uvoznička dozvola za kašasu
+124|Etiketa materijala na kožnim cipelama
+125|Kašasa bez TTB odobrenja
+126|Kopije poznatih brendova obuće
+127|Kafa i govedina: bez dodatne US tarife
+128|Santos → Nju Džersi za oko #1 dana
+129|Portugal i Španija · dodirni zemlju da vidiš šta nudi i njena pravila
+130|Naruči sada
+131|#1 zemalja · kamioni idu do Hamburga ili Gdanjska, pa brodovi
+132|Outdoor i ski industrija
+133|Gde se pravi oprema · ❄️ gde ljudi skijaju
+134|📰 Novosti
+135|Januar #1
+136|🎯 Izazovi
+137|Ispod ⭐ Nivoa · novi ciljevi svake nedelje, nagrade u ★
+138|🎁 Paket Sve
+139|Svaki nivo, zemlja, tržište i stil predmet u jednoj kupovini
+140|💬 Odgovori u igri
+141|Custom Version: naš odgovor se sada vidi i u igri
+142|🏔️ Outdoor i ski industrija
+143|Dodirni plavu zvezdu na Grenlandu · skije, cipele, jakne, šatori
+144|🇵🇹 Iberia Pro
+145|Portugal i Španija · maslinovo ulje, pluta, sardine
+146|🇪🇺 Centralna Evropa
+147|Austrija, Mađarska, Slovačka, Češka, Poljska
+148|🇧🇷 Brazil Pro
+149|Sao Paulo, Santos, Minas Žerais · prava pravila iz #1
+150|Decembar #1
+151|🦐 Seafood Pro
+152|Škampi, losos, bakalar i tuna za SAD
+153|🏆 #1 dostignuća
+154|Ispod ⭐ Nivoa
+155|🔔 Podsetnici koje ti biraš
+156|Najviše jedan dnevno, samo ono što označiš
+157|Igra za učenje. Samo novac iz igre.
+158|Novi izazovi svake nedelje. Mirno, bez tajmera – napreduju i dok te nema.
+159|Torbe na budžetu
+160|Dovezi #1 pamučnih torbi za ukupno manje od $#2.
+161|Porudžbina poslata
+162|Ukupno ispod $#1
+163|Roba stigla
+164|Pokreni ovu porudžbinu
+165|Prostirke za jogu brodom
+166|Pošalji #1 prostirki za jogu iz Indije brodom, ne avionom.
+167|Poslato brodom
+168|Brz zadatak: #1 prodaja
+169|Prodaj #1 komada u Panoniji. Svaka prodaja se računa, i dok te nema.
+170|Prodato: #1 od #2
+171|🎯 Izazovi · #1/#2
+172|Šolje iz Portugala
+173|Naruči #1 keramičkih šolja iz Portugala i drži ukupan trošak ispod $#2.
+174|Lampe iz Vijetnama
+175|Naruči #1 LED stonih lampi iz Vijetnama za ukupno manje od $#2.
+176|Ručno pravljen sapun iz Srbije
+177|Dovezi #1 kutija ručno pravljenog sapuna iz Srbije za manje od $#2.
+178|Izazov završen
+179|Iskoristi zvezdice da otključaš zemlje i tržišta na svom trgovačkom putu.
+180|Super
+181|Na putu · stiže za oko #1 dana
+182|Prošli pokušaj: $#1 – preko budžeta. Probaj jeftiniji brod ili dobavljača.
+183|Prošli put je išlo avionom. Ovaj put izaberi brod.
+184|🎯 Izazov: #1 od #2 koraka urađeno
+185|Svaki paket zemalja, tržišta i industrija
+186|Igra za učenje. Samo novac iz igre. Zarada nije garantovana.
+187|5 zemalja · kamioni idu do Hamburga ili Gdanjska, pa brodovi
+188|Kristalna činija za hranu traži test na olovo (kontakt sa hranom).
+189|Cela Centralna Evropa · 5 zemalja
+190|Sve outdoor zemlje · 5
+191|Ćilibar, keramika i kozmetika — Nina objašnjava prava US pravila
+192|Austrija nema more: roba ide kamionom do Hamburga (oko 2 dana), pa brodom.
+193|Austrija · kristalno staklo i ulje od semena bundeve
+194|Austrija · skije i kacige
+195|Rančevi traže etiketu sa materijalom i zemljom porekla.
+196|Pre prve porudžbine iz Austrije
+197|Pre prve porudžbine iz Kine
+198|Pre prve porudžbine iz Češke
+199|Pre prve porudžbine iz Mađarske
+200|Pre prve porudžbine iz Italije
+201|Pre prve porudžbine iz Norveške
+202|Pre prve porudžbine iz Poljske
+203|Pre prve porudžbine iz Portugala
+204|Pre prve porudžbine iz Slovačke
+205|Pre prve porudžbine iz Španije
+206|Pre prve porudžbine iz Vijetnama
+207|Riba u konzervi je hrana: potrebni su FDA registracija pogona, Prior Notice i etiketa na engleskom.
+208|Keramički tanjiri i šolje dodiruju hranu: u SAD je potreban test na olovo i kadmijum.
+209|Kina plaća dodatne US tarife povrh obične carine (može da se promeni).
+210|Kina · šatori i rančevi
+211|Pluta, sardine i keramika — Nina objašnjava prava US pravila
+212|Kozmetika traži FDA registraciju pogona i upis proizvoda (MoCRA).
+213|Kristalno staklo i ulje od semena bundeve — Nina objašnjava prava US pravila
+214|Češki stakleni ukrasi se najbolje prodaju od septembra do decembra.
+215|Češka · stakleni ukrasi i kristal
+216|Jakne od perja moraju na etiketi da pokažu pravo punjenje (% perja).
+217|Sve zemlje Centralne Evrope, jedna cena
+218|Sve zemlje u Iberia Pro, jedna cena
+219|Sve zemlje outdoor i ski industrije, jedna cena
+220|Svaka jakna traži etiketu za materijal, održavanje i poreklo (FTC).
+221|Gdanjsk je prestonica ćilibara — pravi baltički ćilibar traži poštenu etiketu.
+222|Staklo mora biti dobro spakovano — razbijeno je tvoj gubitak.
+223|Stakleni ukrasi i kristal — Nina objašnjava prava US pravila
+224|Čaše dodiruju piće: potreban je test na olovo (kontakt sa hranom).
+225|Hamburg → Njujork brodom: oko 11 dana.
+226|Oprema za planinarenje se najbolje prodaje od aprila do septembra.
+227|Mađarska · paprika, porcelan i vino
+228|Iberia Pro · obe zemlje
+229|Italija · ski cipele i planinarske cipele
+230|Merino prvi slojevi i vuna — Nina objašnjava prava US pravila
+231|Montebeluna kod Dolomita je svetska prestonica ski cipela.
+232|Šolje dodiruju piće: potreban je test na olovo i kadmijum.
+233|Nova tačka na mapi · 2 proizvoda
+234|Nova tačka na mapi · 3 proizvoda
+235|Norveška nije u EU: za EU igrače roba plaća EU carinu.
+236|Norveška · merino prvi slojevi i vuna
+237|Maslinovo ulje i šafran su hrana: FDA registracija, Prior Notice i etiketa na engleskom.
+238|Maslinovo ulje, šafran i pločice — Nina objašnjava prava US pravila
+239|Ukrasi nisu igračke — označi ih „nije za decu“.
+240|Paprika, porcelan i vino — Nina objašnjava prava US pravila
+241|Poljska · ćilibar, keramika i kozmetika
+242|Porcelanske šolje i tanjiri traže test na olovo i kadmijum.
+243|Portugal pravi polovinu svetske plute — lagana, vodootporna i omiljena kao veganska koža.
+244|Portugal · pluta, sardine i keramika
+245|Ulje od semena bundeve je hrana: FDA registracija i Prior Notice.
+246|Jakne za kišu i jakne od perja — Nina objašnjava prava US pravila
+247|Prodaj pod svojim brendom — bez kopija poznatih brendova.
+248|Prodaj pod svojim outdoor brendom — bez kopija poznatih brendova.
+249|Nekoliko US država (kao Kalifornija i Njujork) zabranjuje PFAS premaze protiv kiše na odeći.
+250|Brodovi idu od Gdanjska do Njujorka za oko 14 dana.
+251|Brodovi idu od Osla do Njujorka za oko 12 dana.
+252|Brodovi idu od Porta (Lešoiš) do Nju Džersija za oko 12 dana.
+253|Brodovi idu od Valensije kroz Gibraltar do Nju Džersija za oko 13 dana.
+254|Obuća traži etiketu sa materijalom gornjišta, postave i đona i zemljom porekla.
+255|Ski cipele i planinarske cipele — Nina objašnjava prava US pravila
+256|Ski cipele se najbolje prodaju od novembra do februara, planinarske leti.
+257|Ski kacige treba da prođu test bezbednosti (ASTM F2040 ili EN 1077) — prodavnice to traže.
+258|Ski jakne se najbolje prodaju od novembra do februara.
+259|Skije i kacige — Nina objašnjava prava US pravila
+260|Skije su dugačke: idu kamionom do Hamburga, pa brodom.
+261|Skije se najbolje prodaju od oktobra do februara.
+262|Slovačka · drvene igračke i staklo
+263|Sitni delovi nisu dozvoljeni u igračkama za decu mlađu od 3 godine.
+264|Španija je najveći proizvođač maslinovog ulja na svetu.
+265|Španija · maslinovo ulje, šafran i pločice
+266|Začini se u SAD testiraju na aflatoksin i olovo — loša paprika se odbija.
+267|Šatori i rančevi — Nina objašnjava prava US pravila
+268|Šatori koji se prodaju u nekim US državama traže test na vatru i upozorenje (CPAI-84).
+269|Igračke za decu mlađu od 12 godina traže laboratorijski test i sertifikat CPC.
+270|Kamionom do Hamburga, pa brodom do Njujorka — oko 12 dana.
+271|Kamionom do Hamburga, pa brodom do Njujorka — oko 13 dana.
+272|Tirol u Alpima ima neke od najboljih proizvođača skija na svetu.
+273|US tarifa na robu iz Norveške: oko 15% ukupno (može da se promeni).
+274|US tarifa na većinu EU robe: 15% ukupno (može da se promeni).
+275|Vijetnam · jakne za kišu i jakne od perja
+276|Vino traži odobrenje TTB etikete (COLA) i US uvozničku dozvolu.
+277|Drvene igračke i staklo — Nina objašnjava prava US pravila
+278|Vunena odeća mora da kaže od čega je — „100% merino“ samo ako je tačno (Wool Act).
+279|Vuna se najbolje prodaje od oktobra do marta.
+280|„Ekstra devičansko“ mora biti tačno — US kupci i laboratorije to proveravaju.

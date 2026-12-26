@@ -1,0 +1,281 @@
+0|Bersyon #1
+1|Pagkaing-dagat $#1
+2|Iberia
+3|Gitnang Europa $#1
+4|Outdoor at ski $#1
+5|BAGO · Africa Pro · $#1
+6|Gitnang Europa
+7|Outdoor at ski
+8|📰 BALITA
+9|🪵 Pitaka na cork · natural na cork
+10|FDA registration + Prior Notice para sa pagkain
+11|Lead at cadmium test para sa plato at tasa
+12|English na label na may bansang pinagmulan
+13|Pagkain na walang FDA Prior Notice
+14|Ceramic na walang food-contact test
+15|Kopya ng mga sikat na brand
+16|Ang cork ay magaan, natural at vegan
+17|Maikling biyahe sa Atlantic
+18|Mga EU player: sa loob ng EU, walang customs
+19|🫒 Extra virgin olive oil #1 ml
+20|Tapat na grado sa label ng langis
+21|Pekeng «extra virgin» na langis
+22|Pagkain na walang Prior Notice
+23|Mabenta ang olive oil buong taon
+24|Magaan at mahalaga ang saffron
+25|Austria
+26|🍷 Kristal na baso ng alak
+27|Pantalan ng Hamburg (trak mula Vienna)
+28|Trak papuntang Hamburg, tapos barko
+29|Food-contact test para sa mga baso
+30|FDA Prior Notice para sa pagkain
+31|Salamin na walang ligtas na balot
+32|Kopya ng mga sikat na brand ng kristal
+33|Klasikong regalo ang pinong salamin
+34|Bihirang produkto ang pumpkin seed oil
+35|Hungary
+36|🌶️ Matamis na Hungarian paprika #1 g
+37|Pantalan ng Hamburg (trak mula Budapest)
+38|Lab test para sa pampalasa (aflatoxin, lead)
+39|TTB label + importer permit para sa alak
+40|Food-contact test para sa porselana
+41|Paprika na walang lab test
+42|Alak na walang TTB approval
+43|Ang paprika ang sikat na pampalasa ng Hungary
+44|Ang Tokaji ay kilalang matamis na alak sa buong mundo
+45|Slovakia
+46|🚂 Laruang tren na kahoy
+47|Pantalan ng Hamburg (trak mula Bratislava)
+48|Lab test + CPC para sa laruan
+49|Babala sa edad sa kahon ng laruan
+50|Maayos na balot para sa salamin
+51|Laruan na walang lab test
+52|Maliliit na piyesa para sa batang wala pang #1 taon
+53|Kopya ng mga sikat na brand ng laruan
+54|Gustong-gusto ng mga magulang sa US ang laruang kahoy
+55|Maikling biyahe ng trak papuntang Hamburg
+56|Czechia
+57|🎄 Mga palamuting salamin na pininturahan sa kamay
+58|Pantalan ng Hamburg (trak mula Prague)
+59|Food-contact test para sa kristal na mangkok
+60|Label na «Hindi laruan» sa mga palamuti
+61|Kristal para sa pagkain na walang test
+62|Mga palamuting ibinenta bilang laruan
+63|Mabenta nang husto tuwing Pasko
+64|Sikat ang pangalan ng Bohemian glass
+65|Poland
+66|🟠 Palawit na Baltic amber
+67|Pantalan ng Gdańsk
+68|FDA listing para sa kosmetiko (MoCRA)
+69|Lead test para sa mug
+70|Tapat na label na «tunay na amber»
+71|Plastik na ibinenta bilang amber
+72|Kosmetiko na walang FDA listing
+73|Magaan at mahalaga ang amber
+74|May sariling pantalan sa dagat ang Gdańsk
+75|⛺ Hiking tent para sa #1 tao
+76|Fire test + babalang label para sa tent
+77|Label na may hibla at pinagmulan
+78|Sarili mong brand at logo
+79|Kopya ng mga sikat na outdoor brand
+80|Tent na walang fire label
+81|Bulak mula sa sapilitang paggawa (UFLPA)
+82|Malalaking pabrika, mababang presyo
+83|Mabenta ang hiking gear buong tag-init
+84|Mabibilis na barko papuntang California
+85|Vietnam
+86|🧥 Waterproof na jacket pang-ulan
+87|Pantalan ng Ho Chi Minh City
+88|Tunay na % ng down sa label
+89|Rain coating na walang PFAS
+90|Label ng hibla + pag-aalaga + pinagmulan
+91|Pekeng pahayag tungkol sa down
+92|PFAS coating sa mga estadong nagbabawal nito
+93|Nangungunang gumagawa ng jacket ang Vietnam
+94|Mabilis mabenta ang jacket tuwing taglamig
+95|Mga barko papuntang California
+96|⛷️ Ski boots · sarili mong brand
+97|Pantalan ng Venice
+98|Label ng materyal ng sapatos + pinagmulan
+99|Mga sukat sa numerong US at EU
+100|Kopya ng mga sikat na ski brand
+101|Maling pahayag tungkol sa materyal
+102|Sapatos na walang label
+103|Kilalang gumagawa ng boots sa buong mundo
+104|Mga produkto pang-taglamig at pang-tag-init
+105|🎿 All-mountain skis · sarili mong brand
+106|Pantalan ng Hamburg (trak mula Tyrol)
+107|Safety test para sa helmet
+108|Helmet na walang safety test
+109|Skis na ibinebenta sa tag-init nang buong presyo
+110|Magandang pangalan ang Alpine skis
+111|Mataas na presyo bawat pares
+112|Norway
+113|🧶 Merino wool na base layer
+114|Pantalan ng Oslo
+115|Tapat na % ng lana sa label
+116|Care label (paglaba at pagpapatuyo)
+117|Pekeng pahayag na «#1% merino»
+118|Damit na walang label
+119|Sikat ang Norway sa lana
+120|Magaang produkto, murang padala
+121|Mabenta buong taglamig
+122|Aflatoxin test para sa Brazil nuts
+123|TTB label + importer permit para sa cachaça
+124|Label ng materyal sa sapatos na katad
+125|Cachaça na walang TTB approval
+126|Kopya ng mga sikat na brand ng sapatos
+127|Kape at baka: walang dagdag na taripa ng US
+128|Santos → New Jersey sa mga #1 araw
+129|Portugal at Spain · pindutin ang bansa para makita ang alok at mga patakaran nito
+130|Mag-order ngayon
+131|#1 bansa · pumupunta ang trak sa Hamburg o Gdańsk, tapos barko
+132|Industriya ng outdoor at ski
+133|Kung saan ginagawa ang gamit · ❄️ kung saan nag-i-ski ang tao
+134|📰 Balita
+135|Enero #1
+136|🎯 Mga hamon
+137|Sa ilalim ng ⭐ Levels · bagong layunin bawat linggo, gantimpala sa ★
+138|🎁 Everything pack
+139|Bawat level, bansa, market at style item sa isang bili
+140|💬 Sagot sa loob ng laro
+141|Custom Version: lumalabas na rin sa laro ang sagot namin
+142|🏔️ Industriya ng outdoor at ski
+143|Pindutin ang asul na bituin sa Greenland · skis, boots, jacket, tent
+144|🇵🇹 Iberia Pro
+145|Portugal at Spain · olive oil, cork, sardinas
+146|🇪🇺 Gitnang Europa
+147|Austria, Hungary, Slovakia, Czechia, Poland
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · totoong patakaran ng #1
+150|Disyembre #1
+151|🦐 Seafood Pro
+152|Hipon, salmon, bakalaw at tuna para sa USA
+153|🏆 #1 tagumpay
+154|Sa ilalim ng ⭐ Levels
+155|🔔 Mga paalalang ikaw ang pumipili
+156|Hanggang isa bawat araw, ang tsinekan mo lang
+157|Larong pang-edukasyon. Pera ng laro lang.
+158|Bagong hamon bawat linggo. Kalmado, walang timer – umuusad kahit wala ka.
+159|Tote bag na tipid
+160|Magdala ng #1 cotton tote bag na wala pang $#2 kabuuan.
+161|Na-order na
+162|Kabuuan na wala pang $#1
+163|Dumating ang paninda
+164|Simulan ang order na ito
+165|Yoga mat sa dagat
+166|Ipadala ang #1 yoga mat mula India sakay ng barko, hindi eroplano.
+167|Ipinadala sakay ng barko
+168|Mabilis na gawain: #1 benta
+169|Magbenta ng #1 item sa Panonia. Bilang ang bawat benta, kahit wala ka.
+170|Nabenta: #1 sa #2
+171|🎯 Mga hamon · #1/#2
+172|Mug mula Portugal
+173|Umorder ng #1 ceramic mug mula Portugal at panatilihing wala pang $#2 ang kabuuang gastos.
+174|Lampara mula Vietnam
+175|Umorder ng #1 LED desk lamp mula Vietnam na wala pang $#2 kabuuan.
+176|Gawang-kamay na sabon mula Serbia
+177|Magdala ng #1 kahon ng gawang-kamay na sabon mula Serbia na wala pang $#2.
+178|Tapos ang hamon
+179|Gamitin ang iyong mga bituin para buksan ang mga bansa at market sa iyong trading path.
+180|Ayos
+181|Nasa daan · darating sa mga #1 araw
+182|Huling subok: $#1 – lampas sa budget. Subukan ang mas murang barko o supplier.
+183|Eroplano ang huling gamit. Barko naman ngayon.
+184|🎯 Hamon: #1 sa #2 hakbang tapos na
+185|Bawat pack ng bansa, market at industriya
+186|Larong pang-edukasyon. Pera ng laro lang. Walang garantisadong kita.
+187|5 bansa · pumupunta ang trak sa Hamburg o Gdańsk, tapos barko
+188|Kailangan ng lead test ang kristal na mangkok para sa pagkain (food contact).
+189|Buong Gitnang Europa · 5 bansa
+190|Lahat ng outdoor na bansa · 5
+191|Amber, pottery at kosmetiko — ipinapaliwanag ni Nina ang totoong patakaran ng US
+192|Walang dagat ang Austria: dinadala ng trak ang paninda sa Hamburg (mga 2 araw), tapos barko.
+193|Austria · kristal na salamin at pumpkin seed oil
+194|Austria · skis at helmet
+195|Kailangan ng backpack ang label na may hibla at bansang pinagmulan.
+196|Bago ang una mong order mula Austria
+197|Bago ang una mong order mula China
+198|Bago ang una mong order mula Czechia
+199|Bago ang una mong order mula Hungary
+200|Bago ang una mong order mula Italy
+201|Bago ang una mong order mula Norway
+202|Bago ang una mong order mula Poland
+203|Bago ang una mong order mula Portugal
+204|Bago ang una mong order mula Slovakia
+205|Bago ang una mong order mula Spain
+206|Bago ang una mong order mula Vietnam
+207|Pagkain ang de-latang isda: kailangan ng FDA facility registration, Prior Notice at English na label.
+208|Dumidikit sa pagkain ang ceramic na plato at tasa: sa US kailangan ng lead at cadmium test.
+209|Nagbabayad ang China ng dagdag na taripa ng US bukod sa karaniwang buwis (puwedeng magbago).
+210|China · tent at backpack
+211|Cork, sardinas at ceramics — ipinapaliwanag ni Nina ang totoong patakaran ng US
+212|Kailangan ng kosmetiko ang FDA facility registration at product listing (MoCRA).
+213|Kristal na salamin at pumpkin seed oil — ipinapaliwanag ni Nina ang totoong patakaran ng US
+214|Pinakamabenta ang Czech na palamuting salamin mula Setyembre hanggang Disyembre.
+215|Czechia · palamuting salamin at kristal
+216|Dapat ipakita ng down jacket ang tunay na laman (% down) sa label.
+217|Lahat ng bansa sa Gitnang Europa, isang presyo
+218|Lahat ng bansa sa Iberia Pro, isang presyo
+219|Lahat ng bansa sa industriya ng outdoor at ski, isang presyo
+220|Kailangan ng bawat jacket ang label ng hibla, pag-aalaga at pinagmulan (FTC).
+221|Ang Gdańsk ang kabisera ng amber — kailangan ng tunay na Baltic amber ang tapat na label.
+222|Dapat maayos ang balot ng salamin — lugi mo ang mababasag.
+223|Palamuting salamin at kristal — ipinapaliwanag ni Nina ang totoong patakaran ng US
+224|Dumidikit sa inumin ang baso: kailangan ng lead test (food contact).
+225|Hamburg → New York sakay ng barko: mga 11 araw.
+226|Pinakamabenta ang hiking gear mula Abril hanggang Setyembre.
+227|Hungary · paprika, porselana at alak
+228|Iberia Pro · dalawang bansa
+229|Italy · ski boots at mountain boots
+230|Merino base layer at lana — ipinapaliwanag ni Nina ang totoong patakaran ng US
+231|Ang Montebelluna malapit sa Dolomites ang kabisera ng ski boots sa mundo.
+232|Dumidikit sa inumin ang mug: kailangan ng lead at cadmium test.
+233|Bagong pin sa mapa · 2 produkto
+234|Bagong pin sa mapa · 3 produkto
+235|Wala sa EU ang Norway: para sa mga EU player, nagbabayad ng EU customs ang paninda.
+236|Norway · merino base layer at lana
+237|Pagkain ang olive oil at saffron: FDA registration, Prior Notice at English na label.
+238|Olive oil, saffron at tiles — ipinapaliwanag ni Nina ang totoong patakaran ng US
+239|Hindi laruan ang palamuti — lagyan ng «hindi para sa bata».
+240|Paprika, porselana at alak — ipinapaliwanag ni Nina ang totoong patakaran ng US
+241|Poland · amber, pottery at kosmetiko
+242|Kailangan ng lead at cadmium test ang porselanang tasa at plato.
+243|Kalahati ng cork sa mundo ay galing Portugal — magaan, hindi tinatablan ng tubig at gusto bilang vegan leather.
+244|Portugal · cork, sardinas at ceramics
+245|Pagkain ang pumpkin seed oil: FDA registration at Prior Notice.
+246|Rain jacket at down jacket — ipinapaliwanag ni Nina ang totoong patakaran ng US
+247|Magbenta gamit ang sarili mong brand — walang kopya ng sikat na brand.
+248|Magbenta gamit ang sarili mong outdoor brand — walang kopya ng sikat na brand.
+249|Ilang estado sa US (tulad ng California at New York) ang nagbabawal ng PFAS rain coating sa damit.
+250|Bumibiyahe ang barko mula Gdańsk papuntang New York sa mga 14 araw.
+251|Bumibiyahe ang barko mula Oslo papuntang New York sa mga 12 araw.
+252|Bumibiyahe ang barko mula Porto (Leixões) papuntang New Jersey sa mga 12 araw.
+253|Bumibiyahe ang barko mula Valencia, dumaan sa Gibraltar, papuntang New Jersey sa mga 13 araw.
+254|Kailangan ng sapatos ang label ng materyal ng itaas, lining at suwelas at bansang pinagmulan.
+255|Ski boots at mountain boots — ipinapaliwanag ni Nina ang totoong patakaran ng US
+256|Pinakamabenta ang ski boots mula Nobyembre hanggang Pebrero, ang mountain boots sa tag-init.
+257|Dapat pumasa ang ski helmet sa safety test (ASTM F2040 o EN 1077) — hinihingi ito ng mga tindahan.
+258|Pinakamabenta ang ski jacket mula Nobyembre hanggang Pebrero.
+259|Skis at helmet — ipinapaliwanag ni Nina ang totoong patakaran ng US
+260|Mahaba ang skis: dinadala ng trak sa Hamburg, tapos barko.
+261|Pinakamabenta ang skis mula Oktubre hanggang Pebrero.
+262|Slovakia · laruang kahoy at salamin
+263|Bawal ang maliliit na piyesa sa laruan para sa batang wala pang 3 taon.
+264|Ang Spain ang pinakamalaking gumagawa ng olive oil sa mundo.
+265|Spain · olive oil, saffron at tiles
+266|Sa US, tine-test ang pampalasa para sa aflatoxin at lead — tinatanggihan ang masamang paprika.
+267|Tent at backpack — ipinapaliwanag ni Nina ang totoong patakaran ng US
+268|Kailangan ng tent sa ilang estado ng US ang fire test at babalang label (CPAI-84).
+269|Kailangan ng laruan para sa batang wala pang 12 ang lab test at Children’s Product Certificate (CPC).
+270|Trak papuntang Hamburg, tapos barko papuntang New York — mga 12 araw.
+271|Trak papuntang Hamburg, tapos barko papuntang New York — mga 13 araw.
+272|Nasa Tyrol sa Alps ang ilan sa pinakamahusay na gumagawa ng skis sa mundo.
+273|Taripa ng US sa paninda mula Norway: mga 15% kabuuan (puwedeng magbago).
+274|Taripa ng US sa karamihan ng paninda ng EU: 15% kabuuan (puwedeng magbago).
+275|Vietnam · rain jacket at down jacket
+276|Kailangan ng alak ang TTB label approval (COLA) at US importer permit.
+277|Laruang kahoy at salamin — ipinapaliwanag ni Nina ang totoong patakaran ng US
+278|Dapat sabihin ng damit na lana kung saan ito gawa — «100% merino» kung totoo lang (Wool Act).
+279|Pinakamabenta ang lana mula Oktubre hanggang Marso.
+280|Dapat totoo ang «extra virgin» — sinusuri ito ng mga mamimili at lab sa US.

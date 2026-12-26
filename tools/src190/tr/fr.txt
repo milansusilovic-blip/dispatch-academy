@@ -1,0 +1,281 @@
+0|Version #1
+1|Fruits de mer $#1
+2|Ibérie
+3|Europe centrale $#1
+4|Outdoor et ski $#1
+5|NOUVEAU · Africa Pro · $#1
+6|Europe centrale
+7|Outdoor et ski
+8|📰 NOUVEAUTÉS
+9|🪵 Portefeuille en liège · liège naturel
+10|Enregistrement FDA + Prior Notice pour les aliments
+11|Test plomb et cadmium pour assiettes et tasses
+12|Étiquette en anglais avec pays d’origine
+13|Aliments sans FDA Prior Notice
+14|Céramique sans test de contact alimentaire
+15|Copies de marques célèbres
+16|Le liège est léger, naturel et vegan
+17|Court trajet à travers l’Atlantique
+18|Joueurs de l’UE : dans l’UE, pas de douane
+19|🫒 Huile d’olive vierge extra #1 ml
+20|Catégorie honnête sur l’étiquette de l’huile
+21|Fausse huile « vierge extra »
+22|Aliments sans Prior Notice
+23|L’huile d’olive se vend toute l’année
+24|Le safran est léger et précieux
+25|Autriche
+26|🍷 Verres à vin en cristal
+27|Port de Hambourg (camion depuis Vienne)
+28|Camion jusqu’à Hambourg, puis bateau
+29|Test de contact alimentaire pour les verres
+30|FDA Prior Notice pour les aliments
+31|Verre sans emballage sûr
+32|Copies de marques de cristal célèbres
+33|Le verre fin est un cadeau classique
+34|L’huile de pépins de courge est un produit rare
+35|Hongrie
+36|🌶️ Paprika doux hongrois #1 g
+37|Port de Hambourg (camion depuis Budapest)
+38|Test de laboratoire pour épices (aflatoxine, plomb)
+39|Étiquette TTB + permis d’importateur pour le vin
+40|Test de contact alimentaire pour la porcelaine
+41|Paprika sans test de laboratoire
+42|Vin sans approbation TTB
+43|Le paprika est l’épice célèbre de la Hongrie
+44|Le Tokaji est un vin doux célèbre dans le monde
+45|Slovaquie
+46|🚂 Train jouet en bois
+47|Port de Hambourg (camion depuis Bratislava)
+48|Test de laboratoire + CPC pour les jouets
+49|Avertissement d’âge sur la boîte du jouet
+50|Bon emballage pour le verre
+51|Jouets sans test de laboratoire
+52|Petites pièces pour enfants de moins de #1 ans
+53|Copies de marques de jouets célèbres
+54|Les parents américains adorent les jouets en bois
+55|Court trajet en camion jusqu’à Hambourg
+56|Tchéquie
+57|🎄 Décorations en verre peintes à la main
+58|Port de Hambourg (camion depuis Prague)
+59|Test de contact alimentaire pour bols en cristal
+60|Étiquette « Ce n’est pas un jouet » sur les décorations
+61|Cristal pour aliments sans test
+62|Décorations vendues comme jouets
+63|La saison de Noël vend beaucoup
+64|Le verre de Bohême a un nom célèbre
+65|Pologne
+66|🟠 Pendentif en ambre de la Baltique
+67|Port de Gdańsk
+68|Enregistrement FDA des cosmétiques (MoCRA)
+69|Test plomb pour mugs
+70|Étiquette honnête « vrai ambre »
+71|Plastique vendu comme ambre
+72|Cosmétiques sans enregistrement FDA
+73|L’ambre est léger et précieux
+74|Gdańsk a son propre port maritime
+75|⛺ Tente de randonnée #1 personnes
+76|Test au feu + avertissement pour les tentes
+77|Étiquette avec fibres et origine
+78|Ta propre marque et ton logo
+79|Copies de marques outdoor célèbres
+80|Tentes sans étiquette feu
+81|Coton issu du travail forcé (UFLPA)
+82|Grandes usines, prix bas
+83|L’équipement de randonnée se vend tout l’été
+84|Bateaux rapides vers la Californie
+85|Vietnam
+86|🧥 Veste de pluie imperméable
+87|Port d’Hô Chi Minh-Ville
+88|Vrai % de duvet sur l’étiquette
+89|Traitement imperméable sans PFAS
+90|Étiquette : fibre + entretien + origine
+91|Fausses allégations sur le duvet
+92|Traitements PFAS dans les États qui les interdisent
+93|Le Vietnam est un grand fabricant de vestes
+94|L’hiver vend vite les vestes
+95|Bateaux vers la Californie
+96|⛷️ Chaussures de ski · ta propre marque
+97|Port de Venise
+98|Étiquette : matière de la chaussure + origine
+99|Tailles US et UE
+100|Copies de marques de ski célèbres
+101|Fausses allégations sur la matière
+102|Chaussures sans étiquette
+103|Fabricants de chaussures célèbres dans le monde
+104|Produits d’hiver et d’été
+105|🎿 Skis all-mountain · ta propre marque
+106|Port de Hambourg (camion depuis le Tyrol)
+107|Test de sécurité pour les casques
+108|Casques sans test de sécurité
+109|Skis en été au prix fort
+110|Les skis alpins ont un grand nom
+111|Prix élevé par paire
+112|Norvège
+113|🧶 Sous-couche en laine mérinos
+114|Port d’Oslo
+115|% de laine honnête sur l’étiquette
+116|Étiquette d’entretien (lavage et séchage)
+117|Fausses allégations « #1% mérinos »
+118|Vêtements sans étiquette
+119|La Norvège est célèbre pour sa laine
+120|Produits légers, transport bon marché
+121|Se vend tout l’hiver
+122|Test d’aflatoxine pour les noix du Brésil
+123|Étiquette TTB + permis d’importateur pour la cachaça
+124|Étiquette de matière sur les chaussures en cuir
+125|Cachaça sans approbation TTB
+126|Copies de marques de chaussures célèbres
+127|Café et bœuf : pas de droit US supplémentaire
+128|Santos → New Jersey en environ #1 jours
+129|Portugal et Espagne · touche un pays pour voir ce qu’il propose et ses règles
+130|Commander
+131|#1 pays · les camions vont à Hambourg ou Gdańsk, puis des bateaux
+132|Industrie outdoor et ski
+133|Où l’équipement est fabriqué · ❄️ où l’on skie
+134|📰 Nouveautés
+135|Janvier #1
+136|🎯 Défis
+137|Sous ⭐ Niveaux · nouveaux objectifs chaque semaine, récompenses en ★
+138|🎁 Pack Tout
+139|Chaque niveau, pays, marché et objet de style en un seul achat
+140|💬 Réponses dans le jeu
+141|Custom Version : notre réponse apparaît aussi dans le jeu
+142|🏔️ Industrie outdoor et ski
+143|Touche l’étoile bleue sur le Groenland · skis, chaussures, vestes, tentes
+144|🇵🇹 Iberia Pro
+145|Portugal et Espagne · huile d’olive, liège, sardines
+146|🇪🇺 Europe centrale
+147|Autriche, Hongrie, Slovaquie, Tchéquie, Pologne
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · vraies règles #1
+150|Décembre #1
+151|🦐 Seafood Pro
+152|Crevettes, saumon, cabillaud et thon pour les États-Unis
+153|🏆 #1 succès
+154|Sous ⭐ Niveaux
+155|🔔 Rappels que tu choisis
+156|Un par jour maximum, seulement ce que tu coches
+157|Un jeu éducatif. Argent du jeu uniquement.
+158|Nouveaux défis chaque semaine. Tranquille, sans minuteur – ils avancent aussi quand tu n’es pas là.
+159|Sacs en toile à petit budget
+160|Fais venir #1 sacs en coton pour moins de $#2 au total.
+161|Commande passée
+162|Total sous $#1
+163|Marchandise arrivée
+164|Lancer cette commande
+165|Tapis de yoga par bateau
+166|Expédie #1 tapis de yoga d’Inde par bateau, pas par avion.
+167|Expédié par bateau
+168|Tâche rapide : #1 ventes
+169|Vends #1 articles dans Panonia. Chaque vente compte, même quand tu n’es pas là.
+170|Vendu : #1 sur #2
+171|🎯 Défis · #1/#2
+172|Mugs du Portugal
+173|Commande #1 mugs en céramique du Portugal et garde le coût total sous $#2.
+174|Lampes du Vietnam
+175|Commande #1 lampes de bureau LED du Vietnam pour moins de $#2 au total.
+176|Savon artisanal de Serbie
+177|Fais venir #1 boîtes de savon artisanal de Serbie pour moins de $#2.
+178|Défi réussi
+179|Utilise tes étoiles pour débloquer des pays et des marchés sur ton parcours commercial.
+180|Super
+181|En route · arrive dans environ #1 jours
+182|Dernier essai : $#1 – au-dessus du budget. Essaie un bateau ou un fournisseur moins cher.
+183|La dernière fois, c’était en avion. Cette fois, choisis un bateau.
+184|🎯 Défi : #1 étapes sur #2 faites
+185|Tous les packs pays, marchés et industries
+186|Un jeu éducatif. Argent du jeu uniquement. Aucun revenu garanti.
+187|5 pays · les camions vont à Hambourg ou Gdańsk, puis des bateaux
+188|Un bol en cristal pour aliments doit passer un test plomb (contact alimentaire).
+189|Toute l’Europe centrale · 5 pays
+190|Tous les pays outdoor · 5
+191|Ambre, céramique et cosmétiques — Nina explique les vraies règles US
+192|L’Autriche n’a pas de mer : la marchandise va en camion à Hambourg (environ 2 jours), puis en bateau.
+193|Autriche · cristal et huile de pépins de courge
+194|Autriche · skis et casques
+195|Les sacs à dos ont besoin d’une étiquette avec fibres et pays d’origine.
+196|Avant ta première commande d’Autriche
+197|Avant ta première commande de Chine
+198|Avant ta première commande de Tchéquie
+199|Avant ta première commande de Hongrie
+200|Avant ta première commande d’Italie
+201|Avant ta première commande de Norvège
+202|Avant ta première commande de Pologne
+203|Avant ta première commande du Portugal
+204|Avant ta première commande de Slovaquie
+205|Avant ta première commande d’Espagne
+206|Avant ta première commande du Vietnam
+207|Le poisson en conserve est un aliment : enregistrement de l’usine à la FDA, Prior Notice et étiquette en anglais sont nécessaires.
+208|Les assiettes et tasses en céramique touchent les aliments : aux États-Unis, un test plomb et cadmium est nécessaire.
+209|La Chine paie des droits US supplémentaires en plus du droit normal (peut changer).
+210|Chine · tentes et sacs à dos
+211|Liège, sardines et céramique — Nina explique les vraies règles US
+212|Les cosmétiques ont besoin d’un enregistrement de l’usine à la FDA et d’une liste des produits (MoCRA).
+213|Cristal et huile de pépins de courge — Nina explique les vraies règles US
+214|Les décorations en verre tchèques se vendent le mieux de septembre à décembre.
+215|Tchéquie · décorations en verre et cristal
+216|Les doudounes doivent indiquer le vrai garnissage (% de duvet) sur l’étiquette.
+217|Tous les pays d’Europe centrale, un seul prix
+218|Tous les pays d’Iberia Pro, un seul prix
+219|Tous les pays de l’industrie outdoor et ski, un seul prix
+220|Chaque veste a besoin d’étiquettes de fibre, d’entretien et d’origine (FTC).
+221|Gdańsk est la capitale de l’ambre — le vrai ambre de la Baltique a besoin d’une étiquette honnête.
+222|Le verre doit être bien emballé — la casse est ta perte.
+223|Décorations en verre et cristal — Nina explique les vraies règles US
+224|Les verres touchent les boissons : un test plomb (contact alimentaire) est nécessaire.
+225|Hambourg → New York en bateau : environ 11 jours.
+226|L’équipement de randonnée se vend le mieux d’avril à septembre.
+227|Hongrie · paprika, porcelaine et vin
+228|Iberia Pro · les deux pays
+229|Italie · chaussures de ski et de montagne
+230|Sous-couches mérinos et laine — Nina explique les vraies règles US
+231|Montebelluna, près des Dolomites, est la capitale mondiale des chaussures de ski.
+232|Les mugs touchent les boissons : un test plomb et cadmium est nécessaire.
+233|Nouveau point sur la carte · 2 produits
+234|Nouveau point sur la carte · 3 produits
+235|La Norvège n’est pas dans l’UE : pour les joueurs de l’UE, la marchandise paie la douane de l’UE.
+236|Norvège · sous-couches mérinos et laine
+237|L’huile d’olive et le safran sont des aliments : enregistrement FDA, Prior Notice et étiquette en anglais.
+238|Huile d’olive, safran et carreaux — Nina explique les vraies règles US
+239|Les décorations ne sont pas des jouets — indique « ne convient pas aux enfants ».
+240|Paprika, porcelaine et vin — Nina explique les vraies règles US
+241|Pologne · ambre, céramique et cosmétiques
+242|Les tasses et assiettes en porcelaine ont besoin d’un test plomb et cadmium.
+243|Le Portugal produit la moitié du liège mondial — léger, imperméable et apprécié comme cuir vegan.
+244|Portugal · liège, sardines et céramique
+245|L’huile de pépins de courge est un aliment : enregistrement FDA et Prior Notice.
+246|Vestes de pluie et doudounes — Nina explique les vraies règles US
+247|Vends sous ta propre marque — pas de copies de marques célèbres.
+248|Vends sous ta propre marque outdoor — pas de copies de marques célèbres.
+249|Plusieurs États américains (comme la Californie et New York) interdisent les traitements anti-pluie PFAS dans les vêtements.
+250|Les bateaux vont de Gdańsk à New York en environ 14 jours.
+251|Les bateaux vont d’Oslo à New York en environ 12 jours.
+252|Les bateaux vont de Porto (Leixões) au New Jersey en environ 12 jours.
+253|Les bateaux vont de Valence, par Gibraltar, au New Jersey en environ 13 jours.
+254|Les chaussures ont besoin d’une étiquette avec les matières de la tige, de la doublure et de la semelle et le pays d’origine.
+255|Chaussures de ski et de montagne — Nina explique les vraies règles US
+256|Les chaussures de ski se vendent le mieux de novembre à février, celles de montagne en été.
+257|Les casques de ski doivent réussir un test de sécurité (ASTM F2040 ou EN 1077) — les magasins le demandent.
+258|Les vestes de ski se vendent le mieux de novembre à février.
+259|Skis et casques — Nina explique les vraies règles US
+260|Les skis sont longs : ils vont en camion à Hambourg, puis en bateau.
+261|Les skis se vendent le mieux d’octobre à février.
+262|Slovaquie · jouets en bois et verre
+263|Les petites pièces sont interdites dans les jouets pour enfants de moins de 3 ans.
+264|L’Espagne est le premier producteur mondial d’huile d’olive.
+265|Espagne · huile d’olive, safran et carreaux
+266|Aux États-Unis, les épices sont testées pour l’aflatoxine et le plomb — le mauvais paprika est refusé.
+267|Tentes et sacs à dos — Nina explique les vraies règles US
+268|Les tentes vendues dans certains États américains ont besoin d’un test au feu et d’un avertissement (CPAI-84).
+269|Les jouets pour enfants de moins de 12 ans ont besoin d’un test de laboratoire et d’un Children’s Product Certificate (CPC).
+270|Camion jusqu’à Hambourg, puis bateau jusqu’à New York — environ 12 jours.
+271|Camion jusqu’à Hambourg, puis bateau jusqu’à New York — environ 13 jours.
+272|Le Tyrol, dans les Alpes, compte parmi les meilleurs fabricants de skis au monde.
+273|Droit de douane US sur les produits de Norvège : environ 15% au total (peut changer).
+274|Droit de douane US sur la plupart des produits de l’UE : 15% au total (peut changer).
+275|Vietnam · vestes de pluie et doudounes
+276|Le vin a besoin d’une approbation d’étiquette TTB (COLA) et d’un permis d’importateur aux États-Unis.
+277|Jouets en bois et verre — Nina explique les vraies règles US
+278|Les vêtements en laine doivent dire de quoi ils sont faits — « 100% mérinos » seulement si c’est vrai (Wool Act).
+279|La laine se vend le mieux d’octobre à mars.
+280|« Vierge extra » doit être vrai — les acheteurs et laboratoires US le vérifient.

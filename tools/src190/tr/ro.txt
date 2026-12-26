@@ -1,0 +1,281 @@
+0|Versiunea #1
+1|Fructe de mare $#1
+2|Iberia
+3|Europa Centrală $#1
+4|Outdoor și schi $#1
+5|NOU · Africa Pro · $#1
+6|Europa Centrală
+7|Outdoor și schi
+8|📰 NOUTĂȚI
+9|🪵 Portofel din plută · plută naturală
+10|Înregistrare FDA + Prior Notice pentru alimente
+11|Test de plumb și cadmiu pentru farfurii și cești
+12|Etichetă în engleză cu țara de origine
+13|Alimente fără FDA Prior Notice
+14|Ceramică fără test de contact cu alimente
+15|Copii ale mărcilor celebre
+16|Pluta este ușoară, naturală și vegană
+17|Drum scurt peste Atlantic
+18|Jucători din UE: în interiorul UE nu e vamă
+19|🫒 Ulei de măsline extravirgin #1 ml
+20|Categorie corectă pe eticheta uleiului
+21|Ulei „extravirgin” fals
+22|Alimente fără Prior Notice
+23|Uleiul de măsline se vinde tot anul
+24|Șofranul este ușor și valoros
+25|Austria
+26|🍷 Pahare de vin din cristal
+27|Portul Hamburg (camion din Viena)
+28|Cu camionul la Hamburg, apoi cu nava
+29|Test de contact cu alimente pentru pahare
+30|FDA Prior Notice pentru alimente
+31|Sticlă fără ambalare sigură
+32|Copii ale mărcilor celebre de cristal
+33|Sticla fină este un cadou clasic
+34|Uleiul din semințe de dovleac este un produs rar
+35|Ungaria
+36|🌶️ Boia dulce ungurească #1 g
+37|Portul Hamburg (camion din Budapesta)
+38|Test de laborator pentru condimente (aflatoxină, plumb)
+39|Etichetă TTB + permis de importator pentru vin
+40|Test de contact cu alimente pentru porțelan
+41|Boia fără test de laborator
+42|Vin fără aprobare TTB
+43|Boiaua este condimentul celebru al Ungariei
+44|Tokaji este un vin dulce celebru în lume
+45|Slovacia
+46|🚂 Trenuleț de jucărie din lemn
+47|Portul Hamburg (camion din Bratislava)
+48|Test de laborator + CPC pentru jucării
+49|Avertisment de vârstă pe cutia jucăriei
+50|Ambalare bună pentru sticlă
+51|Jucării fără test de laborator
+52|Piese mici pentru copii sub #1 ani
+53|Copii ale mărcilor celebre de jucării
+54|Părinții din SUA iubesc jucăriile din lemn
+55|Drum scurt cu camionul la Hamburg
+56|Cehia
+57|🎄 Ornamente din sticlă pictate manual
+58|Portul Hamburg (camion din Praga)
+59|Test de contact cu alimente pentru boluri de cristal
+60|Etichetă „Nu este jucărie” pe ornamente
+61|Cristal pentru alimente fără test
+62|Ornamente vândute ca jucării
+63|Sezonul de Crăciun vinde mult
+64|Sticla de Boemia are un nume celebru
+65|Polonia
+66|🟠 Pandantiv din chihlimbar baltic
+67|Portul Gdańsk
+68|Înregistrare FDA pentru cosmetice (MoCRA)
+69|Test de plumb pentru căni
+70|Etichetă corectă „chihlimbar adevărat”
+71|Plastic vândut drept chihlimbar
+72|Cosmetice fără înregistrare FDA
+73|Chihlimbarul este ușor și valoros
+74|Gdańsk are propriul port maritim
+75|⛺ Cort de drumeție pentru #1 persoane
+76|Test la foc + avertisment pentru corturi
+77|Etichetă cu fibre și origine
+78|Propria ta marcă și logo
+79|Copii ale mărcilor outdoor celebre
+80|Corturi fără etichetă de foc
+81|Bumbac din muncă forțată (UFLPA)
+82|Fabrici mari, prețuri mici
+83|Echipamentul de drumeție se vinde toată vara
+84|Nave rapide spre California
+85|Vietnam
+86|🧥 Geacă impermeabilă de ploaie
+87|Portul Ho Chi Minh
+88|% real de puf pe etichetă
+89|Strat impermeabil fără PFAS
+90|Etichetă: fibră + întreținere + origine
+91|Afirmații false despre puf
+92|Straturi PFAS în statele care le interzic
+93|Vietnamul este un mare producător de geci
+94|Iarna gecile se vând repede
+95|Nave spre California
+96|⛷️ Clăpari de schi · marca ta
+97|Portul Veneția
+98|Etichetă: materialul încălțămintei + origine
+99|Mărimi în numere SUA și UE
+100|Copii ale mărcilor celebre de schi
+101|Afirmații false despre material
+102|Încălțăminte fără etichetă
+103|Producători de bocanci celebri în lume
+104|Produse de iarnă și de vară
+105|🎿 Schiuri all-mountain · marca ta
+106|Portul Hamburg (camion din Tirol)
+107|Test de siguranță pentru căști
+108|Căști fără test de siguranță
+109|Schiuri vara la preț întreg
+110|Schiurile alpine au un nume excelent
+111|Preț mare pe pereche
+112|Norvegia
+113|🧶 Strat de bază din lână merinos
+114|Portul Oslo
+115|% corect de lână pe etichetă
+116|Etichetă de întreținere (spălare și uscare)
+117|Afirmații false „#1% merinos”
+118|Haine fără etichetă
+119|Norvegia este celebră pentru lână
+120|Produse ușoare, transport ieftin
+121|Se vinde toată iarna
+122|Test de aflatoxină pentru nuci braziliene
+123|Etichetă TTB + permis de importator pentru cachaça
+124|Etichetă de material pe pantofii din piele
+125|Cachaça fără aprobare TTB
+126|Copii ale mărcilor celebre de încălțăminte
+127|Cafea și carne de vită: fără taxă extra în SUA
+128|Santos → New Jersey în aproximativ #1 zile
+129|Portugalia și Spania · atinge o țară ca să vezi ce oferă și regulile ei
+130|Comandă acum
+131|#1 țări · camioanele merg la Hamburg sau Gdańsk, apoi navele
+132|Industria outdoor și schi
+133|Unde se face echipamentul · ❄️ unde se schiază
+134|📰 Noutăți
+135|Ianuarie #1
+136|🎯 Provocări
+137|Sub ⭐ Niveluri · obiective noi în fiecare săptămână, recompense în ★
+138|🎁 Pachetul Tot
+139|Fiecare nivel, țară, piață și obiect de stil într-o singură cumpărare
+140|💬 Răspunsuri în joc
+141|Custom Version: răspunsul nostru apare acum și în joc
+142|🏔️ Industria outdoor și schi
+143|Atinge steaua albastră din Groenlanda · schiuri, clăpari, geci, corturi
+144|🇵🇹 Iberia Pro
+145|Portugalia și Spania · ulei de măsline, plută, sardine
+146|🇪🇺 Europa Centrală
+147|Austria, Ungaria, Slovacia, Cehia, Polonia
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · reguli reale din #1
+150|Decembrie #1
+151|🦐 Seafood Pro
+152|Creveți, somon, cod și ton pentru SUA
+153|🏆 #1 realizări
+154|Sub ⭐ Niveluri
+155|🔔 Mementouri pe care le alegi tu
+156|Cel mult unul pe zi, doar ce bifezi
+157|Un joc educativ. Doar bani din joc.
+158|Provocări noi în fiecare săptămână. Liniștit, fără cronometre – avansează și când nu ești aici.
+159|Sacoșe din pânză cu buget
+160|Adu #1 sacoșe din bumbac sub $#2 în total.
+161|Comandă plasată
+162|Total sub $#1
+163|Marfa a sosit
+164|Pornește această comandă
+165|Saltele de yoga pe mare
+166|Trimite #1 saltele de yoga din India cu nava, nu cu avionul.
+167|Trimis cu nava
+168|Sarcină rapidă: #1 vânzări
+169|Vinde #1 produse în Panonia. Fiecare vânzare contează, și când nu ești aici.
+170|Vândute: #1 din #2
+171|🎯 Provocări · #1/#2
+172|Căni din Portugalia
+173|Comandă #1 căni de ceramică din Portugalia și ține costul total sub $#2.
+174|Lămpi din Vietnam
+175|Comandă #1 lămpi de birou LED din Vietnam sub $#2 în total.
+176|Săpun artizanal din Serbia
+177|Adu #1 cutii de săpun artizanal din Serbia sub $#2.
+178|Provocare reușită
+179|Folosește stelele ca să deblochezi țări și piețe pe drumul tău comercial.
+180|Super
+181|Pe drum · sosește în aproximativ #1 zile
+182|Ultima încercare: $#1 – peste buget. Încearcă o navă sau un furnizor mai ieftin.
+183|Data trecută a mers cu avionul. De data asta alege o navă.
+184|🎯 Provocare: #1 din #2 pași făcuți
+185|Fiecare pachet de țări, piețe și industrii
+186|Un joc educativ. Doar bani din joc. Niciun venit garantat.
+187|5 țări · camioanele merg la Hamburg sau Gdańsk, apoi navele
+188|Un bol de cristal pentru alimente are nevoie de test de plumb (contact cu alimente).
+189|Toată Europa Centrală · 5 țări
+190|Toate țările outdoor · 5
+191|Chihlimbar, ceramică și cosmetice — Nina explică regulile reale din SUA
+192|Austria nu are mare: marfa merge cu camionul la Hamburg (aproximativ 2 zile), apoi cu nava.
+193|Austria · cristal și ulei din semințe de dovleac
+194|Austria · schiuri și căști
+195|Rucsacii au nevoie de etichetă cu fibre și țara de origine.
+196|Înainte de prima comandă din Austria
+197|Înainte de prima comandă din China
+198|Înainte de prima comandă din Cehia
+199|Înainte de prima comandă din Ungaria
+200|Înainte de prima comandă din Italia
+201|Înainte de prima comandă din Norvegia
+202|Înainte de prima comandă din Polonia
+203|Înainte de prima comandă din Portugalia
+204|Înainte de prima comandă din Slovacia
+205|Înainte de prima comandă din Spania
+206|Înainte de prima comandă din Vietnam
+207|Peștele la conservă este aliment: sunt necesare înregistrarea fabricii la FDA, Prior Notice și etichetă în engleză.
+208|Farfuriile și ceștile de ceramică ating alimentele: în SUA e nevoie de un test de plumb și cadmiu.
+209|China plătește taxe extra în SUA peste taxa normală (se poate schimba).
+210|China · corturi și rucsaci
+211|Plută, sardine și ceramică — Nina explică regulile reale din SUA
+212|Cosmeticele au nevoie de înregistrarea fabricii la FDA și listarea produsului (MoCRA).
+213|Cristal și ulei din semințe de dovleac — Nina explică regulile reale din SUA
+214|Ornamentele cehe din sticlă se vând cel mai bine din septembrie până în decembrie.
+215|Cehia · ornamente din sticlă și cristal
+216|Gecile de puf trebuie să arate umplutura reală (% puf) pe etichetă.
+217|Toate țările Europei Centrale, un preț
+218|Toate țările din Iberia Pro, un preț
+219|Toate țările industriei outdoor și schi, un preț
+220|Fiecare geacă are nevoie de etichete de fibră, întreținere și origine (FTC).
+221|Gdańsk este capitala chihlimbarului — chihlimbarul baltic adevărat are nevoie de o etichetă corectă.
+222|Sticla trebuie ambalată bine — ce se sparge e pierderea ta.
+223|Ornamente din sticlă și cristal — Nina explică regulile reale din SUA
+224|Paharele ating băuturile: e nevoie de un test de plumb (contact cu alimente).
+225|Hamburg → New York cu nava: aproximativ 11 zile.
+226|Echipamentul de drumeție se vinde cel mai bine din aprilie până în septembrie.
+227|Ungaria · boia, porțelan și vin
+228|Iberia Pro · ambele țări
+229|Italia · clăpari de schi și bocanci de munte
+230|Straturi de bază merinos și lână — Nina explică regulile reale din SUA
+231|Montebelluna, lângă Dolomiți, este capitala mondială a clăparilor de schi.
+232|Cănile ating băuturile: e nevoie de un test de plumb și cadmiu.
+233|Punct nou pe hartă · 2 produse
+234|Punct nou pe hartă · 3 produse
+235|Norvegia nu e în UE: pentru jucătorii din UE marfa plătește vamă UE.
+236|Norvegia · straturi de bază merinos și lână
+237|Uleiul de măsline și șofranul sunt alimente: înregistrare FDA, Prior Notice și etichetă în engleză.
+238|Ulei de măsline, șofran și plăci ceramice — Nina explică regulile reale din SUA
+239|Ornamentele nu sunt jucării — marchează-le „nu pentru copii”.
+240|Boia, porțelan și vin — Nina explică regulile reale din SUA
+241|Polonia · chihlimbar, ceramică și cosmetice
+242|Ceștile și farfuriile de porțelan au nevoie de test de plumb și cadmiu.
+243|Portugalia produce jumătate din pluta lumii — ușoară, impermeabilă și iubită ca piele vegană.
+244|Portugalia · plută, sardine și ceramică
+245|Uleiul din semințe de dovleac este aliment: înregistrare FDA și Prior Notice.
+246|Geci de ploaie și geci de puf — Nina explică regulile reale din SUA
+247|Vinde sub propria marcă — fără copii ale mărcilor celebre.
+248|Vinde sub propria marcă outdoor — fără copii ale mărcilor celebre.
+249|Mai multe state din SUA (precum California și New York) interzic straturile anti-ploaie cu PFAS în haine.
+250|Navele merg de la Gdańsk la New York în aproximativ 14 zile.
+251|Navele merg de la Oslo la New York în aproximativ 12 zile.
+252|Navele merg de la Porto (Leixões) la New Jersey în aproximativ 12 zile.
+253|Navele merg de la Valencia, prin Gibraltar, la New Jersey în aproximativ 13 zile.
+254|Încălțămintea are nevoie de etichetă cu materialele fețelor, căptușelii și tălpii și țara de origine.
+255|Clăpari de schi și bocanci de munte — Nina explică regulile reale din SUA
+256|Clăparii se vând cel mai bine din noiembrie până în februarie, bocancii de munte vara.
+257|Căștile de schi ar trebui să treacă un test de siguranță (ASTM F2040 sau EN 1077) — magazinele îl cer.
+258|Gecile de schi se vând cel mai bine din noiembrie până în februarie.
+259|Schiuri și căști — Nina explică regulile reale din SUA
+260|Schiurile sunt lungi: merg cu camionul la Hamburg, apoi cu nava.
+261|Schiurile se vând cel mai bine din octombrie până în februarie.
+262|Slovacia · jucării din lemn și sticlă
+263|Piesele mici nu sunt permise în jucăriile pentru copii sub 3 ani.
+264|Spania este cel mai mare producător de ulei de măsline din lume.
+265|Spania · ulei de măsline, șofran și plăci ceramice
+266|În SUA condimentele sunt testate pentru aflatoxină și plumb — boiaua proastă e respinsă.
+267|Corturi și rucsaci — Nina explică regulile reale din SUA
+268|Corturile vândute în unele state din SUA au nevoie de test la foc și avertisment (CPAI-84).
+269|Jucăriile pentru copii sub 12 ani au nevoie de test de laborator și de certificatul CPC.
+270|Cu camionul la Hamburg, apoi cu nava la New York — aproximativ 12 zile.
+271|Cu camionul la Hamburg, apoi cu nava la New York — aproximativ 13 zile.
+272|Tirolul din Alpi are unii dintre cei mai buni producători de schiuri din lume.
+273|Taxa SUA pe mărfurile din Norvegia: aproximativ 15% în total (se poate schimba).
+274|Taxa SUA pe majoritatea mărfurilor din UE: 15% în total (se poate schimba).
+275|Vietnam · geci de ploaie și geci de puf
+276|Vinul are nevoie de aprobarea etichetei TTB (COLA) și de un permis de importator în SUA.
+277|Jucării din lemn și sticlă — Nina explică regulile reale din SUA
+278|Hainele din lână trebuie să spună din ce sunt făcute — „100% merinos” doar dacă e adevărat (Wool Act).
+279|Lâna se vinde cel mai bine din octombrie până în martie.
+280|„Extravirgin” trebuie să fie adevărat — cumpărătorii și laboratoarele din SUA verifică.

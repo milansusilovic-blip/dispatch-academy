@@ -1,0 +1,281 @@
+0|#1. verzió
+1|Tenger gyümölcsei $#1
+2|Ibéria
+3|Közép-Európa $#1
+4|Outdoor és sí $#1
+5|ÚJ · Africa Pro · $#1
+6|Közép-Európa
+7|Outdoor és sí
+8|📰 HÍREK
+9|🪵 Parafa pénztárca · természetes parafa
+10|FDA-regisztráció + Prior Notice élelmiszerhez
+11|Ólom- és kadmiumteszt tányérokra és csészékre
+12|Angol címke a származási országgal
+13|Élelmiszer FDA Prior Notice nélkül
+14|Kerámia élelmiszer-érintkezési teszt nélkül
+15|Híres márkák másolatai
+16|A parafa könnyű, természetes és vegán
+17|Rövid út az Atlanti-óceánon át
+18|EU-s játékosok: az EU-n belül nincs vám
+19|🫒 Extra szűz olívaolaj #1 ml
+20|Becsületes minőség az olaj címkéjén
+21|Hamis „extra szűz” olaj
+22|Élelmiszer Prior Notice nélkül
+23|Az olívaolaj egész évben fogy
+24|A sáfrány könnyű és értékes
+25|Ausztria
+26|🍷 Kristály borospoharak
+27|Hamburgi kikötő (kamion Bécsből)
+28|Kamionnal Hamburgig, aztán hajóval
+29|Élelmiszer-érintkezési teszt poharakra
+30|FDA Prior Notice élelmiszerhez
+31|Üveg biztonságos csomagolás nélkül
+32|Híres kristálymárkák másolatai
+33|A finom üveg klasszikus ajándék
+34|A tökmagolaj ritka termék
+35|Magyarország
+36|🌶️ Édes magyar paprika #1 g
+37|Hamburgi kikötő (kamion Budapestről)
+38|Laborteszt fűszerekre (aflatoxin, ólom)
+39|TTB-címke + importőri engedély borhoz
+40|Élelmiszer-érintkezési teszt porcelánra
+41|Paprika laborteszt nélkül
+42|Bor TTB-jóváhagyás nélkül
+43|A paprika Magyarország híres fűszere
+44|A tokaji világhírű édes bor
+45|Szlovákia
+46|🚂 Fa játékvonat-készlet
+47|Hamburgi kikötő (kamion Pozsonyból)
+48|Laborteszt + CPC játékokhoz
+49|Életkori figyelmeztetés a dobozon
+50|Jó csomagolás üveghez
+51|Játékok laborteszt nélkül
+52|Apró alkatrészek #1 év alatti gyerekeknek
+53|Híres játékmárkák másolatai
+54|Az amerikai szülők szeretik a fajátékokat
+55|Rövid kamionút Hamburgig
+56|Csehország
+57|🎄 Kézzel festett üveg karácsonyfadíszek
+58|Hamburgi kikötő (kamion Prágából)
+59|Élelmiszer-érintkezési teszt kristálytálakra
+60|„Nem játék” címke a díszeken
+61|Kristály élelmiszerhez teszt nélkül
+62|Játékként eladott díszek
+63|A karácsonyi szezonban sokat lehet eladni
+64|A cseh üvegnek híres neve van
+65|Lengyelország
+66|🟠 Balti borostyán medál
+67|Gdański kikötő
+68|FDA-nyilvántartás kozmetikumokra (MoCRA)
+69|Ólomteszt bögrékre
+70|Becsületes „valódi borostyán” címke
+71|Borostyánként eladott műanyag
+72|Kozmetikum FDA-nyilvántartás nélkül
+73|A borostyán könnyű és értékes
+74|Gdańsknak saját tengeri kikötője van
+75|⛺ #1 személyes túrasátor
+76|Tűzteszt + figyelmeztetés sátrakra
+77|Címke anyaggal és származással
+78|Saját márkád és logód
+79|Híres outdoor márkák másolatai
+80|Sátrak tűzvédelmi címke nélkül
+81|Kényszermunkával készült pamut (UFLPA)
+82|Nagy gyárak, alacsony árak
+83|A túrafelszerelés egész nyáron fogy
+84|Gyors hajók Kaliforniába
+85|Vietnam
+86|🧥 Vízálló esőkabát
+87|Ho Si Minh-városi kikötő
+88|Valódi pehely % a címkén
+89|PFAS-mentes esővédő bevonat
+90|Címke: anyag + kezelés + származás
+91|Hamis pehelyállítások
+92|PFAS-bevonatok tiltó államokban
+93|Vietnam vezető kabátgyártó
+94|Télen gyorsan fogynak a kabátok
+95|Hajók Kaliforniába
+96|⛷️ Sícipő · saját márkád
+97|Velencei kikötő
+98|Címke: cipőanyag + származás
+99|Méretek amerikai és EU-s számokkal
+100|Híres símárkák másolatai
+101|Hamis anyagállítások
+102|Címke nélküli cipők
+103|Világhírű cipőgyártók
+104|Téli és nyári termékek
+105|🎿 All-mountain síléc · saját márkád
+106|Hamburgi kikötő (kamion Tirolból)
+107|Biztonsági teszt bukósisakokra
+108|Sisakok biztonsági teszt nélkül
+109|Síléc nyáron teljes áron
+110|Az alpesi síléceknek nagyszerű nevük van
+111|Magas ár páronként
+112|Norvégia
+113|🧶 Merinói gyapjú aláöltözet
+114|Oslói kikötő
+115|Becsületes gyapjú % a címkén
+116|Kezelési címke (mosás és szárítás)
+117|Hamis „#1% merinó” állítások
+118|Címke nélküli ruhák
+119|Norvégia a gyapjúról híres
+120|Könnyű termékek, olcsó szállítás
+121|Egész télen fogy
+122|Aflatoxinteszt brazil dióra
+123|TTB-címke + importőri engedély cachaçához
+124|Anyagcímke bőrcipőkön
+125|Cachaça TTB-jóváhagyás nélkül
+126|Híres cipőmárkák másolatai
+127|Kávé és marhahús: nincs extra amerikai vám
+128|Santos → New Jersey körülbelül #1 nap alatt
+129|Portugália és Spanyolország · koppints egy országra, hogy lásd, mit kínál, és mik a szabályai
+130|Rendelés most
+131|#1 ország · a kamionok Hamburgba vagy Gdańskba mennek, aztán hajók
+132|Outdoor- és síipar
+133|Ahol a felszerelés készül · ❄️ ahol síelnek
+134|📰 Hírek
+135|#1. január
+136|🎯 Kihívások
+137|A ⭐ Szintek alatt · minden héten új célok, jutalom ★-ban
+138|🎁 Minden csomag
+139|Minden szint, ország, piac és stílustárgy egy vásárlással
+140|💬 Válaszok a játékban
+141|Custom Version: a válaszunk most a játékban is megjelenik
+142|🏔️ Outdoor- és síipar
+143|Koppints a kék csillagra Grönlandon · sílécek, cipők, kabátok, sátrak
+144|🇵🇹 Iberia Pro
+145|Portugália és Spanyolország · olívaolaj, parafa, szardínia
+146|🇪🇺 Közép-Európa
+147|Ausztria, Magyarország, Szlovákia, Csehország, Lengyelország
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · valódi #1-es szabályok
+150|#1. december
+151|🦐 Seafood Pro
+152|Garnéla, lazac, tőkehal és tonhal az USA-ba
+153|🏆 #1 eredmény
+154|A ⭐ Szintek alatt
+155|🔔 Általad választott emlékeztetők
+156|Legfeljebb napi egy, csak amit bejelölsz
+157|Oktató játék. Csak játékpénz.
+158|Minden héten új kihívások. Nyugodtan, időzítő nélkül – akkor is haladnak, amikor nem vagy itt.
+159|Vászontáskák keretből
+160|Hozz #1 pamut vászontáskát összesen $#2 alatt.
+161|Rendelés leadva
+162|Összesen $#1 alatt
+163|Az áru megérkezett
+164|Rendelés indítása
+165|Jógaszőnyegek hajón
+166|Küldj #1 jógaszőnyeget Indiából hajóval, ne repülővel.
+167|Hajóval elküldve
+168|Gyors feladat: #1 eladás
+169|Adj el #1 terméket a Panoniában. Minden eladás számít, akkor is, ha nem vagy itt.
+170|Eladva: #1 / #2
+171|🎯 Kihívások · #1/#2
+172|Bögrék Portugáliából
+173|Rendelj #1 kerámiabögrét Portugáliából, és tartsd az összköltséget $#2 alatt.
+174|Lámpák Vietnamból
+175|Rendelj #1 LED-es asztali lámpát Vietnamból összesen $#2 alatt.
+176|Kézműves szappan Szerbiából
+177|Hozz #1 doboz kézműves szappant Szerbiából $#2 alatt.
+178|Kihívás teljesítve
+179|Használd a csillagaidat, hogy országokat és piacokat nyiss meg a kereskedelmi utadon.
+180|Szuper
+181|Úton · kb. #1 nap múlva érkezik
+182|Legutóbbi próba: $#1 – a kereten felül. Próbálj olcsóbb hajót vagy beszállítót.
+183|Legutóbb repülővel ment. Most válassz hajót.
+184|🎯 Kihívás: #2 lépésből #1 kész
+185|Minden ország-, piac- és iparági csomag
+186|Oktató játék. Csak játékpénz. Bevétel nem garantált.
+187|5 ország · a kamionok Hamburgba vagy Gdańskba mennek, aztán hajók
+188|Az élelmiszerhez használt kristálytálhoz ólomteszt kell (élelmiszer-érintkezés).
+189|Egész Közép-Európa · 5 ország
+190|Minden outdoor ország · 5
+191|Borostyán, kerámia és kozmetikum — Nina elmagyarázza a valódi amerikai szabályokat
+192|Ausztriának nincs tengere: az áru kamionnal megy Hamburgba (kb. 2 nap), aztán hajóval.
+193|Ausztria · kristályüveg és tökmagolaj
+194|Ausztria · sílécek és sisakok
+195|A hátizsákokhoz anyagot és származási országot feltüntető címke kell.
+196|Az első ausztriai rendelésed előtt
+197|Az első kínai rendelésed előtt
+198|Az első csehországi rendelésed előtt
+199|Az első magyarországi rendelésed előtt
+200|Az első olaszországi rendelésed előtt
+201|Az első norvégiai rendelésed előtt
+202|Az első lengyelországi rendelésed előtt
+203|Az első portugáliai rendelésed előtt
+204|Az első szlovákiai rendelésed előtt
+205|Az első spanyolországi rendelésed előtt
+206|Az első vietnami rendelésed előtt
+207|A halkonzerv élelmiszer: FDA-üzemregisztráció, Prior Notice és angol címke szükséges.
+208|A kerámia tányérok és csészék érintkeznek az étellel: az USA-ban ólom- és kadmiumteszt kell.
+209|Kína a normál vámon felül extra amerikai vámot fizet (változhat).
+210|Kína · sátrak és hátizsákok
+211|Parafa, szardínia és kerámia — Nina elmagyarázza a valódi amerikai szabályokat
+212|A kozmetikumokhoz FDA-üzemregisztráció és termékbejelentés kell (MoCRA).
+213|Kristályüveg és tökmagolaj — Nina elmagyarázza a valódi amerikai szabályokat
+214|A cseh üvegdíszek szeptembertől decemberig fogynak a legjobban.
+215|Csehország · üvegdíszek és kristály
+216|A pehelykabátoknak a címkén mutatniuk kell a valódi töltetet (pehely %).
+217|Közép-Európa minden országa, egy ár
+218|Az Iberia Pro minden országa, egy ár
+219|Az outdoor- és síipar minden országa, egy ár
+220|Minden kabáthoz anyag-, kezelési és származási címke kell (FTC).
+221|Gdańsk a borostyán fővárosa — a valódi balti borostyánhoz becsületes címke kell.
+222|Az üveget jól kell csomagolni — a törés a te veszteséged.
+223|Üvegdíszek és kristály — Nina elmagyarázza a valódi amerikai szabályokat
+224|A poharak italokkal érintkeznek: ólomteszt kell (élelmiszer-érintkezés).
+225|Hamburg → New York hajóval: kb. 11 nap.
+226|A túrafelszerelés áprilistól szeptemberig fogy a legjobban.
+227|Magyarország · paprika, porcelán és bor
+228|Iberia Pro · mindkét ország
+229|Olaszország · sícipők és túracipők
+230|Merinói aláöltözetek és gyapjú — Nina elmagyarázza a valódi amerikai szabályokat
+231|A Dolomitok melletti Montebelluna a sícipők világfővárosa.
+232|A bögrék italokkal érintkeznek: ólom- és kadmiumteszt kell.
+233|Új pont a térképen · 2 termék
+234|Új pont a térképen · 3 termék
+235|Norvégia nincs az EU-ban: az EU-s játékosoknál az áru EU-vámot fizet.
+236|Norvégia · merinói aláöltözetek és gyapjú
+237|Az olívaolaj és a sáfrány élelmiszer: FDA-regisztráció, Prior Notice és angol címke.
+238|Olívaolaj, sáfrány és csempe — Nina elmagyarázza a valódi amerikai szabályokat
+239|A díszek nem játékok — jelöld őket „nem gyerekeknek” címkével.
+240|Paprika, porcelán és bor — Nina elmagyarázza a valódi amerikai szabályokat
+241|Lengyelország · borostyán, kerámia és kozmetikum
+242|A porcelán csészékhez és tányérokhoz ólom- és kadmiumteszt kell.
+243|Portugália adja a világ parafájának felét — könnyű, vízálló és vegán bőrként kedvelt.
+244|Portugália · parafa, szardínia és kerámia
+245|A tökmagolaj élelmiszer: FDA-regisztráció és Prior Notice.
+246|Esőkabátok és pehelykabátok — Nina elmagyarázza a valódi amerikai szabályokat
+247|Saját márkával árulj — híres márkák másolatai nélkül.
+248|Saját outdoor márkával árulj — híres márkák másolatai nélkül.
+249|Több amerikai állam (például Kalifornia és New York) tiltja a PFAS esővédő bevonatot a ruhákon.
+250|A hajók Gdańskból New Yorkba kb. 14 nap alatt érnek.
+251|A hajók Oslóból New Yorkba kb. 12 nap alatt érnek.
+252|A hajók Portóból (Leixões) New Jerseybe kb. 12 nap alatt érnek.
+253|A hajók Valenciából Gibraltáron át New Jerseybe kb. 13 nap alatt érnek.
+254|A cipőkhöz a felsőrész, a bélés és a talp anyagát és a származási országot feltüntető címke kell.
+255|Sícipők és túracipők — Nina elmagyarázza a valódi amerikai szabályokat
+256|A sícipők novembertől februárig, a túracipők nyáron fogynak a legjobban.
+257|A sisakoknak biztonsági teszten kell átmenniük (ASTM F2040 vagy EN 1077) — a boltok kérik.
+258|A síkabátok novembertől februárig fogynak a legjobban.
+259|Sílécek és sisakok — Nina elmagyarázza a valódi amerikai szabályokat
+260|A sílécek hosszúak: kamionnal mennek Hamburgba, aztán hajóval.
+261|A sílécek októbertől februárig fogynak a legjobban.
+262|Szlovákia · fajátékok és üveg
+263|3 év alatti gyerekek játékaiban nem lehetnek apró alkatrészek.
+264|Spanyolország a világ legnagyobb olívaolaj-termelője.
+265|Spanyolország · olívaolaj, sáfrány és csempe
+266|Az USA-ban a fűszereket aflatoxinra és ólomra tesztelik — a rossz paprikát visszautasítják.
+267|Sátrak és hátizsákok — Nina elmagyarázza a valódi amerikai szabályokat
+268|Egyes amerikai államokban a sátrakhoz tűzteszt és figyelmeztető címke kell (CPAI-84).
+269|A 12 év alatti gyerekeknek szóló játékokhoz laborteszt és CPC-tanúsítvány kell.
+270|Kamionnal Hamburgig, aztán hajóval New Yorkba — kb. 12 nap.
+271|Kamionnal Hamburgig, aztán hajóval New Yorkba — kb. 13 nap.
+272|Az alpesi Tirolban dolgozik a világ néhány legjobb síléc-gyártója.
+273|Amerikai vám a norvég árukra: összesen kb. 15% (változhat).
+274|Amerikai vám a legtöbb EU-s árura: összesen 15% (változhat).
+275|Vietnam · esőkabátok és pehelykabátok
+276|A borhoz TTB-címkejóváhagyás (COLA) és amerikai importőri engedély kell.
+277|Fajátékok és üveg — Nina elmagyarázza a valódi amerikai szabályokat
+278|A gyapjúruhán szerepelnie kell, miből készült — „100% merinó” csak akkor, ha igaz (Wool Act).
+279|A gyapjú októbertől márciusig fogy a legjobban.
+280|Az „extra szűz” legyen igaz — az amerikai vevők és laborok ellenőrzik.

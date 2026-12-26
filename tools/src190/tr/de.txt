@@ -1,0 +1,281 @@
+0|Version #1
+1|Meeresfrüchte $#1
+2|Iberien
+3|Mitteleuropa $#1
+4|Outdoor und Ski $#1
+5|NEU · Africa Pro · $#1
+6|Mitteleuropa
+7|Outdoor und Ski
+8|📰 NEWS
+9|🪵 Korkgeldbörse · Naturkork
+10|FDA-Registrierung + Prior Notice für Lebensmittel
+11|Blei- und Cadmiumtest für Teller und Tassen
+12|Englisches Etikett mit Herkunftsland
+13|Lebensmittel ohne FDA Prior Notice
+14|Keramik ohne Lebensmittelkontakt-Test
+15|Kopien bekannter Marken
+16|Kork ist leicht, natürlich und vegan
+17|Kurze Fahrt über den Atlantik
+18|EU-Spieler: innerhalb der EU kein Zoll
+19|🫒 Natives Olivenöl extra #1 ml
+20|Ehrliche Güteklasse auf dem Öl-Etikett
+21|Falsches „natives Olivenöl extra“
+22|Lebensmittel ohne Prior Notice
+23|Olivenöl verkauft sich das ganze Jahr
+24|Safran ist leicht und wertvoll
+25|Österreich
+26|🍷 Kristall-Weingläser
+27|Hafen Hamburg (Lkw aus Wien)
+28|Per Lkw nach Hamburg, dann per Schiff
+29|Lebensmittelkontakt-Test für Gläser
+30|FDA Prior Notice für Lebensmittel
+31|Glas ohne sichere Verpackung
+32|Kopien bekannter Kristallmarken
+33|Feines Glas ist ein klassisches Geschenk
+34|Kürbiskernöl ist ein seltenes Produkt
+35|Ungarn
+36|🌶️ Edelsüßer ungarischer Paprika #1 g
+37|Hafen Hamburg (Lkw aus Budapest)
+38|Labortest für Gewürze (Aflatoxin, Blei)
+39|TTB-Etikett + Importeursgenehmigung für Wein
+40|Lebensmittelkontakt-Test für Porzellan
+41|Paprika ohne Labortest
+42|Wein ohne TTB-Freigabe
+43|Paprika ist Ungarns berühmtes Gewürz
+44|Tokajer ist ein weltberühmter Süßwein
+45|Slowakei
+46|🚂 Holz-Spielzeugeisenbahn
+47|Hafen Hamburg (Lkw aus Bratislava)
+48|Labortest + CPC für Spielzeug
+49|Altershinweis auf der Spielzeugschachtel
+50|Gute Verpackung für Glas
+51|Spielzeug ohne Labortest
+52|Kleinteile für Kinder unter #1
+53|Kopien bekannter Spielzeugmarken
+54|US-Eltern lieben Holzspielzeug
+55|Kurze Lkw-Fahrt nach Hamburg
+56|Tschechien
+57|🎄 Handbemalter Christbaumschmuck aus Glas
+58|Hafen Hamburg (Lkw aus Prag)
+59|Lebensmittelkontakt-Test für Kristallschalen
+60|Etikett „Kein Spielzeug“ auf Schmuck
+61|Kristall für Lebensmittel ohne Test
+62|Schmuck als Spielzeug verkauft
+63|Die Weihnachtszeit bringt viel Umsatz
+64|Böhmisches Glas hat einen berühmten Namen
+65|Polen
+66|🟠 Anhänger aus Baltischem Bernstein
+67|Hafen Danzig
+68|FDA-Listung für Kosmetik (MoCRA)
+69|Bleitest für Becher
+70|Ehrliches Etikett „echter Bernstein“
+71|Plastik als Bernstein verkauft
+72|Kosmetik ohne FDA-Listung
+73|Bernstein ist leicht und wertvoll
+74|Danzig hat einen eigenen Seehafen
+75|⛺ Wanderzelt für #1 Personen
+76|Brandtest + Warnhinweis für Zelte
+77|Etikett mit Material und Herkunft
+78|Deine eigene Marke und dein Logo
+79|Kopien bekannter Outdoor-Marken
+80|Zelte ohne Brandschutz-Etikett
+81|Baumwolle aus Zwangsarbeit (UFLPA)
+82|Große Fabriken, niedrige Preise
+83|Wanderausrüstung verkauft sich den ganzen Sommer
+84|Schnelle Schiffe nach Kalifornien
+85|Vietnam
+86|🧥 Wasserdichte Regenjacke
+87|Hafen Ho-Chi-Minh-Stadt
+88|Echter Daunenanteil % auf dem Etikett
+89|PFAS-freie Regenbeschichtung
+90|Etikett: Material + Pflege + Herkunft
+91|Falsche Daunenangaben
+92|PFAS-Beschichtungen in Staaten mit Verbot
+93|Vietnam ist ein Top-Jackenhersteller
+94|Im Winter verkaufen sich Jacken schnell
+95|Schiffe nach Kalifornien
+96|⛷️ Skischuhe · deine eigene Marke
+97|Hafen Venedig
+98|Etikett: Schuhmaterial + Herkunft
+99|Größen in US- und EU-Zahlen
+100|Kopien bekannter Skimarken
+101|Falsche Materialangaben
+102|Schuhe ohne Etikett
+103|Weltberühmte Schuhhersteller
+104|Winter- und Sommerprodukte
+105|🎿 All-Mountain-Ski · deine eigene Marke
+106|Hafen Hamburg (Lkw aus Tirol)
+107|Sicherheitstest für Helme
+108|Helme ohne Sicherheitstest
+109|Ski im Sommer zum vollen Preis
+110|Alpine Ski haben einen großartigen Namen
+111|Hoher Preis pro Paar
+112|Norwegen
+113|🧶 Funktionsunterwäsche aus Merinowolle
+114|Hafen Oslo
+115|Ehrlicher Wollanteil % auf dem Etikett
+116|Pflegeetikett (Waschen und Trocknen)
+117|Falsche Angaben „#1% Merino“
+118|Kleidung ohne Etikett
+119|Norwegen ist für Wolle berühmt
+120|Leichte Produkte, günstiger Versand
+121|Verkauft sich den ganzen Winter
+122|Aflatoxintest für Paranüsse
+123|TTB-Etikett + Importeursgenehmigung für Cachaça
+124|Materialetikett auf Lederschuhen
+125|Cachaça ohne TTB-Freigabe
+126|Kopien bekannter Schuhmarken
+127|Kaffee und Rindfleisch: kein Extra-US-Zoll
+128|Santos → New Jersey in etwa #1 Tagen
+129|Portugal und Spanien · tippe auf ein Land, um sein Angebot und seine Regeln zu sehen
+130|Jetzt bestellen
+131|#1 Länder · Lkw fahren nach Hamburg oder Danzig, dann Schiffe
+132|Outdoor- und Ski-Branche
+133|Wo Ausrüstung entsteht · ❄️ wo Leute Ski fahren
+134|📰 News
+135|Januar #1
+136|🎯 Herausforderungen
+137|Unter ⭐ Levels · jede Woche neue Ziele, Belohnungen in ★
+138|🎁 Alles-Paket
+139|Jedes Level, Land, jeder Markt und jedes Style-Item in einem Kauf
+140|💬 Antworten im Spiel
+141|Custom Version: unsere Antwort erscheint jetzt auch im Spiel
+142|🏔️ Outdoor- und Ski-Branche
+143|Tippe auf den blauen Stern auf Grönland · Ski, Schuhe, Jacken, Zelte
+144|🇵🇹 Iberia Pro
+145|Portugal und Spanien · Olivenöl, Kork, Sardinen
+146|🇪🇺 Mitteleuropa
+147|Österreich, Ungarn, Slowakei, Tschechien, Polen
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · echte Regeln #1
+150|Dezember #1
+151|🦐 Seafood Pro
+152|Garnelen, Lachs, Kabeljau und Thunfisch für die USA
+153|🏆 #1 Erfolge
+154|Unter ⭐ Levels
+155|🔔 Erinnerungen, die du wählst
+156|Höchstens eine am Tag, nur was du ankreuzt
+157|Ein Lernspiel. Nur Spielgeld.
+158|Jede Woche neue Herausforderungen. Ganz ruhig, ohne Timer – sie laufen auch weiter, wenn du weg bist.
+159|Stofftaschen mit Budget
+160|Bring #1 Baumwolltaschen für insgesamt unter $#2.
+161|Bestellung aufgegeben
+162|Gesamt unter $#1
+163|Ware angekommen
+164|Diese Bestellung starten
+165|Yogamatten per Schiff
+166|Schick #1 Yogamatten aus Indien per Schiff, nicht per Flugzeug.
+167|Per Schiff verschickt
+168|Schnelle Aufgabe: #1 Verkäufe
+169|Verkaufe #1 Artikel in Panonia. Jeder Verkauf zählt, auch wenn du weg bist.
+170|Verkauft: #1 von #2
+171|🎯 Herausforderungen · #1/#2
+172|Becher aus Portugal
+173|Bestelle #1 Keramikbecher aus Portugal und halte die Gesamtkosten unter $#2.
+174|Lampen aus Vietnam
+175|Bestelle #1 LED-Schreibtischlampen aus Vietnam für insgesamt unter $#2.
+176|Handgemachte Seife aus Serbien
+177|Bring #1 Schachteln handgemachte Seife aus Serbien für unter $#2.
+178|Herausforderung geschafft
+179|Nutze deine Sterne, um Länder und Märkte auf deinem Handelsweg freizuschalten.
+180|Super
+181|Unterwegs · kommt in etwa #1 Tagen an
+182|Letzter Versuch: $#1 – über dem Budget. Versuch ein günstigeres Schiff oder einen anderen Lieferanten.
+183|Letztes Mal ging es per Flugzeug. Wähl diesmal ein Schiff.
+184|🎯 Herausforderung: #1 von #2 Schritten erledigt
+185|Jedes Länder-, Markt- und Branchenpaket
+186|Ein Lernspiel. Nur Spielgeld. Kein Einkommen garantiert.
+187|5 Länder · Lkw fahren nach Hamburg oder Danzig, dann Schiffe
+188|Eine Kristallschale für Lebensmittel braucht einen Bleitest (Lebensmittelkontakt).
+189|Ganz Mitteleuropa · 5 Länder
+190|Alle Outdoor-Länder · 5
+191|Bernstein, Keramik und Kosmetik — Nina erklärt die echten US-Regeln
+192|Österreich hat kein Meer: Die Ware fährt per Lkw nach Hamburg (etwa 2 Tage), dann per Schiff.
+193|Österreich · Kristallglas und Kürbiskernöl
+194|Österreich · Ski und Helme
+195|Rucksäcke brauchen ein Etikett mit Material und Herkunftsland.
+196|Vor deiner ersten Bestellung aus Österreich
+197|Vor deiner ersten Bestellung aus China
+198|Vor deiner ersten Bestellung aus Tschechien
+199|Vor deiner ersten Bestellung aus Ungarn
+200|Vor deiner ersten Bestellung aus Italien
+201|Vor deiner ersten Bestellung aus Norwegen
+202|Vor deiner ersten Bestellung aus Polen
+203|Vor deiner ersten Bestellung aus Portugal
+204|Vor deiner ersten Bestellung aus der Slowakei
+205|Vor deiner ersten Bestellung aus Spanien
+206|Vor deiner ersten Bestellung aus Vietnam
+207|Fischkonserven sind Lebensmittel: FDA-Betriebsregistrierung, Prior Notice und ein englisches Etikett sind nötig.
+208|Keramikteller und -tassen berühren Lebensmittel: In den USA ist ein Blei- und Cadmiumtest nötig.
+209|China zahlt zusätzliche US-Zölle auf den normalen Zoll (kann sich ändern).
+210|China · Zelte und Rucksäcke
+211|Kork, Sardinen und Keramik — Nina erklärt die echten US-Regeln
+212|Kosmetik braucht eine FDA-Betriebsregistrierung und Produktlistung (MoCRA).
+213|Kristallglas und Kürbiskernöl — Nina erklärt die echten US-Regeln
+214|Tschechischer Glasschmuck verkauft sich am besten von September bis Dezember.
+215|Tschechien · Glasschmuck und Kristall
+216|Daunenjacken müssen die echte Füllung (Daunen %) auf dem Etikett zeigen.
+217|Alle Länder Mitteleuropas, ein Preis
+218|Alle Länder in Iberia Pro, ein Preis
+219|Alle Länder der Outdoor- und Ski-Branche, ein Preis
+220|Jede Jacke braucht Material-, Pflege- und Herkunftsetiketten (FTC).
+221|Danzig ist die Bernsteinhauptstadt — echter Baltischer Bernstein braucht ein ehrliches Etikett.
+222|Glas muss gut verpackt sein — Bruch ist dein Verlust.
+223|Glasschmuck und Kristall — Nina erklärt die echten US-Regeln
+224|Gläser berühren Getränke: Ein Bleitest (Lebensmittelkontakt) ist nötig.
+225|Hamburg → New York per Schiff: etwa 11 Tage.
+226|Wanderausrüstung verkauft sich am besten von April bis September.
+227|Ungarn · Paprika, Porzellan und Wein
+228|Iberia Pro · beide Länder
+229|Italien · Skischuhe und Bergschuhe
+230|Merino-Funktionswäsche und Wolle — Nina erklärt die echten US-Regeln
+231|Montebelluna bei den Dolomiten ist die Welthauptstadt der Skischuhe.
+232|Becher berühren Getränke: Ein Blei- und Cadmiumtest ist nötig.
+233|Neuer Punkt auf der Karte · 2 Produkte
+234|Neuer Punkt auf der Karte · 3 Produkte
+235|Norwegen ist nicht in der EU: Für EU-Spieler zahlt die Ware EU-Zoll.
+236|Norwegen · Merino-Funktionswäsche und Wolle
+237|Olivenöl und Safran sind Lebensmittel: FDA-Registrierung, Prior Notice und ein englisches Etikett.
+238|Olivenöl, Safran und Fliesen — Nina erklärt die echten US-Regeln
+239|Schmuck ist kein Spielzeug — kennzeichne ihn mit „nicht für Kinder“.
+240|Paprika, Porzellan und Wein — Nina erklärt die echten US-Regeln
+241|Polen · Bernstein, Keramik und Kosmetik
+242|Porzellantassen und -teller brauchen einen Blei- und Cadmiumtest.
+243|Portugal liefert die Hälfte des Korks der Welt — leicht, wasserfest und als veganes Leder beliebt.
+244|Portugal · Kork, Sardinen und Keramik
+245|Kürbiskernöl ist ein Lebensmittel: FDA-Registrierung und Prior Notice.
+246|Regenjacken und Daunenjacken — Nina erklärt die echten US-Regeln
+247|Verkaufe unter deiner eigenen Marke — keine Kopien bekannter Marken.
+248|Verkaufe unter deiner eigenen Outdoor-Marke — keine Kopien bekannter Marken.
+249|Mehrere US-Staaten (wie Kalifornien und New York) verbieten PFAS-Regenbeschichtungen in Kleidung.
+250|Schiffe fahren von Danzig nach New York in etwa 14 Tagen.
+251|Schiffe fahren von Oslo nach New York in etwa 12 Tagen.
+252|Schiffe fahren von Porto (Leixões) nach New Jersey in etwa 12 Tagen.
+253|Schiffe fahren von Valencia durch Gibraltar nach New Jersey in etwa 13 Tagen.
+254|Schuhe brauchen ein Etikett mit Obermaterial, Futter, Sohle und Herkunftsland.
+255|Skischuhe und Bergschuhe — Nina erklärt die echten US-Regeln
+256|Skischuhe verkaufen sich am besten von November bis Februar, Bergschuhe im Sommer.
+257|Skihelme sollten einen Sicherheitstest bestehen (ASTM F2040 oder EN 1077) — Läden verlangen das.
+258|Skijacken verkaufen sich am besten von November bis Februar.
+259|Ski und Helme — Nina erklärt die echten US-Regeln
+260|Ski sind lang: Sie fahren per Lkw nach Hamburg, dann per Schiff.
+261|Ski verkaufen sich am besten von Oktober bis Februar.
+262|Slowakei · Holzspielzeug und Glas
+263|Kleinteile sind in Spielzeug für Kinder unter 3 Jahren nicht erlaubt.
+264|Spanien ist der größte Olivenölproduzent der Welt.
+265|Spanien · Olivenöl, Safran und Fliesen
+266|Gewürze werden in den USA auf Aflatoxin und Blei getestet — schlechter Paprika wird abgelehnt.
+267|Zelte und Rucksäcke — Nina erklärt die echten US-Regeln
+268|Zelte brauchen in manchen US-Staaten einen Brandtest und einen Warnhinweis (CPAI-84).
+269|Spielzeug für Kinder unter 12 braucht einen Labortest und ein Children’s Product Certificate (CPC).
+270|Per Lkw nach Hamburg, dann per Schiff nach New York — etwa 12 Tage.
+271|Per Lkw nach Hamburg, dann per Schiff nach New York — etwa 13 Tage.
+272|Tirol in den Alpen hat einige der besten Skihersteller der Welt.
+273|US-Zoll auf Waren aus Norwegen: etwa 15% insgesamt (kann sich ändern).
+274|US-Zoll auf die meisten EU-Waren: 15% insgesamt (kann sich ändern).
+275|Vietnam · Regenjacken und Daunenjacken
+276|Wein braucht eine TTB-Etikettfreigabe (COLA) und eine US-Importeursgenehmigung.
+277|Holzspielzeug und Glas — Nina erklärt die echten US-Regeln
+278|Wollkleidung muss sagen, woraus sie ist — „100% Merino“ nur, wenn es stimmt (Wool Act).
+279|Wolle verkauft sich am besten von Oktober bis März.
+280|„Extra virgin“ muss stimmen — US-Käufer und Labore prüfen das.

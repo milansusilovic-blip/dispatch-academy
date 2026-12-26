@@ -1,0 +1,281 @@
+0|Wersja #1
+1|Owoce morza $#1
+2|Iberia
+3|Europa Środkowa $#1
+4|Outdoor i narty $#1
+5|NOWOŚĆ · Africa Pro · $#1
+6|Europa Środkowa
+7|Outdoor i narty
+8|📰 NOWOŚCI
+9|🪵 Portfel z korka · naturalny korek
+10|Rejestracja FDA + Prior Notice dla żywności
+11|Test na ołów i kadm dla talerzy i filiżanek
+12|Etykieta po angielsku z krajem pochodzenia
+13|Żywność bez FDA Prior Notice
+14|Ceramika bez testu kontaktu z żywnością
+15|Kopie znanych marek
+16|Korek jest lekki, naturalny i wegański
+17|Krótka podróż przez Atlantyk
+18|Gracze z UE: w UE nie ma cła
+19|🫒 Oliwa z oliwek extra virgin #1 ml
+20|Uczciwa klasa na etykiecie oliwy
+21|Fałszywa oliwa „extra virgin”
+22|Żywność bez Prior Notice
+23|Oliwa sprzedaje się cały rok
+24|Szafran jest lekki i cenny
+25|Austria
+26|🍷 Kryształowe kieliszki do wina
+27|Port Hamburg (ciężarówka z Wiednia)
+28|Ciężarówką do Hamburga, potem statkiem
+29|Test kontaktu z żywnością dla kieliszków
+30|FDA Prior Notice dla żywności
+31|Szkło bez bezpiecznego pakowania
+32|Kopie znanych marek kryształu
+33|Szlachetne szkło to klasyczny prezent
+34|Olej z pestek dyni to rzadki produkt
+35|Węgry
+36|🌶️ Słodka papryka węgierska #1 g
+37|Port Hamburg (ciężarówka z Budapesztu)
+38|Test laboratoryjny przypraw (aflatoksyny, ołów)
+39|Etykieta TTB + zezwolenie importera na wino
+40|Test kontaktu z żywnością dla porcelany
+41|Papryka bez testu laboratoryjnego
+42|Wino bez zgody TTB
+43|Papryka to słynna węgierska przyprawa
+44|Tokaj to słynne na świecie wino słodkie
+45|Słowacja
+46|🚂 Drewniana kolejka zabawka
+47|Port Hamburg (ciężarówka z Bratysławy)
+48|Test laboratoryjny + CPC dla zabawek
+49|Ostrzeżenie o wieku na pudełku
+50|Dobre pakowanie szkła
+51|Zabawki bez testu laboratoryjnego
+52|Małe części dla dzieci poniżej #1 lat
+53|Kopie znanych marek zabawek
+54|Amerykańscy rodzice kochają drewniane zabawki
+55|Krótka trasa ciężarówką do Hamburga
+56|Czechy
+57|🎄 Ręcznie malowane szklane bombki
+58|Port Hamburg (ciężarówka z Pragi)
+59|Test kontaktu z żywnością dla kryształowych mis
+60|Etykieta „To nie zabawka” na ozdobach
+61|Kryształ do żywności bez testu
+62|Ozdoby sprzedawane jako zabawki
+63|Sezon świąteczny to duża sprzedaż
+64|Szkło czeskie ma słynną markę
+65|Polska
+66|🟠 Wisiorek z bursztynu bałtyckiego
+67|Port Gdańsk
+68|Rejestracja kosmetyków w FDA (MoCRA)
+69|Test na ołów dla kubków
+70|Uczciwa etykieta „prawdziwy bursztyn”
+71|Plastik sprzedawany jako bursztyn
+72|Kosmetyki bez rejestracji w FDA
+73|Bursztyn jest lekki i cenny
+74|Gdańsk ma własny port morski
+75|⛺ Namiot trekkingowy dla #1 osób
+76|Test ognioodporności + ostrzeżenie dla namiotów
+77|Etykieta ze składem i pochodzeniem
+78|Twoja własna marka i logo
+79|Kopie znanych marek outdoorowych
+80|Namioty bez etykiety ogniowej
+81|Bawełna z pracy przymusowej (UFLPA)
+82|Duże fabryki, niskie ceny
+83|Sprzęt turystyczny sprzedaje się całe lato
+84|Szybkie statki do Kalifornii
+85|Wietnam
+86|🧥 Wodoodporna kurtka przeciwdeszczowa
+87|Port Ho Chi Minh
+88|Prawdziwy % puchu na etykiecie
+89|Powłoka przeciwdeszczowa bez PFAS
+90|Etykieta: skład + pielęgnacja + pochodzenie
+91|Fałszywe deklaracje o puchu
+92|Powłoki PFAS w stanach, które ich zakazują
+93|Wietnam to czołowy producent kurtek
+94|Zimą kurtki sprzedają się szybko
+95|Statki do Kalifornii
+96|⛷️ Buty narciarskie · twoja marka
+97|Port Wenecja
+98|Etykieta: materiał obuwia + pochodzenie
+99|Rozmiary w numeracji US i EU
+100|Kopie znanych marek narciarskich
+101|Fałszywe deklaracje o materiale
+102|Obuwie bez etykiety
+103|Słynni na świecie producenci butów
+104|Produkty zimowe i letnie
+105|🎿 Narty all-mountain · twoja marka
+106|Port Hamburg (ciężarówka z Tyrolu)
+107|Test bezpieczeństwa dla kasków
+108|Kaski bez testu bezpieczeństwa
+109|Narty latem po pełnej cenie
+110|Narty alpejskie mają świetną markę
+111|Wysoka cena za parę
+112|Norwegia
+113|🧶 Bielizna termoaktywna z wełny merino
+114|Port Oslo
+115|Uczciwy % wełny na etykiecie
+116|Etykieta pielęgnacji (pranie i suszenie)
+117|Fałszywe deklaracje „#1% merino”
+118|Odzież bez etykiety
+119|Norwegia słynie z wełny
+120|Lekkie produkty, tani transport
+121|Sprzedaje się całą zimę
+122|Test na aflatoksyny dla orzechów brazylijskich
+123|Etykieta TTB + zezwolenie importera na cachaçę
+124|Etykieta materiału na skórzanych butach
+125|Cachaça bez zgody TTB
+126|Kopie znanych marek obuwia
+127|Kawa i wołowina: bez dodatkowego cła USA
+128|Santos → New Jersey w około #1 dni
+129|Portugalia i Hiszpania · dotknij kraju, aby zobaczyć, co oferuje, i jego zasady
+130|Zamów teraz
+131|#1 krajów · ciężarówki jadą do Hamburga lub Gdańska, potem statki
+132|Branża outdoor i narciarska
+133|Gdzie powstaje sprzęt · ❄️ gdzie ludzie jeżdżą na nartach
+134|📰 Nowości
+135|Styczeń #1
+136|🎯 Wyzwania
+137|Pod ⭐ Poziomami · nowe cele co tydzień, nagrody w ★
+138|🎁 Pakiet Wszystko
+139|Każdy poziom, kraj, rynek i przedmiot stylu w jednym zakupie
+140|💬 Odpowiedzi w grze
+141|Custom Version: nasza odpowiedź pojawia się teraz także w grze
+142|🏔️ Branża outdoor i narciarska
+143|Dotknij niebieskiej gwiazdy na Grenlandii · narty, buty, kurtki, namioty
+144|🇵🇹 Iberia Pro
+145|Portugalia i Hiszpania · oliwa, korek, sardynki
+146|🇪🇺 Europa Środkowa
+147|Austria, Węgry, Słowacja, Czechy, Polska
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · prawdziwe zasady z #1
+150|Grudzień #1
+151|🦐 Seafood Pro
+152|Krewetki, łosoś, dorsz i tuńczyk dla USA
+153|🏆 #1 osiągnięć
+154|Pod ⭐ Poziomami
+155|🔔 Przypomnienia, które wybierasz
+156|Najwyżej jedno dziennie, tylko to, co zaznaczysz
+157|Gra edukacyjna. Tylko pieniądze z gry.
+158|Nowe wyzwania co tydzień. Spokojnie, bez minutników – postępują też, gdy cię nie ma.
+159|Torby materiałowe z budżetem
+160|Sprowadź #1 bawełnianych toreb za mniej niż $#2 łącznie.
+161|Zamówienie złożone
+162|Razem poniżej $#1
+163|Towar dotarł
+164|Rozpocznij to zamówienie
+165|Maty do jogi drogą morską
+166|Wyślij #1 mat do jogi z Indii statkiem, nie samolotem.
+167|Wysłane statkiem
+168|Szybkie zadanie: #1 sprzedaży
+169|Sprzedaj #1 sztuk w Panonii. Liczy się każda sprzedaż, także gdy cię nie ma.
+170|Sprzedano: #1 z #2
+171|🎯 Wyzwania · #1/#2
+172|Kubki z Portugalii
+173|Zamów #1 ceramicznych kubków z Portugalii i utrzymaj łączny koszt poniżej $#2.
+174|Lampy z Wietnamu
+175|Zamów #1 biurkowych lamp LED z Wietnamu za mniej niż $#2 łącznie.
+176|Ręcznie robione mydło z Serbii
+177|Sprowadź #1 pudełek ręcznie robionego mydła z Serbii za mniej niż $#2.
+178|Wyzwanie ukończone
+179|Użyj gwiazdek, aby odblokować kraje i rynki na swojej ścieżce handlowej.
+180|Super
+181|W drodze · dotrze za około #1 dni
+182|Ostatnia próba: $#1 – ponad budżet. Spróbuj tańszego statku lub dostawcy.
+183|Ostatnio poszło samolotem. Tym razem wybierz statek.
+184|🎯 Wyzwanie: #1 z #2 kroków zrobione
+185|Każdy pakiet krajów, rynków i branż
+186|Gra edukacyjna. Tylko pieniądze z gry. Brak gwarancji dochodu.
+187|5 krajów · ciężarówki jadą do Hamburga lub Gdańska, potem statki
+188|Kryształowa misa do żywności wymaga testu na ołów (kontakt z żywnością).
+189|Cała Europa Środkowa · 5 krajów
+190|Wszystkie kraje outdoor · 5
+191|Bursztyn, ceramika i kosmetyki — Nina wyjaśnia prawdziwe zasady USA
+192|Austria nie ma morza: towar jedzie ciężarówką do Hamburga (około 2 dni), potem statkiem.
+193|Austria · szkło kryształowe i olej z pestek dyni
+194|Austria · narty i kaski
+195|Plecaki potrzebują etykiety ze składem i krajem pochodzenia.
+196|Przed pierwszym zamówieniem z Austrii
+197|Przed pierwszym zamówieniem z Chin
+198|Przed pierwszym zamówieniem z Czech
+199|Przed pierwszym zamówieniem z Węgier
+200|Przed pierwszym zamówieniem z Włoch
+201|Przed pierwszym zamówieniem z Norwegii
+202|Przed pierwszym zamówieniem z Polski
+203|Przed pierwszym zamówieniem z Portugalii
+204|Przed pierwszym zamówieniem ze Słowacji
+205|Przed pierwszym zamówieniem z Hiszpanii
+206|Przed pierwszym zamówieniem z Wietnamu
+207|Ryby w puszce to żywność: potrzebne są rejestracja zakładu w FDA, Prior Notice i etykieta po angielsku.
+208|Ceramiczne talerze i filiżanki dotykają jedzenia: w USA potrzebny jest test na ołów i kadm.
+209|Chiny płacą dodatkowe cła USA ponad zwykłe cło (może się zmienić).
+210|Chiny · namioty i plecaki
+211|Korek, sardynki i ceramika — Nina wyjaśnia prawdziwe zasady USA
+212|Kosmetyki wymagają rejestracji zakładu w FDA i zgłoszenia produktu (MoCRA).
+213|Szkło kryształowe i olej z pestek dyni — Nina wyjaśnia prawdziwe zasady USA
+214|Czeskie szklane bombki najlepiej sprzedają się od września do grudnia.
+215|Czechy · szklane ozdoby i kryształ
+216|Kurtki puchowe muszą pokazać na etykiecie prawdziwe wypełnienie (% puchu).
+217|Wszystkie kraje Europy Środkowej, jedna cena
+218|Wszystkie kraje w Iberia Pro, jedna cena
+219|Wszystkie kraje branży outdoor i narciarskiej, jedna cena
+220|Każda kurtka potrzebuje etykiet składu, pielęgnacji i pochodzenia (FTC).
+221|Gdańsk to stolica bursztynu — prawdziwy bursztyn bałtycki wymaga uczciwej etykiety.
+222|Szkło musi być dobrze zapakowane — stłuczki to twoja strata.
+223|Szklane ozdoby i kryształ — Nina wyjaśnia prawdziwe zasady USA
+224|Kieliszki dotykają napojów: potrzebny jest test na ołów (kontakt z żywnością).
+225|Hamburg → Nowy Jork statkiem: około 11 dni.
+226|Sprzęt turystyczny najlepiej sprzedaje się od kwietnia do września.
+227|Węgry · papryka, porcelana i wino
+228|Iberia Pro · oba kraje
+229|Włochy · buty narciarskie i górskie
+230|Bielizna merino i wełna — Nina wyjaśnia prawdziwe zasady USA
+231|Montebelluna koło Dolomitów to światowa stolica butów narciarskich.
+232|Kubki dotykają napojów: potrzebny jest test na ołów i kadm.
+233|Nowy punkt na mapie · 2 produkty
+234|Nowy punkt na mapie · 3 produkty
+235|Norwegia nie jest w UE: dla graczy z UE towar płaci cło UE.
+236|Norwegia · bielizna merino i wełna
+237|Oliwa i szafran to żywność: rejestracja FDA, Prior Notice i etykieta po angielsku.
+238|Oliwa, szafran i płytki — Nina wyjaśnia prawdziwe zasady USA
+239|Ozdoby to nie zabawki — oznacz je „nie dla dzieci”.
+240|Papryka, porcelana i wino — Nina wyjaśnia prawdziwe zasady USA
+241|Polska · bursztyn, ceramika i kosmetyki
+242|Porcelanowe filiżanki i talerze wymagają testu na ołów i kadm.
+243|Portugalia daje połowę światowego korka — lekkiego, wodoodpornego i lubianego jako wegańska skóra.
+244|Portugalia · korek, sardynki i ceramika
+245|Olej z pestek dyni to żywność: rejestracja FDA i Prior Notice.
+246|Kurtki przeciwdeszczowe i puchowe — Nina wyjaśnia prawdziwe zasady USA
+247|Sprzedawaj pod własną marką — żadnych kopii znanych marek.
+248|Sprzedawaj pod własną marką outdoorową — żadnych kopii znanych marek.
+249|Kilka stanów USA (jak Kalifornia i Nowy Jork) zakazuje powłok przeciwdeszczowych PFAS w odzieży.
+250|Statki płyną z Gdańska do Nowego Jorku około 14 dni.
+251|Statki płyną z Oslo do Nowego Jorku około 12 dni.
+252|Statki płyną z Porto (Leixões) do New Jersey około 12 dni.
+253|Statki płyną z Walencji przez Gibraltar do New Jersey około 13 dni.
+254|Obuwie wymaga etykiety z materiałami cholewki, podszewki i podeszwy oraz krajem pochodzenia.
+255|Buty narciarskie i górskie — Nina wyjaśnia prawdziwe zasady USA
+256|Buty narciarskie najlepiej sprzedają się od listopada do lutego, górskie latem.
+257|Kaski narciarskie powinny przejść test bezpieczeństwa (ASTM F2040 lub EN 1077) — sklepy tego wymagają.
+258|Kurtki narciarskie najlepiej sprzedają się od listopada do lutego.
+259|Narty i kaski — Nina wyjaśnia prawdziwe zasady USA
+260|Narty są długie: jadą ciężarówką do Hamburga, potem statkiem.
+261|Narty najlepiej sprzedają się od października do lutego.
+262|Słowacja · drewniane zabawki i szkło
+263|Małe części są zabronione w zabawkach dla dzieci poniżej 3 lat.
+264|Hiszpania to największy producent oliwy na świecie.
+265|Hiszpania · oliwa, szafran i płytki
+266|W USA przyprawy bada się na aflatoksyny i ołów — zła papryka jest odrzucana.
+267|Namioty i plecaki — Nina wyjaśnia prawdziwe zasady USA
+268|Namioty sprzedawane w niektórych stanach USA wymagają testu ognioodporności i ostrzeżenia (CPAI-84).
+269|Zabawki dla dzieci poniżej 12 lat wymagają testu laboratoryjnego i certyfikatu CPC.
+270|Ciężarówką do Hamburga, potem statkiem do Nowego Jorku — około 12 dni.
+271|Ciężarówką do Hamburga, potem statkiem do Nowego Jorku — około 13 dni.
+272|Tyrol w Alpach ma jednych z najlepszych producentów nart na świecie.
+273|Cło USA na towary z Norwegii: około 15% łącznie (może się zmienić).
+274|Cło USA na większość towarów z UE: 15% łącznie (może się zmienić).
+275|Wietnam · kurtki przeciwdeszczowe i puchowe
+276|Wino wymaga zatwierdzenia etykiety TTB (COLA) i zezwolenia importera w USA.
+277|Drewniane zabawki i szkło — Nina wyjaśnia prawdziwe zasady USA
+278|Odzież wełniana musi podawać skład — „100% merino” tylko wtedy, gdy to prawda (Wool Act).
+279|Wełna najlepiej sprzedaje się od października do marca.
+280|„Extra virgin” musi być prawdą — kupujący i laboratoria w USA to sprawdzają.

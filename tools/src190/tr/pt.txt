@@ -1,0 +1,281 @@
+0|Versão #1
+1|Frutos do mar $#1
+2|Ibéria
+3|Europa Central $#1
+4|Outdoor e esqui $#1
+5|NOVO · Africa Pro · $#1
+6|Europa Central
+7|Outdoor e esqui
+8|📰 NOVIDADES
+9|🪵 Carteira de cortiça · cortiça natural
+10|Registo FDA + Prior Notice para alimentos
+11|Teste de chumbo e cádmio para pratos e chávenas
+12|Rótulo em inglês com país de origem
+13|Alimentos sem FDA Prior Notice
+14|Cerâmica sem teste de contacto com alimentos
+15|Cópias de marcas famosas
+16|A cortiça é leve, natural e vegana
+17|Viagem curta pelo Atlântico
+18|Jogadores da UE: dentro da UE não há alfândega
+19|🫒 Azeite virgem extra #1 ml
+20|Categoria honesta no rótulo do azeite
+21|Falso azeite «virgem extra»
+22|Alimentos sem Prior Notice
+23|O azeite vende-se o ano todo
+24|O açafrão é leve e valioso
+25|Áustria
+26|🍷 Copos de vinho de cristal
+27|Porto de Hamburgo (camião de Viena)
+28|Camião até Hamburgo, depois navio
+29|Teste de contacto com alimentos para copos
+30|FDA Prior Notice para alimentos
+31|Vidro sem embalagem segura
+32|Cópias de marcas famosas de cristal
+33|Vidro fino é um presente clássico
+34|O óleo de semente de abóbora é um produto raro
+35|Hungria
+36|🌶️ Páprica doce húngara #1 g
+37|Porto de Hamburgo (camião de Budapeste)
+38|Teste de laboratório para especiarias (aflatoxina, chumbo)
+39|Rótulo TTB + licença de importador para vinho
+40|Teste de contacto com alimentos para porcelana
+41|Páprica sem teste de laboratório
+42|Vinho sem aprovação TTB
+43|A páprica é a especiaria famosa da Hungria
+44|O Tokaji é um vinho doce famoso no mundo
+45|Eslováquia
+46|🚂 Comboio de brinquedo em madeira
+47|Porto de Hamburgo (camião de Bratislava)
+48|Teste de laboratório + CPC para brinquedos
+49|Aviso de idade na caixa do brinquedo
+50|Boa embalagem para vidro
+51|Brinquedos sem teste de laboratório
+52|Peças pequenas para crianças com menos de #1
+53|Cópias de marcas famosas de brinquedos
+54|Os pais nos EUA adoram brinquedos de madeira
+55|Viagem curta de camião até Hamburgo
+56|Chéquia
+57|🎄 Enfeites de vidro pintados à mão
+58|Porto de Hamburgo (camião de Praga)
+59|Teste de contacto com alimentos para taças de cristal
+60|Rótulo «Não é um brinquedo» nos enfeites
+61|Cristal para alimentos sem teste
+62|Enfeites vendidos como brinquedos
+63|A época de Natal vende muito
+64|O vidro da Boémia tem um nome famoso
+65|Polónia
+66|🟠 Pendente de âmbar do Báltico
+67|Porto de Gdansk
+68|Registo de cosméticos na FDA (MoCRA)
+69|Teste de chumbo para canecas
+70|Rótulo honesto de «âmbar verdadeiro»
+71|Plástico vendido como âmbar
+72|Cosméticos sem registo na FDA
+73|O âmbar é leve e valioso
+74|Gdansk tem o seu próprio porto marítimo
+75|⛺ Tenda de caminhada para #1 pessoas
+76|Teste de fogo + aviso para tendas
+77|Rótulo com fibras e origem
+78|A tua própria marca e logótipo
+79|Cópias de marcas outdoor famosas
+80|Tendas sem rótulo de fogo
+81|Algodão de trabalho forçado (UFLPA)
+82|Grandes fábricas, preços baixos
+83|O equipamento de caminhada vende-se todo o verão
+84|Navios rápidos para a Califórnia
+85|Vietname
+86|🧥 Casaco impermeável para chuva
+87|Porto da Cidade de Ho Chi Minh
+88|% real de penas no rótulo
+89|Revestimento impermeável sem PFAS
+90|Rótulo: fibra + cuidados + origem
+91|Falsas alegações sobre penas
+92|Revestimentos PFAS em estados que os proíbem
+93|O Vietname é um grande fabricante de casacos
+94|O inverno vende casacos depressa
+95|Navios para a Califórnia
+96|⛷️ Botas de esqui · a tua marca
+97|Porto de Veneza
+98|Rótulo: material do calçado + origem
+99|Tamanhos em números dos EUA e da UE
+100|Cópias de marcas famosas de esqui
+101|Alegações falsas sobre o material
+102|Calçado sem rótulo
+103|Fabricantes de botas famosos no mundo
+104|Produtos de inverno e de verão
+105|🎿 Esquis all-mountain · a tua marca
+106|Porto de Hamburgo (camião do Tirol)
+107|Teste de segurança para capacetes
+108|Capacetes sem teste de segurança
+109|Esquis no verão a preço total
+110|Os esquis alpinos têm um grande nome
+111|Preço alto por par
+112|Noruega
+113|🧶 Camada base em lã merino
+114|Porto de Oslo
+115|% honesta de lã no rótulo
+116|Rótulo de cuidados (lavar e secar)
+117|Falsas alegações de «#1% merino»
+118|Roupa sem rótulo
+119|A Noruega é famosa pela lã
+120|Produtos leves, transporte barato
+121|Vende-se todo o inverno
+122|Teste de aflatoxina para castanha-do-pará
+123|Rótulo TTB + licença de importador para cachaça
+124|Rótulo de material em sapatos de couro
+125|Cachaça sem aprovação TTB
+126|Cópias de marcas famosas de calçado
+127|Café e carne bovina: sem tarifa extra dos EUA
+128|Santos → Nova Jérsia em cerca de #1 dias
+129|Portugal e Espanha · toca num país para ver o que oferece e as suas regras
+130|Encomendar agora
+131|#1 países · os camiões vão até Hamburgo ou Gdansk, depois navios
+132|Indústria outdoor e esqui
+133|Onde se faz o equipamento · ❄️ onde se esquia
+134|📰 Novidades
+135|Janeiro #1
+136|🎯 Desafios
+137|Em ⭐ Níveis · novos objetivos todas as semanas, prémios em ★
+138|🎁 Pacote Tudo
+139|Todos os níveis, países, mercados e itens de estilo numa só compra
+140|💬 Respostas dentro do jogo
+141|Custom Version: a nossa resposta agora também aparece no jogo
+142|🏔️ Indústria outdoor e esqui
+143|Toca na estrela azul na Gronelândia · esquis, botas, casacos, tendas
+144|🇵🇹 Iberia Pro
+145|Portugal e Espanha · azeite, cortiça, sardinhas
+146|🇪🇺 Europa Central
+147|Áustria, Hungria, Eslováquia, Chéquia, Polónia
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · regras reais de #1
+150|Dezembro #1
+151|🦐 Seafood Pro
+152|Camarão, salmão, bacalhau e atum para os EUA
+153|🏆 #1 conquistas
+154|Em ⭐ Níveis
+155|🔔 Lembretes que tu escolhes
+156|No máximo um por dia, só o que marcares
+157|Um jogo educativo. Só dinheiro do jogo.
+158|Novos desafios todas as semanas. Com calma, sem temporizadores – avançam mesmo quando não estás.
+159|Sacos de pano com orçamento
+160|Traz #1 sacos de algodão por menos de $#2 no total.
+161|Encomenda feita
+162|Total abaixo de $#1
+163|Mercadoria chegou
+164|Começar esta encomenda
+165|Tapetes de ioga por mar
+166|Envia #1 tapetes de ioga da Índia por navio, não de avião.
+167|Enviado por navio
+168|Tarefa rápida: #1 vendas
+169|Vende #1 artigos na Panonia. Cada venda conta, mesmo quando não estás.
+170|Vendido: #1 de #2
+171|🎯 Desafios · #1/#2
+172|Canecas de Portugal
+173|Encomenda #1 canecas de cerâmica de Portugal e mantém o custo total abaixo de $#2.
+174|Candeeiros do Vietname
+175|Encomenda #1 candeeiros LED de secretária do Vietname por menos de $#2 no total.
+176|Sabonete artesanal da Sérvia
+177|Traz #1 caixas de sabonete artesanal da Sérvia por menos de $#2.
+178|Desafio concluído
+179|Usa as tuas estrelas para desbloquear países e mercados no teu caminho comercial.
+180|Boa
+181|A caminho · chega em cerca de #1 dias
+182|Última tentativa: $#1 – acima do orçamento. Experimenta um navio ou fornecedor mais barato.
+183|Da última vez foi de avião. Desta vez escolhe um navio.
+184|🎯 Desafio: #1 de #2 passos feitos
+185|Todos os pacotes de países, mercados e indústrias
+186|Um jogo educativo. Só dinheiro do jogo. Nenhum rendimento garantido.
+187|5 países · os camiões vão até Hamburgo ou Gdansk, depois navios
+188|Uma taça de cristal para alimentos precisa de teste de chumbo (contacto com alimentos).
+189|Toda a Europa Central · 5 países
+190|Todos os países outdoor · 5
+191|Âmbar, cerâmica e cosméticos — a Nina explica as regras reais dos EUA
+192|A Áustria não tem mar: a mercadoria vai de camião até Hamburgo (cerca de 2 dias) e depois de navio.
+193|Áustria · cristal e óleo de semente de abóbora
+194|Áustria · esquis e capacetes
+195|As mochilas precisam de um rótulo com fibras e país de origem.
+196|Antes da tua primeira encomenda da Áustria
+197|Antes da tua primeira encomenda da China
+198|Antes da tua primeira encomenda da Chéquia
+199|Antes da tua primeira encomenda da Hungria
+200|Antes da tua primeira encomenda de Itália
+201|Antes da tua primeira encomenda da Noruega
+202|Antes da tua primeira encomenda da Polónia
+203|Antes da tua primeira encomenda de Portugal
+204|Antes da tua primeira encomenda da Eslováquia
+205|Antes da tua primeira encomenda de Espanha
+206|Antes da tua primeira encomenda do Vietname
+207|Peixe em conserva é alimento: são precisos registo da fábrica na FDA, Prior Notice e rótulo em inglês.
+208|Pratos e chávenas de cerâmica tocam alimentos: nos EUA é preciso um teste de chumbo e cádmio.
+209|A China paga tarifas extra dos EUA além da tarifa normal (pode mudar).
+210|China · tendas e mochilas
+211|Cortiça, sardinhas e cerâmica — a Nina explica as regras reais dos EUA
+212|Os cosméticos precisam de registo da fábrica na FDA e listagem do produto (MoCRA).
+213|Cristal e óleo de semente de abóbora — a Nina explica as regras reais dos EUA
+214|Os enfeites de vidro checos vendem melhor de setembro a dezembro.
+215|Chéquia · enfeites de vidro e cristal
+216|Os casacos de penas têm de mostrar o enchimento real (% de penas) no rótulo.
+217|Todos os países da Europa Central, um preço
+218|Todos os países do Iberia Pro, um preço
+219|Todos os países da indústria outdoor e esqui, um preço
+220|Cada casaco precisa de rótulos de fibra, cuidados e origem (FTC).
+221|Gdansk é a capital do âmbar — o âmbar do Báltico verdadeiro precisa de um rótulo honesto.
+222|O vidro tem de ir bem embalado — o que parte é prejuízo teu.
+223|Enfeites de vidro e cristal — a Nina explica as regras reais dos EUA
+224|Os copos tocam bebidas: é preciso um teste de chumbo (contacto com alimentos).
+225|Hamburgo → Nova Iorque de navio: cerca de 11 dias.
+226|O equipamento de caminhada vende melhor de abril a setembro.
+227|Hungria · páprica, porcelana e vinho
+228|Iberia Pro · ambos os países
+229|Itália · botas de esqui e de montanha
+230|Camadas base merino e lã — a Nina explica as regras reais dos EUA
+231|Montebelluna, perto das Dolomitas, é a capital mundial das botas de esqui.
+232|As canecas tocam bebidas: é preciso um teste de chumbo e cádmio.
+233|Novo ponto no mapa · 2 produtos
+234|Novo ponto no mapa · 3 produtos
+235|A Noruega não está na UE: para jogadores da UE a mercadoria paga alfândega da UE.
+236|Noruega · camadas base merino e lã
+237|Azeite e açafrão são alimentos: registo FDA, Prior Notice e rótulo em inglês.
+238|Azeite, açafrão e azulejos — a Nina explica as regras reais dos EUA
+239|Os enfeites não são brinquedos — marca-os com «não é para crianças».
+240|Páprica, porcelana e vinho — a Nina explica as regras reais dos EUA
+241|Polónia · âmbar, cerâmica e cosméticos
+242|Chávenas e pratos de porcelana precisam de um teste de chumbo e cádmio.
+243|Portugal produz metade da cortiça do mundo — leve, impermeável e adorada como couro vegano.
+244|Portugal · cortiça, sardinhas e cerâmica
+245|O óleo de semente de abóbora é alimento: registo FDA e Prior Notice.
+246|Casacos de chuva e de penas — a Nina explica as regras reais dos EUA
+247|Vende com a tua própria marca — nada de cópias de marcas famosas.
+248|Vende com a tua própria marca outdoor — nada de cópias de marcas famosas.
+249|Vários estados dos EUA (como a Califórnia e Nova Iorque) proíbem revestimentos impermeáveis com PFAS na roupa.
+250|Os navios vão de Gdansk a Nova Iorque em cerca de 14 dias.
+251|Os navios vão de Oslo a Nova Iorque em cerca de 12 dias.
+252|Os navios vão do Porto (Leixões) a Nova Jérsia em cerca de 12 dias.
+253|Os navios vão de Valência, por Gibraltar, a Nova Jérsia em cerca de 13 dias.
+254|O calçado precisa de um rótulo com os materiais da gáspea, do forro e da sola e o país de origem.
+255|Botas de esqui e de montanha — a Nina explica as regras reais dos EUA
+256|As botas de esqui vendem melhor de novembro a fevereiro, as de montanha no verão.
+257|Os capacetes de esqui devem passar num teste de segurança (ASTM F2040 ou EN 1077) — as lojas pedem-no.
+258|Os casacos de esqui vendem melhor de novembro a fevereiro.
+259|Esquis e capacetes — a Nina explica as regras reais dos EUA
+260|Os esquis são compridos: vão de camião até Hamburgo e depois de navio.
+261|Os esquis vendem melhor de outubro a fevereiro.
+262|Eslováquia · brinquedos de madeira e vidro
+263|Peças pequenas não são permitidas em brinquedos para crianças com menos de 3 anos.
+264|Espanha é o maior produtor de azeite do mundo.
+265|Espanha · azeite, açafrão e azulejos
+266|Nos EUA as especiarias são testadas para aflatoxina e chumbo — páprica má é recusada.
+267|Tendas e mochilas — a Nina explica as regras reais dos EUA
+268|As tendas vendidas em alguns estados dos EUA precisam de teste de fogo e aviso (CPAI-84).
+269|Brinquedos para crianças com menos de 12 anos precisam de teste de laboratório e de um Children’s Product Certificate (CPC).
+270|Camião até Hamburgo, depois navio até Nova Iorque — cerca de 12 dias.
+271|Camião até Hamburgo, depois navio até Nova Iorque — cerca de 13 dias.
+272|O Tirol, nos Alpes, tem alguns dos melhores fabricantes de esquis do mundo.
+273|Tarifa dos EUA sobre produtos da Noruega: cerca de 15% no total (pode mudar).
+274|Tarifa dos EUA sobre a maioria dos produtos da UE: 15% no total (pode mudar).
+275|Vietname · casacos de chuva e de penas
+276|O vinho precisa de aprovação do rótulo TTB (COLA) e de uma licença de importador nos EUA.
+277|Brinquedos de madeira e vidro — a Nina explica as regras reais dos EUA
+278|A roupa de lã tem de dizer de que é feita — «100% merino» só se for verdade (Wool Act).
+279|A lã vende melhor de outubro a março.
+280|«Virgem extra» tem de ser verdade — compradores e laboratórios dos EUA verificam.

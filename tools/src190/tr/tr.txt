@@ -1,0 +1,281 @@
+0|Sürüm #1
+1|Deniz ürünleri $#1
+2|İberya
+3|Orta Avrupa $#1
+4|Outdoor ve kayak $#1
+5|YENİ · Africa Pro · $#1
+6|Orta Avrupa
+7|Outdoor ve kayak
+8|📰 HABERLER
+9|🪵 Mantar cüzdan · doğal mantar
+10|Gıda için FDA kaydı + Prior Notice
+11|Tabak ve fincanlar için kurşun ve kadmiyum testi
+12|Menşe ülkesi yazan İngilizce etiket
+13|FDA Prior Notice olmadan gıda
+14|Gıda temas testi olmayan seramik
+15|Ünlü markaların kopyaları
+16|Mantar hafif, doğal ve vegandır
+17|Atlantik'i kısa yoldan geçiş
+18|AB oyuncuları: AB içinde gümrük yok
+19|🫒 Natürel sızma zeytinyağı #1 ml
+20|Yağ etiketinde dürüst sınıf
+21|Sahte “natürel sızma” yağ
+22|Prior Notice olmadan gıda
+23|Zeytinyağı bütün yıl satılır
+24|Safran hafif ve değerlidir
+25|Avusturya
+26|🍷 Kristal şarap kadehleri
+27|Hamburg limanı (Viyana'dan kamyon)
+28|Kamyonla Hamburg'a, sonra gemiyle
+29|Kadehler için gıda temas testi
+30|Gıda için FDA Prior Notice
+31|Güvenli ambalajı olmayan cam
+32|Ünlü kristal markalarının kopyaları
+33|İnce cam klasik bir hediyedir
+34|Kabak çekirdeği yağı nadir bir üründür
+35|Macaristan
+36|🌶️ Tatlı Macar kırmızı biberi #1 g
+37|Hamburg limanı (Budapeşte'den kamyon)
+38|Baharat için laboratuvar testi (aflatoksin, kurşun)
+39|Şarap için TTB etiketi + ithalatçı izni
+40|Porselen için gıda temas testi
+41|Laboratuvar testi olmayan kırmızı biber
+42|TTB onayı olmayan şarap
+43|Kırmızı biber Macaristan'ın ünlü baharatıdır
+44|Tokaji dünyaca ünlü bir tatlı şaraptır
+45|Slovakya
+46|🚂 Ahşap oyuncak tren seti
+47|Hamburg limanı (Bratislava'dan kamyon)
+48|Oyuncaklar için laboratuvar testi + CPC
+49|Oyuncak kutusunda yaş uyarısı
+50|Cam için iyi ambalaj
+51|Laboratuvar testi olmayan oyuncaklar
+52|#1 yaş altı çocuklar için küçük parçalar
+53|Ünlü oyuncak markalarının kopyaları
+54|ABD'li ebeveynler ahşap oyuncakları sever
+55|Hamburg'a kısa kamyon yolculuğu
+56|Çekya
+57|🎄 El boyaması cam süsler
+58|Hamburg limanı (Prag'dan kamyon)
+59|Kristal kâseler için gıda temas testi
+60|Süslerde “Oyuncak değildir” etiketi
+61|Testsiz gıda kristali
+62|Oyuncak olarak satılan süsler
+63|Noel sezonu çok satar
+64|Bohem camının ünlü bir adı var
+65|Polonya
+66|🟠 Baltık kehribarı kolye ucu
+67|Gdańsk limanı
+68|Kozmetik için FDA listesi (MoCRA)
+69|Kupalar için kurşun testi
+70|Dürüst “gerçek kehribar” etiketi
+71|Kehribar diye satılan plastik
+72|FDA listesi olmayan kozmetik
+73|Kehribar hafif ve değerlidir
+74|Gdańsk'ın kendi deniz limanı var
+75|⛺ #1 kişilik yürüyüş çadırı
+76|Çadırlar için yangın testi + uyarı etiketi
+77|Lif ve menşe etiketi
+78|Kendi markan ve logon
+79|Ünlü outdoor markalarının kopyaları
+80|Yangın etiketi olmayan çadırlar
+81|Zorla çalıştırmayla üretilen pamuk (UFLPA)
+82|Büyük fabrikalar, düşük fiyatlar
+83|Yürüyüş ekipmanı bütün yaz satılır
+84|Kaliforniya'ya hızlı gemiler
+85|Vietnam
+86|🧥 Su geçirmez yağmurluk
+87|Ho Chi Minh Kenti limanı
+88|Etikette gerçek kaz tüyü %
+89|PFAS içermeyen yağmur kaplaması
+90|Lif + bakım + menşe etiketi
+91|Sahte kaz tüyü iddiaları
+92|Yasaklayan eyaletlerde PFAS kaplamalar
+93|Vietnam önde gelen bir mont üreticisidir
+94|Kış montları hızlı satar
+95|Kaliforniya'ya gemiler
+96|⛷️ Kayak botu · kendi markan
+97|Venedik limanı
+98|Ayakkabı malzemesi + menşe etiketi
+99|ABD ve AB numaralarıyla bedenler
+100|Ünlü kayak markalarının kopyaları
+101|Yanlış malzeme iddiaları
+102|Etiketsiz ayakkabılar
+103|Dünyaca ünlü bot üreticileri
+104|Kış ve yaz ürünleri
+105|🎿 All-mountain kayak · kendi markan
+106|Hamburg limanı (Tirol'den kamyon)
+107|Kasklar için güvenlik testi
+108|Güvenlik testi olmayan kasklar
+109|Yazın tam fiyata satılan kayaklar
+110|Alp kayaklarının harika bir adı var
+111|Çift başına yüksek fiyat
+112|Norveç
+113|🧶 Merinos yünü içlik
+114|Oslo limanı
+115|Etikette dürüst yün %
+116|Bakım etiketi (yıkama ve kurutma)
+117|Sahte “%#1 merinos” iddiaları
+118|Etiketsiz giysiler
+119|Norveç yünüyle ünlüdür
+120|Hafif ürünler, ucuz nakliye
+121|Bütün kış satılır
+122|Brezilya cevizi için aflatoksin testi
+123|Cachaça için TTB etiketi + ithalatçı izni
+124|Deri ayakkabılarda malzeme etiketi
+125|TTB onayı olmayan cachaça
+126|Ünlü ayakkabı markalarının kopyaları
+127|Kahve ve sığır eti: ek ABD gümrüğü yok
+128|Santos → New Jersey yaklaşık #1 günde
+129|Portekiz ve İspanya · ne sunduğunu ve kurallarını görmek için bir ülkeye dokun
+130|Şimdi sipariş ver
+131|#1 ülke · kamyonlar Hamburg ya da Gdańsk'a, sonra gemiler
+132|Outdoor ve kayak sektörü
+133|Ekipmanın üretildiği yerler · ❄️ insanların kaydığı yerler
+134|📰 Haberler
+135|Ocak #1
+136|🎯 Görevler
+137|⭐ Seviyeler altında · her hafta yeni hedefler, ödüller ★
+138|🎁 Her Şey paketi
+139|Her seviye, ülke, pazar ve stil eşyası tek satın alımda
+140|💬 Oyun içinde yanıtlar
+141|Custom Version: yanıtımız artık oyunda da görünüyor
+142|🏔️ Outdoor ve kayak sektörü
+143|Grönland'daki mavi yıldıza dokun · kayak, bot, mont, çadır
+144|🇵🇹 Iberia Pro
+145|Portekiz ve İspanya · zeytinyağı, mantar, sardalya
+146|🇪🇺 Orta Avrupa
+147|Avusturya, Macaristan, Slovakya, Çekya, Polonya
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · #1'nin gerçek kuralları
+150|Aralık #1
+151|🦐 Seafood Pro
+152|ABD için karides, somon, morina ve ton balığı
+153|🏆 #1 başarı
+154|⭐ Seviyeler altında
+155|🔔 Senin seçtiğin hatırlatmalar
+156|Günde en fazla bir tane, sadece işaretlediklerin
+157|Eğitici bir oyun. Sadece oyun parası.
+158|Her hafta yeni görevler. Sakin, zamanlayıcı yok – sen yokken de ilerlerler.
+159|Bütçeli bez çantalar
+160|#1 pamuklu bez çantayı toplam $#2 altına getir.
+161|Sipariş verildi
+162|Toplam $#1 altında
+163|Mal geldi
+164|Bu siparişi başlat
+165|Denizden yoga matları
+166|Hindistan'dan #1 yoga matını uçakla değil, gemiyle gönder.
+167|Gemiyle gönderildi
+168|Hızlı görev: #1 satış
+169|Panonia'da #1 ürün sat. Her satış sayılır, sen yokken de.
+170|Satılan: #1 / #2
+171|🎯 Görevler · #1/#2
+172|Portekiz'den kupalar
+173|Portekiz'den #1 seramik kupa sipariş et ve toplam maliyeti $#2 altında tut.
+174|Vietnam'dan lambalar
+175|Vietnam'dan #1 LED masa lambasını toplam $#2 altına sipariş et.
+176|Sırbistan'dan el yapımı sabun
+177|Sırbistan'dan #1 kutu el yapımı sabunu $#2 altına getir.
+178|Görev tamamlandı
+179|Ticaret yolundaki ülkelerin ve pazarların kilidini açmak için yıldızlarını kullan.
+180|Harika
+181|Yolda · yaklaşık #1 gün içinde gelir
+182|Son deneme: $#1 – bütçenin üstünde. Daha ucuz bir gemi ya da tedarikçi dene.
+183|Geçen sefer uçakla gitti. Bu kez gemi seç.
+184|🎯 Görev: #2 adımdan #1 tanesi tamam
+185|Tüm ülke, pazar ve sektör paketleri
+186|Eğitici bir oyun. Sadece oyun parası. Kazanç garanti edilmez.
+187|5 ülke · kamyonlar Hamburg ya da Gdańsk'a, sonra gemiler
+188|Gıda için kristal kâse kurşun testi ister (gıda teması).
+189|Tüm Orta Avrupa · 5 ülke
+190|Tüm outdoor ülkeleri · 5
+191|Kehribar, seramik ve kozmetik — Nina gerçek ABD kurallarını anlatıyor
+192|Avusturya'nın denizi yok: mal kamyonla Hamburg'a (yaklaşık 2 gün), sonra gemiyle gider.
+193|Avusturya · kristal cam ve kabak çekirdeği yağı
+194|Avusturya · kayak ve kask
+195|Sırt çantaları lif ve menşe ülkesi yazan bir etiket ister.
+196|Avusturya'dan ilk siparişinden önce
+197|Çin'den ilk siparişinden önce
+198|Çekya'dan ilk siparişinden önce
+199|Macaristan'dan ilk siparişinden önce
+200|İtalya'dan ilk siparişinden önce
+201|Norveç'ten ilk siparişinden önce
+202|Polonya'dan ilk siparişinden önce
+203|Portekiz'den ilk siparişinden önce
+204|Slovakya'dan ilk siparişinden önce
+205|İspanya'dan ilk siparişinden önce
+206|Vietnam'dan ilk siparişinden önce
+207|Konserve balık gıdadır: FDA tesis kaydı, Prior Notice ve İngilizce etiket gerekir.
+208|Seramik tabak ve fincanlar gıdaya değer: ABD'de kurşun ve kadmiyum testi gerekir.
+209|Çin normal gümrüğün üstüne ek ABD vergileri öder (değişebilir).
+210|Çin · çadır ve sırt çantası
+211|Mantar, sardalya ve seramik — Nina gerçek ABD kurallarını anlatıyor
+212|Kozmetik, FDA tesis kaydı ve ürün listesi ister (MoCRA).
+213|Kristal cam ve kabak çekirdeği yağı — Nina gerçek ABD kurallarını anlatıyor
+214|Çek cam süsleri en iyi eylülden aralığa kadar satılır.
+215|Çekya · cam süsler ve kristal
+216|Kaz tüyü montlar etikette gerçek dolguyu (% kaz tüyü) göstermelidir.
+217|Tüm Orta Avrupa ülkeleri, tek fiyat
+218|Iberia Pro'daki tüm ülkeler, tek fiyat
+219|Outdoor ve kayak sektöründeki tüm ülkeler, tek fiyat
+220|Her mont lif, bakım ve menşe etiketleri ister (FTC).
+221|Gdańsk kehribarın başkentidir — gerçek Baltık kehribarı dürüst bir etiket ister.
+222|Cam iyi paketlenmeli — kırılan senin zararın.
+223|Cam süsler ve kristal — Nina gerçek ABD kurallarını anlatıyor
+224|Kadehler içeceklere değer: kurşun testi (gıda teması) gerekir.
+225|Hamburg → New York gemiyle: yaklaşık 11 gün.
+226|Yürüyüş ekipmanı en iyi nisandan eylüle kadar satılır.
+227|Macaristan · kırmızı biber, porselen ve şarap
+228|Iberia Pro · iki ülke
+229|İtalya · kayak botu ve dağ botu
+230|Merinos içlik ve yün — Nina gerçek ABD kurallarını anlatıyor
+231|Dolomitler yakınındaki Montebelluna, kayak botlarının dünya başkentidir.
+232|Kupalar içeceklere değer: kurşun ve kadmiyum testi gerekir.
+233|Haritada yeni nokta · 2 ürün
+234|Haritada yeni nokta · 3 ürün
+235|Norveç AB'de değil: AB oyuncuları için mal AB gümrüğü öder.
+236|Norveç · merinos içlik ve yün
+237|Zeytinyağı ve safran gıdadır: FDA kaydı, Prior Notice ve İngilizce etiket.
+238|Zeytinyağı, safran ve fayans — Nina gerçek ABD kurallarını anlatıyor
+239|Süsler oyuncak değildir — “çocuklar için değildir” diye etiketle.
+240|Kırmızı biber, porselen ve şarap — Nina gerçek ABD kurallarını anlatıyor
+241|Polonya · kehribar, seramik ve kozmetik
+242|Porselen fincan ve tabaklar kurşun ve kadmiyum testi ister.
+243|Portekiz dünyadaki mantarın yarısını üretir — hafif, su geçirmez ve vegan deri olarak sevilir.
+244|Portekiz · mantar, sardalya ve seramik
+245|Kabak çekirdeği yağı gıdadır: FDA kaydı ve Prior Notice.
+246|Yağmurluk ve kaz tüyü montlar — Nina gerçek ABD kurallarını anlatıyor
+247|Kendi markanla sat — ünlü markaların kopyası yok.
+248|Kendi outdoor markanla sat — ünlü markaların kopyası yok.
+249|Bazı ABD eyaletleri (Kaliforniya ve New York gibi) giysilerde PFAS yağmur kaplamasını yasaklar.
+250|Gemiler Gdańsk'tan New York'a yaklaşık 14 günde gider.
+251|Gemiler Oslo'dan New York'a yaklaşık 12 günde gider.
+252|Gemiler Porto'dan (Leixões) New Jersey'ye yaklaşık 12 günde gider.
+253|Gemiler Valensiya'dan Cebelitarık üzerinden New Jersey'ye yaklaşık 13 günde gider.
+254|Ayakkabılar üst, astar ve taban malzemesini ve menşe ülkesini yazan bir etiket ister.
+255|Kayak botu ve dağ botu — Nina gerçek ABD kurallarını anlatıyor
+256|Kayak botları en iyi kasımdan şubata kadar, dağ botları yazın satılır.
+257|Kayak kaskları güvenlik testinden geçmeli (ASTM F2040 veya EN 1077) — mağazalar bunu ister.
+258|Kayak montları en iyi kasımdan şubata kadar satılır.
+259|Kayak ve kask — Nina gerçek ABD kurallarını anlatıyor
+260|Kayaklar uzundur: kamyonla Hamburg'a, sonra gemiyle gider.
+261|Kayaklar en iyi ekimden şubata kadar satılır.
+262|Slovakya · ahşap oyuncak ve cam
+263|3 yaş altı çocuklar için oyuncaklarda küçük parçalara izin verilmez.
+264|İspanya dünyanın en büyük zeytinyağı üreticisidir.
+265|İspanya · zeytinyağı, safran ve fayans
+266|ABD'de baharatlar aflatoksin ve kurşun için test edilir — kötü kırmızı biber reddedilir.
+267|Çadır ve sırt çantası — Nina gerçek ABD kurallarını anlatıyor
+268|Bazı ABD eyaletlerinde satılan çadırlar yangın testi ve uyarı etiketi ister (CPAI-84).
+269|12 yaş altı çocuklara yönelik oyuncaklar laboratuvar testi ve CPC sertifikası ister.
+270|Kamyonla Hamburg'a, sonra gemiyle New York'a — yaklaşık 12 gün.
+271|Kamyonla Hamburg'a, sonra gemiyle New York'a — yaklaşık 13 gün.
+272|Alplerdeki Tirol, dünyanın en iyi kayak üreticilerinden bazılarına sahiptir.
+273|Norveç mallarına ABD vergisi: toplam yaklaşık %15 (değişebilir).
+274|Çoğu AB malına ABD vergisi: toplam %15 (değişebilir).
+275|Vietnam · yağmurluk ve kaz tüyü mont
+276|Şarap, TTB etiket onayı (COLA) ve ABD ithalatçı izni ister.
+277|Ahşap oyuncak ve cam — Nina gerçek ABD kurallarını anlatıyor
+278|Yün giysiler neyden yapıldığını söylemeli — “%100 merinos” yalnızca doğruysa (Wool Act).
+279|Yün en iyi ekimden marta kadar satılır.
+280|“Natürel sızma” doğru olmalı — ABD'li alıcılar ve laboratuvarlar bunu kontrol eder.

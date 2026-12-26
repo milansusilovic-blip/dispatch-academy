@@ -1,0 +1,281 @@
+0|Phiên bản #1
+1|Hải sản $#1
+2|Iberia
+3|Trung Âu $#1
+4|Outdoor và trượt tuyết $#1
+5|MỚI · Africa Pro · $#1
+6|Trung Âu
+7|Outdoor và trượt tuyết
+8|📰 TIN MỚI
+9|🪵 Ví gỗ bần · bần tự nhiên
+10|Đăng ký FDA + Prior Notice cho thực phẩm
+11|Kiểm tra chì và cadmi cho đĩa và tách
+12|Nhãn tiếng Anh ghi nước xuất xứ
+13|Thực phẩm không có FDA Prior Notice
+14|Gốm không có kiểm tra tiếp xúc thực phẩm
+15|Hàng nhái thương hiệu nổi tiếng
+16|Bần nhẹ, tự nhiên và thuần chay
+17|Chuyến đi ngắn qua Đại Tây Dương
+18|Người chơi EU: trong EU không có hải quan
+19|🫒 Dầu ô liu extra virgin #1 ml
+20|Hạng trung thực trên nhãn dầu
+21|Dầu «extra virgin» giả
+22|Thực phẩm không có Prior Notice
+23|Dầu ô liu bán quanh năm
+24|Nghệ tây nhẹ và quý
+25|Áo
+26|🍷 Ly rượu vang pha lê
+27|Cảng Hamburg (xe tải từ Vienna)
+28|Xe tải đến Hamburg, rồi tàu biển
+29|Kiểm tra tiếp xúc thực phẩm cho ly
+30|FDA Prior Notice cho thực phẩm
+31|Thủy tinh không đóng gói an toàn
+32|Hàng nhái thương hiệu pha lê nổi tiếng
+33|Thủy tinh tinh xảo là món quà kinh điển
+34|Dầu hạt bí là sản phẩm hiếm
+35|Hungary
+36|🌶️ Ớt bột ngọt Hungary #1 g
+37|Cảng Hamburg (xe tải từ Budapest)
+38|Kiểm tra phòng thí nghiệm cho gia vị (aflatoxin, chì)
+39|Nhãn TTB + giấy phép nhà nhập khẩu cho rượu vang
+40|Kiểm tra tiếp xúc thực phẩm cho sứ
+41|Ớt bột không có kiểm tra phòng thí nghiệm
+42|Rượu vang không có phê duyệt TTB
+43|Ớt bột là gia vị nổi tiếng của Hungary
+44|Tokaji là rượu vang ngọt nổi tiếng thế giới
+45|Slovakia
+46|🚂 Bộ tàu hỏa đồ chơi bằng gỗ
+47|Cảng Hamburg (xe tải từ Bratislava)
+48|Kiểm tra phòng thí nghiệm + CPC cho đồ chơi
+49|Cảnh báo độ tuổi trên hộp đồ chơi
+50|Đóng gói tốt cho thủy tinh
+51|Đồ chơi không có kiểm tra phòng thí nghiệm
+52|Chi tiết nhỏ cho trẻ dưới #1 tuổi
+53|Hàng nhái thương hiệu đồ chơi nổi tiếng
+54|Phụ huynh Mỹ rất thích đồ chơi gỗ
+55|Chuyến xe tải ngắn đến Hamburg
+56|Séc
+57|🎄 Đồ trang trí thủy tinh vẽ tay
+58|Cảng Hamburg (xe tải từ Praha)
+59|Kiểm tra tiếp xúc thực phẩm cho bát pha lê
+60|Nhãn «Không phải đồ chơi» trên đồ trang trí
+61|Pha lê dùng cho thực phẩm không kiểm tra
+62|Đồ trang trí bán như đồ chơi
+63|Mùa Giáng sinh bán rất chạy
+64|Thủy tinh Bohemia có tên tuổi nổi tiếng
+65|Ba Lan
+66|🟠 Mặt dây hổ phách Baltic
+67|Cảng Gdańsk
+68|Đăng ký FDA cho mỹ phẩm (MoCRA)
+69|Kiểm tra chì cho cốc
+70|Nhãn trung thực «hổ phách thật»
+71|Nhựa bán như hổ phách
+72|Mỹ phẩm không có đăng ký FDA
+73|Hổ phách nhẹ và quý
+74|Gdańsk có cảng biển riêng
+75|⛺ Lều leo núi #1 người
+76|Kiểm tra chống cháy + nhãn cảnh báo cho lều
+77|Nhãn ghi chất liệu và xuất xứ
+78|Thương hiệu và logo của riêng bạn
+79|Hàng nhái thương hiệu outdoor nổi tiếng
+80|Lều không có nhãn chống cháy
+81|Bông từ lao động cưỡng bức (UFLPA)
+82|Nhà máy lớn, giá thấp
+83|Đồ leo núi bán chạy cả mùa hè
+84|Tàu nhanh đến California
+85|Việt Nam
+86|🧥 Áo mưa chống thấm nước
+87|Cảng TP. Hồ Chí Minh
+88|% lông vũ thật trên nhãn
+89|Lớp chống mưa không có PFAS
+90|Nhãn chất liệu + bảo quản + xuất xứ
+91|Quảng cáo sai về lông vũ
+92|Lớp phủ PFAS ở các bang cấm
+93|Việt Nam là nhà sản xuất áo khoác hàng đầu
+94|Mùa đông áo khoác bán nhanh
+95|Tàu đến California
+96|⛷️ Giày trượt tuyết · thương hiệu của bạn
+97|Cảng Venice
+98|Nhãn chất liệu giày + xuất xứ
+99|Cỡ theo số Mỹ và EU
+100|Hàng nhái thương hiệu trượt tuyết nổi tiếng
+101|Quảng cáo sai về chất liệu
+102|Giày không có nhãn
+103|Nhà làm giày nổi tiếng thế giới
+104|Sản phẩm mùa đông và mùa hè
+105|🎿 Ván trượt all-mountain · thương hiệu của bạn
+106|Cảng Hamburg (xe tải từ Tyrol)
+107|Kiểm tra an toàn cho mũ bảo hiểm
+108|Mũ bảo hiểm không có kiểm tra an toàn
+109|Ván trượt mùa hè giá đầy đủ
+110|Ván trượt Alps có tên tuổi lớn
+111|Giá cao mỗi đôi
+112|Na Uy
+113|🧶 Áo giữ nhiệt len merino
+114|Cảng Oslo
+115|% len trung thực trên nhãn
+116|Nhãn bảo quản (giặt và sấy)
+117|Quảng cáo sai «#1% merino»
+118|Quần áo không có nhãn
+119|Na Uy nổi tiếng về len
+120|Hàng nhẹ, vận chuyển rẻ
+121|Bán chạy cả mùa đông
+122|Kiểm tra aflatoxin cho hạt Brazil
+123|Nhãn TTB + giấy phép nhà nhập khẩu cho cachaça
+124|Nhãn chất liệu trên giày da
+125|Cachaça không có phê duyệt TTB
+126|Hàng nhái thương hiệu giày nổi tiếng
+127|Cà phê và thịt bò: không có thuế bổ sung của Mỹ
+128|Santos → New Jersey trong khoảng #1 ngày
+129|Bồ Đào Nha và Tây Ban Nha · chạm vào một nước để xem nước đó có gì và quy định ra sao
+130|Đặt hàng ngay
+131|#1 nước · xe tải đến Hamburg hoặc Gdańsk, rồi tàu biển
+132|Ngành outdoor và trượt tuyết
+133|Nơi làm ra đồ dùng · ❄️ nơi mọi người trượt tuyết
+134|📰 Tin mới
+135|Tháng 1 năm #1
+136|🎯 Thử thách
+137|Dưới ⭐ Cấp độ · mục tiêu mới mỗi tuần, thưởng bằng ★
+138|🎁 Gói Tất cả
+139|Mọi cấp độ, quốc gia, thị trường và vật phẩm phong cách trong một lần mua
+140|💬 Trả lời ngay trong game
+141|Custom Version: câu trả lời của chúng tôi giờ cũng hiện trong game
+142|🏔️ Ngành outdoor và trượt tuyết
+143|Chạm vào ngôi sao xanh trên Greenland · ván trượt, giày, áo khoác, lều
+144|🇵🇹 Iberia Pro
+145|Bồ Đào Nha và Tây Ban Nha · dầu ô liu, bần, cá mòi
+146|🇪🇺 Trung Âu
+147|Áo, Hungary, Slovakia, Séc, Ba Lan
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · quy định thật năm #1
+150|Tháng 12 năm #1
+151|🦐 Seafood Pro
+152|Tôm, cá hồi, cá tuyết và cá ngừ cho Mỹ
+153|🏆 #1 thành tích
+154|Dưới ⭐ Cấp độ
+155|🔔 Lời nhắc do bạn chọn
+156|Tối đa một lần mỗi ngày, chỉ những gì bạn đánh dấu
+157|Game học tập. Chỉ dùng tiền trong game.
+158|Thử thách mới mỗi tuần. Nhẹ nhàng, không đếm giờ – vẫn tiến triển khi bạn vắng mặt.
+159|Túi vải tiết kiệm
+160|Nhập #1 túi vải cotton với tổng dưới $#2.
+161|Đã đặt hàng
+162|Tổng dưới $#1
+163|Hàng đã đến
+164|Bắt đầu đơn này
+165|Thảm yoga đường biển
+166|Gửi #1 thảm yoga từ Ấn Độ bằng tàu, không phải máy bay.
+167|Đã gửi bằng tàu
+168|Nhiệm vụ nhanh: #1 lượt bán
+169|Bán #1 món ở Panonia. Mỗi lượt bán đều được tính, kể cả khi bạn vắng mặt.
+170|Đã bán: #1 / #2
+171|🎯 Thử thách · #1/#2
+172|Cốc từ Bồ Đào Nha
+173|Đặt #1 cốc gốm từ Bồ Đào Nha và giữ tổng chi phí dưới $#2.
+174|Đèn từ Việt Nam
+175|Đặt #1 đèn bàn LED từ Việt Nam với tổng dưới $#2.
+176|Xà phòng thủ công từ Serbia
+177|Nhập #1 hộp xà phòng thủ công từ Serbia dưới $#2.
+178|Hoàn thành thử thách
+179|Dùng sao để mở khóa các nước và thị trường trên con đường thương mại của bạn.
+180|Tuyệt
+181|Đang trên đường · đến sau khoảng #1 ngày
+182|Lần thử trước: $#1 – vượt ngân sách. Hãy thử tàu hoặc nhà cung cấp rẻ hơn.
+183|Lần trước đi máy bay. Lần này hãy chọn tàu.
+184|🎯 Thử thách: xong #1/#2 bước
+185|Mọi gói quốc gia, thị trường và ngành
+186|Game học tập. Chỉ dùng tiền trong game. Không đảm bảo thu nhập.
+187|5 nước · xe tải đến Hamburg hoặc Gdańsk, rồi tàu biển
+188|Bát pha lê đựng thực phẩm cần kiểm tra chì (tiếp xúc thực phẩm).
+189|Toàn bộ Trung Âu · 5 nước
+190|Tất cả các nước outdoor · 5
+191|Hổ phách, gốm và mỹ phẩm — Nina giải thích quy định thật của Mỹ
+192|Áo không có biển: hàng đi xe tải đến Hamburg (khoảng 2 ngày), rồi đi tàu.
+193|Áo · pha lê và dầu hạt bí
+194|Áo · ván trượt và mũ bảo hiểm
+195|Ba lô cần nhãn ghi chất liệu và nước xuất xứ.
+196|Trước đơn hàng đầu tiên từ Áo
+197|Trước đơn hàng đầu tiên từ Trung Quốc
+198|Trước đơn hàng đầu tiên từ Séc
+199|Trước đơn hàng đầu tiên từ Hungary
+200|Trước đơn hàng đầu tiên từ Ý
+201|Trước đơn hàng đầu tiên từ Na Uy
+202|Trước đơn hàng đầu tiên từ Ba Lan
+203|Trước đơn hàng đầu tiên từ Bồ Đào Nha
+204|Trước đơn hàng đầu tiên từ Slovakia
+205|Trước đơn hàng đầu tiên từ Tây Ban Nha
+206|Trước đơn hàng đầu tiên từ Việt Nam
+207|Cá đóng hộp là thực phẩm: cần đăng ký cơ sở với FDA, Prior Notice và nhãn tiếng Anh.
+208|Đĩa và tách gốm chạm vào thức ăn: ở Mỹ cần kiểm tra chì và cadmi.
+209|Trung Quốc chịu thêm thuế của Mỹ ngoài thuế thông thường (có thể thay đổi).
+210|Trung Quốc · lều và ba lô
+211|Bần, cá mòi và gốm — Nina giải thích quy định thật của Mỹ
+212|Mỹ phẩm cần đăng ký cơ sở với FDA và khai báo sản phẩm (MoCRA).
+213|Pha lê và dầu hạt bí — Nina giải thích quy định thật của Mỹ
+214|Đồ trang trí thủy tinh Séc bán chạy nhất từ tháng 9 đến tháng 12.
+215|Séc · đồ trang trí thủy tinh và pha lê
+216|Áo lông vũ phải ghi đúng ruột thật (% lông vũ) trên nhãn.
+217|Tất cả các nước Trung Âu, một giá
+218|Tất cả các nước trong Iberia Pro, một giá
+219|Tất cả các nước trong ngành outdoor và trượt tuyết, một giá
+220|Mỗi áo khoác cần nhãn chất liệu, bảo quản và xuất xứ (FTC).
+221|Gdańsk là thủ đô hổ phách — hổ phách Baltic thật cần nhãn trung thực.
+222|Thủy tinh phải đóng gói kỹ — vỡ là bạn chịu lỗ.
+223|Đồ trang trí thủy tinh và pha lê — Nina giải thích quy định thật của Mỹ
+224|Ly chạm vào đồ uống: cần kiểm tra chì (tiếp xúc thực phẩm).
+225|Hamburg → New York bằng tàu: khoảng 11 ngày.
+226|Đồ leo núi bán chạy nhất từ tháng 4 đến tháng 9.
+227|Hungary · ớt bột, sứ và rượu vang
+228|Iberia Pro · cả hai nước
+229|Ý · giày trượt tuyết và giày leo núi
+230|Áo giữ nhiệt merino và len — Nina giải thích quy định thật của Mỹ
+231|Montebelluna gần dãy Dolomites là thủ đô giày trượt tuyết của thế giới.
+232|Cốc chạm vào đồ uống: cần kiểm tra chì và cadmi.
+233|Điểm mới trên bản đồ · 2 sản phẩm
+234|Điểm mới trên bản đồ · 3 sản phẩm
+235|Na Uy không thuộc EU: với người chơi EU, hàng phải đóng thuế hải quan EU.
+236|Na Uy · áo giữ nhiệt merino và len
+237|Dầu ô liu và nghệ tây là thực phẩm: đăng ký FDA, Prior Notice và nhãn tiếng Anh.
+238|Dầu ô liu, nghệ tây và gạch ốp — Nina giải thích quy định thật của Mỹ
+239|Đồ trang trí không phải đồ chơi — hãy ghi «không dành cho trẻ em».
+240|Ớt bột, sứ và rượu vang — Nina giải thích quy định thật của Mỹ
+241|Ba Lan · hổ phách, gốm và mỹ phẩm
+242|Tách và đĩa sứ cần kiểm tra chì và cadmi.
+243|Bồ Đào Nha làm ra một nửa lượng bần của thế giới — nhẹ, chống nước và được ưa chuộng như da thuần chay.
+244|Bồ Đào Nha · bần, cá mòi và gốm
+245|Dầu hạt bí là thực phẩm: đăng ký FDA và Prior Notice.
+246|Áo mưa và áo lông vũ — Nina giải thích quy định thật của Mỹ
+247|Bán bằng thương hiệu của riêng bạn — không nhái thương hiệu nổi tiếng.
+248|Bán bằng thương hiệu outdoor của riêng bạn — không nhái thương hiệu nổi tiếng.
+249|Một số bang của Mỹ (như California và New York) cấm lớp chống mưa PFAS trên quần áo.
+250|Tàu đi từ Gdańsk đến New York trong khoảng 14 ngày.
+251|Tàu đi từ Oslo đến New York trong khoảng 12 ngày.
+252|Tàu đi từ Porto (Leixões) đến New Jersey trong khoảng 12 ngày.
+253|Tàu đi từ Valencia qua Gibraltar đến New Jersey trong khoảng 13 ngày.
+254|Giày cần nhãn ghi chất liệu mũ giày, lót, đế và nước xuất xứ.
+255|Giày trượt tuyết và giày leo núi — Nina giải thích quy định thật của Mỹ
+256|Giày trượt tuyết bán chạy nhất từ tháng 11 đến tháng 2, giày leo núi vào mùa hè.
+257|Mũ trượt tuyết nên đạt kiểm tra an toàn (ASTM F2040 hoặc EN 1077) — cửa hàng yêu cầu.
+258|Áo trượt tuyết bán chạy nhất từ tháng 11 đến tháng 2.
+259|Ván trượt và mũ bảo hiểm — Nina giải thích quy định thật của Mỹ
+260|Ván trượt dài: đi xe tải đến Hamburg, rồi đi tàu.
+261|Ván trượt bán chạy nhất từ tháng 10 đến tháng 2.
+262|Slovakia · đồ chơi gỗ và thủy tinh
+263|Không được có chi tiết nhỏ trong đồ chơi cho trẻ dưới 3 tuổi.
+264|Tây Ban Nha là nước sản xuất dầu ô liu lớn nhất thế giới.
+265|Tây Ban Nha · dầu ô liu, nghệ tây và gạch ốp
+266|Ở Mỹ gia vị được kiểm tra aflatoxin và chì — ớt bột kém sẽ bị từ chối.
+267|Lều và ba lô — Nina giải thích quy định thật của Mỹ
+268|Lều bán ở một số bang của Mỹ cần kiểm tra chống cháy và nhãn cảnh báo (CPAI-84).
+269|Đồ chơi cho trẻ dưới 12 tuổi cần kiểm tra phòng thí nghiệm và chứng nhận CPC.
+270|Xe tải đến Hamburg, rồi tàu đến New York — khoảng 12 ngày.
+271|Xe tải đến Hamburg, rồi tàu đến New York — khoảng 13 ngày.
+272|Tyrol trên dãy Alps có một số nhà làm ván trượt tốt nhất thế giới.
+273|Thuế Mỹ với hàng từ Na Uy: tổng khoảng 15% (có thể thay đổi).
+274|Thuế Mỹ với phần lớn hàng EU: tổng 15% (có thể thay đổi).
+275|Việt Nam · áo mưa và áo lông vũ
+276|Rượu vang cần phê duyệt nhãn TTB (COLA) và giấy phép nhà nhập khẩu Mỹ.
+277|Đồ chơi gỗ và thủy tinh — Nina giải thích quy định thật của Mỹ
+278|Quần áo len phải ghi làm từ gì — «100% merino» chỉ khi đúng sự thật (Wool Act).
+279|Len bán chạy nhất từ tháng 10 đến tháng 3.
+280|«Extra virgin» phải là thật — người mua và phòng thí nghiệm ở Mỹ đều kiểm tra.

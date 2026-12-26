@@ -1,0 +1,281 @@
+0|Versioni #1
+1|Fruta deti $#1
+2|Iberia
+3|Evropa Qendrore $#1
+4|Outdoor dhe ski $#1
+5|E RE · Africa Pro · $#1
+6|Evropa Qendrore
+7|Outdoor dhe ski
+8|📰 LAJME
+9|🪵 Portofol prej tape · tapë natyrale
+10|Regjistrim FDA + Prior Notice për ushqimin
+11|Test plumbi dhe kadmiumi për pjata dhe filxhanë
+12|Etiketë në anglisht me vendin e origjinës
+13|Ushqim pa FDA Prior Notice
+14|Qeramikë pa test kontakti me ushqimin
+15|Kopje të markave të njohura
+16|Tapa është e lehtë, natyrale dhe vegane
+17|Udhëtim i shkurtër përmes Atlantikut
+18|Lojtarët e BE-së: brenda BE-së nuk ka doganë
+19|🫒 Vaj ulliri ekstra i virgjër #1 ml
+20|Klasë e ndershme në etiketën e vajit
+21|Vaj i rremë «ekstra i virgjër»
+22|Ushqim pa Prior Notice
+23|Vaji i ullirit shitet gjithë vitin
+24|Shafrani është i lehtë dhe i vlefshëm
+25|Austria
+26|🍷 Gota vere prej kristali
+27|Porti i Hamburgut (kamion nga Vjena)
+28|Me kamion deri në Hamburg, pastaj me anije
+29|Test kontakti me ushqimin për gotat
+30|FDA Prior Notice për ushqimin
+31|Xham pa paketim të sigurt
+32|Kopje të markave të njohura të kristalit
+33|Xhami i hollë është dhuratë klasike
+34|Vaji i farave të kungullit është produkt i rrallë
+35|Hungaria
+36|🌶️ Spec i ëmbël hungarez #1 g
+37|Porti i Hamburgut (kamion nga Budapesti)
+38|Test laboratori për erëzat (aflatoksinë, plumb)
+39|Etiketë TTB + leje importuesi për verën
+40|Test kontakti me ushqimin për porcelanin
+41|Spec pa test laboratori
+42|Verë pa miratim TTB
+43|Speci është erëza e famshme e Hungarisë
+44|Tokaji është verë e ëmbël e njohur në botë
+45|Sllovakia
+46|🚂 Tren lodër prej druri
+47|Porti i Hamburgut (kamion nga Bratislava)
+48|Test laboratori + CPC për lodrat
+49|Paralajmërim moshe në kutinë e lodrës
+50|Paketim i mirë për xhamin
+51|Lodra pa test laboratori
+52|Pjesë të vogla për fëmijë nën #1 vjeç
+53|Kopje të markave të njohura të lodrave
+54|Prindërit amerikanë i duan lodrat prej druri
+55|Udhëtim i shkurtër me kamion deri në Hamburg
+56|Çekia
+57|🎄 Zbukurime xhami të pikturuara me dorë
+58|Porti i Hamburgut (kamion nga Praga)
+59|Test kontakti me ushqimin për tasat prej kristali
+60|Etiketë «Nuk është lodër» te zbukurimet
+61|Kristal për ushqim pa test
+62|Zbukurime të shitura si lodra
+63|Sezoni i Krishtlindjeve shet shumë
+64|Xhami bohemian ka emër të famshëm
+65|Polonia
+66|🟠 Varëse prej qelibari baltik
+67|Porti i Gdańsk-ut
+68|Regjistrim FDA për kozmetikën (MoCRA)
+69|Test plumbi për filxhanët
+70|Etiketë e ndershme «qelibar i vërtetë»
+71|Plastikë e shitur si qelibar
+72|Kozmetikë pa regjistrim FDA
+73|Qelibari është i lehtë dhe i vlefshëm
+74|Gdańsk-u ka portin e vet detar
+75|⛺ Çadër ecjeje për #1 persona
+76|Test zjarri + paralajmërim për çadrat
+77|Etiketë me fibrat dhe origjinën
+78|Marka dhe logoja jote
+79|Kopje të markave të njohura outdoor
+80|Çadra pa etiketë zjarri
+81|Pambuk nga puna e detyruar (UFLPA)
+82|Fabrika të mëdha, çmime të ulëta
+83|Pajisjet e ecjes shiten gjithë verën
+84|Anije të shpejta për në Kaliforni
+85|Vietnami
+86|🧥 Xhaketë shiu e papërshkueshme
+87|Porti i qytetit Ho Chi Minh
+88|% e vërtetë e pendës në etiketë
+89|Shtresë kundër shiut pa PFAS
+90|Etiketë: fibër + kujdes + origjinë
+91|Pretendime të rreme për pendën
+92|Shtresa PFAS në shtetet që i ndalojnë
+93|Vietnami është prodhues kryesor xhaketash
+94|Dimri shet xhaketa shpejt
+95|Anije për në Kaliforni
+96|⛷️ Këpucë ski · marka jote
+97|Porti i Venecias
+98|Etiketë: materiali i këpucës + origjina
+99|Masa në numra SHBA dhe BE
+100|Kopje të markave të njohura të skive
+101|Pretendime të rreme për materialin
+102|Këpucë pa etiketë
+103|Prodhues këpucësh të njohur në botë
+104|Produkte dimri dhe vere
+105|🎿 Ski all-mountain · marka jote
+106|Porti i Hamburgut (kamion nga Tiroli)
+107|Test sigurie për helmetat
+108|Helmeta pa test sigurie
+109|Ski në verë me çmim të plotë
+110|Skitë alpine kanë emër të shkëlqyer
+111|Çmim i lartë për palë
+112|Norvegjia
+113|🧶 Shtresë bazë prej leshi merino
+114|Porti i Oslos
+115|% e ndershme e leshit në etiketë
+116|Etiketë kujdesi (larje dhe tharje)
+117|Pretendime të rreme «#1% merino»
+118|Rroba pa etiketë
+119|Norvegjia është e famshme për leshin
+120|Produkte të lehta, transport i lirë
+121|Shitet gjithë dimrin
+122|Test aflatoksine për arrat braziliane
+123|Etiketë TTB + leje importuesi për cachaça
+124|Etiketë materiali te këpucët prej lëkure
+125|Cachaça pa miratim TTB
+126|Kopje të markave të njohura të këpucëve
+127|Kafeja dhe mishi i lopës: pa tarifë shtesë SHBA
+128|Santos → New Jersey për rreth #1 ditë
+129|Portugalia dhe Spanja · prek një vend për të parë çfarë ofron dhe rregullat e tij
+130|Porosit tani
+131|#1 vende · kamionët shkojnë në Hamburg ose Gdańsk, pastaj anijet
+132|Industria outdoor dhe ski
+133|Ku bëhen pajisjet · ❄️ ku bëjnë njerëzit ski
+134|📰 Lajme
+135|Janar #1
+136|🎯 Sfida
+137|Nën ⭐ Nivelet · qëllime të reja çdo javë, shpërblime në ★
+138|🎁 Paketa Gjithçka
+139|Çdo nivel, vend, treg dhe objekt stili në një blerje
+140|💬 Përgjigje brenda lojës
+141|Custom Version: përgjigjja jonë tani shfaqet edhe në lojë
+142|🏔️ Industria outdoor dhe ski
+143|Prek yllin blu në Grenlandë · ski, këpucë, xhaketa, çadra
+144|🇵🇹 Iberia Pro
+145|Portugalia dhe Spanja · vaj ulliri, tapë, sardele
+146|🇪🇺 Evropa Qendrore
+147|Austria, Hungaria, Sllovakia, Çekia, Polonia
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · rregulla reale të #1
+150|Dhjetor #1
+151|🦐 Seafood Pro
+152|Karkaleca, salmon, merluc dhe ton për SHBA-në
+153|🏆 #1 arritje
+154|Nën ⭐ Nivelet
+155|🔔 Kujtesa që zgjedh ti
+156|Më së shumti një në ditë, vetëm ato që shënon
+157|Lojë edukative. Vetëm para të lojës.
+158|Sfida të reja çdo javë. Qetë, pa kohëmatës – ecin përpara edhe kur s’je këtu.
+159|Çanta pëlhure me buxhet
+160|Sill #1 çanta pambuku për më pak se $#2 gjithsej.
+161|Porosia u bë
+162|Gjithsej nën $#1
+163|Malli mbërriti
+164|Fillo këtë porosi
+165|Shtroja joge me det
+166|Dërgo #1 shtroja joge nga India me anije, jo me avion.
+167|Dërguar me anije
+168|Detyrë e shpejtë: #1 shitje
+169|Shit #1 artikuj në Panonia. Çdo shitje llogaritet, edhe kur s’je këtu.
+170|Shitur: #1 nga #2
+171|🎯 Sfida · #1/#2
+172|Filxhanë nga Portugalia
+173|Porosit #1 filxhanë qeramike nga Portugalia dhe mbaje koston totale nën $#2.
+174|Llamba nga Vietnami
+175|Porosit #1 llamba tavoline LED nga Vietnami për më pak se $#2 gjithsej.
+176|Sapun i punuar me dorë nga Serbia
+177|Sill #1 kuti sapun të punuar me dorë nga Serbia për më pak se $#2.
+178|Sfida u krye
+179|Përdor yjet e tu për të hapur vende dhe tregje në rrugën tënde tregtare.
+180|Shkëlqyeshëm
+181|Në rrugë · mbërrin për rreth #1 ditë
+182|Prova e fundit: $#1 – mbi buxhet. Provo një anije ose furnitor më të lirë.
+183|Herën e kaluar shkoi me avion. Këtë herë zgjidh anijen.
+184|🎯 Sfida: #1 nga #2 hapa të bëra
+185|Çdo paketë vendesh, tregjesh dhe industrish
+186|Lojë edukative. Vetëm para të lojës. Asnjë fitim i garantuar.
+187|5 vende · kamionët shkojnë në Hamburg ose Gdańsk, pastaj anijet
+188|Një tas kristali për ushqim kërkon test plumbi (kontakt me ushqimin).
+189|E gjithë Evropa Qendrore · 5 vende
+190|Të gjitha vendet outdoor · 5
+191|Qelibar, qeramikë dhe kozmetikë — Nina shpjegon rregullat e vërteta të SHBA-së
+192|Austria nuk ka det: malli shkon me kamion në Hamburg (rreth 2 ditë), pastaj me anije.
+193|Austria · xham kristali dhe vaj farash kungulli
+194|Austria · ski dhe helmeta
+195|Çantat e shpinës kërkojnë etiketë me fibrat dhe vendin e origjinës.
+196|Para porosisë së parë nga Austria
+197|Para porosisë së parë nga Kina
+198|Para porosisë së parë nga Çekia
+199|Para porosisë së parë nga Hungaria
+200|Para porosisë së parë nga Italia
+201|Para porosisë së parë nga Norvegjia
+202|Para porosisë së parë nga Polonia
+203|Para porosisë së parë nga Portugalia
+204|Para porosisë së parë nga Sllovakia
+205|Para porosisë së parë nga Spanja
+206|Para porosisë së parë nga Vietnami
+207|Peshku në kanaçe është ushqim: duhen regjistrim i fabrikës në FDA, Prior Notice dhe etiketë në anglisht.
+208|Pjatat dhe filxhanët qeramikë prekin ushqimin: në SHBA duhet test plumbi dhe kadmiumi.
+209|Kina paguan tarifa shtesë të SHBA-së mbi doganën normale (mund të ndryshojë).
+210|Kina · çadra dhe çanta shpine
+211|Tapë, sardele dhe qeramikë — Nina shpjegon rregullat e vërteta të SHBA-së
+212|Kozmetika kërkon regjistrim të fabrikës në FDA dhe listim të produktit (MoCRA).
+213|Xham kristali dhe vaj farash kungulli — Nina shpjegon rregullat e vërteta të SHBA-së
+214|Zbukurimet çeke prej xhami shiten më mirë nga shtatori në dhjetor.
+215|Çekia · zbukurime xhami dhe kristal
+216|Xhaketat me pendë duhet të tregojnë mbushjen e vërtetë (% pendë) në etiketë.
+217|Të gjitha vendet e Evropës Qendrore, një çmim
+218|Të gjitha vendet në Iberia Pro, një çmim
+219|Të gjitha vendet e industrisë outdoor dhe ski, një çmim
+220|Çdo xhaketë kërkon etiketa fibre, kujdesi dhe origjine (FTC).
+221|Gdańsk-u është kryeqyteti i qelibarit — qelibari baltik i vërtetë kërkon etiketë të ndershme.
+222|Xhami duhet paketuar mirë — ajo që thyhet është humbja jote.
+223|Zbukurime xhami dhe kristal — Nina shpjegon rregullat e vërteta të SHBA-së
+224|Gotat prekin pijet: duhet test plumbi (kontakt me ushqimin).
+225|Hamburg → New York me anije: rreth 11 ditë.
+226|Pajisjet e ecjes shiten më mirë nga prilli në shtator.
+227|Hungaria · spec, porcelan dhe verë
+228|Iberia Pro · të dy vendet
+229|Italia · këpucë ski dhe këpucë mali
+230|Shtresa bazë merino dhe lesh — Nina shpjegon rregullat e vërteta të SHBA-së
+231|Montebelluna pranë Dolomiteve është kryeqyteti botëror i këpucëve të skive.
+232|Filxhanët prekin pijet: duhet test plumbi dhe kadmiumi.
+233|Pikë e re në hartë · 2 produkte
+234|Pikë e re në hartë · 3 produkte
+235|Norvegjia nuk është në BE: për lojtarët e BE-së malli paguan doganë të BE-së.
+236|Norvegjia · shtresa bazë merino dhe lesh
+237|Vaji i ullirit dhe shafrani janë ushqim: regjistrim FDA, Prior Notice dhe etiketë në anglisht.
+238|Vaj ulliri, shafran dhe pllaka — Nina shpjegon rregullat e vërteta të SHBA-së
+239|Zbukurimet nuk janë lodra — shëno «jo për fëmijë».
+240|Spec, porcelan dhe verë — Nina shpjegon rregullat e vërteta të SHBA-së
+241|Polonia · qelibar, qeramikë dhe kozmetikë
+242|Filxhanët dhe pjatat prej porcelani kërkojnë test plumbi dhe kadmiumi.
+243|Portugalia prodhon gjysmën e tapës në botë — e lehtë, e papërshkueshme dhe e dashur si lëkurë vegane.
+244|Portugalia · tapë, sardele dhe qeramikë
+245|Vaji i farave të kungullit është ushqim: regjistrim FDA dhe Prior Notice.
+246|Xhaketa shiu dhe xhaketa me pendë — Nina shpjegon rregullat e vërteta të SHBA-së
+247|Shit me markën tënde — pa kopje të markave të njohura.
+248|Shit me markën tënde outdoor — pa kopje të markave të njohura.
+249|Disa shtete të SHBA-së (si Kalifornia dhe New York) ndalojnë shtresat kundër shiut me PFAS te rrobat.
+250|Anijet shkojnë nga Gdańsk në New York për rreth 14 ditë.
+251|Anijet shkojnë nga Oslo në New York për rreth 12 ditë.
+252|Anijet shkojnë nga Porto (Leixões) në New Jersey për rreth 12 ditë.
+253|Anijet shkojnë nga Valencia përmes Gjibraltarit në New Jersey për rreth 13 ditë.
+254|Këpucët kërkojnë etiketë me materialet e sipërme, të astarit dhe të shollës dhe vendin e origjinës.
+255|Këpucë ski dhe këpucë mali — Nina shpjegon rregullat e vërteta të SHBA-së
+256|Këpucët e skive shiten më mirë nga nëntori në shkurt, ato të malit në verë.
+257|Helmetat e skive duhet të kalojnë test sigurie (ASTM F2040 ose EN 1077) — dyqanet e kërkojnë.
+258|Xhaketat e skive shiten më mirë nga nëntori në shkurt.
+259|Ski dhe helmeta — Nina shpjegon rregullat e vërteta të SHBA-së
+260|Skitë janë të gjata: shkojnë me kamion në Hamburg, pastaj me anije.
+261|Skitë shiten më mirë nga tetori në shkurt.
+262|Sllovakia · lodra druri dhe xham
+263|Pjesët e vogla nuk lejohen në lodrat për fëmijë nën 3 vjeç.
+264|Spanja është prodhuesi më i madh i vajit të ullirit në botë.
+265|Spanja · vaj ulliri, shafran dhe pllaka
+266|Në SHBA erëzat testohen për aflatoksinë dhe plumb — speci i keq refuzohet.
+267|Çadra dhe çanta shpine — Nina shpjegon rregullat e vërteta të SHBA-së
+268|Çadrat e shitura në disa shtete të SHBA-së kërkojnë test zjarri dhe etiketë paralajmërimi (CPAI-84).
+269|Lodrat për fëmijë nën 12 vjeç kërkojnë test laboratori dhe certifikatë CPC.
+270|Me kamion deri në Hamburg, pastaj me anije në New York — rreth 12 ditë.
+271|Me kamion deri në Hamburg, pastaj me anije në New York — rreth 13 ditë.
+272|Tiroli në Alpe ka disa nga prodhuesit më të mirë të skive në botë.
+273|Tarifa e SHBA-së për mallrat nga Norvegjia: rreth 15% gjithsej (mund të ndryshojë).
+274|Tarifa e SHBA-së për shumicën e mallrave të BE-së: 15% gjithsej (mund të ndryshojë).
+275|Vietnami · xhaketa shiu dhe xhaketa me pendë
+276|Vera kërkon miratim të etiketës TTB (COLA) dhe leje importuesi në SHBA.
+277|Lodra druri dhe xham — Nina shpjegon rregullat e vërteta të SHBA-së
+278|Rrobat prej leshi duhet të thonë nga çfarë janë bërë — «100% merino» vetëm nëse është e vërtetë (Wool Act).
+279|Leshi shitet më mirë nga tetori në mars.
+280|«Ekstra i virgjër» duhet të jetë i vërtetë — blerësit dhe laboratorët e SHBA-së e kontrollojnë.

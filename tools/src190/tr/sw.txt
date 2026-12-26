@@ -1,0 +1,281 @@
+0|Toleo #1
+1|Vyakula vya baharini $#1
+2|Iberia
+3|Ulaya ya Kati $#1
+4|Outdoor na ski $#1
+5|MPYA · Africa Pro · $#1
+6|Ulaya ya Kati
+7|Outdoor na ski
+8|📰 HABARI
+9|🪵 Pochi ya kizibo · kizibo asilia
+10|Usajili wa FDA + Prior Notice kwa chakula
+11|Jaribio la risasi na kadimiamu kwa sahani na vikombe
+12|Lebo ya Kiingereza yenye nchi ya asili
+13|Chakula bila FDA Prior Notice
+14|Kauri bila jaribio la kugusa chakula
+15|Nakala za chapa maarufu
+16|Kizibo ni chepesi, asilia na cha vegan
+17|Safari fupi kuvuka Atlantiki
+18|Wachezaji wa EU: ndani ya EU hakuna forodha
+19|🫒 Mafuta ya zeituni extra virgin #1 ml
+20|Daraja la kweli kwenye lebo ya mafuta
+21|Mafuta bandia ya «extra virgin»
+22|Chakula bila Prior Notice
+23|Mafuta ya zeituni huuzwa mwaka mzima
+24|Zafarani ni nyepesi na yenye thamani
+25|Austria
+26|🍷 Glasi za mvinyo za kioo
+27|Bandari ya Hamburg (lori kutoka Vienna)
+28|Lori hadi Hamburg, kisha meli
+29|Jaribio la kugusa chakula kwa glasi
+30|FDA Prior Notice kwa chakula
+31|Kioo bila ufungaji salama
+32|Nakala za chapa maarufu za kioo
+33|Kioo laini ni zawadi ya kawaida
+34|Mafuta ya mbegu za maboga ni bidhaa adimu
+35|Hungaria
+36|🌶️ Paprika tamu ya Hungaria #1 g
+37|Bandari ya Hamburg (lori kutoka Budapest)
+38|Jaribio la maabara kwa viungo (aflatoksini, risasi)
+39|Lebo ya TTB + kibali cha mwagizaji kwa mvinyo
+40|Jaribio la kugusa chakula kwa porselini
+41|Paprika bila jaribio la maabara
+42|Mvinyo bila idhini ya TTB
+43|Paprika ni kiungo maarufu cha Hungaria
+44|Tokaji ni mvinyo mtamu maarufu duniani
+45|Slovakia
+46|🚂 Treni ya kuchezea ya mbao
+47|Bandari ya Hamburg (lori kutoka Bratislava)
+48|Jaribio la maabara + CPC kwa vinyago
+49|Onyo la umri kwenye boksi la kinyago
+50|Ufungaji mzuri kwa kioo
+51|Vinyago bila jaribio la maabara
+52|Vipande vidogo kwa watoto chini ya miaka #1
+53|Nakala za chapa maarufu za vinyago
+54|Wazazi wa Marekani hupenda vinyago vya mbao
+55|Safari fupi ya lori hadi Hamburg
+56|Cheki
+57|🎄 Mapambo ya kioo yaliyochorwa kwa mkono
+58|Bandari ya Hamburg (lori kutoka Prague)
+59|Jaribio la kugusa chakula kwa bakuli za kioo
+60|Lebo ya «Si kinyago» kwenye mapambo
+61|Kioo cha chakula bila jaribio
+62|Mapambo yanayouzwa kama vinyago
+63|Msimu wa Krismasi huuza sana
+64|Kioo cha Bohemia kina jina maarufu
+65|Polandi
+66|🟠 Kidani cha kaharabu ya Baltiki
+67|Bandari ya Gdańsk
+68|Usajili wa FDA kwa vipodozi (MoCRA)
+69|Jaribio la risasi kwa magi
+70|Lebo ya kweli «kaharabu halisi»
+71|Plastiki inayouzwa kama kaharabu
+72|Vipodozi bila usajili wa FDA
+73|Kaharabu ni nyepesi na yenye thamani
+74|Gdańsk ina bandari yake ya bahari
+75|⛺ Hema la matembezi la watu #1
+76|Jaribio la moto + lebo ya onyo kwa mahema
+77|Lebo yenye nyuzi na asili
+78|Chapa na nembo yako mwenyewe
+79|Nakala za chapa maarufu za outdoor
+80|Mahema bila lebo ya moto
+81|Pamba ya kazi ya kulazimishwa (UFLPA)
+82|Viwanda vikubwa, bei za chini
+83|Vifaa vya matembezi huuzwa kiangazi chote
+84|Meli za haraka kwenda California
+85|Vietnamu
+86|🧥 Koti la mvua lisilopitisha maji
+87|Bandari ya Jiji la Ho Chi Minh
+88|% halisi ya manyoya kwenye lebo
+89|Kinga ya mvua bila PFAS
+90|Lebo ya nyuzi + utunzaji + asili
+91|Madai ya uongo kuhusu manyoya
+92|Mipako ya PFAS katika majimbo yanayoipiga marufuku
+93|Vietnamu ni mtengenezaji mkuu wa makoti
+94|Majira ya baridi huuza makoti haraka
+95|Meli kwenda California
+96|⛷️ Buti za ski · chapa yako
+97|Bandari ya Venice
+98|Lebo ya nyenzo ya viatu + asili
+99|Saizi kwa namba za Marekani na EU
+100|Nakala za chapa maarufu za ski
+101|Madai ya uongo kuhusu nyenzo
+102|Viatu bila lebo
+103|Watengenezaji maarufu wa buti duniani
+104|Bidhaa za baridi na za kiangazi
+105|🎿 Ski za all-mountain · chapa yako
+106|Bandari ya Hamburg (lori kutoka Tyrol)
+107|Jaribio la usalama kwa helmeti
+108|Helmeti bila jaribio la usalama
+109|Ski zinazouzwa kiangazi kwa bei kamili
+110|Ski za Alps zina jina zuri
+111|Bei ya juu kwa jozi
+112|Norwe
+113|🧶 Nguo ya ndani ya sufu ya merino
+114|Bandari ya Oslo
+115|% ya kweli ya sufu kwenye lebo
+116|Lebo ya utunzaji (kufua na kukausha)
+117|Madai ya uongo ya «#1% merino»
+118|Nguo bila lebo
+119|Norwe ni maarufu kwa sufu
+120|Bidhaa nyepesi, usafirishaji nafuu
+121|Huuzwa majira yote ya baridi
+122|Jaribio la aflatoksini kwa karanga za Brazili
+123|Lebo ya TTB + kibali cha mwagizaji kwa cachaça
+124|Lebo ya nyenzo kwenye viatu vya ngozi
+125|Cachaça bila idhini ya TTB
+126|Nakala za chapa maarufu za viatu
+127|Kahawa na nyama ya ng’ombe: hakuna ushuru wa ziada wa Marekani
+128|Santos → New Jersey kwa takriban siku #1
+129|Ureno na Uhispania · gusa nchi uone inachotoa na sheria zake
+130|Agiza sasa
+131|Nchi #1 · malori huenda Hamburg au Gdańsk, kisha meli
+132|Sekta ya outdoor na ski
+133|Mahali vifaa vinapotengenezwa · ❄️ mahali watu wanapocheza ski
+134|📰 Habari
+135|Januari #1
+136|🎯 Changamoto
+137|Chini ya ⭐ Viwango · malengo mapya kila wiki, zawadi kwa ★
+138|🎁 Kifurushi cha Kila kitu
+139|Kila kiwango, nchi, soko na kitu cha mtindo kwa ununuzi mmoja
+140|💬 Majibu ndani ya mchezo
+141|Custom Version: jibu letu sasa linaonekana pia ndani ya mchezo
+142|🏔️ Sekta ya outdoor na ski
+143|Gusa nyota ya bluu kwenye Greenland · ski, buti, makoti, mahema
+144|🇵🇹 Iberia Pro
+145|Ureno na Uhispania · mafuta ya zeituni, kizibo, dagaa
+146|🇪🇺 Ulaya ya Kati
+147|Austria, Hungaria, Slovakia, Cheki, Polandi
+148|🇧🇷 Brazil Pro
+149|São Paulo, Santos, Minas Gerais · sheria halisi za #1
+150|Desemba #1
+151|🦐 Seafood Pro
+152|Kamba, samoni, chewa na jodari kwa Marekani
+153|🏆 Mafanikio #1
+154|Chini ya ⭐ Viwango
+155|🔔 Vikumbusho unavyochagua
+156|Kimoja kwa siku zaidi, ulichoweka alama tu
+157|Mchezo wa kujifunza. Pesa za mchezo tu.
+158|Changamoto mpya kila wiki. Kwa utulivu, bila saa – zinaendelea hata ukiwa haupo.
+159|Mifuko ya kitambaa kwa bajeti
+160|Leta mifuko #1 ya pamba kwa chini ya $#2 jumla.
+161|Agizo limewekwa
+162|Jumla chini ya $#1
+163|Mzigo umefika
+164|Anza agizo hili
+165|Mikeka ya yoga kwa bahari
+166|Tuma mikeka #1 ya yoga kutoka India kwa meli, si kwa ndege.
+167|Imetumwa kwa meli
+168|Kazi ya haraka: mauzo #1
+169|Uza bidhaa #1 katika Panonia. Kila mauzo yanahesabiwa, hata ukiwa haupo.
+170|Zimeuzwa: #1 kati ya #2
+171|🎯 Changamoto · #1/#2
+172|Magi kutoka Ureno
+173|Agiza magi #1 za kauri kutoka Ureno na weka gharama yote chini ya $#2.
+174|Taa kutoka Vietnamu
+175|Agiza taa #1 za mezani za LED kutoka Vietnamu kwa chini ya $#2 jumla.
+176|Sabuni ya mkono kutoka Serbia
+177|Leta maboksi #1 ya sabuni ya mkono kutoka Serbia kwa chini ya $#2.
+178|Changamoto imekamilika
+179|Tumia nyota zako kufungua nchi na masoko kwenye njia yako ya biashara.
+180|Safi
+181|Njiani · itafika baada ya takriban siku #1
+182|Jaribio la mwisho: $#1 – zaidi ya bajeti. Jaribu meli au msambazaji wa bei nafuu.
+183|Mara ya mwisho ilienda kwa ndege. Safari hii chagua meli.
+184|🎯 Changamoto: hatua #1 kati ya #2 zimekamilika
+185|Kila kifurushi cha nchi, masoko na sekta
+186|Mchezo wa kujifunza. Pesa za mchezo tu. Hakuna mapato yaliyohakikishwa.
+187|Nchi 5 · malori huenda Hamburg au Gdańsk, kisha meli
+188|Bakuli la kioo la chakula linahitaji jaribio la risasi (kugusa chakula).
+189|Ulaya ya Kati yote · nchi 5
+190|Nchi zote za outdoor · 5
+191|Kaharabu, vyombo vya udongo na vipodozi — Nina anaeleza sheria halisi za Marekani
+192|Austria haina bahari: mzigo huenda kwa lori hadi Hamburg (takriban siku 2), kisha kwa meli.
+193|Austria · kioo na mafuta ya mbegu za maboga
+194|Austria · ski na helmeti
+195|Mabegi ya mgongoni yanahitaji lebo yenye nyuzi na nchi ya asili.
+196|Kabla ya agizo lako la kwanza kutoka Austria
+197|Kabla ya agizo lako la kwanza kutoka China
+198|Kabla ya agizo lako la kwanza kutoka Cheki
+199|Kabla ya agizo lako la kwanza kutoka Hungaria
+200|Kabla ya agizo lako la kwanza kutoka Italia
+201|Kabla ya agizo lako la kwanza kutoka Norwe
+202|Kabla ya agizo lako la kwanza kutoka Polandi
+203|Kabla ya agizo lako la kwanza kutoka Ureno
+204|Kabla ya agizo lako la kwanza kutoka Slovakia
+205|Kabla ya agizo lako la kwanza kutoka Uhispania
+206|Kabla ya agizo lako la kwanza kutoka Vietnamu
+207|Samaki wa kopo ni chakula: zinahitajika usajili wa kiwanda kwa FDA, Prior Notice na lebo ya Kiingereza.
+208|Sahani na vikombe vya kauri hugusa chakula: Marekani inahitaji jaribio la risasi na kadimiamu.
+209|China hulipa ushuru wa ziada wa Marekani juu ya ushuru wa kawaida (unaweza kubadilika).
+210|China · mahema na mabegi ya mgongoni
+211|Kizibo, dagaa na kauri — Nina anaeleza sheria halisi za Marekani
+212|Vipodozi vinahitaji usajili wa kiwanda kwa FDA na orodha ya bidhaa (MoCRA).
+213|Kioo na mafuta ya mbegu za maboga — Nina anaeleza sheria halisi za Marekani
+214|Mapambo ya kioo ya Cheki huuzwa zaidi kuanzia Septemba hadi Desemba.
+215|Cheki · mapambo ya kioo na kioo
+216|Makoti ya manyoya lazima yaonyeshe ujazo halisi (% ya manyoya) kwenye lebo.
+217|Nchi zote za Ulaya ya Kati, bei moja
+218|Nchi zote za Iberia Pro, bei moja
+219|Nchi zote za sekta ya outdoor na ski, bei moja
+220|Kila koti linahitaji lebo za nyuzi, utunzaji na asili (FTC).
+221|Gdańsk ni mji mkuu wa kaharabu — kaharabu halisi ya Baltiki inahitaji lebo ya kweli.
+222|Kioo lazima kifungwe vizuri — kinachovunjika ni hasara yako.
+223|Mapambo ya kioo na kioo — Nina anaeleza sheria halisi za Marekani
+224|Glasi hugusa vinywaji: inahitajika jaribio la risasi (kugusa chakula).
+225|Hamburg → New York kwa meli: takriban siku 11.
+226|Vifaa vya matembezi huuzwa zaidi kuanzia Aprili hadi Septemba.
+227|Hungaria · paprika, porselini na mvinyo
+228|Iberia Pro · nchi zote mbili
+229|Italia · buti za ski na buti za milimani
+230|Nguo za ndani za merino na sufu — Nina anaeleza sheria halisi za Marekani
+231|Montebelluna karibu na Dolomites ni mji mkuu wa dunia wa buti za ski.
+232|Magi hugusa vinywaji: inahitajika jaribio la risasi na kadimiamu.
+233|Alama mpya kwenye ramani · bidhaa 2
+234|Alama mpya kwenye ramani · bidhaa 3
+235|Norwe haiko EU: kwa wachezaji wa EU mzigo hulipa forodha ya EU.
+236|Norwe · nguo za ndani za merino na sufu
+237|Mafuta ya zeituni na zafarani ni chakula: usajili wa FDA, Prior Notice na lebo ya Kiingereza.
+238|Mafuta ya zeituni, zafarani na vigae — Nina anaeleza sheria halisi za Marekani
+239|Mapambo si vinyago — weka lebo «si kwa watoto».
+240|Paprika, porselini na mvinyo — Nina anaeleza sheria halisi za Marekani
+241|Polandi · kaharabu, vyombo vya udongo na vipodozi
+242|Vikombe na sahani za porselini vinahitaji jaribio la risasi na kadimiamu.
+243|Ureno hutoa nusu ya kizibo duniani — chepesi, kisichopitisha maji na kinachopendwa kama ngozi ya vegan.
+244|Ureno · kizibo, dagaa na kauri
+245|Mafuta ya mbegu za maboga ni chakula: usajili wa FDA na Prior Notice.
+246|Makoti ya mvua na makoti ya manyoya — Nina anaeleza sheria halisi za Marekani
+247|Uza kwa chapa yako mwenyewe — hakuna nakala za chapa maarufu.
+248|Uza kwa chapa yako ya outdoor — hakuna nakala za chapa maarufu.
+249|Majimbo kadhaa ya Marekani (kama California na New York) yanapiga marufuku mipako ya PFAS ya kuzuia mvua kwenye nguo.
+250|Meli huenda kutoka Gdańsk hadi New York kwa takriban siku 14.
+251|Meli huenda kutoka Oslo hadi New York kwa takriban siku 12.
+252|Meli huenda kutoka Porto (Leixões) hadi New Jersey kwa takriban siku 12.
+253|Meli huenda kutoka Valencia kupitia Gibraltar hadi New Jersey kwa takriban siku 13.
+254|Viatu vinahitaji lebo yenye nyenzo za juu, bitana na soli na nchi ya asili.
+255|Buti za ski na buti za milimani — Nina anaeleza sheria halisi za Marekani
+256|Buti za ski huuzwa zaidi kuanzia Novemba hadi Februari, za milimani wakati wa kiangazi.
+257|Helmeti za ski zinapaswa kupita jaribio la usalama (ASTM F2040 au EN 1077) — maduka huliomba.
+258|Makoti ya ski huuzwa zaidi kuanzia Novemba hadi Februari.
+259|Ski na helmeti — Nina anaeleza sheria halisi za Marekani
+260|Ski ni ndefu: huenda kwa lori hadi Hamburg, kisha kwa meli.
+261|Ski huuzwa zaidi kuanzia Oktoba hadi Februari.
+262|Slovakia · vinyago vya mbao na kioo
+263|Vipande vidogo haviruhusiwi kwenye vinyago vya watoto chini ya miaka 3.
+264|Uhispania ndiyo mzalishaji mkubwa wa mafuta ya zeituni duniani.
+265|Uhispania · mafuta ya zeituni, zafarani na vigae
+266|Marekani viungo hupimwa aflatoksini na risasi — paprika mbaya hukataliwa.
+267|Mahema na mabegi ya mgongoni — Nina anaeleza sheria halisi za Marekani
+268|Mahema yanayouzwa katika baadhi ya majimbo ya Marekani yanahitaji jaribio la moto na lebo ya onyo (CPAI-84).
+269|Vinyago vya watoto chini ya miaka 12 vinahitaji jaribio la maabara na cheti cha CPC.
+270|Lori hadi Hamburg, kisha meli hadi New York — takriban siku 12.
+271|Lori hadi Hamburg, kisha meli hadi New York — takriban siku 13.
+272|Tyrol katika milima ya Alps ina baadhi ya watengenezaji bora wa ski duniani.
+273|Ushuru wa Marekani kwa bidhaa za Norwe: takriban 15% jumla (unaweza kubadilika).
+274|Ushuru wa Marekani kwa bidhaa nyingi za EU: 15% jumla (unaweza kubadilika).
+275|Vietnamu · makoti ya mvua na makoti ya manyoya
+276|Mvinyo unahitaji idhini ya lebo ya TTB (COLA) na kibali cha mwagizaji wa Marekani.
+277|Vinyago vya mbao na kioo — Nina anaeleza sheria halisi za Marekani
+278|Nguo za sufu lazima zieleze zimetengenezwa na nini — «100% merino» ikiwa tu ni kweli (Wool Act).
+279|Sufu huuzwa zaidi kuanzia Oktoba hadi Machi.
+280|«Extra virgin» lazima iwe kweli — wanunuzi na maabara za Marekani hukagua.

@@ -1,0 +1,281 @@
+0|Versione #1
+1|Frutti di mare $#1
+2|Iberia
+3|Europa centrale $#1
+4|Outdoor e sci $#1
+5|NOVITÀ · Africa Pro · $#1
+6|Europa centrale
+7|Outdoor e sci
+8|📰 NOVITÀ
+9|🪵 Portafoglio in sughero · sughero naturale
+10|Registrazione FDA + Prior Notice per alimenti
+11|Test piombo e cadmio per piatti e tazze
+12|Etichetta in inglese con paese d’origine
+13|Alimenti senza FDA Prior Notice
+14|Ceramica senza test di contatto alimentare
+15|Copie di marchi famosi
+16|Il sughero è leggero, naturale e vegano
+17|Breve viaggio attraverso l’Atlantico
+18|Giocatori UE: dentro l’UE niente dogana
+19|🫒 Olio extravergine di oliva #1 ml
+20|Categoria onesta sull’etichetta dell’olio
+21|Falso olio «extravergine»
+22|Alimenti senza Prior Notice
+23|L’olio d’oliva si vende tutto l’anno
+24|Lo zafferano è leggero e prezioso
+25|Austria
+26|🍷 Calici da vino in cristallo
+27|Porto di Amburgo (camion da Vienna)
+28|Camion fino ad Amburgo, poi nave
+29|Test di contatto alimentare per bicchieri
+30|FDA Prior Notice per alimenti
+31|Vetro senza imballaggio sicuro
+32|Copie di marchi famosi di cristallo
+33|Il vetro fine è un regalo classico
+34|L’olio di semi di zucca è un prodotto raro
+35|Ungheria
+36|🌶️ Paprika dolce ungherese #1 g
+37|Porto di Amburgo (camion da Budapest)
+38|Test di laboratorio per spezie (aflatossina, piombo)
+39|Etichetta TTB + permesso di importatore per vino
+40|Test di contatto alimentare per porcellana
+41|Paprika senza test di laboratorio
+42|Vino senza approvazione TTB
+43|La paprika è la spezia famosa dell’Ungheria
+44|Il Tokaji è un vino dolce famoso nel mondo
+45|Slovacchia
+46|🚂 Trenino giocattolo in legno
+47|Porto di Amburgo (camion da Bratislava)
+48|Test di laboratorio + CPC per giocattoli
+49|Avviso d’età sulla scatola del giocattolo
+50|Buon imballaggio per il vetro
+51|Giocattoli senza test di laboratorio
+52|Piccole parti per bambini sotto i #1 anni
+53|Copie di marchi famosi di giocattoli
+54|I genitori americani amano i giocattoli in legno
+55|Breve viaggio in camion fino ad Amburgo
+56|Cechia
+57|🎄 Decorazioni in vetro dipinte a mano
+58|Porto di Amburgo (camion da Praga)
+59|Test di contatto alimentare per ciotole di cristallo
+60|Etichetta «Non è un giocattolo» sulle decorazioni
+61|Cristallo per alimenti senza test
+62|Decorazioni vendute come giocattoli
+63|La stagione natalizia vende molto
+64|Il vetro di Boemia ha un nome famoso
+65|Polonia
+66|🟠 Ciondolo in ambra baltica
+67|Porto di Danzica
+68|Registrazione FDA per cosmetici (MoCRA)
+69|Test piombo per tazze
+70|Etichetta onesta «ambra vera»
+71|Plastica venduta come ambra
+72|Cosmetici senza registrazione FDA
+73|L’ambra è leggera e preziosa
+74|Danzica ha il suo porto marittimo
+75|⛺ Tenda da trekking per #1 persone
+76|Test antincendio + avviso per tende
+77|Etichetta con fibre e origine
+78|Il tuo marchio e il tuo logo
+79|Copie di marchi outdoor famosi
+80|Tende senza etichetta antincendio
+81|Cotone da lavoro forzato (UFLPA)
+82|Grandi fabbriche, prezzi bassi
+83|L’attrezzatura da trekking si vende tutta l’estate
+84|Navi veloci per la California
+85|Vietnam
+86|🧥 Giacca impermeabile antipioggia
+87|Porto di Ho Chi Minh
+88|% reale di piuma sull’etichetta
+89|Trattamento antipioggia senza PFAS
+90|Etichetta: fibra + cura + origine
+91|False dichiarazioni sulla piuma
+92|Rivestimenti PFAS negli stati che li vietano
+93|Il Vietnam è un grande produttore di giacche
+94|L’inverno vende le giacche in fretta
+95|Navi per la California
+96|⛷️ Scarponi da sci · il tuo marchio
+97|Porto di Venezia
+98|Etichetta: materiale della calzatura + origine
+99|Taglie in numeri USA e UE
+100|Copie di marchi famosi da sci
+101|False dichiarazioni sul materiale
+102|Calzature senza etichetta
+103|Produttori di scarponi famosi nel mondo
+104|Prodotti invernali ed estivi
+105|🎿 Sci all-mountain · il tuo marchio
+106|Porto di Amburgo (camion dal Tirolo)
+107|Test di sicurezza per caschi
+108|Caschi senza test di sicurezza
+109|Sci d’estate a prezzo pieno
+110|Gli sci alpini hanno un grande nome
+111|Prezzo alto per paio
+112|Norvegia
+113|🧶 Strato base in lana merino
+114|Porto di Oslo
+115|% di lana onesta sull’etichetta
+116|Etichetta di manutenzione (lavaggio e asciugatura)
+117|False dichiarazioni «#1% merino»
+118|Abiti senza etichetta
+119|La Norvegia è famosa per la lana
+120|Prodotti leggeri, spedizione economica
+121|Si vende tutto l’inverno
+122|Test aflatossina per noci del Brasile
+123|Etichetta TTB + permesso di importatore per cachaça
+124|Etichetta del materiale sulle scarpe in pelle
+125|Cachaça senza approvazione TTB
+126|Copie di marchi famosi di scarpe
+127|Caffè e carne bovina: nessun dazio USA extra
+128|Santos → New Jersey in circa #1 giorni
+129|Portogallo e Spagna · tocca un paese per vedere cosa offre e le sue regole
+130|Ordina ora
+131|#1 paesi · i camion vanno ad Amburgo o Danzica, poi le navi
+132|Settore outdoor e sci
+133|Dove si produce l’attrezzatura · ❄️ dove si scia
+134|📰 Novità
+135|Gennaio #1
+136|🎯 Sfide
+137|Sotto ⭐ Livelli · nuovi obiettivi ogni settimana, premi in ★
+138|🎁 Pacchetto Tutto
+139|Ogni livello, paese, mercato e oggetto di stile in un solo acquisto
+140|💬 Risposte nel gioco
+141|Custom Version: la nostra risposta ora appare anche nel gioco
+142|🏔️ Settore outdoor e sci
+143|Tocca la stella blu sulla Groenlandia · sci, scarponi, giacche, tende
+144|🇵🇹 Iberia Pro
+145|Portogallo e Spagna · olio d’oliva, sughero, sardine
+146|🇪🇺 Europa centrale
+147|Austria, Ungheria, Slovacchia, Cechia, Polonia
+148|🇧🇷 Brazil Pro
+149|San Paolo, Santos, Minas Gerais · regole reali del #1
+150|Dicembre #1
+151|🦐 Seafood Pro
+152|Gamberi, salmone, merluzzo e tonno per gli USA
+153|🏆 #1 obiettivi
+154|Sotto ⭐ Livelli
+155|🔔 Promemoria che scegli tu
+156|Al massimo uno al giorno, solo ciò che spunti
+157|Un gioco educativo. Solo denaro di gioco.
+158|Nuove sfide ogni settimana. Con calma, senza timer – vanno avanti anche quando non ci sei.
+159|Borse di tela a budget
+160|Porta #1 borse di cotone per meno di $#2 in totale.
+161|Ordine effettuato
+162|Totale sotto $#1
+163|Merce arrivata
+164|Avvia questo ordine
+165|Tappetini yoga via mare
+166|Spedisci #1 tappetini yoga dall’India via nave, non in aereo.
+167|Spedito via nave
+168|Compito veloce: #1 vendite
+169|Vendi #1 articoli su Panonia. Ogni vendita conta, anche quando non ci sei.
+170|Venduti: #1 su #2
+171|🎯 Sfide · #1/#2
+172|Tazze dal Portogallo
+173|Ordina #1 tazze in ceramica dal Portogallo e tieni il costo totale sotto $#2.
+174|Lampade dal Vietnam
+175|Ordina #1 lampade LED da scrivania dal Vietnam per meno di $#2 in totale.
+176|Sapone artigianale dalla Serbia
+177|Porta #1 scatole di sapone artigianale dalla Serbia per meno di $#2.
+178|Sfida completata
+179|Usa le tue stelle per sbloccare paesi e mercati sul tuo percorso commerciale.
+180|Ottimo
+181|In viaggio · arriva tra circa #1 giorni
+182|Ultimo tentativo: $#1 – oltre il budget. Prova una nave o un fornitore più economico.
+183|L’ultima volta è andata in aereo. Questa volta scegli una nave.
+184|🎯 Sfida: #1 passi su #2 fatti
+185|Tutti i pacchetti di paesi, mercati e settori
+186|Un gioco educativo. Solo denaro di gioco. Nessun guadagno garantito.
+187|5 paesi · i camion vanno ad Amburgo o Danzica, poi le navi
+188|Una ciotola di cristallo per alimenti richiede un test piombo (contatto alimentare).
+189|Tutta l’Europa centrale · 5 paesi
+190|Tutti i paesi outdoor · 5
+191|Ambra, ceramica e cosmetici — Nina spiega le vere regole USA
+192|L’Austria non ha il mare: la merce va in camion ad Amburgo (circa 2 giorni), poi in nave.
+193|Austria · cristallo e olio di semi di zucca
+194|Austria · sci e caschi
+195|Gli zaini richiedono un’etichetta con fibre e paese d’origine.
+196|Prima del tuo primo ordine dall’Austria
+197|Prima del tuo primo ordine dalla Cina
+198|Prima del tuo primo ordine dalla Cechia
+199|Prima del tuo primo ordine dall’Ungheria
+200|Prima del tuo primo ordine dall’Italia
+201|Prima del tuo primo ordine dalla Norvegia
+202|Prima del tuo primo ordine dalla Polonia
+203|Prima del tuo primo ordine dal Portogallo
+204|Prima del tuo primo ordine dalla Slovacchia
+205|Prima del tuo primo ordine dalla Spagna
+206|Prima del tuo primo ordine dal Vietnam
+207|Il pesce in scatola è un alimento: servono registrazione dello stabilimento FDA, Prior Notice ed etichetta in inglese.
+208|Piatti e tazze in ceramica toccano il cibo: negli USA serve un test piombo e cadmio.
+209|La Cina paga dazi USA extra oltre al dazio normale (può cambiare).
+210|Cina · tende e zaini
+211|Sughero, sardine e ceramica — Nina spiega le vere regole USA
+212|I cosmetici richiedono la registrazione dello stabilimento FDA e l’elenco dei prodotti (MoCRA).
+213|Cristallo e olio di semi di zucca — Nina spiega le vere regole USA
+214|Le decorazioni in vetro ceche si vendono meglio da settembre a dicembre.
+215|Cechia · decorazioni in vetro e cristallo
+216|I piumini devono indicare la vera imbottitura (% di piuma) sull’etichetta.
+217|Tutti i paesi dell’Europa centrale, un prezzo
+218|Tutti i paesi di Iberia Pro, un prezzo
+219|Tutti i paesi del settore outdoor e sci, un prezzo
+220|Ogni giacca richiede etichette di fibra, cura e origine (FTC).
+221|Danzica è la capitale dell’ambra — la vera ambra baltica richiede un’etichetta onesta.
+222|Il vetro va imballato bene — le rotture sono una tua perdita.
+223|Decorazioni in vetro e cristallo — Nina spiega le vere regole USA
+224|I bicchieri toccano le bevande: serve un test piombo (contatto alimentare).
+225|Amburgo → New York in nave: circa 11 giorni.
+226|L’attrezzatura da trekking si vende meglio da aprile a settembre.
+227|Ungheria · paprika, porcellana e vino
+228|Iberia Pro · entrambi i paesi
+229|Italia · scarponi da sci e da montagna
+230|Strati base in merino e lana — Nina spiega le vere regole USA
+231|Montebelluna, vicino alle Dolomiti, è la capitale mondiale degli scarponi da sci.
+232|Le tazze toccano le bevande: serve un test piombo e cadmio.
+233|Nuovo punto sulla mappa · 2 prodotti
+234|Nuovo punto sulla mappa · 3 prodotti
+235|La Norvegia non è nell’UE: per i giocatori UE la merce paga la dogana UE.
+236|Norvegia · strati base in merino e lana
+237|Olio d’oliva e zafferano sono alimenti: registrazione FDA, Prior Notice ed etichetta in inglese.
+238|Olio d’oliva, zafferano e piastrelle — Nina spiega le vere regole USA
+239|Le decorazioni non sono giocattoli — indicale come «non adatte ai bambini».
+240|Paprika, porcellana e vino — Nina spiega le vere regole USA
+241|Polonia · ambra, ceramica e cosmetici
+242|Tazze e piatti in porcellana richiedono un test piombo e cadmio.
+243|Il Portogallo produce metà del sughero mondiale — leggero, impermeabile e amato come pelle vegana.
+244|Portogallo · sughero, sardine e ceramica
+245|L’olio di semi di zucca è un alimento: registrazione FDA e Prior Notice.
+246|Giacche antipioggia e piumini — Nina spiega le vere regole USA
+247|Vendi con il tuo marchio — niente copie di marchi famosi.
+248|Vendi con il tuo marchio outdoor — niente copie di marchi famosi.
+249|Diversi stati USA (come California e New York) vietano i trattamenti antipioggia PFAS negli abiti.
+250|Le navi vanno da Danzica a New York in circa 14 giorni.
+251|Le navi vanno da Oslo a New York in circa 12 giorni.
+252|Le navi vanno da Porto (Leixões) al New Jersey in circa 12 giorni.
+253|Le navi vanno da Valencia, attraverso Gibilterra, al New Jersey in circa 13 giorni.
+254|Le calzature richiedono un’etichetta con i materiali di tomaia, fodera e suola e il paese d’origine.
+255|Scarponi da sci e da montagna — Nina spiega le vere regole USA
+256|Gli scarponi da sci si vendono meglio da novembre a febbraio, quelli da montagna d’estate.
+257|I caschi da sci devono superare un test di sicurezza (ASTM F2040 o EN 1077) — i negozi lo chiedono.
+258|Le giacche da sci si vendono meglio da novembre a febbraio.
+259|Sci e caschi — Nina spiega le vere regole USA
+260|Gli sci sono lunghi: vanno in camion ad Amburgo, poi in nave.
+261|Gli sci si vendono meglio da ottobre a febbraio.
+262|Slovacchia · giocattoli in legno e vetro
+263|Le piccole parti non sono ammesse nei giocattoli per bambini sotto i 3 anni.
+264|La Spagna è il più grande produttore di olio d’oliva al mondo.
+265|Spagna · olio d’oliva, zafferano e piastrelle
+266|Negli USA le spezie sono testate per aflatossina e piombo — la paprika scadente viene respinta.
+267|Tende e zaini — Nina spiega le vere regole USA
+268|Le tende vendute in alcuni stati USA richiedono un test antincendio e un avviso (CPAI-84).
+269|I giocattoli per bambini sotto i 12 anni richiedono un test di laboratorio e un Children’s Product Certificate (CPC).
+270|Camion fino ad Amburgo, poi nave fino a New York — circa 12 giorni.
+271|Camion fino ad Amburgo, poi nave fino a New York — circa 13 giorni.
+272|Il Tirolo, nelle Alpi, ha alcuni dei migliori produttori di sci al mondo.
+273|Dazio USA sulle merci dalla Norvegia: circa il 15% in totale (può cambiare).
+274|Dazio USA sulla maggior parte delle merci UE: 15% in totale (può cambiare).
+275|Vietnam · giacche antipioggia e piumini
+276|Il vino richiede l’approvazione dell’etichetta TTB (COLA) e un permesso di importatore USA.
+277|Giocattoli in legno e vetro — Nina spiega le vere regole USA
+278|I capi in lana devono dire di cosa sono fatti — «100% merino» solo se è vero (Wool Act).
+279|La lana si vende meglio da ottobre a marzo.
+280|«Extravergine» deve essere vero — acquirenti e laboratori USA lo controllano.
