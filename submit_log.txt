@@ -1,109 +1,70 @@
+version 1.8.2 READY_FOR_SALE
 version 1.8.1 READY_FOR_SALE
 version 1.8.0 READY_FOR_SALE
 version 1.7.0 READY_FOR_SALE
 version 1.6.1 READY_FOR_SALE
-version 1.6.0 READY_FOR_SALE
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: []
-builds: [('25', 'VALID')]
-version 1.8.2 6bae88e7-b981-4c8c-8be5-0d50c421c467 build 25
+builds: [('26', 'VALID')]
+version 1.9.0 ba6422b0-e23f-43da-a168-29a4bc8f5385 build 26
 whats new: en-US
-SUBMITTED for review: WAITING_FOR_REVIEW
-iap pd_af_ci APPROVED
-iap pd_af_eg APPROVED
-iap pd_af_et APPROVED
-iap pd_af_gh APPROVED
-iap pd_af_ke APPROVED
-iap pd_af_ls APPROVED
-iap pd_af_ma APPROVED
-iap pd_af_mg APPROVED
-iap pd_af_ng APPROVED
-iap pd_af_rw APPROVED
-iap pd_af_tn APPROVED
-iap pd_af_tz APPROVED
-iap pd_af_ug APPROVED
-iap pd_af_za APPROVED
-iap pd_all_pro APPROVED
-iap pd_big_warehouse APPROVED
-iap pd_boost24 APPROVED
-iap pd_bundle APPROVED
-iap pd_capital APPROVED
-iap pd_cn_furniture APPROVED
-iap pd_custom APPROVED
-iap pd_fleet_gold APPROVED
-iap pd_fs_all APPROVED
-iap pd_fs_china APPROVED
-iap pd_fs_france APPROVED
-iap pd_fs_italy APPROVED
-iap pd_fs_portugal APPROVED
-iap pd_fs_spain APPROVED
-iap pd_fs_turkey APPROVED
-iap pd_l5_upgrade APPROVED
-iap pd_level2 APPROVED
-iap pd_level3 APPROVED
-iap pd_level4 APPROVED
-iap pd_level5 APPROVED
-iap pd_level5_usa APPROVED
-iap pd_level5_usa_d APPROVED
-iap pd_level_africa APPROVED
-iap pd_level_africa_d APPROVED
-iap pd_level_au APPROVED
-iap pd_level_china APPROVED
-iap pd_level_china_d APPROVED
-iap pd_level_swiss APPROVED
-iap pd_level_swiss_d APPROVED
-iap pd_level_uae APPROVED
-iap pd_level_uae_d APPROVED
-iap pd_level_uk APPROVED
-iap pd_level_uk_d APPROVED
-iap pd_lny27 APPROVED
-iap pd_luxury_life APPROVED
-iap pd_map_bright APPROVED
-iap pd_mk_all APPROVED
-iap pd_mk_brazil APPROVED
-iap pd_mk_cartrade APPROVED
-iap pd_mk_flowers APPROVED
-iap pd_mk_holland APPROVED
-iap pd_mk_japan APPROVED
-iap pd_mk_korea APPROVED
-ERR POST /v1/inAppPurchaseSubmissions 409 {
+aso en-US
+subtitle en-US
+app info loc en-GB
+ERR POST /v1/appStoreVersionLocalizations 409 {
   "errors" : [ {
-    "id" : "d917ca68-8b70-480d-af81-f88cf458bdda",
+    "id" : "6b4d460a-1754-42b7-8164-d5b2b587f949",
     "status" : "409",
-    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
-    "title" : "The provided entity includes a relationship with an invalid value",
-    "detail" : "InAppPurchase 6851674852 has no pending version for submission",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE",
+    "title" : "The provided entity includes an attribute with a value that has already been used",
+    "detail" : "Entity with locale: en-GB already exists. Try updating.",
     "source" : {
-      "pointer" : "/data/relationships/inAppPurchases"
+      "pointer" : "/data/attributes/locale"
     }
   } ]
 }
-iap pd_mk_seafood WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
-iap pd_mk_serbia APPROVED
-iap pd_mk_tech APPROVED
-iap pd_mk_tech_l4 APPROVED
-iap pd_mk_yachts APPROVED
-iap pd_offer_l234 APPROVED
-iap pd_office_bigwh APPROVED
-iap pd_office_modern APPROVED
-iap pd_photos APPROVED
-iap pd_seat APPROVED
-iap pd_starter APPROVED
-iap pd_tip_big APPROVED
-iap pd_tip_huge APPROVED
-iap pd_tip_small APPROVED
-iap pd_trend1 APPROVED
-iap pd_trend5 APPROVED
-iap pd_ty_africa APPROVED
-iap pd_ty_au APPROVED
-iap pd_ty_china APPROVED
-iap pd_ty_swiss APPROVED
-iap pd_ty_uae APPROVED
-iap pd_ty_uk APPROVED
-iap pd_ty_usa APPROVED
-iap pd_warehouse2 APPROVED
-done
+version loc en-GB
+app info loc es-MX
+ERR POST /v1/appStoreVersionLocalizations 409 {
+  "errors" : [ {
+    "id" : "0a7ed905-8d8f-4035-939f-e0bc06a6f79c",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE",
+    "title" : "The provided entity includes an attribute with a value that has already been used",
+    "detail" : "Entity with locale: es-MX already exists. Try updating.",
+    "source" : {
+      "pointer" : "/data/attributes/locale"
+    }
+  } ]
+}
+version loc es-MX
+ERR POST /v1/reviewSubmissionItems 409 {
+  "errors" : [ {
+    "id" : "79034210-e9ff-427b-87f3-ef168b0078e9",
+    "status" : "409",
+    "code" : "STATE_ERROR.ENTITY_STATE_INVALID",
+    "title" : "appStoreVersions with id 'ba6422b0-e23f-43da-a168-29a4bc8f5385' is not in valid state.",
+    "detail" : "This resource cannot be reviewed, please check associated errors to see why.",
+    "meta" : {
+      "associatedErrors" : {
+        "/v1/appStoreVersionLocalizations/640f200a-3b5e-4586-96f4-eb5a3013f19e" : [ {
+          "id" : "e4ce5851-5dc4-4b95-93c9-e3e93087effb",
+          "status" : "409",
+          "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
+          "title" : "The provided entity is missing a required attribute",
+          "detail" : "You must provide a value for the attribute 'description' with this request",
+          "source" : {
+            "pointer" : "/data/attributes/description"
+          }
+        }, {
+          "id" : "b15c5fbe-3c81-411e-93cd-1ed04a6cae37",
+          "status" : "409",
+          "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
+          "title" : "The provided entity is missing a required attribute",
+          "detail" : "You must provide a value for the attribute 'keywords' with this request",
+          "source" : {
+            "pointer" : "/data/attributes/keywords"
+          }
+        }, {
+          "id" : "9bfb3670-86fb-4163-835f-b75e60a9897c",
+          "status" : "409",
+          "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
+          "title" : "The provided entity is missing a required at
