@@ -1,70 +1,306 @@
+version 1.9.0 PREPARE_FOR_SUBMISSION
 version 1.8.2 READY_FOR_SALE
 version 1.8.1 READY_FOR_SALE
 version 1.8.0 READY_FOR_SALE
 version 1.7.0 READY_FOR_SALE
-version 1.6.1 READY_FOR_SALE
 builds: [('26', 'VALID')]
 version 1.9.0 ba6422b0-e23f-43da-a168-29a4bc8f5385 build 26
+whats new: es-MX
+whats new: en-GB
 whats new: en-US
 aso en-US
 subtitle en-US
-app info loc en-GB
-ERR POST /v1/appStoreVersionLocalizations 409 {
+version loc patched en-GB
+version loc patched es-MX
+reusing draft submission 30b77439-c4fe-4c2c-a283-e11197351247
+SUBMITTED for review: WAITING_FOR_REVIEW
+iap pd_af_ci APPROVED
+iap pd_af_eg APPROVED
+iap pd_af_et APPROVED
+iap pd_af_gh APPROVED
+iap pd_af_ke APPROVED
+iap pd_af_ls APPROVED
+iap pd_af_ma APPROVED
+iap pd_af_mg APPROVED
+iap pd_af_ng APPROVED
+iap pd_af_rw APPROVED
+iap pd_af_tn APPROVED
+iap pd_af_tz APPROVED
+iap pd_af_ug APPROVED
+iap pd_af_za APPROVED
+iap pd_all_pro APPROVED
+iap pd_big_warehouse APPROVED
+iap pd_boost24 APPROVED
+iap pd_bundle APPROVED
+iap pd_capital APPROVED
+ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "6b4d460a-1754-42b7-8164-d5b2b587f949",
+    "id" : "68c2089c-caad-4958-bd21-3540612038f3",
     "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE",
-    "title" : "The provided entity includes an attribute with a value that has already been used",
-    "detail" : "Entity with locale: en-GB already exists. Try updating.",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852372537 has no pending version for submission",
     "source" : {
-      "pointer" : "/data/attributes/locale"
+      "pointer" : "/data/relationships/inAppPurchases"
     }
   } ]
 }
-version loc en-GB
-app info loc es-MX
-ERR POST /v1/appStoreVersionLocalizations 409 {
+iap pd_cat_ce WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "0a7ed905-8d8f-4035-939f-e0bc06a6f79c",
+    "id" : "fd48a26d-4294-4fe3-b2a3-2de625d86bf7",
     "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.DUPLICATE",
-    "title" : "The provided entity includes an attribute with a value that has already been used",
-    "detail" : "Entity with locale: es-MX already exists. Try updating.",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852373371 has no pending version for submission",
     "source" : {
-      "pointer" : "/data/attributes/locale"
+      "pointer" : "/data/relationships/inAppPurchases"
     }
   } ]
 }
-version loc es-MX
-ERR POST /v1/reviewSubmissionItems 409 {
+iap pd_ccz_ce WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "79034210-e9ff-427b-87f3-ef168b0078e9",
+    "id" : "aa152f07-f55f-41d8-b5b8-2545734c6893",
     "status" : "409",
-    "code" : "STATE_ERROR.ENTITY_STATE_INVALID",
-    "title" : "appStoreVersions with id 'ba6422b0-e23f-43da-a168-29a4bc8f5385' is not in valid state.",
-    "detail" : "This resource cannot be reviewed, please check associated errors to see why.",
-    "meta" : {
-      "associatedErrors" : {
-        "/v1/appStoreVersionLocalizations/640f200a-3b5e-4586-96f4-eb5a3013f19e" : [ {
-          "id" : "e4ce5851-5dc4-4b95-93c9-e3e93087effb",
-          "status" : "409",
-          "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
-          "title" : "The provided entity is missing a required attribute",
-          "detail" : "You must provide a value for the attribute 'description' with this request",
-          "source" : {
-            "pointer" : "/data/attributes/description"
-          }
-        }, {
-          "id" : "b15c5fbe-3c81-411e-93cd-1ed04a6cae37",
-          "status" : "409",
-          "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
-          "title" : "The provided entity is missing a required attribute",
-          "detail" : "You must provide a value for the attribute 'keywords' with this request",
-          "source" : {
-            "pointer" : "/data/attributes/keywords"
-          }
-        }, {
-          "id" : "9bfb3670-86fb-4163-835f-b75e60a9897c",
-          "status" : "409",
-          "code" : "ENTITY_ERROR.ATTRIBUTE.REQUIRED",
-          "title" : "The provided entity is missing a required at
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852373818 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ce_all WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "917fbec5-b07a-422a-a16f-49391dfc2648",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852372415 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_chu_ce WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_cn_furniture APPROVED
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "a74f8fb5-63ba-4e93-a5df-6f3757036619",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852373326 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_cpl_ce WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "1359294b-d3cc-4d21-8ee3-19d36cbd6d78",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852373067 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_csk_ce WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_custom APPROVED
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "6bc29adf-3254-442c-a723-b57697ac760b",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852375280 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_everything WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_fleet_gold APPROVED
+iap pd_fs_all APPROVED
+iap pd_fs_china APPROVED
+iap pd_fs_france APPROVED
+iap pd_fs_italy APPROVED
+iap pd_fs_portugal APPROVED
+iap pd_fs_spain APPROVED
+iap pd_fs_turkey APPROVED
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "5cf2ea0f-cce6-48c4-afc5-9b95758ee72c",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852372365 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ib_all WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "f193c70f-ae97-47d8-9cc1-0dbd388e955b",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852372123 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ies_ib WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "57ff74de-837d-40fc-8859-44aaaf65c0b9",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852371760 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ipt_ib WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_l5_upgrade APPROVED
+iap pd_level2 APPROVED
+iap pd_level3 APPROVED
+iap pd_level4 APPROVED
+iap pd_level5 APPROVED
+iap pd_level5_usa APPROVED
+iap pd_level5_usa_d APPROVED
+iap pd_level_africa APPROVED
+iap pd_level_africa_d APPROVED
+iap pd_level_au APPROVED
+iap pd_level_china APPROVED
+iap pd_level_china_d APPROVED
+iap pd_level_swiss APPROVED
+iap pd_level_swiss_d APPROVED
+iap pd_level_uae APPROVED
+iap pd_level_uae_d APPROVED
+iap pd_level_uk APPROVED
+iap pd_level_uk_d APPROVED
+iap pd_lny27 APPROVED
+iap pd_luxury_life APPROVED
+iap pd_map_bright APPROVED
+iap pd_mk_all APPROVED
+iap pd_mk_brazil APPROVED
+iap pd_mk_cartrade APPROVED
+iap pd_mk_flowers APPROVED
+iap pd_mk_holland APPROVED
+iap pd_mk_japan APPROVED
+iap pd_mk_korea APPROVED
+iap pd_mk_seafood WAITING_FOR_REVIEW
+iap pd_mk_serbia APPROVED
+iap pd_mk_tech APPROVED
+iap pd_mk_tech_l4 APPROVED
+iap pd_mk_yachts APPROVED
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "98d68a3d-0090-4736-bdcf-2783801b18cd",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852374345 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_oat_od WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "f7ea3fc7-cd41-4b01-b862-e909699f66cd",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852373960 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ocn_od WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "5e1319f9-4432-4f8f-81b5-af927313567d",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852375044 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_od_all WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_offer_l234 APPROVED
+iap pd_office_bigwh APPROVED
+iap pd_office_modern APPROVED
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "4ac81ecc-50dd-42af-a4a4-2269e9e8fd5c",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852374244 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_oit_od WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "ac4ad651-ba33-4cc1-801c-8fff0743e265",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852374808 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ono_od WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
+  "errors" : [ {
+    "id" : "39937769-bd8d-4906-9431-6c5d421ca0f6",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852374172 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
+  } ]
+}
+iap pd_ovn_od WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_photos APPROVED
+iap pd_seat APPROVED
+iap pd_starter APPROVED
+iap pd_tip_big APPROVED
+iap pd_tip_huge APPROVED
+iap pd_tip_small APPROVED
+iap pd_trend1 APPROVED
+iap pd_trend5 APPROVED
+iap pd_ty_africa APPROVED
+iap pd_ty_au APPROVED
+iap pd_ty_china APPROVED
+iap pd_ty_swiss APPROVED
+iap pd_ty_uae APPROVED
+iap pd_ty_uk APPROVED
+iap pd_ty_usa APPROVED
+iap pd_warehouse2 APPROVED
+done
