@@ -15,6 +15,7 @@ jobs:
       DO_SUBMIT: "no"
       SUBMIT_IAP: "yes"
       MIN_BUILD: "26"
+      MODE: "status"
     steps:
       - uses: actions/checkout@v4
       - name: Write key
@@ -30,7 +31,10 @@ jobs:
           open(os.path.join(os.environ["RUNNER_TEMP"], "k.p8"), "w").write(pem)
           PY
       - run: pip install pyjwt cryptography requests
-      - run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/pd_iap190.py 2>&1 | tee iap190_log.txt
+      - if: env.MODE == 'status'
+        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/asc_status.py 2>&1 | tee status_log.txt
+      - if: env.MODE != 'status'
+        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/pd_iap190.py 2>&1 | tee iap190_log.txt
       - if: env.DO_SUBMIT == 'yes'
         run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/pd_submit190.py 2>&1 | tee submit_log.txt
       - run: |
