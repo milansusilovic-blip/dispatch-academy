@@ -1,31 +1,22 @@
+version 1.9.1 PREPARE_FOR_SUBMISSION
 version 1.9.0 READY_FOR_SALE
 version 1.8.2 READY_FOR_SALE
 version 1.8.1 READY_FOR_SALE
-version 1.8.0 READY_FOR_SALE
-existing: ['pd_af_ci', 'pd_af_eg', 'pd_af_et', 'pd_af_gh', 'pd_af_ke', 'pd_af_ls', 'pd_af_ma', 'pd_af_mg', 'pd_af_ng', 'pd_af_rw', 'pd_af_tn', 'pd_af_tz', 'pd_af_ug', 'pd_af_za', 'pd_all_pro', 'pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_cat_ce', 'pd_ccz_ce', 'pd_ce_all', 'pd_chu_ce', 'pd_cn_furniture', 'pd_cpl_ce', 'pd_csk_ce', 'pd_custom', 'pd_everything', 'pd_fleet_gold', 'pd_fs_all', 'pd_fs_china', 'pd_fs_france', 'pd_fs_italy', 'pd_fs_portugal', 'pd_fs_spain', 'pd_fs_turkey', 'pd_ib_all', 'pd_ies_ib', 'pd_ipt_ib', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_level5_usa_d', 'pd_level_africa', 'pd_level_africa_d', 'pd_level_au', 'pd_level_china', 'pd_level_china_d', 'pd_level_swiss', 'pd_level_swiss_d', 'pd_level_uae', 'pd_level_uae_d', 'pd_level_uk', 'pd_level_uk_d', 'pd_lny27', 'pd_luxury_life', 'pd_map_bright', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_cartrade', 'pd_mk_flowers', 'pd_mk_holland', 'pd_mk_japan', 'pd_mk_korea', 'pd_mk_seafood', 'pd_mk_serbia', 'pd_mk_tech', 'pd_mk_tech_l4', 'pd_mk_yachts', 'pd_oat_od', 'pd_ocn_od', 'pd_od_all', 'pd_offer_l234', 'pd_office_bigwh', 'pd_office_modern', 'pd_oit_od', 'pd_ono_od', 'pd_ovn_od', 'pd_photos', 'pd_seat', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_ty_africa', 'pd_ty_au', 'pd_ty_china', 'pd_ty_swiss', 'pd_ty_uae', 'pd_ty_uk', 'pd_ty_usa', 'pd_warehouse2']
+existing: ['pd_af_ci', 'pd_af_eg', 'pd_af_et', 'pd_af_gh', 'pd_af_ke', 'pd_af_ls', 'pd_af_ma', 'pd_af_mg', 'pd_af_ng', 'pd_af_rw', 'pd_af_tn', 'pd_af_tz', 'pd_af_ug', 'pd_af_za', 'pd_all_pro', 'pd_big_warehouse', 'pd_boost24', 'pd_bundle', 'pd_capital', 'pd_cat_ce', 'pd_ccz_ce', 'pd_ce_all', 'pd_chu_ce', 'pd_cn_furniture', 'pd_cpl_ce', 'pd_csk_ce', 'pd_custom', 'pd_everything', 'pd_fleet_gold', 'pd_fs_all', 'pd_fs_china', 'pd_fs_france', 'pd_fs_italy', 'pd_fs_portugal', 'pd_fs_spain', 'pd_fs_turkey', 'pd_ib_all', 'pd_ies_ib', 'pd_ipt_ib', 'pd_italy_all', 'pd_l5_upgrade', 'pd_level2', 'pd_level3', 'pd_level4', 'pd_level5', 'pd_level5_usa', 'pd_level5_usa_d', 'pd_level_africa', 'pd_level_africa_d', 'pd_level_au', 'pd_level_china', 'pd_level_china_d', 'pd_level_swiss', 'pd_level_swiss_d', 'pd_level_uae', 'pd_level_uae_d', 'pd_level_uk', 'pd_level_uk_d', 'pd_lny27', 'pd_luxury_life', 'pd_map_bright', 'pd_mk_all', 'pd_mk_brazil', 'pd_mk_cartrade', 'pd_mk_flowers', 'pd_mk_holland', 'pd_mk_japan', 'pd_mk_korea', 'pd_mk_seafood', 'pd_mk_serbia', 'pd_mk_tech', 'pd_mk_tech_l4', 'pd_mk_yachts', 'pd_oat_od', 'pd_ocn_od', 'pd_od_all', 'pd_offer_l234', 'pd_office_bigwh', 'pd_office_modern', 'pd_oit_od', 'pd_ono_od', 'pd_ovn_od', 'pd_photos', 'pd_seat', 'pd_starter', 'pd_tip_big', 'pd_tip_huge', 'pd_tip_small', 'pd_trend1', 'pd_trend5', 'pd_ty_africa', 'pd_ty_au', 'pd_ty_china', 'pd_ty_swiss', 'pd_ty_uae', 'pd_ty_uk', 'pd_ty_usa', 'pd_warehouse2']
 territories 175
-pd_italy_all created 6852748349
-  loc en-US
-ERR GET /v2/inAppPurchases/6852748349/iapPriceSchedule 404 {
+pd_italy_all exists WAITING_FOR_REVIEW
+  screenshot state COMPLETE
+  state WAITING_FOR_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "cb7ed73a-d1a3-4e42-8d71-5200f3d7fe50",
-    "status" : "404",
-    "code" : "NOT_FOUND",
-    "title" : "The specified resource does not exist",
-    "detail" : "There is no resource of type 'inAppPurchasePriceSchedules' with id '6852748349'"
+    "id" : "f2e9d3ff-a8b9-40fe-b122-1b66e05b5942",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852748349 has no pending version for submission",
+    "source" : {
+      "pointer" : "/data/relationships/inAppPurchases"
+    }
   } ]
 }
-  price 1.99
-ERR GET /v2/inAppPurchases/6852748349/inAppPurchaseAvailability 404 {
-  "errors" : [ {
-    "id" : "40b01e76-14f5-4379-a358-6d71311c17a0",
-    "status" : "404",
-    "code" : "NOT_FOUND",
-    "title" : "The specified resource does not exist",
-    "detail" : "There is no resource of type 'inAppPurchaseAvailabilities' with id '6852748349'"
-  } ]
-}
-  availability
-  screenshot
-  state READY_TO_SUBMIT
-  submitted -> READY_TO_SUBMIT
+  submitted -> WAITING_FOR_REVIEW

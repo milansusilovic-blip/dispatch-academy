@@ -1,19 +1,126 @@
+version 1.9.1 PREPARE_FOR_SUBMISSION
 version 1.9.0 READY_FOR_SALE
 version 1.8.2 READY_FOR_SALE
 version 1.8.1 READY_FOR_SALE
 version 1.8.0 READY_FOR_SALE
-version 1.7.0 READY_FOR_SALE
 builds: [('27', 'VALID')]
 version 1.9.1 74c1d91f-3111-4344-a195-3f06dc6f16f2 build 27
-ERR PATCH /v1/appStoreVersionLocalizations/2e8070d7-f622-47f2-8078-151769c6ab6b 409 {
+whats new: en-US
+whats new: en-GB
+whats new: es-MX
+aso en-US
+subtitle en-US
+version loc patched en-GB
+version loc patched es-MX
+SUBMITTED for review: WAITING_FOR_REVIEW
+iap pd_af_ci APPROVED
+iap pd_af_eg APPROVED
+iap pd_af_et APPROVED
+iap pd_af_gh APPROVED
+iap pd_af_ke APPROVED
+iap pd_af_ls APPROVED
+iap pd_af_ma APPROVED
+iap pd_af_mg APPROVED
+iap pd_af_ng APPROVED
+iap pd_af_rw APPROVED
+iap pd_af_tn APPROVED
+iap pd_af_tz APPROVED
+iap pd_af_ug APPROVED
+iap pd_af_za APPROVED
+iap pd_all_pro APPROVED
+iap pd_big_warehouse APPROVED
+iap pd_boost24 APPROVED
+iap pd_bundle APPROVED
+iap pd_capital APPROVED
+iap pd_cat_ce IN_REVIEW
+iap pd_ccz_ce IN_REVIEW
+iap pd_ce_all IN_REVIEW
+iap pd_chu_ce IN_REVIEW
+iap pd_cn_furniture APPROVED
+iap pd_cpl_ce IN_REVIEW
+iap pd_csk_ce IN_REVIEW
+iap pd_custom APPROVED
+iap pd_everything IN_REVIEW
+iap pd_fleet_gold APPROVED
+iap pd_fs_all APPROVED
+iap pd_fs_china APPROVED
+iap pd_fs_france APPROVED
+iap pd_fs_italy APPROVED
+iap pd_fs_portugal APPROVED
+iap pd_fs_spain APPROVED
+iap pd_fs_turkey APPROVED
+iap pd_ib_all IN_REVIEW
+iap pd_ies_ib IN_REVIEW
+iap pd_ipt_ib IN_REVIEW
+ERR POST /v1/inAppPurchaseSubmissions 409 {
   "errors" : [ {
-    "id" : "5e17ac2b-d762-43e5-95c0-9cf5b920dd40",
+    "id" : "8dced080-35c6-450b-b690-ef0a33af932a",
     "status" : "409",
-    "code" : "ENTITY_ERROR.ATTRIBUTE.INVALID.INVALID_CHARACTERS",
-    "title" : "An attribute value has invalid characters.",
-    "detail" : "What's New in This Version can’t contain the following character(s): \uD83C\uDFA8.",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "InAppPurchase 6852748349 has no pending version for submission",
     "source" : {
-      "pointer" : "/data/attributes/whatsNew"
+      "pointer" : "/data/relationships/inAppPurchases"
     }
   } ]
 }
+iap pd_italy_all WAITING_FOR_REVIEW -> WAITING_FOR_REVIEW
+iap pd_l5_upgrade APPROVED
+iap pd_level2 APPROVED
+iap pd_level3 APPROVED
+iap pd_level4 APPROVED
+iap pd_level5 APPROVED
+iap pd_level5_usa APPROVED
+iap pd_level5_usa_d APPROVED
+iap pd_level_africa APPROVED
+iap pd_level_africa_d APPROVED
+iap pd_level_au APPROVED
+iap pd_level_china APPROVED
+iap pd_level_china_d APPROVED
+iap pd_level_swiss APPROVED
+iap pd_level_swiss_d APPROVED
+iap pd_level_uae APPROVED
+iap pd_level_uae_d APPROVED
+iap pd_level_uk APPROVED
+iap pd_level_uk_d APPROVED
+iap pd_lny27 APPROVED
+iap pd_luxury_life APPROVED
+iap pd_map_bright APPROVED
+iap pd_mk_all APPROVED
+iap pd_mk_brazil APPROVED
+iap pd_mk_cartrade APPROVED
+iap pd_mk_flowers APPROVED
+iap pd_mk_holland APPROVED
+iap pd_mk_japan APPROVED
+iap pd_mk_korea APPROVED
+iap pd_mk_seafood APPROVED
+iap pd_mk_serbia APPROVED
+iap pd_mk_tech APPROVED
+iap pd_mk_tech_l4 APPROVED
+iap pd_mk_yachts APPROVED
+iap pd_oat_od IN_REVIEW
+iap pd_ocn_od IN_REVIEW
+iap pd_od_all IN_REVIEW
+iap pd_offer_l234 APPROVED
+iap pd_office_bigwh APPROVED
+iap pd_office_modern APPROVED
+iap pd_oit_od IN_REVIEW
+iap pd_ono_od IN_REVIEW
+iap pd_ovn_od IN_REVIEW
+iap pd_photos APPROVED
+iap pd_seat APPROVED
+iap pd_starter APPROVED
+iap pd_tip_big APPROVED
+iap pd_tip_huge APPROVED
+iap pd_tip_small APPROVED
+iap pd_trend1 APPROVED
+iap pd_trend5 APPROVED
+iap pd_ty_africa APPROVED
+iap pd_ty_au APPROVED
+iap pd_ty_china APPROVED
+iap pd_ty_swiss APPROVED
+iap pd_ty_uae APPROVED
+iap pd_ty_uk APPROVED
+iap pd_ty_usa APPROVED
+iap pd_warehouse2 APPROVED
+done
