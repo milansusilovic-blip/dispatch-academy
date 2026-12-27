@@ -11,11 +11,11 @@ jobs:
     env:
       ASC_KEY_ID: DZ2J4SQ77C
       ASC_ISSUER_ID: a84b8062-0dda-4694-a77c-d9f8e1e1361c
-      VERSION: "1.9.0"
-      DO_SUBMIT: "no"
+      VERSION: "1.9.1"
+      DO_SUBMIT: "yes"
       SUBMIT_IAP: "yes"
-      MIN_BUILD: "26"
-      MODE: "status"
+      MIN_BUILD: "27"
+      MODE: "run"
     steps:
       - uses: actions/checkout@v4
       - name: Write key
@@ -34,9 +34,9 @@ jobs:
       - if: env.MODE == 'status'
         run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/asc_status.py 2>&1 | tee status_log.txt
       - if: env.MODE != 'status'
-        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/pd_iap190.py 2>&1 | tee iap190_log.txt
+        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc191/pd_iap191.py 2>&1 | tee iap190_log.txt
       - if: env.DO_SUBMIT == 'yes'
-        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc190/pd_submit190.py 2>&1 | tee submit_log.txt
+        run: KEY_PATH="$RUNNER_TEMP/k.p8" python3 tools/asc191/pd_submit191.py 2>&1 | tee submit_log.txt
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add -f -- *_log.txt || true; git commit -m "submit log [skip ci]" || true; git push || true
